@@ -1,0 +1,13 @@
+version: '3.7'
+services:
+  postgres:
+    image: postgres:15
+    restart: always
+    environment:
+      - POSTGRES_USER=sinis
+      - POSTGRES_PASSWORD=sinis
+      - POSTGRES_DB=sinis_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - .docker/postgres-data:/var/lib/postgresql/data

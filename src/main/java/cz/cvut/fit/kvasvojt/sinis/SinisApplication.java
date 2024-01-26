@@ -1,0 +1,295 @@
+package cz.cvut.fit.kvasvojt.sinis;
+
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
+import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
+import cz.cvut.fit.kvasvojt.sinis.membership.repository.CountryRepository;
+import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
+import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleRepository;
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@SpringBootApplication
+public class SinisApplication {
+
+    @Autowired
+    private CountryRepository countryRepository;
+
+    @Autowired
+    private RoleRepository roleRepository;
+
+    @Autowired
+    private MemberRepository memberRepository;
+
+    @Autowired
+    private RoleAssignmentRepository roleAssignmentRepository;
+
+
+    @PostConstruct
+    public void init() {
+
+        List<Country> countryList = new ArrayList<>();
+
+        //  countryList.add(new Country("SYS", "System", ));
+        countryList.add(new Country("CZE", "Czech Republic", 500));
+        countryList.add(new Country("VK", "Slovakia", 500));
+        countryList.add(new Country("FG", "Afghanistan"));
+        countryList.add(new Country("LB", "Albania"));
+        countryList.add(new Country("LG", "Algeria"));
+        countryList.add(new Country("ND", "Andorra"));
+        countryList.add(new Country("NG", "Angola"));
+        countryList.add(new Country("NT", "Antigua and Barbuda"));
+        countryList.add(new Country("RG", "Argentina"));
+     /*        countryList.add(new Country("ARM", "Armenia"));
+        countryList.add(new Country("ARU", "Aruba"));
+        countryList.add(new Country("ASA", "American Samoa"));
+        countryList.add(new Country("AUS", "Australia"));
+        countryList.add(new Country("AUT", "Austria"));
+        countryList.add(new Country("AZE", "Azerbaijan"));
+        countryList.add(new Country("BAH", "Bahamas"));
+        countryList.add(new Country("BAN", "Bangladesh"));
+        countryList.add(new Country("BAR", "Barbados"));
+        countryList.add(new Country("BDI", "Burundi"));
+        countryList.add(new Country("BEL", "Belgium"));
+        countryList.add(new Country("BEN", "Benin"));
+        countryList.add(new Country("BER", "Bermuda"));
+        countryList.add(new Country("BHU", "Bhutan"));
+        countryList.add(new Country("BIH", "Bosnia and Herzegovina"));
+        countryList.add(new Country("BIZ", "Belize"));
+        countryList.add(new Country("BLR", "Belarus"));
+        countryList.add(new Country("BOL", "Bolivia"));
+        countryList.add(new Country("BOT", "Botswana"));
+        countryList.add(new Country("BRA", "Brazil"));
+        countryList.add(new Country("BRN", "Bahrain"));
+        countryList.add(new Country("BRU", "Brunei"));
+        countryList.add(new Country("BUL", "Bulgaria"));
+        countryList.add(new Country("BUR", "Burkina Faso"));
+        countryList.add(new Country("CAF", "Central African Republic"));
+        countryList.add(new Country("CAM", "Cambodia"));
+        countryList.add(new Country("CAN", "Canada"));
+        countryList.add(new Country("CAY", "Cayman Islands"));
+        countryList.add(new Country("CGO", "Congo"));
+        countryList.add(new Country("CHA", "Chad"));
+        countryList.add(new Country("CHI", "Chile"));
+        countryList.add(new Country("CHN", "China"));
+        countryList.add(new Country("CIV", "X"));
+        countryList.add(new Country("CMR", "Cameroon"));
+        countryList.add(new Country("COD", "DR Congo"));
+        countryList.add(new Country("COK", "Cook Islands"));
+        countryList.add(new Country("COL", "Colombia"));
+        countryList.add(new Country("COM", "Comoros"));
+        countryList.add(new Country("CPV", "Cape Verde"));
+        countryList.add(new Country("CRC", "Costa Rica"));
+        countryList.add(new Country("CRO", "Croatia"));
+        countryList.add(new Country("CUB", "Cuba"));
+        countryList.add(new Country("CYP", "Cyprus"));
+        countryList.add(new Country("DEN", "Denmark"));
+        countryList.add(new Country("DJI", "Djibouti"));
+        countryList.add(new Country("DMA", "Dominica"));
+        countryList.add(new Country("DOM", "Dominican Republic"));
+        countryList.add(new Country("ECU", "Ecuador"));
+        countryList.add(new Country("EGY", "Egypt"));
+        countryList.add(new Country("ERI", "Eritrea"));
+        countryList.add(new Country("ESA", "El Salvador"));
+        countryList.add(new Country("ESP", "Spain"));
+        countryList.add(new Country("EST", "Estonia"));
+        countryList.add(new Country("ETH", "Ethiopia"));
+        countryList.add(new Country("FIJ", "Fiji"));
+        countryList.add(new Country("FIN", "Finland"));
+        countryList.add(new Country("FRA", "France"));
+        countryList.add(new Country("FSM", "Micronesia"));
+        countryList.add(new Country("GAB", "Gabon"));
+        countryList.add(new Country("GAM", "Gambia"));
+        countryList.add(new Country("GBR", "Great Britain"));
+        countryList.add(new Country("GBS", "Guinea-Bissau"));
+        countryList.add(new Country("GEO", "Georgia"));
+        countryList.add(new Country("GEQ", "Equatorial Guinea"));
+        countryList.add(new Country("GER", "Germany"));
+        countryList.add(new Country("GHA", "Ghana"));
+        countryList.add(new Country("GRE", "Greece"));
+        countryList.add(new Country("GRN", "Grenada"));
+        countryList.add(new Country("GUA", "Guatemala"));
+        countryList.add(new Country("GUI", "Guinea"));
+        countryList.add(new Country("GUM", "Guam"));
+        countryList.add(new Country("GUY", "Guyana"));
+        countryList.add(new Country("HAI", "Haiti"));
+        countryList.add(new Country("HKG", "Hong Kong"));
+        countryList.add(new Country("HON", "Honduras"));
+        countryList.add(new Country("HUN", "Hungary"));
+        countryList.add(new Country("INA", "Indonesia"));
+        countryList.add(new Country("IND", "India"));
+        countryList.add(new Country("IRI", "Iran"));
+        countryList.add(new Country("IRL", "Ireland"));
+        countryList.add(new Country("IRQ", "Iraq"));
+        countryList.add(new Country("ISL", "Iceland"));
+        countryList.add(new Country("ISR", "Israel"));
+        countryList.add(new Country("ISV", "Virgin Islands"));
+        countryList.add(new Country("ITA", "Italy"));
+        countryList.add(new Country("IVB", "British Virgin Islands"));
+        countryList.add(new Country("JAM", "Jamaica"));
+        countryList.add(new Country("JOR", "Jordan"));
+        countryList.add(new Country("JPN", "Japan"));
+        countryList.add(new Country("KAZ", "Kazakhstan"));
+        countryList.add(new Country("KEN", "Kenya"));
+        countryList.add(new Country("KGZ", "Kyrgyzstan"));
+        countryList.add(new Country("KIR", "Kiribati"));
+        countryList.add(new Country("KOR", "South Korea"));
+        countryList.add(new Country("KSA", "Saudi Arabia"));
+        countryList.add(new Country("KUW", "Kuwait"));
+        countryList.add(new Country("LAO", "Laos"));
+        countryList.add(new Country("LAT", "Latvia"));
+        countryList.add(new Country("LBA", "Libya"));
+        countryList.add(new Country("LBR", "Liberia"));
+        countryList.add(new Country("LCA", "Saint Lucia"));
+        countryList.add(new Country("LES", "Lesotho"));
+        countryList.add(new Country("LIB", "Lebanon"));
+        countryList.add(new Country("LIE", "Liechtenstein"));
+        countryList.add(new Country("LTU", "Lithuania"));
+        countryList.add(new Country("LUX", "Luxembourg"));
+        countryList.add(new Country("MAD", "Madagascar"));
+        countryList.add(new Country("MAR", "Morocco"));
+        countryList.add(new Country("MAS", "Malaysia"));
+        countryList.add(new Country("MAW", "Malawi"));
+        countryList.add(new Country("MDA", "Moldova"));
+        countryList.add(new Country("MDV", "Maldives"));
+        countryList.add(new Country("MEX", "Mexico"));
+        countryList.add(new Country("MGL", "Mongolia"));
+        countryList.add(new Country("MHL", "Marshall Islands"));
+        countryList.add(new Country("MKD", "Macedonia"));
+        countryList.add(new Country("MLI", "Mali"));
+        countryList.add(new Country("MLT", "Malta"));
+        countryList.add(new Country("MNE", "Montenegro"));
+        countryList.add(new Country("MON", "Monaco"));
+        countryList.add(new Country("MOZ", "Mozambique"));
+        countryList.add(new Country("MRI", "Mauritius"));
+        countryList.add(new Country("MTN", "Mauritania"));
+        countryList.add(new Country("MYA", "Myanmar"));
+        countryList.add(new Country("NAM", "Namibia"));
+        countryList.add(new Country("NCA", "Nicaragua"));
+        countryList.add(new Country("NED", "Netherlands"));
+        countryList.add(new Country("NEP", "Nepal"));
+        countryList.add(new Country("NGR", "Nigeria"));
+        countryList.add(new Country("NIG", "Niger"));
+        countryList.add(new Country("NOR", "Norway"));
+        countryList.add(new Country("NRU", "Nauru"));
+        countryList.add(new Country("NZL", "New Zealand"));
+        countryList.add(new Country("OMA", "Oman"));
+        countryList.add(new Country("PAK", "Pakistan"));
+        countryList.add(new Country("PAN", "Panama"));
+        countryList.add(new Country("PAR", "Paraguay"));
+        countryList.add(new Country("PER", "Peru"));
+        countryList.add(new Country("PHI", "Philippines"));
+        countryList.add(new Country("PLE", "Palestine"));
+        countryList.add(new Country("PLW", "Palau"));
+        countryList.add(new Country("PNG", "Papua New Guinea"));
+        countryList.add(new Country("POL", "Poland"));
+        countryList.add(new Country("POR", "Portugal"));
+        countryList.add(new Country("PRK", "North Korea"));
+        countryList.add(new Country("PUR", "Puerto Rico"));
+        countryList.add(new Country("QAT", "Qatar"));
+        countryList.add(new Country("ROU", "Romania"));
+        countryList.add(new Country("RSA", "South Africa"));
+        countryList.add(new Country("RUS", "Russia"));
+        countryList.add(new Country("RWA", "Rwanda"));
+        countryList.add(new Country("SAM", "Samoa"));
+        countryList.add(new Country("SEN", "Senegal"));
+        countryList.add(new Country("SEY", "Seychelles"));
+        countryList.add(new Country("SIN", "Singapore"));
+        countryList.add(new Country("SKN", "Saint Kitts and Nevis"));
+        countryList.add(new Country("SLE", "Sierra Leone"));
+        countryList.add(new Country("SLO", "Slovenia"));
+        countryList.add(new Country("SMR", "San Marino"));
+        countryList.add(new Country("SOL", "Solomon Islands"));
+        countryList.add(new Country("SOM", "Somalia"));
+        countryList.add(new Country("SRB", "Serbia"));
+        countryList.add(new Country("SRI", "Sri Lanka"));
+        countryList.add(new Country("STP", "X"));
+        countryList.add(new Country("SUD", "Sudan"));
+        countryList.add(new Country("SUI", "Switzerland"));
+        countryList.add(new Country("SUR", "Suriname"));
+        countryList.add(new Country("SWE", "Sweden"));
+        countryList.add(new Country("SWZ", "Swaziland"));
+        countryList.add(new Country("SYR", "Syria"));
+        countryList.add(new Country("TAN", "Tanzania"));
+        countryList.add(new Country("TGA", "Tonga"));
+        countryList.add(new Country("THA", "Thailand"));
+        countryList.add(new Country("TJK", "Tajikistan"));
+        countryList.add(new Country("TKM", "Turkmenistan"));
+        countryList.add(new Country("TLS", "Timor-Leste"));
+        countryList.add(new Country("TOG", "Togo"));
+        countryList.add(new Country("TPE", "Chinese Taipei"));
+        countryList.add(new Country("TRI", "Trinidad and Tobago"));
+        countryList.add(new Country("TUN", "Tunisia"));
+        countryList.add(new Country("TUR", "Turkey"));
+        countryList.add(new Country("TUV", "Tuvalu"));
+        countryList.add(new Country("UAE", "United Arab Emirates"));
+        countryList.add(new Country("UGA", "Uganda"));
+        countryList.add(new Country("UKR", "Ukraine"));
+        countryList.add(new Country("URU", "Uruguay"));
+        countryList.add(new Country("USA", "United States"));
+        countryList.add(new Country("UZB", "Uzbekistan"));
+        countryList.add(new Country("VAN", "Vanuatu"));
+        countryList.add(new Country("VEN", "Venezuela"));
+        countryList.add(new Country("VIE", "Vietnam"));
+        countryList.add(new Country("VIN", "Saint Vincent and the Grenadines"));
+        countryList.add(new Country("YEM", "Yemen"));
+        countryList.add(new Country("ZAM", "Zambia"));
+        countryList.add(new Country("ZIM", "Zimbabwe"));
+        countryList.add(new Country("KOS", "Kosovo"));
+*/
+
+        List<Role> roleList = new ArrayList<>();
+
+        roleList.add(new Role("NetAdmin", "Spravuje síť"));
+        roleList.add(new Role("GymAdmin", "Spravuje posilovnu a saunu"));
+        roleList.add(new Role("GodAdmin", "Spravuje vše"));
+
+
+        List<Member> memberList = new ArrayList<>();
+
+        memberList.add(new Member(
+                "firstName",
+                "middleName",
+                "lastName",
+                false,
+                null,
+                "activeMail",
+                "note",
+                PreferredLangEnum.CZ
+        ));
+
+        memberList.add(new Member(
+                "firstName",
+                "middleName",
+                "lastsdfa",
+                false,
+                null,
+                "last@Name.cz",
+                "note",
+                PreferredLangEnum.CZ
+        ));
+
+
+        //	 memberList.getFirst().setRoleAssignments(RoleAssignment());
+        System.out.println(" roleAssignmentRepository.findByMemberId(1L) ");
+        //	System.out.println( 	  roleAssignmentRepository.findByMemberId(1L) );
+        ;
+
+        try {
+            countryRepository.saveAll(countryList);
+            memberRepository.saveAll(memberList);
+            roleRepository.saveAll(roleList);
+        } catch (Exception e) {
+        }
+    }
+
+    public static void main(String[] args) {
+        SpringApplication.run(SinisApplication.class, args);
+    }
+
+}
