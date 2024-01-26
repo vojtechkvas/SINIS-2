@@ -28,6 +28,27 @@ ext {
 dependencies {
 //	implementation 'org.springframework.spring-boot-starter-security:2.3.3.RELEASE'
 
+
+
+    implementation 'org.springframework.security:spring-security-core'
+    implementation 'org.springframework.security:spring-security-config'
+    implementation 'org.springframework.security:spring-security-web'
+    implementation 'org.springframework.security:spring-security-oauth2-jose'
+    implementation 'org.springframework.security:spring-security-oauth2-resource-server'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     implementation 'org.springframework.boot:spring-boot-starter-security'
 
 
@@ -52,7 +73,7 @@ dependencies {
     implementation 'io.jsonwebtoken:jjwt-jackson:0.11.2' // Replace with the latest version
 
 
-    implementation 'org.springframework.security:spring-security-config:5.0.0.RELEASE'
+    implementation 'org.springframework.security:spring-security-config'
     // Replace with the version you are using
 
     implementation 'javax.servlet:javax.servlet-api:4.0.1' // Replace with the version you need

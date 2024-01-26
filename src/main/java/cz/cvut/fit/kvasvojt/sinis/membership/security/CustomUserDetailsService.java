@@ -16,8 +16,30 @@ import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 
+
 @Service
-public class CustomUserDetailsService  implements UserDetailsService {
+public class CustomUserDetailsService implements UserDetailsService {
+
+    @Autowired
+    private MemberRepository userRepository;
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        Member user = userRepository.findByActiveMail(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found with username: " + username));
+
+        return new org.springframework.security.core.userdetails.User(
+                user.getUsername(),
+                user.getPassword(),
+                user.getAuthorities()
+        );
+    }
+}
+
+
+/*
+@Service
+public class   implements UserDetailsService {
 
     private MemberRepository userRepository;
 
@@ -36,3 +58,4 @@ public class CustomUserDetailsService  implements UserDetailsService {
         return roles.stream().map(role -> new SimpleGrantedAuthority(role.getType())).collect(Collectors.toList());
     }
 }
+*/

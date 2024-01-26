@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 @Data
 @Entity
 @Table(name = "member")
-public class Member implements EntityWithId , UserDetails {
+public class Member implements EntityWithId, UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -120,7 +120,7 @@ public class Member implements EntityWithId , UserDetails {
 
     @Override
     public boolean isAccountNonExpired() {
-        return false;
+        return deletionRequestAt == null && deletionRequestBy == null && deletionRequestomment == null;
     }
 
     @Override
