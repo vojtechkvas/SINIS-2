@@ -4,6 +4,7 @@ package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
 import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.util.Date;
@@ -20,14 +21,12 @@ public class MemberPostDto {
     @NotBlank(message = "Last name cannot be blank")
     private String lastName;
 
-    @NotBlank(message = "Identity check cannot be blank")
+    @NotNull(message = "Identity check cannot be blank")
     private Boolean identityCheck;
 
     private Integer identityCheckBy;
 
-   // private String password;
-
-   // private String password2;
+    private String password;
 
     @NotBlank(message = "Active mail cannot be blank")
     private String activeMail;
@@ -35,10 +34,7 @@ public class MemberPostDto {
     @NotBlank(message = "Note cannot be blank")
     private String note;
 
-    @NotBlank(message = "Date agreement ends cannot be blank")
-    private Date dateAgreementEnds;
-
-    @NotBlank(message = "Preferred lang cannot be blank")
+    @NotNull(message = "Preferred lang cannot be blank")
     private PreferredLangEnum preferredLang;
 
 }

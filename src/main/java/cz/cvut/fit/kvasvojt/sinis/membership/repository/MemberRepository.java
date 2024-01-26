@@ -11,4 +11,6 @@ import java.util.Optional;
 @Repository
 public interface MemberRepository extends JpaRepository<Member, Long> {
     Optional<Member> findByActiveMail(String email);
+
+    boolean existsByActiveMail(String email);
 }

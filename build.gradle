@@ -28,6 +28,7 @@ ext {
 dependencies {
 //	implementation 'org.springframework.spring-boot-starter-security:2.3.3.RELEASE'
 
+    implementation 'org.springframework.boot:spring-boot-starter-security:2.5.0'
 
 
     implementation 'org.springframework.security:spring-security-core'
@@ -38,6 +39,15 @@ dependencies {
 
 
 
+
+
+
+  //  implementation 'org.springframework.boot:spring-boot-starter-security:2.5.0'
+  //  implementation 'org.springframework.security:spring-security-core:5.5.1'
+  //  implementation 'org.springframework.security:spring-security-config:5.5.1'
+  //  implementation 'org.springframework.security:spring-security-web:5.5.1'
+  //  implementation 'org.springframework.security:spring-security-oauth2-jose:5.5.1'
+  //  implementation 'org.springframework.security:spring-security-oauth2-resource-server:5.5.1'
 
 
 

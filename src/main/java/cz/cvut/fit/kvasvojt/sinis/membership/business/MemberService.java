@@ -14,6 +14,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Optional;
 
 @Service
 public class MemberService extends CrudServiceImpl<Member> {
@@ -36,9 +37,14 @@ public class MemberService extends CrudServiceImpl<Member> {
     }
 */
 
-    public MemberService(MemberRepository memberRepository) {
-        this.memberRepository = memberRepository;
+
+    public  boolean existsByActiveMail(String email) {
+        return this.memberRepository.existsByActiveMail(email);
     }
+    public Optional<Member>  getByActiveMail(String email) {
+        return this.memberRepository.findByActiveMail(email);
+    }
+
 
     @Override
     protected JpaRepository<Member, Long> getRepository() {

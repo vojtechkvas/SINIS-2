@@ -9,6 +9,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,15 +19,18 @@ import java.util.stream.StreamSupport;
 import static java.util.stream.Collectors.toList;
 
 @RestController
+@Validated
 @RequestMapping("/")
 public class MemberController {
 
     private final MemberService memberService;
     private final ModelMapper modelMapper;
+    private PasswordEncoder passwordEncoder;
 
-    MemberController(MemberService memberService, ModelMapper modelMapper) {
+    MemberController(MemberService memberService, ModelMapper modelMapper, PasswordEncoder passwordEncoder) {
         this.memberService = memberService;
         this.modelMapper = modelMapper;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @GetMapping("/members")
@@ -35,21 +39,31 @@ public class MemberController {
     }
 
     @PostMapping("/members")
-    public ResponseEntity<?> create(@Validated @RequestBody Member newNationality) throws Address.EntityStateException {
-
+    public ResponseEntity<?> create(@Validated @RequestBody MemberPostDto newMemberDto) throws Address.EntityStateException {
+   /*     if (memberService.existsByActiveMail(newMember.getActiveMail())) {
+            return new ResponseEntity<>("Username is taken!", HttpStatus.BAD_REQUEST);
+        }
+*/
+        Member newMember;
         try {
-            this.memberService.create(newNationality);
+            newMember = this.memberService.create(convertToEntity(newMemberDto));
         } catch (IllegalArgumentException e) {
+            System.out.println(e);
+            System.out.println(e);
+            System.out.println(e);
             return ResponseEntity.status(HttpStatus.CONFLICT).body("Email already exist.");
 
         }
 
-        return new ResponseEntity<>(convertToDto(newNationality), HttpStatus.CREATED);
+        return new ResponseEntity<>(convertToDto(newMember), HttpStatus.CREATED);
     }
 
 
-    private Member convertToEntity(MemberPostDto nationalityDto) {
-        return modelMapper.map(nationalityDto, Member.class);
+    private Member convertToEntity(MemberPostDto memberPostDto) {
+        Member member = modelMapper.map(memberPostDto, Member.class);
+        // Optionally handle password encoding here if needed
+        member.setPassword(passwordEncoder.encode(memberPostDto.getPassword()));
+        return member;
     }
 
     private MemberGetDto convertToDto(Member nationality) {
