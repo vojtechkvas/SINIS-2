@@ -35,27 +35,3 @@ public class CustomUserDetailsService implements UserDetailsService {
         );
     }
 }
-
-
-/*
-@Service
-public class   implements UserDetailsService {
-
-    private MemberRepository userRepository;
-
-    @Autowired
-    public CustomUserDetailsService(MemberRepository userRepository) {
-        this.userRepository = userRepository;
-    }
-
-    @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Member user = userRepository.findByActiveMail(username).orElseThrow(() -> new UsernameNotFoundException("Username not found"));
-        return new User(user.getActiveMail(), user.getPassword(), mapRolesToAuthorities(user.getRoles()));
-    }
-
-    private Collection<GrantedAuthority> mapRolesToAuthorities(List<Role> roles) {
-        return roles.stream().map(role -> new SimpleGrantedAuthority(role.getType())).collect(Collectors.toList());
-    }
-}
-*/

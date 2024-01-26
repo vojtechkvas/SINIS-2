@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.CountryRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
@@ -245,9 +246,9 @@ public class SinisApplication {
 
         List<Role> roleList = new ArrayList<>();
 
-        roleList.add(new Role("NetAdmin", "Spravuje síť"));
-        roleList.add(new Role("GymAdmin", "Spravuje posilovnu a saunu"));
-        roleList.add(new Role("GodAdmin", "Spravuje vše"));
+        roleList.add(new Role(RoleTypeEnum.NET_ADMIN , "Spravuje síť"));
+        roleList.add(new Role(RoleTypeEnum.GYM_ADMIN, "Spravuje posilovnu a saunu"));
+        roleList.add(new Role(RoleTypeEnum.GOD_ADMIN, "Spravuje vše"));
 
 
         List<Member> memberList = new ArrayList<>();

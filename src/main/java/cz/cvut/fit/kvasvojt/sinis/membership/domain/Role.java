@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -16,8 +17,9 @@ public class Role implements EntityWithId{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idRole;
 
-    @Column(unique = true)
-    private String type;
+    @Column(name = "type", nullable = false, length = 256)
+    @Enumerated(EnumType.STRING)
+    private RoleTypeEnum type;
 
     @Column(unique = true)
     private String description;
@@ -27,7 +29,7 @@ public class Role implements EntityWithId{
     private List<RoleAssignment> roleAssignments;
 */
 
-    public Role(String type, String description) {
+    public Role(RoleTypeEnum type, String description) {
         this.type = type;
         this.description = description;
     }
