@@ -14,7 +14,7 @@ import java.util.Optional;
 
 @Service
 public class RoleAssignmentService extends CrudServiceImpl<RoleAssignment> {
-    private RoleAssignmentRepository roleAssignmentRepository;
+    private final RoleAssignmentRepository roleAssignmentRepository;
     private final MemberService memberService;
     private final RoleService roleService;
 

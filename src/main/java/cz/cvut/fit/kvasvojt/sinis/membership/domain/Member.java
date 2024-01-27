@@ -9,16 +9,13 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Data
 @Entity
 @Table(name = "member")
-public class Member implements EntityWithId, UserDetails {
+public class Member implements EntityWithId {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -34,7 +31,7 @@ public class Member implements EntityWithId, UserDetails {
 
     @JsonIgnore
     @ToString.Exclude
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER, mappedBy = "member")
+    @OneToMany(mappedBy = "member", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<RoleAssignment> roleAssignments;
 
 
@@ -55,9 +52,6 @@ public class Member implements EntityWithId, UserDetails {
 
     @Column(name = "password", nullable = true, length = 256)
     private String password;
-
-    @Column(name = "password2", nullable = true, length = 256)
-    private String password2;
 
     @Column(name = "active_mail", nullable = false, unique = true, length = 50)
     private String activeMail;
@@ -97,48 +91,58 @@ public class Member implements EntityWithId, UserDetails {
         return this.idMember;
     }
 
-
+/*
     public List<Role> getRoles() {
-        List<Role> filteredList = roleAssignments.stream()
+
+
+
+        return roleAssignments.stream()
                 .filter(roleAssignment -> roleAssignment.getDeletedAt() == null)
                 .map(RoleAssignment::getRole)
                 .collect(Collectors.toList());
-
-        return filteredList;
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
 
-   //   return Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER"));
+     //  return Collections.singletonList(new SimpleGrantedAuthority("MEMBER"));
+
+
+        System.out.println(" getRoles()");
+        getRoles().stream()
+                .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
+                .collect(Collectors.toList());
+        System.out.println("EEE getRoles()");
+
+
 
         return getRoles().stream()
-                .map(role -> new SimpleGrantedAuthority( role.getType().getValue() ))
+                .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
                 .collect(Collectors.toList());
     }
-
-    @Override
+*/
+  //  @Override
     public String getUsername() {
         return getActiveMail();
     }
 
-    @Override
+  //  @Override
     public boolean isAccountNonExpired() {
         return deletionRequestAt == null && deletionRequestBy == null && deletionRequestomment == null;
     }
 
-    @Override
+  //  @Override
     public boolean isAccountNonLocked() {
         return false;
     }
 
-    @Override
+  //  @Override
     public boolean isCredentialsNonExpired() {
         return false;
     }
 
-    @Override
+  //  @Override
     public boolean isEnabled() {
         return false;
     }
