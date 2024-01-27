@@ -58,7 +58,7 @@ public class RoleAssignmentController {
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<>("Role not found with name: " + roleAssignmentPostDto.getRole(), HttpStatus.NOT_FOUND);
         } catch (RoleAssignmentExistsException e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
         }
 
         return new ResponseEntity<RoleAssignmentGetDto>(convertToDto(newRoleAssignment), HttpStatus.CREATED);

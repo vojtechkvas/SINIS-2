@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.RoleAssignmentEx
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -33,49 +34,35 @@ public class RoleAssignmentService extends CrudServiceImpl<RoleAssignment> {
     }
 
 
-    public RoleAssignment create(Member member, String createdComment, String roleType) {
+    public RoleAssignment create(Member member, String createdComment, RoleTypeEnum roleType) {
 
         Role role = this.roleService.readByType(roleType).orElseThrow(
                 () -> new IllegalArgumentException(roleType + " does not exist in the database.")
         );
 
-        System.out.println(
-
-                this.roleAssignmentRepository.existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNullAndDeletedCommentIsNull(member.getId(), role.getId())
-
-        );
+        System.out.println(   this.roleAssignmentRepository.existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNullAndDeletedCommentIsNull(member.getId(), role.getId()));
 
         if (this.roleAssignmentRepository.existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNullAndDeletedCommentIsNull(member.getId(), role.getId())
         ) {
             throw new RoleAssignmentExistsException();
         }
-        System.out.println(
-
-                "ererere"
-        );
+        System.out.println( "ererere"    );
 
         Member createdByMember = (Member) this.memberService.getById(2L).orElseThrow(
                 () -> new IllegalArgumentException("Member with ID 2 does not exist in the database.")
         );
 
 
-
         RoleAssignment roleAssignment = new RoleAssignment(member,
                 createdComment, role, createdByMember
         );
 
-        System.out.println(
-
-                "ererere ttttttttttttt"
-        );
+        System.out.println("ererere ttttttttttttt");
 
         create(roleAssignment);
 
 
-        System.out.println(
-
-                "ererere qqqqqqqqqqqqqq"
-        );
+        System.out.println("ererere qqqqqqqqqqqqqq");
 
         return roleAssignment;
 

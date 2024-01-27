@@ -1,8 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoleAssignmentPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -24,7 +26,7 @@ public class RoleService extends CrudServiceImpl<Role> {
         return this.roleRepository;
     }
 
-    public Optional<Role> readByType(String type) {
+    public Optional<Role> readByType(RoleTypeEnum type) {
         return roleRepository.findByType(type);
     }
 

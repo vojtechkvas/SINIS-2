@@ -29,12 +29,12 @@ public class CountryController {
     }
 
 
-    @GetMapping("/country")
+    @GetMapping("/countries")
     List<CountryDto> getAll() {
         return convertManyToDTO(countryService.getAll());
     }
 
-    @PostMapping("/country")
+    @PostMapping("/countries")
     public ResponseEntity<?> create(@Validated @RequestBody CountryDto newCountry)  {
 
         try {

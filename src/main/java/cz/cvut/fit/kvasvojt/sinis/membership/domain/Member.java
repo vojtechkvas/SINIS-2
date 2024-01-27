@@ -111,7 +111,7 @@ public class Member implements EntityWithId, UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
 
-     //   return Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER"));
+   //   return Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER"));
 
         return getRoles().stream()
                 .map(role -> new SimpleGrantedAuthority( role.getType().getValue() ))
