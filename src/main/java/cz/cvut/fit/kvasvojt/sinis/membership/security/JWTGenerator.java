@@ -20,6 +20,7 @@ public class JWTGenerator {
     private static final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS512);
 
     public String generateToken(Authentication authentication) {
+        System.out.println( authentication  );
         String username = authentication.getName();
         Date currentDate = new Date();
         Date expireDate = new Date(currentDate.getTime() + SecurityConstants.JWT_EXPIRATION);
@@ -30,8 +31,6 @@ public class JWTGenerator {
                 .setExpiration(expireDate)
                 .signWith(key,SignatureAlgorithm.HS512)
                 .compact();
-        System.out.println("New token :");
-        System.out.println(token);
         return token;
     }
     public String getUsernameFromJWT(String token){

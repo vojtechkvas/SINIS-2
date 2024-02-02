@@ -5,27 +5,32 @@ import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Address;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 import static java.util.stream.Collectors.toList;
 
 @RestController
 @Validated
-@RequestMapping("/")
 public class MemberController {
 
     private final MemberService memberService;
     private final ModelMapper modelMapper;
-    private PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
 
     MemberController(MemberService memberService, ModelMapper modelMapper, PasswordEncoder passwordEncoder) {
         this.memberService = memberService;
@@ -34,40 +39,78 @@ public class MemberController {
     }
 
     @GetMapping("/members")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_GOD_ADMIN')")
     List<MemberGetDto> getAll() {
         return convertManyToDTO(memberService.getAll());
     }
 
-    @PostMapping("/members")
-    public ResponseEntity<?> create(@Validated @RequestBody MemberPostDto newMemberDto) throws Address.EntityStateException {
-   /*     if (memberService.existsByActiveMail(newMember.getActiveMail())) {
-            return new ResponseEntity<>("Username is taken!", HttpStatus.BAD_REQUEST);
-        }
-*/
-        Member newMember;
-        try {
-            newMember = this.memberService.create(convertToEntity(newMemberDto));
-        } catch (IllegalArgumentException e) {
-            System.out.println(e);
-            System.out.println(e);
-            System.out.println(e);
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Email already exist.");
+    @GetMapping("/members/{memberId}")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
+    ResponseEntity<?> getById(@PathVariable Long memberId) {
 
+        Optional<Member> memberOptional = this.memberService.getById(memberId);
+
+        if (memberOptional.isEmpty()) {
+            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<>(convertToDto(memberOptional.get()), HttpStatus.OK);
+    }
+
+    @PostMapping("/members")
+    public ResponseEntity<?> create(@Validated @RequestBody MemberPostDto newMemberDto, @AuthenticationPrincipal Member loginMember) throws Address.EntityStateException {
+        if (memberService.existsByActiveMail(newMemberDto.getActiveMail())) {
+            return new ResponseEntity<>("Username is taken!", HttpStatus.CONFLICT);
+        }
+
+        Member newMember = convertToEntity(newMemberDto);
+
+        if (newMemberDto.getIdentityCheck()) {
+
+            if (loginMember != null) {
+                Set<Role> roles = loginMember.getRoles();
+
+                Set<RoleTypeEnum> roleTypes = roles.stream()
+                        .map(Role::getType)
+                        .collect(Collectors.toSet());
+
+                if (roleTypes.contains(RoleTypeEnum.REGISTRAR) || roleTypes.contains(RoleTypeEnum.GOD_ADMIN)) {
+                    newMember = convertToEntity(newMemberDto, loginMember.getIdMember());
+
+                } else {
+                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not have rights for identityCheck.");
+                }
+            } else {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("You are not log in.");
+            }
+
+
+        }
+
+        try {
+            newMember = this.memberService.create(newMember);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Email already exist.");
         }
 
         return new ResponseEntity<>(convertToDto(newMember), HttpStatus.CREATED);
     }
 
 
+    private Member convertToEntity(MemberPostDto memberPostDto, Long identityCheckBy) {
+        Member member = convertToEntity(memberPostDto);
+        member.setIdentityCheckBy(identityCheckBy);
+        return member;
+    }
+
     private Member convertToEntity(MemberPostDto memberPostDto) {
         Member member = modelMapper.map(memberPostDto, Member.class);
-        // Optionally handle password encoding here if needed
         member.setPassword(passwordEncoder.encode(memberPostDto.getPassword()));
         return member;
     }
 
-    private MemberGetDto convertToDto(Member nationality) {
-        return modelMapper.map(nationality, MemberGetDto.class);
+    private MemberGetDto convertToDto(Member member) {
+        return modelMapper.map(member, MemberGetDto.class);
     }
 
     private List<MemberGetDto> convertManyToDTO(Iterable<Member> nationality) {

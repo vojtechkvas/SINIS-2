@@ -30,9 +30,6 @@ public class RoleController {
     }
 
 
-    private Role convertToEntity(RoleDto roleDto) {
-        return modelMapper.map(roleDto, Role.class);
-    }
 
     private RoleDto convertToDto(Role role) {
         return modelMapper.map(role, RoleDto.class);

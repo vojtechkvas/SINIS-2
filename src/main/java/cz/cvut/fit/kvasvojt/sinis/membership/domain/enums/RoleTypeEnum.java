@@ -1,10 +1,17 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.domain.enums;
 
+import lombok.Getter;
+
+@Getter
 public enum RoleTypeEnum {
+
+    MEMBER("MEMBER"),
+    MULTI_MEDIA("MULTI_MEDIA"),
+    CHAIR_MAN("CHAIR_MAN"),
     NET_ADMIN("NET_ADMIN"),
     GYM_ADMIN("GYM_ADMIN"),
-    GOD_ADMIN("GOD_ADMIN");
-
+    GOD_ADMIN("GOD_ADMIN"),
+    REGISTRAR("REGISTRAR");
 
     private final String value;
 
@@ -12,7 +19,4 @@ public enum RoleTypeEnum {
         this.value = value;
     }
 
-    public String getValue() {
-        return value;
-    }
 }

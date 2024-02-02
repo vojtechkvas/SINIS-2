@@ -14,19 +14,20 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 
 import static org.springframework.security.config.Customizer.withDefaults;
 
-
+@EnableMethodSecurity
 @Configuration
 @EnableWebSecurity
-public class SecurityConfig   {
+
+public class SecurityConfig {
 
     private final JwtAuthEntryPoint authEntryPoint;
-   // private final CustomUserDetailsService userDetailsService;
 
     @Autowired
-    public SecurityConfig( JwtAuthEntryPoint authEntryPoint) {
+    public SecurityConfig(JwtAuthEntryPoint authEntryPoint) {
         this.authEntryPoint = authEntryPoint;
     }
 
@@ -44,9 +45,12 @@ public class SecurityConfig   {
         http
                 .authorizeHttpRequests(authorizeRequests ->
                         authorizeRequests
+                                .requestMatchers(HttpMethod.GET, "/rooms").permitAll()
+                                .requestMatchers(HttpMethod.GET, "/countries").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/login").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/members").permitAll()
                                 .anyRequest().authenticated()
+
                 );
 
         http

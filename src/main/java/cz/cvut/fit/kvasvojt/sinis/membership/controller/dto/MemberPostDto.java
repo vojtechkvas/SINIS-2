@@ -2,12 +2,11 @@ package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
 
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
-import jakarta.persistence.Column;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
-import java.util.Date;
 
 @Data
 public class MemberPostDto {
@@ -24,11 +23,10 @@ public class MemberPostDto {
     @NotNull(message = "Identity check cannot be blank")
     private Boolean identityCheck;
 
-    private Integer identityCheckBy;
-
     private String password;
 
     @NotBlank(message = "Active mail cannot be blank")
+    @Email(message = "Invalid email")
     private String activeMail;
 
     @NotBlank(message = "Note cannot be blank")

@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.ToString;
+import org.hibernate.annotations.Where;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -15,7 +16,7 @@ import java.util.stream.Collectors;
 @Data
 @Entity
 @Table(name = "member")
-public class Member implements EntityWithId {
+public class Member implements EntityWithId, UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -48,7 +49,7 @@ public class Member implements EntityWithId {
     private Boolean identityCheck;
 
     @Column(name = "identity_check_by", nullable = true)
-    private Integer identityCheckBy;
+    private Long identityCheckBy;
 
     @Column(name = "password", nullable = true, length = 256)
     private String password;
@@ -82,6 +83,15 @@ public class Member implements EntityWithId {
     private String deletionRequestomment;
 
 
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "role_assignment",
+            joinColumns = @JoinColumn(name = "id_member"),
+            inverseJoinColumns = @JoinColumn(name = "id_role"))
+    @Where(clause = "r1_0.deleted_at IS NULL AND r1_0.deleted_by IS NULL AND r1_0.deleted_comment IS NULL")
+    private Set<Role> roles = new HashSet<>();
+
+
     public Member() {
         this.createdAt = new Date();
     }
@@ -92,70 +102,74 @@ public class Member implements EntityWithId {
     }
 
 /*
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        // Fetch roles using the getRoles() method
+        List<Role> roles = getRoles();
+
+        // Map roles to GrantedAuthority objects
+        List<GrantedAuthority> authorities = roles.stream()
+                .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
+                .collect(Collectors.toList());
+
+        return authorities;
+    }
+    */
+
+/*
     public List<Role> getRoles() {
-
-
-
         return roleAssignments.stream()
                 .filter(roleAssignment -> roleAssignment.getDeletedAt() == null)
                 .map(RoleAssignment::getRole)
                 .collect(Collectors.toList());
     }
+*/
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
-
-     //  return Collections.singletonList(new SimpleGrantedAuthority("MEMBER"));
-
-
-        System.out.println(" getRoles()");
-        getRoles().stream()
-                .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
+        List<SimpleGrantedAuthority> listSimpleGrantedAuthority =     getRoles().stream()
+                .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getType().getValue()))
                 .collect(Collectors.toList());
-        System.out.println("EEE getRoles()");
 
-
-
-        return getRoles().stream()
-                .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
-                .collect(Collectors.toList());
+        listSimpleGrantedAuthority.add( new SimpleGrantedAuthority( "ROLE_MEMBER"));
+        
+        return listSimpleGrantedAuthority;
     }
-*/
-  //  @Override
+
+    @Override
     public String getUsername() {
         return getActiveMail();
     }
 
-  //  @Override
+    @Override
     public boolean isAccountNonExpired() {
         return deletionRequestAt == null && deletionRequestBy == null && deletionRequestomment == null;
     }
 
-  //  @Override
+    @Override
     public boolean isAccountNonLocked() {
-        return false;
+        return true;
     }
 
-  //  @Override
+    @Override
     public boolean isCredentialsNonExpired() {
-        return false;
+        return true;
     }
 
-  //  @Override
+    @Override
     public boolean isEnabled() {
-        return false;
+        return true;
     }
 
     public Member(String firstName,
                   String middleName,
                   String lastName,
                   Boolean identityCheck,
-                  Integer identityCheckBy,
+                  Long identityCheckBy,
                   String activeMail,
                   String note,
                   PreferredLangEnum preferredLang) {
-
         this.firstName = firstName;
         this.middleName = middleName;
         this.lastName = lastName;

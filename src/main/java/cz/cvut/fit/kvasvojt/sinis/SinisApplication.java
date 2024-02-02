@@ -5,10 +5,8 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.CountryRepository;
-import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleRepository;
 import jakarta.annotation.PostConstruct;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -18,17 +16,21 @@ import java.util.List;
 @SpringBootApplication
 public class SinisApplication {
 
-    @Autowired
-    private CountryRepository countryRepository;
 
-    @Autowired
-    private RoleRepository roleRepository;
+    private final CountryRepository countryRepository;
 
-    @Autowired
-    private MemberRepository memberRepository;
 
-    @Autowired
-    private RoleAssignmentRepository roleAssignmentRepository;
+    private final RoleRepository roleRepository;
+
+
+    private final MemberRepository memberRepository;
+
+
+    public SinisApplication(CountryRepository countryRepository, RoleRepository roleRepository, MemberRepository memberRepository) {
+        this.countryRepository = countryRepository;
+        this.roleRepository = roleRepository;
+        this.memberRepository = memberRepository;
+    }
 
 
     @PostConstruct
@@ -38,7 +40,7 @@ public class SinisApplication {
 
         //  countryList.add(new Country("SYS", "System", ));
         countryList.add(new Country("CZE", "Czech Republic", 500));
-        countryList.add(new Country("VK", "Slovakia", 500));
+        countryList.add(new Country("SK", "Slovakia", 500));
         countryList.add(new Country("FG", "Afghanistan"));
         countryList.add(new Country("LB", "Albania"));
         countryList.add(new Country("LG", "Algeria"));
@@ -46,7 +48,7 @@ public class SinisApplication {
         countryList.add(new Country("NG", "Angola"));
         countryList.add(new Country("NT", "Antigua and Barbuda"));
         countryList.add(new Country("RG", "Argentina"));
-     /*        countryList.add(new Country("ARM", "Armenia"));
+        countryList.add(new Country("ARM", "Armenia"));
         countryList.add(new Country("ARU", "Aruba"));
         countryList.add(new Country("ASA", "American Samoa"));
         countryList.add(new Country("AUS", "Australia"));
@@ -78,7 +80,7 @@ public class SinisApplication {
         countryList.add(new Country("CHA", "Chad"));
         countryList.add(new Country("CHI", "Chile"));
         countryList.add(new Country("CHN", "China"));
-        countryList.add(new Country("CIV", "X"));
+        countryList.add(new Country("CIV", "Ivory Coast"));
         countryList.add(new Country("CMR", "Cameroon"));
         countryList.add(new Country("COD", "DR Congo"));
         countryList.add(new Country("COK", "Cook Islands"));
@@ -209,7 +211,7 @@ public class SinisApplication {
         countryList.add(new Country("SOM", "Somalia"));
         countryList.add(new Country("SRB", "Serbia"));
         countryList.add(new Country("SRI", "Sri Lanka"));
-        countryList.add(new Country("STP", "X"));
+        countryList.add(new Country("STP", "São Tomé and Príncipe"));
         countryList.add(new Country("SUD", "Sudan"));
         countryList.add(new Country("SUI", "Switzerland"));
         countryList.add(new Country("SUR", "Suriname"));
@@ -242,14 +244,16 @@ public class SinisApplication {
         countryList.add(new Country("ZAM", "Zambia"));
         countryList.add(new Country("ZIM", "Zimbabwe"));
         countryList.add(new Country("KOS", "Kosovo"));
-*/
+
 
         List<Role> roleList = new ArrayList<>();
 
-        roleList.add(new Role(RoleTypeEnum.NET_ADMIN , "Spravuje síť"));
+        roleList.add(new Role(RoleTypeEnum.NET_ADMIN, "Spravuje síť"));
         roleList.add(new Role(RoleTypeEnum.GYM_ADMIN, "Spravuje posilovnu a saunu"));
         roleList.add(new Role(RoleTypeEnum.GOD_ADMIN, "Spravuje vše"));
-
+        roleList.add(new Role(RoleTypeEnum.REGISTRAR, "Registruje uživatele"));
+        roleList.add(new Role(RoleTypeEnum.CHAIR_MAN, "Předseda"));
+        roleList.add(new Role(RoleTypeEnum.MULTI_MEDIA, "Správce multimediální místnosti"));
 
         List<Member> memberList = new ArrayList<>();
 
@@ -276,16 +280,22 @@ public class SinisApplication {
         ));
 
 
-        //	 memberList.getFirst().setRoleAssignments(RoleAssignment());
-        System.out.println(" roleAssignmentRepository.findByMemberId(1L) ");
-        //	System.out.println( 	  roleAssignmentRepository.findByMemberId(1L) );
-        ;
+        try {
+            roleRepository.saveAll(roleList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
 
         try {
             countryRepository.saveAll(countryList);
-            memberRepository.saveAll(memberList);
-            roleRepository.saveAll(roleList);
         } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            memberRepository.saveAll(memberList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
     }
 
