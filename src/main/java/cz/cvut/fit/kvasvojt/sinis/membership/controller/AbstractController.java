@@ -11,8 +11,8 @@ public abstract class AbstractController<Entity, GetDto, PostDTO> {
 
     AbstractController(ModelMapper modelMapper) {
         this.modelMapper = modelMapper;
-
     }
+
     protected Entity convertToEntity(PostDTO dto) {
         return modelMapper.map(dto, getEntityClass());
     }

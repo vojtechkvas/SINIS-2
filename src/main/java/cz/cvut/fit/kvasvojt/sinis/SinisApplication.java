@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.DormitoryEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.*;
@@ -14,15 +15,18 @@ import java.util.List;
 @SpringBootApplication
 public class SinisApplication {
 
+
     private final CountryRepository countryRepository;
+    private final RoomRepository roomRepository;
     private final RoleRepository roleRepository;
     private final MemberRepository memberRepository;
     private final UniversityRepository universityRepository;
     private final FacultyRepository facultyRepository;
 
 
-    public SinisApplication(CountryRepository countryRepository, RoleRepository roleRepository, MemberRepository memberRepository, UniversityRepository universityRepository, FacultyRepository facultyRepository) {
+    public SinisApplication(CountryRepository countryRepository, RoomRepository roomRepository, RoleRepository roleRepository, MemberRepository memberRepository, UniversityRepository universityRepository, FacultyRepository facultyRepository) {
         this.countryRepository = countryRepository;
+        this.roomRepository = roomRepository;
         this.roleRepository = roleRepository;
         this.memberRepository = memberRepository;
         this.universityRepository = universityRepository;
@@ -297,6 +301,7 @@ public class SinisApplication {
 
 
         university();
+        room();
     }
 
     public void university() {
@@ -412,6 +417,97 @@ public class SinisApplication {
 
         try {
             facultyRepository.saveAll(facultyList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public void room() {
+
+        List<Room> roomList = new ArrayList<>();
+
+        for (int i = 1; i < 179; i++) {
+            roomList.add(new Room(DormitoryEnum.SINKULE, String.valueOf(i)));
+        }
+        roomList.add(new Room(DormitoryEnum.SINKULE, "S33"));
+        roomList.add(new Room(DormitoryEnum.SINKULE, "S99"));
+        roomList.add(new Room(DormitoryEnum.SINKULE, "S132"));
+
+
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"001A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"001B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"002A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"002B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"002C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"101"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"102"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"103"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"104A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"104B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"106"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"201A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"201B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"201C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"202A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"202B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"202C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"203A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"203B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"204A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"204B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"204C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"205A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"205B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"301A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"301B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"301C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"302A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"302B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"302C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"303A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"303B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"304A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"304B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"304C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"305A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"305B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"401A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"401B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"401C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"402A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"402B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"402C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"403A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"403B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"404A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"404B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"404C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"405A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"405B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"501A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"501B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"501C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"502A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"502B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"502C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"503A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"503B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"504A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"504B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"504C"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"505A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"505B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"601A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"601B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"602A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"602B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"603A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"603B"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"604A"));
+        roomList.add(new Room(DormitoryEnum.DEJVICKA, 	"604B"));
+
+        try {
+            roomRepository.saveAll(roomList);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
