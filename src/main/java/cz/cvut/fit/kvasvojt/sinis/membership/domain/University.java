@@ -1,0 +1,34 @@
+package cz.cvut.fit.kvasvojt.sinis.membership.domain;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Data
+@Table(name = "university")
+public class University implements EntityWithId {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_university")
+    private Long idUniversity;
+
+    @Column(name = "university", nullable = false, unique = true, length = 10)
+    private String university;
+
+    @Column(name = "university_en", nullable = false, unique = true, length = 10)
+    private String universityEn;
+
+    public University() {
+    }
+
+    public University(String university, String universityEn) {
+        this.university = university;
+        this.universityEn = universityEn;
+    }
+
+    @Override
+    public Long getId() {
+        return idUniversity;
+    }
+}

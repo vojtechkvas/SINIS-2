@@ -46,6 +46,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorizeRequests ->
                         authorizeRequests
                                 .requestMatchers(HttpMethod.GET, "/rooms").permitAll()
+                                .requestMatchers(HttpMethod.GET,  "/faculties").permitAll()
+                                .requestMatchers(HttpMethod.GET,  "/universities").permitAll()
                                 .requestMatchers(HttpMethod.GET, "/countries").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/login").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/members").permitAll()

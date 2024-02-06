@@ -36,13 +36,13 @@ public class CountryController {
     }
 
     @PostMapping("/countries")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_GOD_ADMIN')")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR') or hasRole('ROLE_GOD_ADMIN')")
     public ResponseEntity<?> create(@Validated @RequestBody CountryDto newCountry) {
 
         try {
             this.countryService.create(convertToEntity(newCountry));
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Nationality already exists.");
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Country already exists.");
         }
 
         return new ResponseEntity<>(newCountry, HttpStatus.CREATED);

@@ -113,8 +113,8 @@ public class MemberController {
         return modelMapper.map(member, MemberGetDto.class);
     }
 
-    private List<MemberGetDto> convertManyToDTO(Iterable<Member> nationality) {
-        return StreamSupport.stream(nationality.spliterator(), false).toList()
+    private List<MemberGetDto> convertManyToDTO(Iterable<Member> members) {
+        return StreamSupport.stream(members.spliterator(), false).toList()
                 .stream()
                 .map(this::convertToDto)
                 .collect(toList());

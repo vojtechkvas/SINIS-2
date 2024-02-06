@@ -1,0 +1,42 @@
+package cz.cvut.fit.kvasvojt.sinis.membership.domain;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Data
+@Table(name = "faculty", uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"id_university", "faculty"}),
+        @UniqueConstraint(columnNames = {"id_university", "faculty_en"})
+})
+public class Faculty  implements EntityWithId{
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_faculty")
+    private Long idFaculty;
+
+    @Column(name = "faculty", nullable = false, length = 60)
+    private String faculty;
+
+    @Column(name = "faculty_en", nullable = false, length = 60)
+    private String facultyEn;
+
+    @ManyToOne
+    @JoinColumn(name = "id_university", nullable = false)
+    private University university;
+
+    public Faculty() {
+    }
+
+    public Faculty(String faculty, String facultyEn, University university) {
+        this.faculty = faculty;
+        this.facultyEn = facultyEn;
+        this.university = university;
+    }
+
+    @Override
+    public Long getId() {
+        return idFaculty;
+    }
+}

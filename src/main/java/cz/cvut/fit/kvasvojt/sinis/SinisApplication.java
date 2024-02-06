@@ -3,9 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
-import cz.cvut.fit.kvasvojt.sinis.membership.repository.CountryRepository;
-import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleRepository;
+import cz.cvut.fit.kvasvojt.sinis.membership.repository.*;
 import jakarta.annotation.PostConstruct;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -16,20 +14,19 @@ import java.util.List;
 @SpringBootApplication
 public class SinisApplication {
 
-
     private final CountryRepository countryRepository;
-
-
     private final RoleRepository roleRepository;
-
-
     private final MemberRepository memberRepository;
+    private final UniversityRepository universityRepository;
+    private final FacultyRepository facultyRepository;
 
 
-    public SinisApplication(CountryRepository countryRepository, RoleRepository roleRepository, MemberRepository memberRepository) {
+    public SinisApplication(CountryRepository countryRepository, RoleRepository roleRepository, MemberRepository memberRepository, UniversityRepository universityRepository, FacultyRepository facultyRepository) {
         this.countryRepository = countryRepository;
         this.roleRepository = roleRepository;
         this.memberRepository = memberRepository;
+        this.universityRepository = universityRepository;
+        this.facultyRepository = facultyRepository;
     }
 
 
@@ -297,7 +294,129 @@ public class SinisApplication {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
+
+
+        university();
     }
+
+    public void university() {
+        List<University> universityList = new ArrayList<>();
+
+
+        University CTU = new University(
+                "ČVUT",
+                "CTU"
+        );
+
+        University ICT = new University(
+                "VŠCHT",
+                "ICT"
+        );
+
+        University CU = new University(
+                "UK",
+                "CU"
+        );
+
+        University UE = new University(
+                "VŠE",
+                "UE"
+        );
+
+
+        University CULS = new University(
+                "ČZU",
+                "CULS"
+        );
+
+
+        University SUZ = new University(
+                "SUZ",
+                "SUZ"
+        );
+
+        University Other = new University(
+                "Jiná",
+                "Other"
+        );
+
+
+        universityList.add(CTU);
+        universityList.add(ICT);
+        universityList.add(CU);
+        universityList.add(UE);
+        universityList.add(CULS);
+        universityList.add(SUZ);
+        universityList.add(Other);
+
+
+        List<Faculty> facultyList = new ArrayList<>();
+
+        facultyList.add(new Faculty("Fakulta architektury", "Faculty of Architecture", CTU));
+        facultyList.add(new Faculty("Fakulta biomedicínského inženýrství", "Faculty of Biomedical Engineering", CTU));
+        facultyList.add(new Faculty("Fakulta dopravní", "Faculty of Transportation Sciences", CTU));
+        facultyList.add(new Faculty("Fakulta elektrotechnická", "Faculty of Electrical Engineering", CTU));
+        facultyList.add(new Faculty("Fakulta informačních technologií", "Faculty of Information Technology", CTU));
+        facultyList.add(new Faculty("Fakulta jaderná a fyzikálně inženýrská", "Faculty of Nuclear Sciences and Physical Engineering", CTU));
+        facultyList.add(new Faculty("Fakulta stavební", "Faculty of Civil Engineering", CTU));
+        facultyList.add(new Faculty("Fakulta strojní", "Faculty of Mechanical Engineering", CTU));
+        facultyList.add(new Faculty("Masarykův ústav vyšších studií", "Masaryk Institute of Advanced Studies", CTU));
+
+
+        facultyList.add(new Faculty("Fakulta chemicko-inženýrská", "Faculty of Chemical Engineering", ICT));
+        facultyList.add(new Faculty("Fakulta chemické technologie", "Faculty of Chemical Technology", ICT));
+        facultyList.add(new Faculty("Fakulta potravinářské a biochemické technologie", "Faculty of Food and Biochemical Technology", ICT));
+        facultyList.add(new Faculty("Fakulta technologie ochrany prostředí", "Faculty of Environmental Technology", ICT));
+
+        facultyList.add(new Faculty("1. lékařská fakulta", "1st Faculty of Medicine", CU));
+        facultyList.add(new Faculty("2. lékařská fakulta", "2nd Medical School", CU));
+        facultyList.add(new Faculty("3. lékařská fakulta", "3rd Faculty of Medicine", CU));
+        facultyList.add(new Faculty("Evangelická teologická fakulta", "Protestant Theological Faculty", CU));
+        facultyList.add(new Faculty("Fakulta humanitních studií", "Faculty of Humanities", CU));
+        facultyList.add(new Faculty("Fakulta sociálních věd", "Faculty of Social Sciences", CU));
+        facultyList.add(new Faculty("Fakulta tělesné výchovy a sportu", "Faculty of Physical Education and Sport", CU));
+        facultyList.add(new Faculty("Farmaceutická fakulta v Hradci Králové", "Faculty of Pharmacy in Hradec Králové", CU));
+        facultyList.add(new Faculty("Filozofická fakulta", "Faculty of Arts", CU));
+        facultyList.add(new Faculty("Husitská teologická fakulta", "Hussite Theological Faculty", CU));
+        facultyList.add(new Faculty("Katolická teologická fakulta", "Catholic Theological Faculty", CU));
+        facultyList.add(new Faculty("Lékařská fakulta v Hradci Králové", "Faculty of Medicine in Hradec Králové", CU));
+        facultyList.add(new Faculty("Lékařská fakulta v Plzni", "Faculty of Medicine in Pilsen", CU));
+        facultyList.add(new Faculty("Matematicko-fyzikální fakulta", "Faculty of Mathematics and Physics", CU));
+        facultyList.add(new Faculty("Pedagogická fakulta", "Faculty of Education", CU));
+        facultyList.add(new Faculty("Právnická fakulta", "Faculty of Law", CU));
+        facultyList.add(new Faculty("Přírodovědecká fakulta", "Faculty of Science", CU));
+
+
+        facultyList.add(new Faculty("Fakulta financí a účetnictví", "Faculty of Finance and Accounting", UE));
+        facultyList.add(new Faculty("Fakulta informatiky a statistiky", "Faculty of Informatics and Statistics", UE));
+        facultyList.add(new Faculty("Fakulta managementu", "Faculty of Management", UE));
+        facultyList.add(new Faculty("Fakulta mezinárodních vztahů", "Faculty of International Relations", UE));
+        facultyList.add(new Faculty("Fakulta podnikohospodářská", "Faculty of Business Administration", UE));
+        facultyList.add(new Faculty("Fárodohospodářská fakulta", "Faculty of Economics", UE));
+
+        facultyList.add(new Faculty("Fakulta agrobiologie, potravinových a přírodních zdrojů", "Faculty of Agrobiology, Food and Natural Resources", CULS));
+        facultyList.add(new Faculty("Fakulta lesnická a dřevařská", "Faculty of Forestry, Wildlife and Wood Sciences", CULS));
+        facultyList.add(new Faculty("Fakulta životního prostředí", "Faculty of Environmental Science", CULS));
+        facultyList.add(new Faculty("Provozně ekonomická fakulta", "Faculty of Economics and Management", CULS));
+        facultyList.add(new Faculty("Technická fakulta", "Faculty of Engineeri", CULS));
+
+        facultyList.add(new Faculty("Jiná univerzita", "Other University", Other));
+        facultyList.add(new Faculty("Správa účelových zařízení", "Správa účelových zařízení", SUZ));
+
+
+        try {
+            universityRepository.saveAll(universityList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            facultyRepository.saveAll(facultyList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
 
     public static void main(String[] args) {
         SpringApplication.run(SinisApplication.class, args);

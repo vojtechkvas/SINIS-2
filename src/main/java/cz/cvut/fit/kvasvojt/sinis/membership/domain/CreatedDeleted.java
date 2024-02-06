@@ -1,0 +1,60 @@
+package cz.cvut.fit.kvasvojt.sinis.membership.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.util.Date;
+
+@Data
+@MappedSuperclass
+public class CreatedDeleted {
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "created_at", nullable = false)
+    private Date createdAt;
+
+    @ManyToOne
+    @JsonIgnore
+    @JoinColumn(name = "created_by", referencedColumnName = "id_member", nullable = false)
+    private Member createdBy;
+
+    @Column(name = "created_comment", nullable = false, length = 256)
+    private String createdComment;
+
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "deleted_at", nullable = true)
+    private Date deletedAt;
+
+    @ManyToOne
+    @JoinColumn(name = "deleted_by", referencedColumnName = "id_member", nullable = true)
+    private Member deletedBy;
+
+    @Column(name = "deleted_comment", nullable = true, length = 256)
+    private String deletedComment;
+
+
+    public CreatedDeleted(
+            Member createdBy,
+            String createdComment
+    ) {
+        this.createdAt = new Date();
+        this.createdBy = createdBy;
+        this.createdComment = createdComment;
+    }
+    public CreatedDeleted() {
+        this.createdAt = new Date();
+        this.createdBy = null;
+        this.createdComment = "";
+
+    }
+
+    public void delete(Member deletedBy, String deletedComment) {
+        this.deletedAt = new Date();
+        this.deletedBy = deletedBy;
+        this.deletedComment = deletedComment;
+    }
+
+
+}
