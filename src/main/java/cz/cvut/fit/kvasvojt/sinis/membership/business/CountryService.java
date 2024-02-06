@@ -1,12 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
-
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.CountryRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
 
 @Service
 public class CountryService extends CrudServiceImpl<Country>{
@@ -19,5 +18,9 @@ public class CountryService extends CrudServiceImpl<Country>{
     @Override
     protected JpaRepository<Country, Long> getRepository() {
         return this.countryRepository;
+    }
+
+    public Optional<Country> readByCountryShort(String shortName) {
+        return countryRepository.findByCountryShort(shortName);
     }
 }

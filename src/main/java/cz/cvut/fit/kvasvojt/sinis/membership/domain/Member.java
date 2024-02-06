@@ -9,7 +9,6 @@ import org.hibernate.annotations.Where;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -23,6 +22,8 @@ public class Member implements EntityWithId, UserDetails {
     @Column(name = "id_member")
     private Long idMember;
 
+    @JsonIgnore
+    @ToString.Exclude
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER, mappedBy = "member")
     private List<Address> addresses;
 

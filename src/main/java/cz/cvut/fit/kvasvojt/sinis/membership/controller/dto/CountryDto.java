@@ -9,7 +9,7 @@ public class CountryDto {
 
 
     @NotBlank(message = "CountryShort cannot be blank")
-    @Size(max = 3, message = "countryShort must be at most 2 characters long")
+    @Size(max = 3, message = "countryShort must be at most 3 characters long")
     private String countryShort;
 
     @NotBlank(message = "CountryLong cannot be blank")
