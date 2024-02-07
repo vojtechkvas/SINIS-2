@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.DormitoryEnum;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.*;
@@ -22,15 +23,17 @@ public class SinisApplication {
     private final MemberRepository memberRepository;
     private final UniversityRepository universityRepository;
     private final FacultyRepository facultyRepository;
+    private final MembershipTypeRepository membershipTypeRepository;
 
 
-    public SinisApplication(CountryRepository countryRepository, RoomRepository roomRepository, RoleRepository roleRepository, MemberRepository memberRepository, UniversityRepository universityRepository, FacultyRepository facultyRepository) {
+    public SinisApplication(CountryRepository countryRepository, RoomRepository roomRepository, RoleRepository roleRepository, MemberRepository memberRepository, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository) {
         this.countryRepository = countryRepository;
         this.roomRepository = roomRepository;
         this.roleRepository = roleRepository;
         this.memberRepository = memberRepository;
         this.universityRepository = universityRepository;
         this.facultyRepository = facultyRepository;
+        this.membershipTypeRepository = membershipTypeRepository;
     }
 
 
@@ -302,6 +305,7 @@ public class SinisApplication {
 
         university();
         room();
+        membershipType();
     }
 
     public void university() {
@@ -508,6 +512,24 @@ public class SinisApplication {
 
         try {
             roomRepository.saveAll(roomList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+
+    public void membershipType() {
+
+        List<MembershipType> membershipTypeList = new ArrayList<>();
+
+
+        membershipTypeList.add(new MembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP, "Členství v klubu Sincoolka. Možnost volit a být volen do Představenstva. Možnost půjčovat si majetek klubu k tomu určený. Připojení do akademické sítě. Možnost využití kolejní tiskárny."));
+        membershipTypeList.add(new MembershipType(MembershipTypeEnum.SPORTS_MEMBERSHIP, "Přístup do posilovny a do sauny. Vyžaduje platné Základní členství."));
+
+
+
+        try {
+            membershipTypeRepository.saveAll(membershipTypeList);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

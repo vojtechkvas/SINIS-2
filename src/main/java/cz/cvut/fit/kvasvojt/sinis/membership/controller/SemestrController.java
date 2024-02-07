@@ -55,7 +55,7 @@ public class SemestrController extends AbstractController<Semestr, SemestrGetDto
 
     @PutMapping("/semestrs/{semestrsId}")
 
-    public ResponseEntity<?> create(@Valid @RequestBody SemestrPostDto semestrPostDto, @PathVariable Long semestrsId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody SemestrPostDto semestrPostDto, @PathVariable Long semestrsId, @AuthenticationPrincipal Member loginMember) {
 
         Optional<Semestr> semestrOptional = this.semestrService.getById(semestrsId);
 

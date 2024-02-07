@@ -36,7 +36,7 @@ public class RoomAccommodationController extends AbstractController<RoomAccommod
     }
 
 
-    @PostMapping("/members/{memberId}/room/{roomId}/room-accommodations")
+    @PostMapping("/members/{memberId}/rooms/{roomId}/room-accommodations")
 
     public ResponseEntity<?> create(@RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long roomId, @AuthenticationPrincipal Member loginMember) {
 
