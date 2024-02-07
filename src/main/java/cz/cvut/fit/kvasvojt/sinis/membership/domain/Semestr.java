@@ -2,12 +2,13 @@ package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
 import jakarta.persistence.*;
 import lombok.Data;
+
 import java.util.Date;
 
 @Entity
 @Data
 @Table(name = "semestr")
-public class Semestr {
+public class Semestr implements EntityWithId {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,8 +31,17 @@ public class Semestr {
     @Column(name = "updated_at", nullable = false)
     private Date updatedAt;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "updated_by", referencedColumnName = "id_member", nullable = false)
     private Member updatedBy;
+
+    @Override
+    public Long getId() {
+        return idSemestr;
+    }
+
+    public Semestr() {
+        this.updatedAt = new Date();
+    }
 
 }

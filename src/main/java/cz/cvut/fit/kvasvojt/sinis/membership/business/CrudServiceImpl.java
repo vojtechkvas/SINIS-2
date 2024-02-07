@@ -11,7 +11,7 @@ import java.util.Optional;
 public abstract class CrudServiceImpl<T extends EntityWithId> {
 
     public T create(T e) {
-        System.out.println("create 55555" + e );
+        System.out.println("create 55555" + e);
 
         if (e.getId() != null && getRepository().existsById(e.getId())) {
             throw new IllegalArgumentException();
@@ -40,8 +40,8 @@ public abstract class CrudServiceImpl<T extends EntityWithId> {
         return getRepository().findAll();
     }
 
-    public void update(Long id, T e) {
-
+    public T update(T e) {
+        return getRepository().save(e);
     }
 
     public void deleteById(Long id) {
