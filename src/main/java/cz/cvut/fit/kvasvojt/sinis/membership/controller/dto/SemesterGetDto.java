@@ -5,19 +5,13 @@ import lombok.Data;
 import java.util.Date;
 
 @Data
-public class SemestrGetDto {
-
+public class SemesterGetDto {
 
     private Integer year;
-
     private Boolean isWinter;
-
-    private Date startOfSemestr;
-
-    private Date endOfSemestr;
-
+    private Date startOfSemester;
+    private Date endOfSemester;
     private Date updatedAt;
-
-  private MemberGetDto updatedBy;
+    private MemberGetDto updatedBy;
 
 }

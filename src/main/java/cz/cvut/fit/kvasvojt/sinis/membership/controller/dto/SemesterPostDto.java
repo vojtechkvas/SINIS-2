@@ -4,11 +4,10 @@ import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
-
 import java.util.Date;
 
 @Data
-public class SemestrPostDto {
+public class SemesterPostDto {
 
     @Positive(message = "Year must be a positive integer.")
     private Integer year;
@@ -16,17 +15,14 @@ public class SemestrPostDto {
     @NotNull(message = "Boolean is winter cannot be null.")
     private Boolean isWinter;
 
-    @NotNull(message = "Start of semestr cannot be null.")
-    private Date startOfSemestr;
+    @NotNull(message = "Start of semester cannot be null.")
+    private Date startOfSemester;
 
-    @NotNull(message = "End of semestr cannot be null.")
-    private Date endOfSemestr;
-
+    @NotNull(message = "End of semester cannot be null.")
+    private Date endOfSemester;
 
     @AssertTrue(message = "Start of semester must be before end of semester.")
     private boolean isValidtime() {
-        //        return true;
-    return startOfSemestr.before(endOfSemestr);
+        return startOfSemester.before(endOfSemester);
     }
-
 }

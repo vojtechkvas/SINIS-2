@@ -1,0 +1,35 @@
+package cz.cvut.fit.kvasvojt.sinis.membership.domain;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name = "payment_membership_forgiveness")
+public class PaymentMembershipForgiveness extends CreatedDeleted implements EntityWithId {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_payment_membership_forgiveness")
+    private Long idPaymentMembershipForgiveness;
+
+    @OneToOne
+    @JoinColumn(name = "id_membership")
+    private Membership membership;
+
+    public PaymentMembershipForgiveness() {
+        super();
+    }
+
+    public PaymentMembershipForgiveness(Member createdBy,
+                                        String createdComment,
+                                        Membership membership
+    ) {
+        super(createdBy, createdComment);
+        this.membership = membership;
+    }
+
+    public Long getId() {
+        return idPaymentMembershipForgiveness;
+    }
+}
