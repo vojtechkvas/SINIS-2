@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
 
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
@@ -19,6 +20,13 @@ public class SemestrPostDto {
     private Date startOfSemestr;
 
     @NotNull(message = "End of semestr cannot be null.")
-   private Date endOfSemestr;
+    private Date endOfSemestr;
+
+
+    @AssertTrue(message = "Start of semester must be before end of semester.")
+    private boolean isValidtime() {
+        //        return true;
+    return startOfSemestr.before(endOfSemestr);
+    }
 
 }

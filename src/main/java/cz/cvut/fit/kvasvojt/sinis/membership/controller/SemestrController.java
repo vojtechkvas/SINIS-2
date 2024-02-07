@@ -1,10 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
+import com.fasterxml.jackson.databind.JsonMappingException;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.SemestrService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.SemestrGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.SemestrPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Semestr;
+import jakarta.validation.Valid;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,8 +39,11 @@ public class SemestrController extends AbstractController<Semestr, SemestrGetDto
 
     @PostMapping("/semestrs")
     public ResponseEntity<?> create(@Validated @RequestBody SemestrPostDto semestrPostDto, @AuthenticationPrincipal Member loginMember) {
-
-
+   /*
+        if (semestrPostDto.getStartOfSemestr() .before (semestrPostDto.getEndOfSemestr())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Start of semestr must be lower then end of semestr.");
+        }
+*/
         Semestr newSemestr = convertToEntity(semestrPostDto, loginMember);
 
         newSemestr = this.semestrService.create(newSemestr);
@@ -50,19 +55,19 @@ public class SemestrController extends AbstractController<Semestr, SemestrGetDto
 
     @PutMapping("/semestrs/{semestrsId}")
 
-    public ResponseEntity<?> create(@RequestBody SemestrPostDto semestrPostDto, @PathVariable Long semestrsId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Valid @RequestBody SemestrPostDto semestrPostDto, @PathVariable Long semestrsId, @AuthenticationPrincipal Member loginMember) {
 
         Optional<Semestr> semestrOptional = this.semestrService.getById(semestrsId);
 
         if (semestrOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + semestrsId, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>("Semestr not found with ID: " + semestrsId, HttpStatus.NOT_FOUND);
         }
 
         Semestr existingSemestr = semestrOptional.get();
         existingSemestr = updateEntity(semestrPostDto, existingSemestr, loginMember);
         existingSemestr = semestrService.update(existingSemestr);
 
-        return new ResponseEntity<>(convertToDto(existingSemestr), HttpStatus.CREATED);
+        return new ResponseEntity<>(convertToDto(existingSemestr), HttpStatus.OK);
     }
 
 
