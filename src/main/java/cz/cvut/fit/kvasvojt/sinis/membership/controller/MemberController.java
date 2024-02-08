@@ -1,8 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberPostDto;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.BlockMembership;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
@@ -14,6 +17,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -56,7 +60,7 @@ public class MemberController {
     }
 
     @PostMapping("/members")
-    public ResponseEntity<?> create(@Validated @RequestBody MemberPostDto newMemberDto, @AuthenticationPrincipal Member loginMember)  {
+    public ResponseEntity<?> create(@Validated @RequestBody MemberPostDto newMemberDto, @AuthenticationPrincipal Member loginMember) {
         if (memberService.existsByActiveMail(newMemberDto.getActiveMail())) {
             return new ResponseEntity<>("Username is taken!", HttpStatus.CONFLICT);
         }
@@ -92,6 +96,24 @@ public class MemberController {
         }
 
         return new ResponseEntity<>(convertToDto(newMember), HttpStatus.CREATED);
+    }
+
+    @PatchMapping("/members/{membersId}")
+    public ResponseEntity<?> create(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long membersId, @AuthenticationPrincipal Member loginMember) {
+        Optional<Member> membersOptional = this.memberService.getById(membersId);
+
+        if (membersOptional.isEmpty()) {
+            return new ResponseEntity<>("Block membership not found with ID: " + membersId, HttpStatus.NOT_FOUND);
+        }
+
+        Member updateMember = membersOptional.get();
+        try {
+            updateMember = this.memberService.deleteRequest(loginMember, deletedPostDto.getDeletedComment(), updateMember);
+        } catch (EntityAlreadyDeletedException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+        }
+
+        return new ResponseEntity<>(convertToDto(updateMember), HttpStatus.OK);
     }
 
 

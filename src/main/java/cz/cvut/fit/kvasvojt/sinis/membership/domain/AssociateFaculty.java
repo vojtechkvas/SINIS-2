@@ -7,7 +7,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "associate_faculty")
-public class AssociateFaculty extends CreatedDeleted implements EntityWithId {
+public class AssociateFaculty extends CreatedDeleted {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

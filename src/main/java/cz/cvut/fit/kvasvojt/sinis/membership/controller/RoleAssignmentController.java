@@ -2,9 +2,11 @@ package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.RoleAssignmentService;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.RoleAssignmentExistsException;
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoleAssignmentGetDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoleAssignmentPostDto;
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Address;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.BlockMembership;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
@@ -12,6 +14,8 @@ import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -22,31 +26,27 @@ import java.util.stream.StreamSupport;
 import static java.util.stream.Collectors.toList;
 
 @RestController
-public class RoleAssignmentController {
-
+public class RoleAssignmentController extends AbstractController<RoleAssignment, RoleAssignmentGetDto, RoleAssignmentPostDto> {
 
     private final RoleAssignmentService roleAssignmentService;
     private final MemberService memberService;
-    private final ModelMapper modelMapper;
 
     RoleAssignmentController(RoleAssignmentService roleAssignmentService, MemberService memberService, ModelMapper modelMapper) {
-
+        super(modelMapper);
         this.roleAssignmentService = roleAssignmentService;
         this.memberService = memberService;
-        this.modelMapper = modelMapper;
     }
 
 
-    @GetMapping("/members/{memberId}/roles")
+    @GetMapping("/members/{memberId}/role-assignments")
     @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-
     List<RoleAssignmentGetDto> getAll(@PathVariable Long memberId) {
         return convertManyToDTO(roleAssignmentService.readByMemberId(memberId));
     }
 
 
-    @PostMapping("/members/{memberId}/roles")
-   // @PreAuthorize("hasRole('ROLE_GOD_ADMIN')")
+    @PostMapping("/members/{memberId}/role-assignments")
+    // @PreAuthorize("hasRole('ROLE_GOD_ADMIN')")
 
     public ResponseEntity<?> create(@RequestBody RoleAssignmentPostDto roleAssignmentPostDto, @PathVariable Long memberId) {
 
@@ -57,9 +57,9 @@ public class RoleAssignmentController {
         }
         RoleTypeEnum roleEnum;
         try {
-             roleEnum  = RoleTypeEnum.valueOf( roleAssignmentPostDto.getRole() );
+            roleEnum = RoleTypeEnum.valueOf(roleAssignmentPostDto.getRole());
         } catch (IllegalArgumentException e) {
-            return new ResponseEntity<>("Role with name " + roleAssignmentPostDto.getRole() +"does not exist.", HttpStatus.CONFLICT);
+            return new ResponseEntity<>("Role with name " + roleAssignmentPostDto.getRole() + "does not exist.", HttpStatus.CONFLICT);
 
         }
         RoleAssignment newRoleAssignment;
@@ -77,19 +77,31 @@ public class RoleAssignmentController {
 
     }
 
-    /*
-        private RoleAssignment convertToEntity(RoleAssignmentGetDto roleAssignmentDto) {
-            return modelMapper.map(roleAssignmentDto, RoleAssignment.class);
+    @PatchMapping("/role-assignments/{roleAssignmentsId}")
+    public ResponseEntity<?> create(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long roleAssignmentsId, @AuthenticationPrincipal Member loginMember) {
+        Optional<RoleAssignment> roleAssignmentsOptional = this.roleAssignmentService.getById(roleAssignmentsId);
+
+        if (roleAssignmentsOptional.isEmpty()) {
+            return new ResponseEntity<>("Block membership not found with ID: " + roleAssignmentsId, HttpStatus.NOT_FOUND);
         }
-    */
-    private RoleAssignmentGetDto convertToDto(RoleAssignment roleAssignment) {
-        return modelMapper.map(roleAssignment, RoleAssignmentGetDto.class);
+
+        RoleAssignment updateRoleAssignment = roleAssignmentsOptional.get();
+        try {
+            updateRoleAssignment = this.roleAssignmentService.delete(loginMember, deletedPostDto.getDeletedComment(), updateRoleAssignment);
+        } catch (EntityAlreadyDeletedException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+        }
+
+        return new ResponseEntity<>(convertToDto(updateRoleAssignment), HttpStatus.OK);
     }
 
-    private List<RoleAssignmentGetDto> convertManyToDTO(Iterable<RoleAssignment> role) {
-        return StreamSupport.stream(role.spliterator(), false).toList()
-                .stream()
-                .map(this::convertToDto)
-                .collect(toList());
+    @Override
+    protected Class<RoleAssignment> getEntityClass() {
+        return RoleAssignment.class;
+    }
+
+    @Override
+    protected Class<RoleAssignmentGetDto> getDtoClass() {
+        return RoleAssignmentGetDto.class;
     }
 }

@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 
@@ -17,8 +18,7 @@ import java.util.Optional;
 
 @RestController
 @Validated
-public class PaymentMembershipForgivenessController extends AbstractController<PaymentMembershipForgiveness, PaymentMembershipForgivenessGetDto, PaymentMembershipForgivenessPostDto> {
-
+public class PaymentMembershipForgivenessController extends AbstractDeleteController<PaymentMembershipForgiveness, PaymentMembershipForgivenessGetDto, PaymentMembershipForgivenessPostDto> {
 
 
     private final MembershipTypeService membershipTypeService;
@@ -62,10 +62,21 @@ public class PaymentMembershipForgivenessController extends AbstractController<P
         }
 
 
-        PaymentMembershipForgiveness paymentMembershipWaived = paymentMembershipForgivenessService.create( loginMember, paymentMembershipWaivedPostDto.getCreatedComment(),    memberOptional.get(), membershipTypeOptional.get() , semesterOptional.get() ) ;
+        PaymentMembershipForgiveness paymentMembershipWaived = paymentMembershipForgivenessService.create(loginMember, paymentMembershipWaivedPostDto.getCreatedComment(), memberOptional.get(), membershipTypeOptional.get(), semesterOptional.get());
 
         return new ResponseEntity<>(convertToDto(paymentMembershipWaived), HttpStatus.CREATED);
 
+    }
+
+    @Override
+    @PatchMapping("/payment-membership-forgivenesses/{paymentMembershipForgivenessesId}")
+    public ResponseEntity<?> create(DeletedPostDto deletedPostDto, Long paymentMembershipForgivenessesId, Member loginMember) {
+        return createImp(deletedPostDto, paymentMembershipForgivenessesId, loginMember);
+    }
+    
+    @Override
+    protected AbstractDeleteService<PaymentMembershipForgiveness> getService() {
+        return this.paymentMembershipForgivenessService;
     }
 
 

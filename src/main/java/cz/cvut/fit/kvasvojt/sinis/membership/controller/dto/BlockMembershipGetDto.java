@@ -5,16 +5,15 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
 
+import java.util.Date;
+
 @Data
 public class BlockMembershipGetDto extends CreatedDeletedGetDto {
 
-    @NotBlank(message = "Membership type cannot be blank")
     private MembershipTypeEnum membershipType;
 
-    @NotBlank(message = "Message for block member cannot be blank")
     private String messageForBlockMember;
 
-    @Positive(message = "Block minutes must be a positive integer.")
-    private int blockMinutes;
+    private Date blockedTo;
 
 }

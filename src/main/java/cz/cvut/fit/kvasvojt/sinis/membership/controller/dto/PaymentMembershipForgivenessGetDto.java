@@ -5,6 +5,6 @@ import lombok.Data;
 @Data
 public class PaymentMembershipForgivenessGetDto extends CreatedDeletedGetDto {
 
-    private MembershipGetDto membership;
+    private MembershipGetDtoWithoutPaymentMembershipForgivenessGetDto membership;
 
 }

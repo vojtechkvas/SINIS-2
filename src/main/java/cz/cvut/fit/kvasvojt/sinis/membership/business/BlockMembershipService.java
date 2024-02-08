@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class BlockMembershipService extends CrudServiceImpl<BlockMembership> {
+public class BlockMembershipService extends AbstractDeleteService<BlockMembership> {
     private final BlockMembershipRepository blockMembershipRepository;
 
     public BlockMembershipService(BlockMembershipRepository blockMembershipRepository) {
@@ -23,4 +23,12 @@ public class BlockMembershipService extends CrudServiceImpl<BlockMembership> {
         return blockMembershipRepository.findByMemberId(memberId);
     }
 
+    /**
+    public BlockMembership delete(Member login, String comment, BlockMembership blockMembership) {
+        blockMembership.delete(login, comment);
+        blockMembership = getRepository().save(blockMembership);
+
+        return blockMembership;
+    }
+     */
 }

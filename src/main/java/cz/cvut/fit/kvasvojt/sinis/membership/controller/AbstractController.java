@@ -29,4 +29,7 @@ public abstract class AbstractController<Entity, GetDto, PostDTO> {
 
     protected abstract Class<Entity> getEntityClass();
     protected abstract Class<GetDto> getDtoClass();
+
+
+
 }

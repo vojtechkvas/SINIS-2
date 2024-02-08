@@ -7,13 +7,10 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
-public class RoleAssignmentService extends CrudServiceImpl<RoleAssignment> {
+public class RoleAssignmentService extends AbstractDeleteService<RoleAssignment> {
     private final RoleAssignmentRepository roleAssignmentRepository;
     private final MemberService memberService;
     private final RoleService roleService;

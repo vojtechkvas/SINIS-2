@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 
 @Service
-public class SemesterService extends CrudServiceImpl<Semester> {
+public class SemesterService extends AbstractService<Semester> {
     private final SemesterRepository semesterRepository;
 
     public SemesterService(SemesterRepository semesterRepository) {

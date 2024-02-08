@@ -1,8 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.AddressGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.AddressPostDto;
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -54,6 +56,24 @@ public class AddressController extends AbstractController<Address, AddressGetDto
          newAdress = this.addressService.create(newAdress);
 
         return new ResponseEntity<>(convertToDto(newAdress), HttpStatus.CREATED);
+    }
+
+    @PatchMapping("/address/{addressId}")
+    public ResponseEntity<?> create(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long addressId, @AuthenticationPrincipal Member loginMember) {
+        Optional<Address> addressOptional = this.addressService.getById(addressId);
+
+        if (addressOptional.isEmpty()) {
+            return new ResponseEntity<>("Block membership not found with ID: " + addressId, HttpStatus.NOT_FOUND);
+        }
+
+        Address  updateAddress = addressOptional.get();
+        try {
+            updateAddress = this.addressService.delete(loginMember, deletedPostDto.getDeletedComment(), updateAddress);
+        } catch (EntityAlreadyDeletedException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+        }
+
+        return new ResponseEntity<>(convertToDto(updateAddress), HttpStatus.OK);
     }
 
     protected Address convertToEntity(AddressPostDto addressPostDto, Member createdBy, Country country, Member member) {

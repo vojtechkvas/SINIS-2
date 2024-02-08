@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import java.util.Optional;
 
 @Service
-public abstract class CrudServiceImpl<T extends EntityWithId> {
+public abstract class AbstractService<T extends EntityWithId> {
 
     public T create(T e) {
         System.out.println("create 55555" + e);

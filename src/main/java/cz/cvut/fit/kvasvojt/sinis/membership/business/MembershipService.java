@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class MembershipService extends CrudServiceImpl<Membership> {
+public class MembershipService extends AbstractService<Membership> {
     private final MembershipRepository membershipRepository;
 
     public MembershipService(MembershipRepository membershipRepository) {

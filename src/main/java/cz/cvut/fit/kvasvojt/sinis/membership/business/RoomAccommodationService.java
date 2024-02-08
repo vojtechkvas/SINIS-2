@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class RoomAccommodationService extends CrudServiceImpl<RoomAccommodation> {
+public class RoomAccommodationService extends AbstractDeleteService<RoomAccommodation> {
 
     private final RoomAccommodationRepository roomAccommodationRepository;
 

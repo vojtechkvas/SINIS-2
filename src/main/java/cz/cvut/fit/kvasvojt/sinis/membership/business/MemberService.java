@@ -1,23 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Component;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.Optional;
 
 @Service
-public class MemberService extends CrudServiceImpl<Member> {
+public class MemberService extends AbstractService<Member> {
 
     @Autowired
     private MemberRepository memberRepository;
@@ -49,5 +42,18 @@ public class MemberService extends CrudServiceImpl<Member> {
     @Override
     protected JpaRepository<Member, Long> getRepository() {
         return this.memberRepository;
+    }
+
+
+    public Member deleteRequest(Member login, String comment, Member member ){
+
+        if (member.isDeleted()) {
+            throw new EntityAlreadyDeletedException();
+        }
+
+        member.deleteRequest(login,  comment );
+        member = memberRepository.save(member);
+
+        return member;
     }
 }

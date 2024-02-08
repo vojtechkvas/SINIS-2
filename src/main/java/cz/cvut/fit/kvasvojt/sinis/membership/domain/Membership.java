@@ -19,9 +19,12 @@ public class Membership implements EntityWithId {
     @JoinColumn(name = "id_member")
     private Member member;
 
-    @OneToOne
-    @JoinColumn(name = "id_payment_membership_forgiveness")
+  //  @OneToOne
+   // private PaymentMembershipForgiveness paymentMembershipForgiveness;
+
+    @OneToOne(mappedBy = "membership")
     private PaymentMembershipForgiveness paymentMembershipForgiveness;
+
 
     @ManyToOne
     @JoinColumn(name = "id_membership_type")

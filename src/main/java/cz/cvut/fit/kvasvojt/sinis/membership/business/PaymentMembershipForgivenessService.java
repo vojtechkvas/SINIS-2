@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class PaymentMembershipForgivenessService extends CrudServiceImpl<PaymentMembershipForgiveness> {
+public class PaymentMembershipForgivenessService extends AbstractDeleteService<PaymentMembershipForgiveness> {
     private final PaymentMembershipForgivenessRepository paymentMembershipForgivenessRepository;
     private final MembershipService membershipService;
 
@@ -33,9 +33,6 @@ public class PaymentMembershipForgivenessService extends CrudServiceImpl<Payment
 
         PaymentMembershipForgiveness paymentMembershipForgiveness = new PaymentMembershipForgiveness(loginMember, createdComment, membership);
         paymentMembershipForgiveness = create(paymentMembershipForgiveness);
-
-        membership.setPaymentMembershipForgiveness(paymentMembershipForgiveness);
-        membershipService.update(membership);
 
         return paymentMembershipForgiveness;
 

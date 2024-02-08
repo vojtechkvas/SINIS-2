@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "address")
-public class Address extends CreatedDeleted implements EntityWithId {
+public class Address extends CreatedDeleted {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

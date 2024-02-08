@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import java.util.Optional;
 
 @Service
-public class MembershipTypeService extends CrudServiceImpl<MembershipType> {
+public class MembershipTypeService extends AbstractService<MembershipType> {
     private MembershipTypeRepository membershipTypeRepository;
 
     public MembershipTypeService(MembershipTypeRepository membershipTypeRepository) {

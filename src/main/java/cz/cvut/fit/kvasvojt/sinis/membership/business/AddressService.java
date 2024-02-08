@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class AddressService extends CrudServiceImpl<Address> {
+public class AddressService extends AbstractDeleteService<Address> {
     private final AddressRepository addressRepository;
 
     public AddressService(AddressRepository addressRepository) {

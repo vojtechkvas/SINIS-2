@@ -1,13 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.CreatedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoomAccommodationGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
@@ -61,6 +64,23 @@ public class RoomAccommodationController extends AbstractController<RoomAccommod
 
     }
 
+    @PatchMapping("/room-accommodations/{roomAccommodationId}")
+    public ResponseEntity<?> create(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long roomAccommodationId, @AuthenticationPrincipal Member loginMember) {
+        Optional<RoomAccommodation> roomAccommodationOptional = this.roomAccommodationService.getById(roomAccommodationId);
+
+        if (roomAccommodationOptional.isEmpty()) {
+            return new ResponseEntity<>("Room accommodation not found with ID: " + roomAccommodationId, HttpStatus.NOT_FOUND);
+        }
+
+        RoomAccommodation updateRoomAccommodation = roomAccommodationOptional.get();
+        try {
+            updateRoomAccommodation = this.roomAccommodationService.delete(loginMember, deletedPostDto.getDeletedComment(), updateRoomAccommodation);
+        } catch (EntityAlreadyDeletedException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+        }
+
+        return new ResponseEntity<>(convertToDto(updateRoomAccommodation), HttpStatus.OK);
+    }
 
     @Override
     protected Class<RoomAccommodation> getEntityClass() {

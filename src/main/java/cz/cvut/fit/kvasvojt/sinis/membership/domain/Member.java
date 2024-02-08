@@ -9,6 +9,7 @@ import org.hibernate.annotations.Where;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -81,7 +82,7 @@ public class Member implements EntityWithId, UserDetails {
     private Member deletionRequestBy;
 
     @Column(name = "deletion_request_comment", nullable = true, length = 256)
-    private String deletionRequestomment;
+    private String deletionRequestComment;
 
 
     @ManyToMany(fetch = FetchType.EAGER)
@@ -96,6 +97,20 @@ public class Member implements EntityWithId, UserDetails {
     public Member() {
         this.createdAt = new Date();
     }
+
+    public void deleteRequest(
+            Member deletionRequestBy,
+            String deletionRequestComment
+    ) {
+        this.deletionRequestAt = new Date();
+        this.deletionRequestBy = deletionRequestBy;
+        this.deletionRequestComment = deletionRequestComment;
+    }
+
+    public boolean isDeleted() {
+        return this.deletionRequestAt != null && this.deletionRequestBy != null && this.deletionRequestComment != null;
+    }
+
 
     @Override
     public Long getId() {
@@ -129,12 +144,12 @@ public class Member implements EntityWithId, UserDetails {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
-        List<SimpleGrantedAuthority> listSimpleGrantedAuthority =     getRoles().stream()
+        List<SimpleGrantedAuthority> listSimpleGrantedAuthority = getRoles().stream()
                 .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getType().getValue()))
                 .collect(Collectors.toList());
 
-        listSimpleGrantedAuthority.add( new SimpleGrantedAuthority( "ROLE_MEMBER"));
-        
+        listSimpleGrantedAuthority.add(new SimpleGrantedAuthority("ROLE_MEMBER"));
+
         return listSimpleGrantedAuthority;
     }
 
@@ -145,7 +160,7 @@ public class Member implements EntityWithId, UserDetails {
 
     @Override
     public boolean isAccountNonExpired() {
-        return deletionRequestAt == null && deletionRequestBy == null && deletionRequestomment == null;
+        return deletionRequestAt == null && deletionRequestBy == null && deletionRequestComment == null;
     }
 
     @Override

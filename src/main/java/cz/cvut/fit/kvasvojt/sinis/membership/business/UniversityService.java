@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UniversityService extends CrudServiceImpl<University> {
+public class UniversityService extends AbstractService<University> {
     private final UniversityRepository universityRepository;
 
     public UniversityService(UniversityRepository universityRepository) {

@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import java.util.Optional;
 
 @Service
-public class CountryService extends CrudServiceImpl<Country>{
+public class CountryService extends AbstractService<Country> {
     private final CountryRepository countryRepository;
 
     public CountryService(CountryRepository countryRepository) {

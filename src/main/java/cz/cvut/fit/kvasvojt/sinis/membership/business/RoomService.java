@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 
 @Service
-public class RoomService extends CrudServiceImpl<Room> {
+public class RoomService extends AbstractService<Room> {
     private RoomRepository roomRepository;
 
     public RoomService(RoomRepository roomRepository) {

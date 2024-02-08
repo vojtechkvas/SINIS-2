@@ -3,6 +3,8 @@ package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.Date;
+
 @Data
 @Entity
 @Table(name = "block_membership")
@@ -14,14 +16,16 @@ public class BlockMembership extends CreatedDeleted implements EntityWithId {
     private Long idBlockMembership;
 
     @ManyToOne
-    @JoinColumn(name = "id_member")
+    @JoinColumn(name = "id_member", nullable = false)
     private Member member;
 
-    @JoinColumn(name = "block_minutes")
-    private int blockMinutes;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "blocked_end", nullable = false)
+    private Date blockedEnd;
 
     @ManyToOne
-    @JoinColumn(name = "id_membership_type")
+    @JoinColumn(name = "id_membership_type", nullable = false)
     private MembershipType membershipType;
 
     @Column(name = "message_for_block_member", nullable = false, length = 100)

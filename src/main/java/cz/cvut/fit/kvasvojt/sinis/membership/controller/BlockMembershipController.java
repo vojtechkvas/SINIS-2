@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import org.modelmapper.ModelMapper;
@@ -31,7 +32,7 @@ public class BlockMembershipController extends AbstractController<BlockMembershi
 
 
     @GetMapping("/members/{memberId}/block-memberships")
-    List< BlockMembershipGetDto> getAll(@PathVariable Long memberId) {
+    List<BlockMembershipGetDto> getAll(@PathVariable Long memberId) {
         return convertManyToDTO(blockMembershipService.readByMemberId(memberId));
     }
 
@@ -57,6 +58,24 @@ public class BlockMembershipController extends AbstractController<BlockMembershi
         newBlockMembership = this.blockMembershipService.create(newBlockMembership);
 
         return new ResponseEntity<>(convertToDto(newBlockMembership), HttpStatus.CREATED);
+    }
+
+    @PatchMapping("/block-memberships/{blockMembershipId}")
+    public ResponseEntity<?> create(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long blockMembershipId, @AuthenticationPrincipal Member loginMember) {
+        Optional<BlockMembership> blockMembershipOptional = this.blockMembershipService.getById(blockMembershipId);
+
+        if (blockMembershipOptional.isEmpty()) {
+            return new ResponseEntity<>("Block membership not found with ID: " + blockMembershipId, HttpStatus.NOT_FOUND);
+        }
+
+        BlockMembership updateBlockMembership = blockMembershipOptional.get();
+        try {
+            updateBlockMembership = this.blockMembershipService.delete(loginMember, deletedPostDto.getDeletedComment(), updateBlockMembership);
+        } catch (EntityAlreadyDeletedException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+        }
+
+        return new ResponseEntity<>(convertToDto(updateBlockMembership), HttpStatus.OK);
     }
 
     protected BlockMembership convertToEntity(BlockMembershipPostDto blockMembershipPostDto, Member createdBy, MembershipType membershipType, Member member) {

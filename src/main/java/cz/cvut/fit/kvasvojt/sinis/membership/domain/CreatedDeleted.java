@@ -8,7 +8,7 @@ import java.util.Date;
 
 @Data
 @MappedSuperclass
-public class CreatedDeleted {
+public class CreatedDeleted implements EntityWithId {
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_at", nullable = false)
@@ -43,6 +43,7 @@ public class CreatedDeleted {
         this.createdBy = createdBy;
         this.createdComment = createdComment;
     }
+
     public CreatedDeleted() {
         this.createdAt = new Date();
         this.createdBy = null;
@@ -54,7 +55,16 @@ public class CreatedDeleted {
         this.deletedAt = new Date();
         this.deletedBy = deletedBy;
         this.deletedComment = deletedComment;
+
+    }
+
+    public boolean isDeleted() {
+        return this.deletedAt != null && this.deletedBy != null && this.deletedComment != null;
     }
 
 
+    @Override
+    public Long getId() {
+        return null;
+    }
 }

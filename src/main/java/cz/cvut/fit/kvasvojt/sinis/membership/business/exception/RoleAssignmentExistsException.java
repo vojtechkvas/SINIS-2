@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business.exception;
 
-public class RoleAssignmentExistsException extends RuntimeException {
+public class RoleAssignmentExistsException extends IllegalStateException {
 
     public RoleAssignmentExistsException() {
         super("Member already owns this role.");
