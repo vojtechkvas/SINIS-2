@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-public class AddressController extends AbstractController<Address, AddressGetDto, AddressPostDto> {
+public class AddressController extends AbstractDeleteController<Address, AddressGetDto, AddressPostDto> {
 
 
     private final AddressService addressService;
@@ -58,22 +58,17 @@ public class AddressController extends AbstractController<Address, AddressGetDto
         return new ResponseEntity<>(convertToDto(newAdress), HttpStatus.CREATED);
     }
 
+
+
+    @Override
     @PatchMapping("/address/{addressId}")
-    public ResponseEntity<?> create(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long addressId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Address> addressOptional = this.addressService.getById(addressId);
+    public ResponseEntity<?> create(DeletedPostDto deletedPostDto, Long addressId, Member loginMember) {
+        return createImp(deletedPostDto, addressId, loginMember);
+    }
 
-        if (addressOptional.isEmpty()) {
-            return new ResponseEntity<>("Block membership not found with ID: " + addressId, HttpStatus.NOT_FOUND);
-        }
-
-        Address  updateAddress = addressOptional.get();
-        try {
-            updateAddress = this.addressService.delete(loginMember, deletedPostDto.getDeletedComment(), updateAddress);
-        } catch (EntityAlreadyDeletedException ex) {
-            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
-        }
-
-        return new ResponseEntity<>(convertToDto(updateAddress), HttpStatus.OK);
+    @Override
+    protected AbstractDeleteService<Address> getService() {
+        return addressService;
     }
 
     protected Address convertToEntity(AddressPostDto addressPostDto, Member createdBy, Country country, Member member) {

@@ -21,8 +21,10 @@ public class SemesterPostDto {
     @NotNull(message = "End of semester cannot be null.")
     private Date endOfSemester;
 
-    @AssertTrue(message = "Start of semester must be before end of semester.")
-    private boolean isValidtime() {
+   @AssertTrue(message = "Start of semester must be before end of semester.")
+    public boolean isValidTime() {
         return startOfSemester.before(endOfSemester);
     }
+
+/* */
 }

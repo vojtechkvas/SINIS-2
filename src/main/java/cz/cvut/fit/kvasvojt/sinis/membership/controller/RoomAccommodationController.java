@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-public class RoomAccommodationController extends AbstractController<RoomAccommodation, RoomAccommodationGetDto, CreatedPostDto> {
+public class RoomAccommodationController extends AbstractDeleteController<RoomAccommodation, RoomAccommodationGetDto, CreatedPostDto> {
 
 
     private final RoomAccommodationService roomAccommodationService;
@@ -64,22 +64,16 @@ public class RoomAccommodationController extends AbstractController<RoomAccommod
 
     }
 
-    @PatchMapping("/room-accommodations/{roomAccommodationId}")
-    public ResponseEntity<?> create(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long roomAccommodationId, @AuthenticationPrincipal Member loginMember) {
-        Optional<RoomAccommodation> roomAccommodationOptional = this.roomAccommodationService.getById(roomAccommodationId);
 
-        if (roomAccommodationOptional.isEmpty()) {
-            return new ResponseEntity<>("Room accommodation not found with ID: " + roomAccommodationId, HttpStatus.NOT_FOUND);
-        }
+    @Override
+    @PatchMapping(value = "/room-accommodations/{roomAccommodationId}")
+    public ResponseEntity<?> create(DeletedPostDto deletedPostDto, Long roomAccommodationId, Member loginMember) {
+        return createImp(deletedPostDto, roomAccommodationId, loginMember);
+    }
 
-        RoomAccommodation updateRoomAccommodation = roomAccommodationOptional.get();
-        try {
-            updateRoomAccommodation = this.roomAccommodationService.delete(loginMember, deletedPostDto.getDeletedComment(), updateRoomAccommodation);
-        } catch (EntityAlreadyDeletedException ex) {
-            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
-        }
-
-        return new ResponseEntity<>(convertToDto(updateRoomAccommodation), HttpStatus.OK);
+    @Override
+    protected AbstractDeleteService<RoomAccommodation> getService() {
+        return roomAccommodationService;
     }
 
     @Override

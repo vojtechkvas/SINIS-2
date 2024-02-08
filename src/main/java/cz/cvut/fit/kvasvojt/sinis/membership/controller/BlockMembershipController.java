@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-public class BlockMembershipController extends AbstractController<BlockMembership, BlockMembershipGetDto, BlockMembershipPostDto> {
+public class BlockMembershipController extends AbstractDeleteController<BlockMembership, BlockMembershipGetDto, BlockMembershipPostDto> {
 
     private final BlockMembershipService blockMembershipService;
     private final MemberService memberService;
@@ -60,22 +60,18 @@ public class BlockMembershipController extends AbstractController<BlockMembershi
         return new ResponseEntity<>(convertToDto(newBlockMembership), HttpStatus.CREATED);
     }
 
+
+
+
+    @Override
     @PatchMapping("/block-memberships/{blockMembershipId}")
-    public ResponseEntity<?> create(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long blockMembershipId, @AuthenticationPrincipal Member loginMember) {
-        Optional<BlockMembership> blockMembershipOptional = this.blockMembershipService.getById(blockMembershipId);
+    public ResponseEntity<?> create(DeletedPostDto deletedPostDto, Long blockMembershipId, Member loginMember) {
+        return createImp(deletedPostDto, blockMembershipId, loginMember);
+    }
 
-        if (blockMembershipOptional.isEmpty()) {
-            return new ResponseEntity<>("Block membership not found with ID: " + blockMembershipId, HttpStatus.NOT_FOUND);
-        }
-
-        BlockMembership updateBlockMembership = blockMembershipOptional.get();
-        try {
-            updateBlockMembership = this.blockMembershipService.delete(loginMember, deletedPostDto.getDeletedComment(), updateBlockMembership);
-        } catch (EntityAlreadyDeletedException ex) {
-            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
-        }
-
-        return new ResponseEntity<>(convertToDto(updateBlockMembership), HttpStatus.OK);
+    @Override
+    protected AbstractDeleteService<BlockMembership> getService() {
+        return blockMembershipService;
     }
 
     protected BlockMembership convertToEntity(BlockMembershipPostDto blockMembershipPostDto, Member createdBy, MembershipType membershipType, Member member) {

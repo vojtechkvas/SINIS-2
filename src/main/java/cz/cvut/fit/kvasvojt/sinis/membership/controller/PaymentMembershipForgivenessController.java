@@ -69,11 +69,11 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     }
 
     @Override
-    @PatchMapping("/payment-membership-forgivenesses/{paymentMembershipForgivenessesId}")
-    public ResponseEntity<?> create(DeletedPostDto deletedPostDto, Long paymentMembershipForgivenessesId, Member loginMember) {
-        return createImp(deletedPostDto, paymentMembershipForgivenessesId, loginMember);
+    @PatchMapping("/payment-membership-forgivenesses/{paymentMembershipForgivenessId}")
+    public ResponseEntity<?> create(DeletedPostDto deletedPostDto, Long paymentMembershipForgivenessId, Member loginMember) {
+        return createImp(deletedPostDto, paymentMembershipForgivenessId, loginMember);
     }
-    
+
     @Override
     protected AbstractDeleteService<PaymentMembershipForgiveness> getService() {
         return this.paymentMembershipForgivenessService;

@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.RoleAssignmentService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
@@ -26,7 +27,7 @@ import java.util.stream.StreamSupport;
 import static java.util.stream.Collectors.toList;
 
 @RestController
-public class RoleAssignmentController extends AbstractController<RoleAssignment, RoleAssignmentGetDto, RoleAssignmentPostDto> {
+public class RoleAssignmentController extends AbstractDeleteController<RoleAssignment, RoleAssignmentGetDto, RoleAssignmentPostDto> {
 
     private final RoleAssignmentService roleAssignmentService;
     private final MemberService memberService;
@@ -77,22 +78,16 @@ public class RoleAssignmentController extends AbstractController<RoleAssignment,
 
     }
 
+
+    @Override
     @PatchMapping("/role-assignments/{roleAssignmentsId}")
-    public ResponseEntity<?> create(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long roleAssignmentsId, @AuthenticationPrincipal Member loginMember) {
-        Optional<RoleAssignment> roleAssignmentsOptional = this.roleAssignmentService.getById(roleAssignmentsId);
+    public ResponseEntity<?> create(DeletedPostDto deletedPostDto, Long roleAssignmentsId, Member loginMember) {
+        return createImp(deletedPostDto, roleAssignmentsId, loginMember);
+    }
 
-        if (roleAssignmentsOptional.isEmpty()) {
-            return new ResponseEntity<>("Block membership not found with ID: " + roleAssignmentsId, HttpStatus.NOT_FOUND);
-        }
-
-        RoleAssignment updateRoleAssignment = roleAssignmentsOptional.get();
-        try {
-            updateRoleAssignment = this.roleAssignmentService.delete(loginMember, deletedPostDto.getDeletedComment(), updateRoleAssignment);
-        } catch (EntityAlreadyDeletedException ex) {
-            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
-        }
-
-        return new ResponseEntity<>(convertToDto(updateRoleAssignment), HttpStatus.OK);
+    @Override
+    protected AbstractDeleteService<RoleAssignment> getService() {
+        return roleAssignmentService;
     }
 
     @Override
