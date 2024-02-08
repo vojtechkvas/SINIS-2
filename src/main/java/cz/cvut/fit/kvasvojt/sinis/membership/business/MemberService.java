@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Service
@@ -31,11 +33,12 @@ public class MemberService extends AbstractService<Member> {
 */
 
 
-    public  boolean existsByActiveMail(String email) {
+    public boolean existsByActiveMail(String email) {
         return this.memberRepository.existsByActiveMail(email);
     }
-    public Optional<Member>  getByActiveMail(String email) {
-        return this.memberRepository.findByActiveMail(email);
+
+    public Optional<Member> getByActiveMail(String email) {
+        return this.memberRepository.findValidMemberByActiveMail(email);
     }
 
 
@@ -45,13 +48,18 @@ public class MemberService extends AbstractService<Member> {
     }
 
 
-    public Member deleteRequest(Member login, String comment, Member member ){
+    public Member deleteRequest(Member login, String comment, Member member) {
 
         if (member.isDeleted()) {
             throw new EntityAlreadyDeletedException();
         }
 
-        member.deleteRequest(login,  comment );
+
+        LocalDateTime currentDate = LocalDate.now().atStartOfDay();
+        LocalDateTime willBeDeleteAt = currentDate.plusYears(1).withMonth(10).withDayOfMonth(1);
+
+
+        member.deleteRequest(login, comment, willBeDeleteAt);
         member = memberRepository.save(member);
 
         return member;

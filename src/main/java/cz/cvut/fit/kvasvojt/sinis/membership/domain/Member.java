@@ -9,7 +9,7 @@ import org.hibernate.annotations.Where;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -62,9 +62,6 @@ public class Member implements EntityWithId, UserDetails {
     @Column(name = "note", nullable = false, length = 256)
     private String note;
 
-    @Column(name = "date_agreement_ends", nullable = true)
-    private Date dateAgreementEnds;
-
     @Column(name = "preferred_lang", nullable = false, length = 256)
     @Enumerated(EnumType.STRING)
     private PreferredLangEnum preferredLang;
@@ -84,6 +81,9 @@ public class Member implements EntityWithId, UserDetails {
     @Column(name = "deletion_request_comment", nullable = true, length = 256)
     private String deletionRequestComment;
 
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "will_be_delete_at", nullable = true)
+    private LocalDateTime willBeDeleteAt;
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
@@ -100,8 +100,10 @@ public class Member implements EntityWithId, UserDetails {
 
     public void deleteRequest(
             Member deletionRequestBy,
-            String deletionRequestComment
+            String deletionRequestComment,
+            LocalDateTime willBeDeleteAt
     ) {
+        this.willBeDeleteAt = willBeDeleteAt;
         this.deletionRequestAt = new Date();
         this.deletionRequestBy = deletionRequestBy;
         this.deletionRequestComment = deletionRequestComment;

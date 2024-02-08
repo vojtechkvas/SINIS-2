@@ -1,18 +1,27 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 
 @Repository
 public interface MemberRepository extends JpaRepository<Member, Long> {
-    Optional<Member> findByActiveMail(String email);
-    Optional<Member> findByActiveMailAndDateAgreementEndsIsNullAndDeletionRequestAtIsNullAndDeletionRequestByIsNull(String email);
-   // Optional<Member> WWfindByActiveMailAndDeletedAtIsNullAndDeletedByIsNullAndDeletedCommentIsNull(String email);
+    @Query("SELECT e FROM Member e WHERE e.activeMail = :email " +
+            "AND e.deletionRequestAt IS NULL AND e.deletionRequestBy IS NULL " +
+            "AND e.deletionRequestComment IS NULL AND e.willBeDeleteAt IS NULL ")
+    Optional<Member> findValidMemberByActiveMail(String email);
+
+
+    @Query("SELECT e FROM Member e WHERE  " +
+            " e.deletionRequestAt IS NOT NULL AND e.deletionRequestBy IS NOT NULL " +
+            "AND e.deletionRequestComment IS NOT NULL AND e.willBeDeleteAt IS NOT NULL " +
+            "AND e.willBeDeleteAt < CURRENT_TIMESTAMP")
+    List<Member> findMembersToDelete();
 
     boolean existsByActiveMail(String email);
 }
