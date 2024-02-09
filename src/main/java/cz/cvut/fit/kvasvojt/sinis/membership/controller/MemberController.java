@@ -99,7 +99,7 @@ public class MemberController {
     }
 
     @PatchMapping("/members/{membersId}")
-    public ResponseEntity<?> create(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long membersId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> deletionRequest(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long membersId, @AuthenticationPrincipal Member loginMember) {
         Optional<Member> membersOptional = this.memberService.getById(membersId);
 
         if (membersOptional.isEmpty()) {

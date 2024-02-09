@@ -65,8 +65,8 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
 
     @Override
     @PatchMapping("/block-memberships/{blockMembershipId}")
-    public ResponseEntity<?> create(DeletedPostDto deletedPostDto, Long blockMembershipId, Member loginMember) {
-        return createImp(deletedPostDto, blockMembershipId, loginMember);
+    public ResponseEntity<?> deletion(DeletedPostDto deletedPostDto, Long blockMembershipId, Member loginMember) {
+        return super.deletion(deletedPostDto, blockMembershipId, loginMember);
     }
 
     @Override

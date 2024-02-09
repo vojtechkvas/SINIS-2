@@ -67,8 +67,8 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
 
     @Override
     @PatchMapping(value = "/room-accommodations/{roomAccommodationId}")
-    public ResponseEntity<?> create(DeletedPostDto deletedPostDto, Long roomAccommodationId, Member loginMember) {
-        return createImp(deletedPostDto, roomAccommodationId, loginMember);
+    public ResponseEntity<?> deletion(DeletedPostDto deletedPostDto, Long roomAccommodationId, Member loginMember) {
+        return  super.deletion(deletedPostDto, roomAccommodationId, loginMember);
     }
 
     @Override

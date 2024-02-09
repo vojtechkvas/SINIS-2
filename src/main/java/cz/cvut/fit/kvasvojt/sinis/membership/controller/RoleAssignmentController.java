@@ -81,8 +81,8 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
 
     @Override
     @PatchMapping("/role-assignments/{roleAssignmentsId}")
-    public ResponseEntity<?> create(DeletedPostDto deletedPostDto, Long roleAssignmentsId, Member loginMember) {
-        return createImp(deletedPostDto, roleAssignmentsId, loginMember);
+    public ResponseEntity<?> deletion(DeletedPostDto deletedPostDto, Long roleAssignmentsId, Member loginMember) {
+        return super.deletion(deletedPostDto, roleAssignmentsId, loginMember);
     }
 
     @Override

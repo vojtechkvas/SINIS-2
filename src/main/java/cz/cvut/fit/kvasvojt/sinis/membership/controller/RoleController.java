@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.RoleService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoleDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
@@ -36,6 +37,11 @@ public class RoleController extends AbstractController<Role, RoleDto, RoleDto> {
     @Override
     protected Class<RoleDto> getDtoClass() {
         return RoleDto.class;
+    }
+
+    @Override
+    protected AbstractService<Role> getService() {
+        return roleService;
     }
 
 }

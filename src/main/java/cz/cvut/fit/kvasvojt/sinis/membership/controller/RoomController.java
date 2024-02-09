@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.RoomService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoomDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Room;
@@ -31,5 +32,10 @@ public class RoomController extends AbstractController<Room, RoomDto, RoomDto> {
     @Override
     protected Class<RoomDto> getDtoClass() {
         return RoomDto.class;
+    }
+
+    @Override
+    protected AbstractService<Room> getService() {
+        return roomService;
     }
 }

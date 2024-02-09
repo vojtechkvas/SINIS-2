@@ -40,7 +40,7 @@ public class AssociateFacultyController {
 
 
     @GetMapping("/members/{memberId}/associate-faculty")
-    List<AssociateFacultyGetDto> getAll(@PathVariable Long memberId) {
+    List<AssociateFacultyGetDto> getAllMemberId(@PathVariable Long memberId) {
         return convertManyToDTO(associateFacultyService.readByMemberId(memberId));
     }
 

@@ -1,9 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.FacultyService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.UniversityService;
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.CountryDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.FacultyGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.FacultyPostDto;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Faculty;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.University;
 import org.modelmapper.ModelMapper;
@@ -19,16 +22,15 @@ import java.util.stream.StreamSupport;
 import static java.util.stream.Collectors.toList;
 
 @RestController
-public class FacultyController {
+public class FacultyController extends AbstractController<Faculty, FacultyGetDto, FacultyPostDto> {
 
     private final FacultyService facultyService;
     private final UniversityService universityService;
-    private final ModelMapper modelMapper;
 
     FacultyController(FacultyService facultyService, UniversityService universityService, ModelMapper modelMapper) {
+        super(modelMapper);
         this.facultyService = facultyService;
         this.universityService = universityService;
-        this.modelMapper = modelMapper;
     }
 
 
@@ -61,14 +63,30 @@ public class FacultyController {
         return faculty;
     }
 
-    private FacultyGetDto convertToDto(Faculty faculty) {
-        return modelMapper.map(faculty, FacultyGetDto.class);
+    /*
+        private FacultyGetDto convertToDto(Faculty faculty) {
+            return modelMapper.map(faculty, FacultyGetDto.class);
+        }
+
+        private List<FacultyGetDto> convertManyToDTO(Iterable<Faculty> faculties) {
+            return StreamSupport.stream(faculties.spliterator(), false).toList()
+                    .stream()
+                    .map(this::convertToDto)
+                    .collect(toList());
+        }
+    */
+    @Override
+    protected Class<Faculty> getEntityClass() {
+        return Faculty.class;
     }
 
-    private List<FacultyGetDto> convertManyToDTO(Iterable<Faculty> faculties) {
-        return StreamSupport.stream(faculties.spliterator(), false).toList()
-                .stream()
-                .map(this::convertToDto)
-                .collect(toList());
+    @Override
+    protected Class<FacultyGetDto> getDtoClass() {
+        return FacultyGetDto.class;
+    }
+
+    @Override
+    protected AbstractService<Faculty> getService() {
+        return facultyService;
     }
 }

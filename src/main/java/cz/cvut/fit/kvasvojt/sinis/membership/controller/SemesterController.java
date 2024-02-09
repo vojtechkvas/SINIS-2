@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.SemesterService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.SemesterGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.SemesterPostDto;
@@ -91,5 +92,10 @@ public class SemesterController extends AbstractController<Semester, SemesterGet
     @Override
     protected Class<SemesterGetDto> getDtoClass() {
         return SemesterGetDto.class;
+    }
+
+    @Override
+    protected AbstractService<Semester> getService() {
+        return semesterService;
     }
 }

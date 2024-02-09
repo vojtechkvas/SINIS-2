@@ -32,7 +32,7 @@ public class AddressController extends AbstractDeleteController<Address, Address
 
 
     @GetMapping("/members/{memberId}/address")
-    List<AddressGetDto> getAll(@PathVariable Long memberId) {
+    List<AddressGetDto> getAllByMemberId(@PathVariable Long memberId) {
         return convertManyToDTO(addressService.readByMemberId(memberId));
     }
 
@@ -62,8 +62,8 @@ public class AddressController extends AbstractDeleteController<Address, Address
 
     @Override
     @PatchMapping("/address/{addressId}")
-    public ResponseEntity<?> create(DeletedPostDto deletedPostDto, Long addressId, Member loginMember) {
-        return createImp(deletedPostDto, addressId, loginMember);
+    public ResponseEntity<?> deletion(DeletedPostDto deletedPostDto, Long addressId, Member loginMember) {
+        return super.deletion(deletedPostDto, addressId, loginMember);
     }
 
     @Override

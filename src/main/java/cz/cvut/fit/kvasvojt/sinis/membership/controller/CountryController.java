@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.CountryDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
@@ -19,14 +20,14 @@ import java.util.stream.StreamSupport;
 import static java.util.stream.Collectors.toList;
 
 @RestController
-public class CountryController {
+public class CountryController extends AbstractController<Country, CountryDto, CountryDto> {
 
     private final CountryService countryService;
-    private final ModelMapper modelMapper;
+
 
     CountryController(CountryService countryService, ModelMapper modelMapper) {
+        super(modelMapper);
         this.countryService = countryService;
-        this.modelMapper = modelMapper;
     }
 
 
@@ -48,18 +49,34 @@ public class CountryController {
         return new ResponseEntity<>(newCountry, HttpStatus.CREATED);
     }
 
-    private Country convertToEntity(CountryDto CountryDto) {
-        return modelMapper.map(CountryDto, Country.class);
+    /*
+        private Country convertToEntity(CountryDto CountryDto) {
+            return modelMapper.map(CountryDto, Country.class);
+        }
+
+        private CountryDto convertToDto(Country Country) {
+            return modelMapper.map(Country, CountryDto.class);
+        }
+
+        private List<CountryDto> convertManyToDTO(Iterable<Country> nationality) {
+            return StreamSupport.stream(nationality.spliterator(), false).toList()
+                    .stream()
+                    .map(this::convertToDto)
+                    .collect(toList());
+        }
+    */
+    @Override
+    protected Class<Country> getEntityClass() {
+        return Country.class;
     }
 
-    private CountryDto convertToDto(Country Country) {
-        return modelMapper.map(Country, CountryDto.class);
+    @Override
+    protected Class<CountryDto> getDtoClass() {
+        return CountryDto.class;
     }
 
-    private List<CountryDto> convertManyToDTO(Iterable<Country> nationality) {
-        return StreamSupport.stream(nationality.spliterator(), false).toList()
-                .stream()
-                .map(this::convertToDto)
-                .collect(toList());
+    @Override
+    protected AbstractService<Country> getService() {
+        return countryService;
     }
 }

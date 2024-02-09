@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MembershipService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MembershipGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Membership;
@@ -38,5 +39,10 @@ public class MembershipController extends AbstractController<Membership, Members
     @Override
     protected Class<MembershipGetDto> getDtoClass() {
         return MembershipGetDto.class;
+    }
+
+    @Override
+    protected AbstractService<Membership> getService() {
+        return membershipService;
     }
 }
