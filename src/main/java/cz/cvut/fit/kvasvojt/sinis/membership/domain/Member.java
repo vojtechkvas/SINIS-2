@@ -51,7 +51,7 @@ public class Member implements EntityWithId, UserDetails {
     private Boolean identityCheck;
 
     @Column(name = "identity_check_by", nullable = true)
-    private Long identityCheckBy;
+    private Member identityCheckBy;
 
     @Column(name = "password", nullable = true, length = 256)
     private String password;
@@ -184,7 +184,7 @@ public class Member implements EntityWithId, UserDetails {
                   String middleName,
                   String lastName,
                   Boolean identityCheck,
-                  Long identityCheckBy,
+                  Member identityCheckBy,
                   String activeMail,
                   String note,
                   PreferredLangEnum preferredLang) {

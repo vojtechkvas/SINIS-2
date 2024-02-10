@@ -5,7 +5,6 @@ import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDel
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberPostDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.BlockMembership;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
@@ -17,7 +16,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -42,8 +40,13 @@ public class MemberController {
 
     @GetMapping("/members")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_GOD_ADMIN')")
-    List<MemberGetDto> getAll() {
-        return convertManyToDTO(memberService.getAll());
+    List<MemberGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
+                              @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested
+    ) {
+
+        System.out.println(    isIdentityCheck     );
+        System.out.println(    isDeletionRequested     );
+        return convertManyToDTO(memberService.getAllMembersIdentityCheckAndDeletionCheck(isIdentityCheck, isDeletionRequested));
     }
 
     @GetMapping("/members/{memberId}")
@@ -62,7 +65,7 @@ public class MemberController {
     @PostMapping("/members")
     public ResponseEntity<?> create(@Validated @RequestBody MemberPostDto newMemberDto, @AuthenticationPrincipal Member loginMember) {
         if (memberService.existsByActiveMail(newMemberDto.getActiveMail())) {
-            return new ResponseEntity<>("Username is taken!", HttpStatus.CONFLICT);
+            return new ResponseEntity<>("Email is already taken!", HttpStatus.CONFLICT);
         }
 
         Member newMember = convertToEntity(newMemberDto);
@@ -77,7 +80,7 @@ public class MemberController {
                         .collect(Collectors.toSet());
 
                 if (roleTypes.contains(RoleTypeEnum.REGISTRAR) || roleTypes.contains(RoleTypeEnum.GOD_ADMIN)) {
-                    newMember = convertToEntity(newMemberDto, loginMember.getIdMember());
+                    newMember = convertToEntity(newMemberDto, loginMember);
 
                 } else {
                     return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not have rights for identityCheck.");
@@ -117,7 +120,7 @@ public class MemberController {
     }
 
 
-    private Member convertToEntity(MemberPostDto memberPostDto, Long identityCheckBy) {
+    private Member convertToEntity(MemberPostDto memberPostDto, Member identityCheckBy) {
         Member member = convertToEntity(memberPostDto);
         member.setIdentityCheckBy(identityCheckBy);
         return member;

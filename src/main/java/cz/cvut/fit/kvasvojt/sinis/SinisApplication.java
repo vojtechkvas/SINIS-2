@@ -18,10 +18,10 @@ import java.util.List;
 @SpringBootApplication
 public class SinisApplication {
 
-
     private final SemesterRepository semesterRepository;
     private final CountryRepository countryRepository;
     private final RoomRepository roomRepository;
+    private final RoleAssignmentRepository roleAssignmentRepository;
     private final RoleRepository roleRepository;
     private final MemberRepository memberRepository;
     private final MemberService memberService;
@@ -30,10 +30,11 @@ public class SinisApplication {
     private final MembershipTypeRepository membershipTypeRepository;
 
 
-    public SinisApplication(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleRepository roleRepository, MemberRepository memberRepository, MemberService memberService, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository) {
+    public SinisApplication(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, MemberService memberService, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository) {
         this.semesterRepository = semesterRepository;
         this.countryRepository = countryRepository;
         this.roomRepository = roomRepository;
+        this.roleAssignmentRepository = roleAssignmentRepository;
         this.roleRepository = roleRepository;
         this.memberRepository = memberRepository;
         this.memberService = memberService;
@@ -45,6 +46,64 @@ public class SinisApplication {
 
     @PostConstruct
     public void init() {
+
+        countries();
+
+
+        Member sysMember = new Member(
+                "SYSTEM",
+                "FOR",
+                "INITIALIZATION",
+                false,
+                null,
+                "sys@sys.sys",
+                "Something for inicialization",
+                PreferredLangEnum.CZ
+        );
+
+        try {
+            sysMember = memberService.create(sysMember);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        Member www = new Member(
+                "www",
+                "www",
+                "www",
+                false,
+                null,
+                "www@www.www",
+                "Something for testing",
+                PreferredLangEnum.CZ
+        );
+
+        www.setIdentityCheck(true);
+        www.setIdentityCheckBy(sysMember);
+        www.setPassword("$2a$10$V78fkp0V.Qd0KFxVRVDqe.0m6Wdb.ogmXTFdIS2lZAVIlOK16.Hge");
+
+        try {
+            www = memberRepository.save(www);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        roles();
+
+        try {
+            roleAssignmentRepository.save(new RoleAssignment(www, "ff", roleRepository.findByType(RoleTypeEnum.GOD_ADMIN).get(), sysMember));
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        university();
+        room();
+        membershipType();
+        semester(sysMember);
+    }
+
+    public void countries() {
 
         List<Country> countryList = new ArrayList<>();
 
@@ -255,6 +314,15 @@ public class SinisApplication {
         countryList.add(new Country("ZIM", "Zimbabwe"));
         countryList.add(new Country("KOS", "Kosovo"));
 
+        try {
+            countryRepository.saveAll(countryList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+    }
+
+    public void roles() {
 
         List<Role> roleList = new ArrayList<>();
 
@@ -265,24 +333,6 @@ public class SinisApplication {
         roleList.add(new Role(RoleTypeEnum.CHAIR_MAN, "Předseda"));
         roleList.add(new Role(RoleTypeEnum.MULTI_MEDIA, "Správce multimediální místnosti"));
 
-        List<Member> memberList = new ArrayList<>();
-
-        Member sysMember = new Member(
-                "SYSTEM",
-                "FOR",
-                "INITIALIZATION",
-                false,
-                null,
-                "sys@sys.sys",
-                "Something for inicialization",
-                PreferredLangEnum.CZ
-        );
-        memberList.add(sysMember);
-        try {
-            sysMember = memberService.create(sysMember);
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
 
         try {
             roleRepository.saveAll(roleList);
@@ -290,23 +340,6 @@ public class SinisApplication {
             System.out.println(e.getMessage());
         }
 
-        try {
-            countryRepository.saveAll(countryList);
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-/*
-        try {
-            memberRepository.saveAll(memberList);
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-*/
-
-        university();
-        room();
-        membershipType();
-        semester(sysMember);
     }
 
     public void university() {

@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -41,12 +42,20 @@ public class MemberService extends AbstractService<Member> {
         return this.memberRepository.findValidMemberByActiveMail(email);
     }
 
-
     @Override
     protected JpaRepository<Member, Long> getRepository() {
         return this.memberRepository;
     }
 
+
+    public List<Member> getAllMembersIdentityCheckAndDeletionCheck(boolean isIdentityCheck, boolean isDeletionRequested) {
+        if (isDeletionRequested) {
+            return memberRepository.findAllMembersIdentityCheckAndDeleted(isIdentityCheck);
+        } else {
+            return memberRepository.findAllMembersIdentityCheckAndNotDeleted(isIdentityCheck);
+
+        }
+    }
 
     public Member deleteRequest(Member login, String comment, Member member) {
 

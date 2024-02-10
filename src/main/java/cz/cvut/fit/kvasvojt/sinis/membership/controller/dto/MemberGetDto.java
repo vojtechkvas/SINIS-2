@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
 
 import lombok.Data;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Data
 public class MemberGetDto {
@@ -19,15 +19,11 @@ public class MemberGetDto {
 
     //  private Integer identityCheckBy;
 
-    // private String password;
-
-    // private String password2;
-
     private String activeMail;
 
     private String note;
 
-    private Date dateAgreementEnds;
+    private LocalDateTime willBeDeleteAt;
 
     private String preferredLang;
 

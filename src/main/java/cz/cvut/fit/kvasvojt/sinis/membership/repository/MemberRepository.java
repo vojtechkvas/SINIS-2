@@ -24,4 +24,18 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     List<Member> findMembersToDelete();
 
     boolean existsByActiveMail(String email);
+
+    @Query("SELECT e FROM Member e WHERE  " +
+            " e.identityCheck = :isIdentityCheck " +
+            "AND e.deletionRequestAt IS NOT NULL AND e.deletionRequestBy IS NOT NULL " +
+            "AND e.deletionRequestComment IS NOT NULL AND e.willBeDeleteAt IS NOT NULL "
+    )
+    List<Member> findAllMembersIdentityCheckAndDeleted(boolean isIdentityCheck);
+
+    @Query("SELECT e FROM Member e WHERE  " +
+            " e.identityCheck = :isIdentityCheck " +
+            "AND e.deletionRequestAt IS  NULL AND e.deletionRequestBy IS NULL " +
+            "AND e.deletionRequestComment IS  NULL AND e.willBeDeleteAt IS NULL "
+    )
+    List<Member> findAllMembersIdentityCheckAndNotDeleted(boolean isIdentityCheck);
 }

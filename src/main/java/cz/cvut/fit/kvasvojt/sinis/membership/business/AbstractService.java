@@ -14,7 +14,7 @@ public abstract class AbstractService<T extends EntityWithId> {
         System.out.println("create 55555" + e);
 
         if (e.getId() != null && getRepository().existsById(e.getId())) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("Cannot create already created entity.");
         }
         try {
             e = getRepository().save(e);
