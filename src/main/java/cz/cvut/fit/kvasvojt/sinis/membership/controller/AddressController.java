@@ -1,7 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
-import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.AddressGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.AddressPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.DeletedPostDto;
@@ -31,13 +30,13 @@ public class AddressController extends AbstractDeleteController<Address, Address
     }
 
 
-    @GetMapping("/members/{memberId}/address")
-    List<AddressGetDto> getAllByMemberId(@PathVariable Long memberId) {
-        return convertManyToDTO(addressService.readByMemberId(memberId));
+    @GetMapping("/members/{memberId}/addresses")
+    List<AddressGetDto> getAllByMemberId(@PathVariable Long memberId,  @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
+        return convertManyToDTO(addressService.readByMemberId(memberId, isDeletionRequested));
     }
 
 
-    @PostMapping("/members/{memberId}/address")
+    @PostMapping("/members/{memberId}/addresses")
     public ResponseEntity<?> create(@Validated @RequestBody AddressPostDto addressPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
         Optional<Member> memberOptional = this.memberService.getById(memberId);
 
@@ -51,18 +50,18 @@ public class AddressController extends AbstractDeleteController<Address, Address
             return new ResponseEntity<>("Short country not found: " + addressPostDto.getCountryShort(), HttpStatus.NOT_FOUND);
         }
 
-        Address newAdress = convertToEntity(addressPostDto, loginMember, countryOptional.get(), memberOptional.get());
+        Address newAddress = convertToEntity(addressPostDto, loginMember, countryOptional.get(), memberOptional.get());
 
-         newAdress = this.addressService.create(newAdress);
+        newAddress = this.addressService.create(newAddress);
 
-        return new ResponseEntity<>(convertToDto(newAdress), HttpStatus.CREATED);
+        return new ResponseEntity<>(convertToDto(newAddress), HttpStatus.CREATED);
     }
 
 
 
     @Override
-    @PatchMapping("/address/{addressId}")
-    public ResponseEntity<?> deletion(DeletedPostDto deletedPostDto, Long addressId, Member loginMember) {
+    @PatchMapping("/addresses/{addressId}")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long addressId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, addressId, loginMember);
     }
 
@@ -72,12 +71,12 @@ public class AddressController extends AbstractDeleteController<Address, Address
     }
 
     protected Address convertToEntity(AddressPostDto addressPostDto, Member createdBy, Country country, Member member) {
-        Address newAdress = convertToEntity(addressPostDto);
-        newAdress.setCreatedBy(createdBy);
-        newAdress.setCountry(country);
-        newAdress.setMember(member);
+        Address newAddress = convertToEntity(addressPostDto);
+        newAddress.setCreatedBy(createdBy);
+        newAddress.setCountry(country);
+        newAddress.setMember(member);
 
-        return newAdress;
+        return newAddress;
     }
 
     @Override

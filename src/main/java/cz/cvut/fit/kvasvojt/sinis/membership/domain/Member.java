@@ -9,6 +9,7 @@ import org.hibernate.annotations.Where;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -50,7 +51,8 @@ public class Member implements EntityWithId, UserDetails {
     @Column(name = "identity_check", nullable = false)
     private Boolean identityCheck;
 
-    @Column(name = "identity_check_by", nullable = true)
+    @ManyToOne
+    @JoinColumn(name = "identity_check_by")
     private Member identityCheckBy;
 
     @Column(name = "password", nullable = true, length = 256)
@@ -110,7 +112,7 @@ public class Member implements EntityWithId, UserDetails {
     }
 
     public boolean isDeleted() {
-        return this.deletionRequestAt != null && this.deletionRequestBy != null && this.deletionRequestComment != null;
+        return !(this.deletionRequestAt == null && this.deletionRequestBy == null && this.deletionRequestComment == null && this.willBeDeleteAt == null);
     }
 
 

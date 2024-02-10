@@ -1,10 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
-import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
-
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -69,8 +67,9 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     }
 
     @Override
+
     @PatchMapping("/payment-membership-forgivenesses/{paymentMembershipForgivenessId}")
-    public ResponseEntity<?> deletion(DeletedPostDto deletedPostDto, Long paymentMembershipForgivenessId, Member loginMember) {
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long paymentMembershipForgivenessId, @AuthenticationPrincipal Member loginMember) {
         return  super.deletion(deletedPostDto, paymentMembershipForgivenessId, loginMember);
     }
 

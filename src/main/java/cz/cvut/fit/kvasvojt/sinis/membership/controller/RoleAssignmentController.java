@@ -11,6 +11,8 @@ import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
@@ -55,14 +57,14 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
             return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
         }
 
-        return new ResponseEntity<RoleAssignmentGetDto>(convertToDto(newRoleAssignment), HttpStatus.CREATED);
+        return new ResponseEntity<>(convertToDto(newRoleAssignment), HttpStatus.CREATED);
 
     }
 
 
     @Override
     @PatchMapping("/role-assignments/{roleAssignmentsId}")
-    public ResponseEntity<?> deletion(DeletedPostDto deletedPostDto, Long roleAssignmentsId, Member loginMember) {
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long roleAssignmentsId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, roleAssignmentsId, loginMember);
     }
 

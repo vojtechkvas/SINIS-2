@@ -1,7 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
-import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.CreatedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoomAccommodationGetDto;
@@ -40,7 +39,6 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
 
 
     @PostMapping("/members/{memberId}/rooms/{roomId}/room-accommodations")
-
     public ResponseEntity<?> create(@RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long roomId, @AuthenticationPrincipal Member loginMember) {
 
         Optional<Member> memberOptional = this.memberService.getById(memberId);
@@ -67,7 +65,7 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
 
     @Override
     @PatchMapping(value = "/room-accommodations/{roomAccommodationId}")
-    public ResponseEntity<?> deletion(DeletedPostDto deletedPostDto, Long roomAccommodationId, Member loginMember) {
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long roomAccommodationId, @AuthenticationPrincipal Member loginMember) {
         return  super.deletion(deletedPostDto, roomAccommodationId, loginMember);
     }
 

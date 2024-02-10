@@ -1,7 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
-import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import org.modelmapper.ModelMapper;
@@ -20,14 +19,12 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
     private final BlockMembershipService blockMembershipService;
     private final MemberService memberService;
     private final MembershipTypeService membershipTypeService;
-    private final CountryService countryService;
 
-    BlockMembershipController(ModelMapper modelMapper, BlockMembershipService blockMembershipService, MemberService memberService, MembershipTypeService membershipTypeService, CountryService countryService) {
+    BlockMembershipController(ModelMapper modelMapper, BlockMembershipService blockMembershipService, MemberService memberService, MembershipTypeService membershipTypeService) {
         super(modelMapper);
         this.blockMembershipService = blockMembershipService;
         this.memberService = memberService;
         this.membershipTypeService = membershipTypeService;
-        this.countryService = countryService;
     }
 
 
@@ -61,11 +58,9 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
     }
 
 
-
-
     @Override
     @PatchMapping("/block-memberships/{blockMembershipId}")
-    public ResponseEntity<?> deletion(DeletedPostDto deletedPostDto, Long blockMembershipId, Member loginMember) {
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long blockMembershipId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, blockMembershipId, loginMember);
     }
 
