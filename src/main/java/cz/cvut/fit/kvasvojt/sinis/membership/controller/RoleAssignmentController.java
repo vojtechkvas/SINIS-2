@@ -1,12 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.RoleAssignmentService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.RoleAssignmentExistsException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

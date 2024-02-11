@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.PaymentMembershipForgivenessRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 

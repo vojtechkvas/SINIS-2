@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.CountryRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 

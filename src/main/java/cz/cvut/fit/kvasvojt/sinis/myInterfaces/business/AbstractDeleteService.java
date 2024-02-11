@@ -1,7 +1,7 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.business;
+package cz.cvut.fit.kvasvojt.sinis.myInterfaces.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 
 public abstract class AbstractDeleteService<T extends CreatedDeleted> extends AbstractService<T> {

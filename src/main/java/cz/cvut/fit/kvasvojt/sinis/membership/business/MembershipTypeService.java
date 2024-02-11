@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.membership.business;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.MembershipTypeRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 

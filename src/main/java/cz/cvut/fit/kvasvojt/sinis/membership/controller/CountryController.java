@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.CountryDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,12 +15,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import java.util.stream.StreamSupport;
-
-import static java.util.stream.Collectors.toList;
 
 @RestController
-public class CountryController extends AbstractController<Country, CountryDto, CountryDto> {
+public class CountryController extends MyModelMapper<Country, CountryDto, CountryDto> {
 
     private final CountryService countryService;
 
@@ -75,8 +72,4 @@ public class CountryController extends AbstractController<Country, CountryDto, C
         return CountryDto.class;
     }
 
-    @Override
-    protected AbstractService<Country> getService() {
-        return countryService;
-    }
 }

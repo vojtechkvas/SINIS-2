@@ -1,6 +1,5 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
@@ -12,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @Validated
-public class MemberController extends AbstractController<Member, MemberGetDto, MemberPostDto> {
+public class MemberController extends MyModelMapper<Member, MemberGetDto, MemberPostDto> {
 
     private final MemberService memberService;
     private final PasswordEncoder passwordEncoder;
@@ -231,10 +231,5 @@ public class MemberController extends AbstractController<Member, MemberGetDto, M
     @Override
     protected Class<MemberGetDto> getDtoClass() {
         return MemberGetDto.class;
-    }
-
-    @Override
-    protected AbstractService<Member> getService() {
-        return memberService;
     }
 }

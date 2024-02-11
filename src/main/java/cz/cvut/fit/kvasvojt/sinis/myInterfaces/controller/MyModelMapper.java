@@ -1,18 +1,16 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.controller;
+package cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.EntityWithId;
 import org.modelmapper.ModelMapper;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
-public abstract class AbstractController<Entity extends EntityWithId, GetDto, PostDTO> {
+public abstract class MyModelMapper<Entity extends EntityWithId, GetDto, PostDTO> {
 
     protected final ModelMapper modelMapper;
 
-    AbstractController(ModelMapper modelMapper) {
+    public MyModelMapper(ModelMapper modelMapper) {
         this.modelMapper = modelMapper;
     }
 
@@ -32,8 +30,5 @@ public abstract class AbstractController<Entity extends EntityWithId, GetDto, Po
 
     protected abstract Class<Entity> getEntityClass();
     protected abstract Class<GetDto> getDtoClass();
-
-
-    protected abstract AbstractService<Entity> getService();
 
 }

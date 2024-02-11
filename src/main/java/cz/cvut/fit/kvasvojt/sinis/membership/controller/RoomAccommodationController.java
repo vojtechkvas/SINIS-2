@@ -5,6 +5,8 @@ import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.CreatedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoomAccommodationGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

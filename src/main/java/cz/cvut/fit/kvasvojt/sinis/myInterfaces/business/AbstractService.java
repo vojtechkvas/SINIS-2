@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.business;
+package cz.cvut.fit.kvasvojt.sinis.myInterfaces.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.EntityWithId;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -11,23 +11,14 @@ import java.util.Optional;
 public abstract class AbstractService<T extends EntityWithId> {
 
     public T create(T e) {
-        System.out.println("create 55555" + e);
-
         if (e.getId() != null && getRepository().existsById(e.getId())) {
             throw new IllegalArgumentException("Cannot create already created entity.");
         }
         try {
             e = getRepository().save(e);
         } catch (DataIntegrityViolationException e2) {
-            System.out.println("dddd 55555" + e2.getClass() + " " + e2.getMessage());
             throw new IllegalArgumentException(e2.getMessage());
         }
-        /*catch (Exception $e2) {
-
-            System.out.println("dddd 55555" + $e2.getClass() + " " + $e2.getMessage());
-
-        }*/
-
         return e;
     }
 
@@ -42,10 +33,6 @@ public abstract class AbstractService<T extends EntityWithId> {
 
     public T update(T e) {
         return getRepository().save(e);
-    }
-
-    public void deleteById(Long id) {
-        getRepository().deleteById(id);
     }
 
     protected abstract CrudRepository<T, Long> getRepository();

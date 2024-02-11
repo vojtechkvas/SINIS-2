@@ -1,24 +1,23 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.SemesterService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.SemesterGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.SemesterPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Semester;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
 @RestController
-public class SemesterController extends AbstractController<Semester, SemesterGetDto, SemesterPostDto> {
+public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, SemesterPostDto> {
 
 
     private final SemesterService semesterService;
@@ -92,10 +91,5 @@ public class SemesterController extends AbstractController<Semester, SemesterGet
     @Override
     protected Class<SemesterGetDto> getDtoClass() {
         return SemesterGetDto.class;
-    }
-
-    @Override
-    protected AbstractService<Semester> getService() {
-        return semesterService;
     }
 }

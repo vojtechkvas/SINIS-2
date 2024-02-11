@@ -3,6 +3,8 @@ package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

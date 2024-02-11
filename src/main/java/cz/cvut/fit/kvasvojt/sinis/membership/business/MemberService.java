@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.membership.business;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;

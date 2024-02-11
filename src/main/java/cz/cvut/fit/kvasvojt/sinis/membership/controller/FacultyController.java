@@ -1,14 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.FacultyService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.UniversityService;
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.CountryDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.FacultyGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.FacultyPostDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Faculty;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.University;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,12 +15,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.StreamSupport;
-
-import static java.util.stream.Collectors.toList;
 
 @RestController
-public class FacultyController extends AbstractController<Faculty, FacultyGetDto, FacultyPostDto> {
+public class FacultyController extends MyModelMapper<Faculty, FacultyGetDto, FacultyPostDto> {
 
     private final FacultyService facultyService;
     private final UniversityService universityService;
@@ -83,10 +78,5 @@ public class FacultyController extends AbstractController<Faculty, FacultyGetDto
     @Override
     protected Class<FacultyGetDto> getDtoClass() {
         return FacultyGetDto.class;
-    }
-
-    @Override
-    protected AbstractService<Faculty> getService() {
-        return facultyService;
     }
 }

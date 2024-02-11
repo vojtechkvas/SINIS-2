@@ -1,21 +1,17 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.RoleService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoleDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Room;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import java.util.stream.StreamSupport;
-
-import static java.util.stream.Collectors.toList;
 
 @RestController
-public class RoleController extends AbstractController<Role, RoleDto, RoleDto> {
+public class RoleController extends MyModelMapper<Role, RoleDto, RoleDto> {
 
     private final RoleService roleService;
 
@@ -38,10 +34,4 @@ public class RoleController extends AbstractController<Role, RoleDto, RoleDto> {
     protected Class<RoleDto> getDtoClass() {
         return RoleDto.class;
     }
-
-    @Override
-    protected AbstractService<Role> getService() {
-        return roleService;
-    }
-
 }
