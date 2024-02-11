@@ -29,9 +29,10 @@ public class Member implements EntityWithId, UserDetails {
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER, mappedBy = "member")
     private List<Address> addresses;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "id_birth_place")
-    private BirthPlace birthPlace;
+    @ManyToOne
+    @JoinColumn(name = "id_country", referencedColumnName = "id_country", nullable = false)
+    private Country country;
+
 
     @JsonIgnore
     @ToString.Exclude
@@ -55,7 +56,7 @@ public class Member implements EntityWithId, UserDetails {
     @JoinColumn(name = "identity_check_by")
     private Member identityCheckBy;
 
-    @Column(name = "password", nullable = true, length = 256)
+    @Column(name = "password", nullable = false, length = 256)
     private String password;
 
     @Column(name = "active_mail", nullable = false, unique = true, length = 50)
@@ -67,6 +68,9 @@ public class Member implements EntityWithId, UserDetails {
     @Column(name = "preferred_lang", nullable = false, length = 256)
     @Enumerated(EnumType.STRING)
     private PreferredLangEnum preferredLang;
+
+    @Column(name = "birth_city", nullable = false)
+    private String birthCity;
 
     @Column(name = "created_at", nullable = false)
     private Date createdAt;
@@ -189,7 +193,10 @@ public class Member implements EntityWithId, UserDetails {
                   Member identityCheckBy,
                   String activeMail,
                   String note,
-                  PreferredLangEnum preferredLang) {
+                  PreferredLangEnum preferredLang,
+                  String birthCity,
+                  Country country
+    ) {
         this.firstName = firstName;
         this.middleName = middleName;
         this.lastName = lastName;
@@ -198,6 +205,8 @@ public class Member implements EntityWithId, UserDetails {
         this.activeMail = activeMail;
         this.note = note;
         this.preferredLang = preferredLang;
+        this.birthCity = birthCity;
+        this.country = country;
 
         this.createdAt = new Date();
     }

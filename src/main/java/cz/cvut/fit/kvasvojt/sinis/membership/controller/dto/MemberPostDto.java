@@ -1,12 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
 
-
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
-
 
 @Data
 public class MemberPostDto {
@@ -23,9 +22,10 @@ public class MemberPostDto {
     @NotNull(message = "Identity check cannot be blank")
     private Boolean identityCheck;
 
+    @NotBlank(message = "Password cannot be blank")
     private String password;
 
-    @NotBlank(message = "Active mail cannot be blank")
+    @NotBlank(message = "Active email cannot be blank")
     @Email(message = "Invalid email")
     private String activeMail;
 
@@ -34,5 +34,12 @@ public class MemberPostDto {
 
     @NotNull(message = "Preferred lang cannot be blank")
     private PreferredLangEnum preferredLang;
+
+    @Size(max = 3, message = "CountryShort must be at most 3 characters long")
+    @NotBlank(message = "Country cannot be blank.")
+    private String countryShort ;
+
+    @NotBlank(message = "Birth city cannot be blank.")
+    private String birthCity ;
 
 }

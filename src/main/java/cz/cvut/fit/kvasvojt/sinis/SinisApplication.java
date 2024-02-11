@@ -57,9 +57,12 @@ public class SinisApplication {
                 false,
                 null,
                 "sys@sys.sys",
-                "Something for inicialization",
-                PreferredLangEnum.CZ
+                "Something for initialization",
+                PreferredLangEnum.CZ,
+                "Praha",
+                countryRepository.findByCountryShort("CZE").get()
         );
+        sysMember.setPassword("$2a$10$V78fkp0V.Qd0KFxVRVDqe.0m6Wdb.ogmXTFdIS2lZAVIlOK16.Hge");
 
         try {
             sysMember = memberService.create(sysMember);
@@ -75,7 +78,9 @@ public class SinisApplication {
                 null,
                 "www@www.www",
                 "Something for testing",
-                PreferredLangEnum.CZ
+                PreferredLangEnum.CZ,
+                "Praha",
+                countryRepository.findByCountryShort("CZE").get()
         );
 
         www.setIdentityCheck(true);
@@ -87,6 +92,28 @@ public class SinisApplication {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
+
+        Member aaa = new Member(
+                "aaa",
+                "aaa",
+                "aaa",
+                false,
+                null,
+                "aaa@aaa.aaa",
+                "aaa",
+                PreferredLangEnum.CZ,
+                "Praha",
+                countryRepository.findByCountryShort("CZE").get()
+        );
+
+        aaa.setPassword("$2a$10$lokMY84NDBv5z4AzrS.H3euEKx6JYAYh7TTBzwi4bJrDRDAX.dZ0W");
+
+        try {
+            aaa = memberRepository.save(aaa);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
 
         roles();
 

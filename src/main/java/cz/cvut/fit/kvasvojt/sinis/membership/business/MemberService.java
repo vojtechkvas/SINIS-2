@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -17,6 +18,13 @@ public class MemberService extends AbstractService<Member> {
 
     @Autowired
     private MemberRepository memberRepository;
+
+
+    private final PasswordEncoder passwordEncoder;
+
+    public MemberService(PasswordEncoder passwordEncoder) {
+        this.passwordEncoder = passwordEncoder;
+    }
 /*
     @Override
     public UserDetails loadUserByUsername(String activeEmail) throws UsernameNotFoundException {
@@ -73,4 +81,18 @@ public class MemberService extends AbstractService<Member> {
 
         return member;
     }
+
+    public Member changePassword(String oldPassword, String newPassword, Member updateMember) {
+
+        oldPassword = passwordEncoder.encode(oldPassword);
+
+        if (passwordEncoder.matches(oldPassword, updateMember.getPassword())) {
+            throw new IllegalArgumentException("Old password is incorrect.");
+        }
+
+        newPassword = passwordEncoder.encode(newPassword);
+        updateMember.setPassword(newPassword);
+        return updateMember;
+    }
 }
+
