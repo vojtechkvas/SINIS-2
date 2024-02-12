@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.SemesterService;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.SemesterGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.SemesterPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
@@ -12,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -40,10 +42,13 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
 
         Semester newSemester = convertToEntity(semesterPostDto, loginMember);
 
-        newSemester = this.semesterService.create(newSemester);
+        try {
+            newSemester = this.semesterService.create(newSemester);
+        } catch (TimeConflictException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+        }
 
         return new ResponseEntity<>(convertToDto(newSemester), HttpStatus.CREATED);
-
     }
 
 
@@ -59,7 +64,14 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
 
         Semester existingSemester = semesterOptional.get();
         existingSemester = updateEntity(semesterPostDto, existingSemester, loginMember);
-        existingSemester = semesterService.update(existingSemester);
+
+
+        try {
+            existingSemester = semesterService.update(existingSemester);
+        } catch (TimeConflictException ex) {
+            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
+        }
+
 
         return new ResponseEntity<>(convertToDto(existingSemester), HttpStatus.OK);
     }
@@ -67,7 +79,7 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
 
     private Semester updateEntity(SemesterPostDto semesterPostDto, Semester semester, Member updatedBy) {
         modelMapper.map(semesterPostDto, semester);
-        semester = semesterService.update(semester);
+
         semester.setUpdatedAt(new Date());
         semester.setUpdatedBy(updatedBy);
         return semester;

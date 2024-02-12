@@ -19,7 +19,7 @@ public class PaymentMembershipForgiveness extends CreatedDeleted implements Enti
     //   private Membership membership;
 
     @OneToOne(cascade = CascadeType.REMOVE)
-    @JoinColumn(name = "id_membership", referencedColumnName = "id_membership")
+    @JoinColumn(name = "id_membership", referencedColumnName = "id_membership", nullable = false)
     private Membership membership;
 
 

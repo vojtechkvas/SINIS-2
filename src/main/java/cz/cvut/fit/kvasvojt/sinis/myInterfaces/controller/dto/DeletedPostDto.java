@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
+package cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;

@@ -27,6 +27,12 @@ public class Semester implements EntityWithId {
     @Column(name = "end_of_semester", nullable = false)
     private Date endOfSemester;
 
+    @Column(name = "start_of_mapping_payment", nullable = false)
+    private Date startOfMappingPayment;
+
+    @Column(name = "end_of_mapping_payment", nullable = false)
+    private Date endOfMappingPayment;
+
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "updated_at", nullable = false)
     private Date updatedAt;
@@ -49,14 +55,18 @@ public class Semester implements EntityWithId {
             Integer year,
             Boolean isWinter,
             Date startOfSemester,
-            Date endOfSemester
+            Date endOfSemester,
+            Date startOfMappingPayment,
+            Date endOfMappingPayment
     ) {
         this.updatedAt = new Date();
         this.updatedBy = updatedBy;
         this.year = year;
         this.isWinter = isWinter;
-        this.endOfSemester = endOfSemester;
         this.startOfSemester = startOfSemester;
+        this.endOfSemester = endOfSemester;
+        this.startOfMappingPayment = startOfMappingPayment;
+        this.endOfMappingPayment = endOfMappingPayment;
     }
 
 

@@ -599,8 +599,8 @@ public class SinisApplication {
 
         List<Semester> semesterTypeList = new ArrayList<>();
 
-        semesterTypeList.add(new Semester(sysMember, 2025, true, new Date(2025), new Date(2026)));
-        semesterTypeList.add(new Semester(sysMember, 2025, false, new Date(2025), new Date(2026)));
+        semesterTypeList.add(new Semester(sysMember, 2025, true, new Date(2025), new Date(2026), new Date(2020), new Date(2026)));
+        semesterTypeList.add(new Semester(sysMember, 2025, false, new Date(2025), new Date(2026), new Date(2025), new Date(2026)));
 
         try {
             semesterRepository.saveAll(semesterTypeList);

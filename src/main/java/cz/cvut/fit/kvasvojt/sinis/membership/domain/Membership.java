@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -16,22 +17,22 @@ public class Membership implements EntityWithId {
     private Long idMembership;
 
     @ManyToOne
-    @JoinColumn(name = "id_member")
+    @JoinColumn(name = "id_member", nullable = false)
     private Member member;
 
-  //  @OneToOne
-   // private PaymentMembershipForgiveness paymentMembershipForgiveness;
 
     @OneToOne(mappedBy = "membership")
     private PaymentMembershipForgiveness paymentMembershipForgiveness;
 
+  //  @OneToOne(mappedBy = "payment_mapping")
+ //   private PaymentMapping paymentMapping;
 
     @ManyToOne
-    @JoinColumn(name = "id_membership_type")
+    @JoinColumn(name = "id_membership_type", nullable = false)
     private MembershipType membershipType;
 
     @ManyToOne
-    @JoinColumn(name = "id_semester")
+    @JoinColumn(name = "id_semester", nullable = false)
     private Semester semester;
 
     @Temporal(TemporalType.TIMESTAMP)

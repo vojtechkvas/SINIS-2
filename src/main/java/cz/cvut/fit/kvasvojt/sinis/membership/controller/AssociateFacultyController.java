@@ -4,7 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.business.AssociateFacultyService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.FacultyService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.AssociateFacultyGetDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.CreatedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.AssociateFaculty;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Faculty;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;

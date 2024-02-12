@@ -1,8 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.MembershipTypeEnum;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedDeletedGetDto;
 import lombok.Data;
 
 import java.util.Date;
