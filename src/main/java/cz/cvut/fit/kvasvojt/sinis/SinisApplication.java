@@ -584,8 +584,8 @@ public class SinisApplication {
         List<MembershipType> membershipTypeList = new ArrayList<>();
 
 
-        membershipTypeList.add(new MembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP, "Členství v klubu Sincoolka. Možnost volit a být volen do Představenstva. Možnost půjčovat si majetek klubu k tomu určený. Připojení do akademické sítě. Možnost využití kolejní tiskárny."));
-        membershipTypeList.add(new MembershipType(MembershipTypeEnum.SPORTS_MEMBERSHIP, "Přístup do posilovny a do sauny. Vyžaduje platné Základní členství."));
+        membershipTypeList.add(new MembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP, "Členství v klubu Sincoolka. Možnost volit a být volen do Představenstva. Možnost půjčovat si majetek klubu k tomu určený. Připojení do akademické sítě. Možnost využití kolejní tiskárny.", 1000));
+        membershipTypeList.add(new MembershipType(MembershipTypeEnum.SPORTS_MEMBERSHIP, "Přístup do posilovny a do sauny. Vyžaduje platné Základní členství.", 500));
 
 
         try {

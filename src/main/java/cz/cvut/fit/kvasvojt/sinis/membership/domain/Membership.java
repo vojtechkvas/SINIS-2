@@ -28,6 +28,10 @@ public class Membership implements EntityWithId {
  //   private PaymentMapping paymentMapping;
 
     @ManyToOne
+    @JoinColumn(name = "payment_mapping_id")
+    private PaymentMapping paymentMapping;
+
+    @ManyToOne
     @JoinColumn(name = "id_membership_type", nullable = false)
     private MembershipType membershipType;
 

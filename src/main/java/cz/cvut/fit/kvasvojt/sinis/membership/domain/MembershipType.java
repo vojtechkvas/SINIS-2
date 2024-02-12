@@ -21,10 +21,14 @@ public class MembershipType implements EntityWithId {
     @Column(unique = true, nullable = false)
     private String description;
 
+    @Column(unique = false, nullable = false)
+    private Integer price;
 
-    public MembershipType(MembershipTypeEnum membershipType, String description) {
+
+    public MembershipType(MembershipTypeEnum membershipType, String description, Integer price) {
         this.membershipType = membershipType;
         this.description = description;
+        this.price = price;
     }
 
     public MembershipType() {
