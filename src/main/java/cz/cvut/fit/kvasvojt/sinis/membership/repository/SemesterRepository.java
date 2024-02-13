@@ -41,9 +41,9 @@ public interface SemesterRepository extends JpaRepository<Semester, Long> {
 */
 
     @Query("SELECT COUNT(s) > 0 FROM Semester s " +
-            "WHERE ((s.startOfMappingPayment < :#{#newSemester.endOfMappingPayment} AND :#{#newSemester.startOfMappingPayment} < s.endOfMappingPayment )" +
-            "OR     (:#{#newSemester.endOfMappingPayment} < s.startOfMappingPayment AND :#{#newSemester.startOfMappingPayment} < s.endOfMappingPayment )" +
-            "OR     (s.startOfMappingPayment < :#{#newSemester.endOfMappingPayment} AND s.endOfMappingPayment < :#{#newSemester.startOfMappingPayment} ))" +
+            "WHERE ((s.startOfMappingPayment <= :#{#newSemester.endOfMappingPayment} AND :#{#newSemester.startOfMappingPayment} <= s.endOfMappingPayment )" +
+            "OR     (:#{#newSemester.endOfMappingPayment} <= s.startOfMappingPayment AND :#{#newSemester.startOfMappingPayment} <= s.endOfMappingPayment )" +
+            "OR     (s.startOfMappingPayment <= :#{#newSemester.endOfMappingPayment} AND s.endOfMappingPayment <= :#{#newSemester.startOfMappingPayment} ))" +
 
             "AND s.idSemester != :#{#newSemester.idSemester}")
     boolean hasTimeConflict(@Param("newSemester") Semester newSemester);

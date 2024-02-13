@@ -37,7 +37,7 @@ public class SemesterService extends AbstractService<Semester> {
     @Override
     public Semester create(Semester e) {
         if (hasTimeConflict(e)) {
-            throw new TimeConflictException("Time conflict detected. Cannot create semester.");
+            throw new TimeConflictException("Time conflict detected in mapping payment. Cannot create semester.");
         }
 
         return super.create(e);
@@ -46,7 +46,7 @@ public class SemesterService extends AbstractService<Semester> {
     @Override
     public Semester update(Semester e) {
         if (hasTimeConflict(e)) {
-            throw new TimeConflictException("Time conflict detected. Cannot create semester.");
+            throw new TimeConflictException("Time conflict detected in mapping payment. Cannot create semester.");
         }
         return super.create(e);
     }

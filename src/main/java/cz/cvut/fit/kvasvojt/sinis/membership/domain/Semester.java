@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Entity
 @Data
@@ -22,20 +22,20 @@ public class Semester implements EntityWithId {
     private Boolean isWinter;
 
     @Column(name = "start_of_semester", nullable = false)
-    private Date startOfSemester;
+    private LocalDateTime startOfSemester;
 
     @Column(name = "end_of_semester", nullable = false)
-    private Date endOfSemester;
+    private LocalDateTime endOfSemester;
 
     @Column(name = "start_of_mapping_payment", nullable = false)
-    private Date startOfMappingPayment;
+    private LocalDateTime startOfMappingPayment;
 
     @Column(name = "end_of_mapping_payment", nullable = false)
-    private Date endOfMappingPayment;
+    private LocalDateTime endOfMappingPayment;
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "updated_at", nullable = false)
-    private Date updatedAt;
+    private LocalDateTime updatedAt;
 
     @ManyToOne
     @JoinColumn(name = "updated_by", referencedColumnName = "id_member", nullable = false)
@@ -47,19 +47,21 @@ public class Semester implements EntityWithId {
     }
 
     public Semester() {
-        this.updatedAt = new Date();
+        this.updatedAt =  LocalDateTime.now();
     }
 
     public Semester(
             Member updatedBy,
             Integer year,
             Boolean isWinter,
-            Date startOfSemester,
-            Date endOfSemester,
-            Date startOfMappingPayment,
-            Date endOfMappingPayment
+            LocalDateTime startOfSemester,
+            LocalDateTime endOfSemester,
+            LocalDateTime startOfMappingPayment,
+            LocalDateTime endOfMappingPayment
     ) {
-        this.updatedAt = new Date();
+        System.out.println(  startOfSemester   );
+        System.out.println(  endOfSemester   );
+        this.updatedAt = LocalDateTime.now();
         this.updatedBy = updatedBy;
         this.year = year;
         this.isWinter = isWinter;
@@ -69,5 +71,9 @@ public class Semester implements EntityWithId {
         this.endOfMappingPayment = endOfMappingPayment;
     }
 
+    public void setUpdatedBy(Member updatedBy) {
 
+        this.setUpdatedAt(LocalDateTime.now());
+        this.updatedBy = updatedBy;
+    }
 }

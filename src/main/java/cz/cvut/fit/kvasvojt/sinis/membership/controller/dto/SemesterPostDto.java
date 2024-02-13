@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Data
@@ -17,25 +18,25 @@ public class SemesterPostDto {
     private Boolean isWinter;
 
     @NotNull(message = "Start of semester cannot be null.")
-    private Date startOfSemester;
+    private LocalDateTime startOfSemester;
 
     @NotNull(message = "End of semester cannot be null.")
-    private Date endOfSemester;
+    private LocalDateTime endOfSemester;
 
 
     @NotNull(message = "Start of mapping payment cannot be null.")
-    private Date startOfMappingPayment;
+    private LocalDateTime startOfMappingPayment;
     @NotNull(message = "End of mapping payment cannot be null.")
-    private Date endOfMappingPayment;
+    private LocalDateTime endOfMappingPayment;
 
     @AssertTrue(message = "Start of semester must be before end of semester.")
     public boolean isStartOfSemesterBeforeEndOfSemester() {
-        return startOfSemester.before(endOfSemester);
+        return startOfSemester.isBefore(endOfSemester);
     }
 
 
-    @AssertTrue(message = "Start of semester must be before end of semester.")
+    @AssertTrue(message = "Start of mapping payment must be before end of mapping payment.")
     public boolean isStartOfMappingPaymentBeforeEndOfMappingPayment() {
-        return startOfMappingPayment.before(endOfMappingPayment);
+        return startOfMappingPayment.isBefore(endOfMappingPayment);
     }
 }

@@ -14,7 +14,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -80,7 +79,6 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
     private Semester updateEntity(SemesterPostDto semesterPostDto, Semester semester, Member updatedBy) {
         modelMapper.map(semesterPostDto, semester);
 
-        semester.setUpdatedAt(new Date());
         semester.setUpdatedBy(updatedBy);
         return semester;
     }

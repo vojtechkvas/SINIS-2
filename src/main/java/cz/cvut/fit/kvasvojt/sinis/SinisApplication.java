@@ -11,7 +11,10 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.time.LocalDateTime;
+import java.time.Month;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
@@ -599,8 +602,8 @@ public class SinisApplication {
 
         List<Semester> semesterTypeList = new ArrayList<>();
 
-        semesterTypeList.add(new Semester(sysMember, 2025, true, new Date(2025), new Date(2026), new Date(2020), new Date(2026)));
-        semesterTypeList.add(new Semester(sysMember, 2025, false, new Date(2025), new Date(2026), new Date(2025), new Date(2026)));
+        semesterTypeList.add(new Semester(sysMember, 2025, true, LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0),  LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0),  LocalDateTime.of(2020, Month.JANUARY, 1, 0, 0),  LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0)));
+        semesterTypeList.add(new Semester(sysMember, 2025, false, LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0),  LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0),  LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0),   LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0)));
 
         try {
             semesterRepository.saveAll(semesterTypeList);
