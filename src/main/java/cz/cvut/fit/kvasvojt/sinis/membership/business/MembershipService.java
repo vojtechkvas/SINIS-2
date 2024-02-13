@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.MemberAlreadyHasValidMembership;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.MembershipType;
@@ -22,7 +23,6 @@ public class MembershipService extends AbstractService<Membership> {
     private final SemesterService semesterService;
 
 
-
     public MembershipService(MembershipRepository membershipRepository, MembershipTypeService membershipTypeService, SemesterService semesterService) {
         this.membershipRepository = membershipRepository;
         this.membershipTypeService = membershipTypeService;
@@ -40,8 +40,8 @@ public class MembershipService extends AbstractService<Membership> {
     }
 
 
-    public List< Membership> creates(Member member, PaymentMapping  paymentMapping, int sum   ){
-        List< Membership> membershipList  = new java.util.ArrayList<>(Collections.emptyList());
+    public List<Membership> creates(Member member, PaymentMapping paymentMapping, int sum) {
+        List<Membership> membershipList = new java.util.ArrayList<>(Collections.emptyList());
 
 
         Optional<Semester> semesterOptional = semesterService.getCurrentSemesterForMapping();
@@ -51,7 +51,7 @@ public class MembershipService extends AbstractService<Membership> {
             return membershipList;
         }
 
-        for (MembershipType membershipType :   membershipTypeService.getMembershipTypesBySum( sum )) {
+        for (MembershipType membershipType : membershipTypeService.getMembershipTypesBySum(sum)) {
             Membership Membership = new Membership(
                     member,
                     membershipType,
@@ -59,9 +59,44 @@ public class MembershipService extends AbstractService<Membership> {
 
             );
             Membership.setPaymentMapping(paymentMapping);
-            super.create(Membership);
+            this.create(Membership);
         }
 
         return membershipList;
     }
+
+    @Override
+    public Membership create(Membership e) {
+
+        if (this.existsMembership(e)) {
+            throw new MemberAlreadyHasValidMembership();
+        }
+
+        return super.create(e);
+    }
+
+    @Override
+    public Membership update(Membership e) {
+
+        if (this.existsMembership(e)) {
+            throw new MemberAlreadyHasValidMembership();
+        }
+
+        return super.update(e);
+    }
+
+    public boolean existsMembership(Membership e) {
+
+
+
+      return  membershipRepository.existsMembershipPaymentMembershipForgivenessIsNull(
+              e.getSemester(),
+              e.getMembershipType(),
+              e.getMember()
+      ) || membershipRepository.existsMembershipPaymentMappingIsNull(
+              e.getSemester(),
+              e.getMembershipType(),
+              e.getMember()
+      );
+          }
 }

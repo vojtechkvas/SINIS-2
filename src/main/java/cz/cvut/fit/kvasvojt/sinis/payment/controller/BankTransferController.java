@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.MemberAlreadyHasValidMembership;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
@@ -42,6 +43,8 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
 
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body("BankTransactionId already exist.");
+        }catch (MemberAlreadyHasValidMembership e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
         }
 
         return new ResponseEntity<>(convertToDto(newBankTransfer), HttpStatus.CREATED);

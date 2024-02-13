@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.MemberAlreadyHasValidMembership;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
@@ -62,8 +63,13 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
             return new ResponseEntity<>("MembershipType not found: " + paymentMembershipWaivedPostDto.getMembershipType(), HttpStatus.NOT_FOUND);
         }
 
+        PaymentMembershipForgiveness paymentMembershipWaived;
+        try {
+            paymentMembershipWaived = paymentMembershipForgivenessService.create(loginMember, paymentMembershipWaivedPostDto.getCreatedComment(), memberOptional.get(), membershipTypeOptional.get(), semesterOptional.get());
+        } catch (MemberAlreadyHasValidMembership e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        }
 
-        PaymentMembershipForgiveness paymentMembershipWaived = paymentMembershipForgivenessService.create(loginMember, paymentMembershipWaivedPostDto.getCreatedComment(), memberOptional.get(), membershipTypeOptional.get(), semesterOptional.get());
 
         return new ResponseEntity<>(convertToDto(paymentMembershipWaived), HttpStatus.CREATED);
 
@@ -73,7 +79,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
 
     @PatchMapping("/payment-membership-forgivenesses/{paymentMembershipForgivenessId}")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long paymentMembershipForgivenessId, @AuthenticationPrincipal Member loginMember) {
-        return  super.deletion(deletedPostDto, paymentMembershipForgivenessId, loginMember);
+        return super.deletion(deletedPostDto, paymentMembershipForgivenessId, loginMember);
     }
 
     @Override
