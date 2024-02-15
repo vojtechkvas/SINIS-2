@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.domain.enums;
+package cz.cvut.fit.kvasvojt.sinis.payment.domain.enums;
 
 import lombok.Getter;
 

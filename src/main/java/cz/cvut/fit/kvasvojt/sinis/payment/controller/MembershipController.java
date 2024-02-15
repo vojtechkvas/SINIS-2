@@ -1,8 +1,8 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.controller;
+package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.MembershipService;
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MembershipGetDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Membership;
+import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipService;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.MembershipGetDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.validation.annotation.Validated;

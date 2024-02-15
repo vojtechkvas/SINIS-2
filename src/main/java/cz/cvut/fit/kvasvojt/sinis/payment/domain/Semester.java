@@ -1,5 +1,7 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.domain;
+package cz.cvut.fit.kvasvojt.sinis.payment.domain;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
 

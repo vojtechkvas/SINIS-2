@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
+package cz.cvut.fit.kvasvojt.sinis.payment.controller.dto;
 
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;

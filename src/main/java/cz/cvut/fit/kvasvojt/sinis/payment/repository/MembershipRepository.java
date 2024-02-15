@@ -1,7 +1,9 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.repository;
+package cz.cvut.fit.kvasvojt.sinis.payment.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

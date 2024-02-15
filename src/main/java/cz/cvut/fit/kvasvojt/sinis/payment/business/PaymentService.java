@@ -1,6 +1,5 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.MembershipService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentRepository;

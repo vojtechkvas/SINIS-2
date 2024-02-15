@@ -1,5 +1,6 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
+package cz.cvut.fit.kvasvojt.sinis.payment.controller.dto;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
 import lombok.Data;
 
 @Data

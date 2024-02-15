@@ -1,15 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.MembershipTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
-import java.util.Date;
 
 @Data
 public class BlockMembershipPostDto extends CreatedPostDto {

@@ -1,11 +1,11 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.business;
+package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.MemberAlreadyHasValidMembership;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Membership;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.MembershipType;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Semester;
-import cz.cvut.fit.kvasvojt.sinis.membership.repository.MembershipRepository;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
+import cz.cvut.fit.kvasvojt.sinis.payment.repository.MembershipRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import org.springframework.data.jpa.repository.JpaRepository;

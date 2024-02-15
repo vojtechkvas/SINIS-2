@@ -1,11 +1,11 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.controller;
+package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.SemesterService;
-import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.TimeConflictException;
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.SemesterGetDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.SemesterPostDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.business.SemesterService;
+import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.SemesterGetDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.SemesterPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Semester;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;

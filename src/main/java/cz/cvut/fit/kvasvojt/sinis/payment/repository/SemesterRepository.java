@@ -1,12 +1,11 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.repository;
+package cz.cvut.fit.kvasvojt.sinis.payment.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Semester;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.util.Date;
 import java.util.Optional;
 
 @Repository

@@ -1,6 +1,6 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
+package cz.cvut.fit.kvasvojt.sinis.payment.controller.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.MembershipTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import lombok.Data;
 
 @Data

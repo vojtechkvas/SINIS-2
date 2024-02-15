@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
+package cz.cvut.fit.kvasvojt.sinis.payment.controller.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedDeletedGetDto;
 import lombok.Data;

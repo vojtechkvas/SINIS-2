@@ -1,7 +1,7 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.repository;
+package cz.cvut.fit.kvasvojt.sinis.payment.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.MembershipType;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.MembershipTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

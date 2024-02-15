@@ -1,6 +1,6 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.repository;
+package cz.cvut.fit.kvasvojt.sinis.payment.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.PaymentMembershipForgiveness;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMembershipForgiveness;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
