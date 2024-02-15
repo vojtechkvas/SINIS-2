@@ -6,7 +6,7 @@ import lombok.Data;
 public class TransactionSums {
     private int creditSum ;
     private int bonusCreditSum ;
-    
+
     public TransactionSums(Long creditSum , Long bonusCreditSum) {
         this.creditSum = (creditSum != null) ? creditSum.intValue() : 0;
         this.bonusCreditSum = (bonusCreditSum != null) ? bonusCreditSum.intValue() : 0;

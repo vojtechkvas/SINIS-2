@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.EntityAlreadyDeletedException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;

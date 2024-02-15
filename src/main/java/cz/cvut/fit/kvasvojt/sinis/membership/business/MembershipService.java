@@ -24,6 +24,7 @@ public class MembershipService extends AbstractService<Membership> {
 
 
     public MembershipService(MembershipRepository membershipRepository, MembershipTypeService membershipTypeService, SemesterService semesterService) {
+        super();
         this.membershipRepository = membershipRepository;
         this.membershipTypeService = membershipTypeService;
         this.semesterService = semesterService;

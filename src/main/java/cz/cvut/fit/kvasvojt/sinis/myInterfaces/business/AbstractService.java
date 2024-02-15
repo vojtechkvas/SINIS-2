@@ -10,6 +10,12 @@ import java.util.Optional;
 @Service
 public abstract class AbstractService<T extends EntityWithId> {
 
+/*
+    protected final CrudRepository<T, Long> repository;
+    AbstractService(   CrudRepository<T, Long> repository ){
+this. repository = repository;
+    }*/
+
     public T create(T e) {
         if (e.getId() != null && getRepository().existsById(e.getId())) {
             throw new IllegalArgumentException("Cannot create already created entity.");

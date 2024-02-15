@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.business.exception;
+package cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception;
 
 public class EntityAlreadyDeletedException extends IllegalStateException {
     public EntityAlreadyDeletedException() {
