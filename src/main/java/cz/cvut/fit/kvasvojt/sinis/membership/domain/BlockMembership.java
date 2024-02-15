@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Data
@@ -23,7 +24,7 @@ public class BlockMembership extends CreatedDeleted implements EntityWithId {
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "blocked_end", nullable = false)
-    private Date blockedEnd;
+    private LocalDateTime blockedEnd;
 
     @ManyToOne
     @JoinColumn(name = "id_membership_type", nullable = false)

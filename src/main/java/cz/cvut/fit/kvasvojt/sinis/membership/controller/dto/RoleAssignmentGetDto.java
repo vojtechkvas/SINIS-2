@@ -5,19 +5,20 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import lombok.Data;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Data
 public class RoleAssignmentGetDto {
 
-    private Date createdAt;
+    private LocalDateTime createdAt;
 
     @JsonIgnore
     private MemberGetDto createdBy;
 
     private String createdComment;
 
-    private Date deletedAt;
+    private LocalDateTime deletedAt;
 
     private Member deletedBy;
 

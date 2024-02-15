@@ -6,6 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Data
@@ -14,7 +15,7 @@ public class CreatedDeleted implements EntityWithId {
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_at", nullable = false)
-    private Date createdAt;
+    private LocalDateTime createdAt;
 
     @ManyToOne
     @JsonIgnore
@@ -27,7 +28,7 @@ public class CreatedDeleted implements EntityWithId {
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "deleted_at", nullable = true)
-    private Date deletedAt;
+    private LocalDateTime deletedAt;
 
     @ManyToOne
     @JoinColumn(name = "deleted_by", referencedColumnName = "id_member", nullable = true)
@@ -41,20 +42,20 @@ public class CreatedDeleted implements EntityWithId {
             Member createdBy,
             String createdComment
     ) {
-        this.createdAt = new Date();
+        this.createdAt = LocalDateTime.now();
         this.createdBy = createdBy;
         this.createdComment = createdComment;
     }
 
     public CreatedDeleted() {
-        this.createdAt = new Date();
+        this.createdAt = LocalDateTime.now();
         this.createdBy = null;
         this.createdComment = "";
 
     }
 
     public void delete(Member deletedBy, String deletedComment) {
-        this.deletedAt = new Date();
+        this.deletedAt = LocalDateTime.now();
         this.deletedBy = deletedBy;
         this.deletedComment = deletedComment;
 

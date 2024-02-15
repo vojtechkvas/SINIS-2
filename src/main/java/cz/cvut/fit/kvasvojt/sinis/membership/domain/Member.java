@@ -73,11 +73,11 @@ public class Member implements EntityWithId, UserDetails {
     private String birthCity;
 
     @Column(name = "created_at", nullable = false)
-    private Date createdAt;
+    private LocalDateTime createdAt;
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "deletion_request_at", nullable = true)
-    private Date deletionRequestAt;
+    private LocalDateTime deletionRequestAt;
 
     @ManyToOne
     @JsonIgnore
@@ -101,7 +101,7 @@ public class Member implements EntityWithId, UserDetails {
 
 
     public Member() {
-        this.createdAt = new Date();
+        this.createdAt = LocalDateTime.now();
     }
 
     public void deleteRequest(
@@ -110,7 +110,7 @@ public class Member implements EntityWithId, UserDetails {
             LocalDateTime willBeDeleteAt
     ) {
         this.willBeDeleteAt = willBeDeleteAt;
-        this.deletionRequestAt = new Date();
+        this.deletionRequestAt = LocalDateTime.now();
         this.deletionRequestBy = deletionRequestBy;
         this.deletionRequestComment = deletionRequestComment;
     }
@@ -208,7 +208,7 @@ public class Member implements EntityWithId, UserDetails {
         this.birthCity = birthCity;
         this.country = country;
 
-        this.createdAt = new Date();
+        this.createdAt = LocalDateTime.now();
     }
 
 }

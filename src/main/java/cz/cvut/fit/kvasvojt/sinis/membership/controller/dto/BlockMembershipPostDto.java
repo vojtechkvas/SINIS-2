@@ -21,11 +21,11 @@ public class BlockMembershipPostDto extends CreatedPostDto {
     private String messageForBlockMember;
 
     @NotNull(message = "Blocked end cannot be blank.")
-    private Date blockedEnd;
+    private LocalDateTime blockedEnd;
 
     @AssertTrue(message = "Blocked end must be in the future.")
     public boolean isBlockedEndInFuture() {
-        return blockedEnd.toInstant().isAfter(Instant.from(LocalDateTime.now()));
+        return blockedEnd.isAfter(LocalDateTime.now());
     }
 
 }

@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Data
@@ -41,7 +42,7 @@ public class Membership implements EntityWithId {
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_at", nullable = false)
-    private Date createdAt;
+    private LocalDateTime createdAt;
 
     public Membership(
             Member member,
@@ -51,12 +52,12 @@ public class Membership implements EntityWithId {
         this.member = member;
         this.membershipType = membershipType;
         this.semester = semester;
-        this.createdAt = new Date();
+        this.createdAt =LocalDateTime.now();
 
     }
 
     public Membership() {
-        this.createdAt = new Date();
+        this.createdAt = LocalDateTime.now();
     }
 
     @Override

@@ -11,34 +11,6 @@ import java.util.Optional;
 
 @Repository
 public interface SemesterRepository extends JpaRepository<Semester, Long> {
-/*
-    @Query("SELECT COUNT(s) > 0 FROM Semester s " +
-            "WHERE s.startOfMappingPayment < :endOfMappingPayment " +
-            "AND s.endOfMappingPayment > :startOfMappingPayment " +
-            "AND s.idSemester != :currentSemesterId")
-    boolean hasConflict(
-            @Param("startOfMappingPayment") Date startOfMappingPayment,
-            @Param("endOfMappingPayment") Date endOfMappingPayment,
-            @Param("currentSemesterId") Long currentSemesterId
-    );
-*/
-/*
-    @Query("SELECT COUNT(s) > 0 FROM Semester s " +
-            "WHERE s.startOfMappingPayment < :newSemester.endOfMappingPayment " +
-            "AND s.endOfMappingPayment > :newSemester.startOfMappingPayment " +
-            "AND s.idSemester != :newSemester.idSemester")
-    boolean hasConflict(
-            @Param("newSemester")  Semester newSemester
-    );
-
-    */
-/*
-    @Query("SELECT COUNT(s) > 0 FROM Semester s " +
-            "WHERE s.startOfMappingPayment < :newSemester.endOfMappingPayment " +
-            "AND s.endOfMappingPayment > :newSemester.startOfMappingPayment " +
-            "AND s.idSemester != :newSemester.idSemester")
-    boolean hasConflict(@Param("newSemester") Semester newSemester);
-*/
 
     @Query("SELECT COUNT(s) > 0 FROM Semester s " +
             "WHERE ((s.startOfMappingPayment <= :#{#newSemester.endOfMappingPayment} AND :#{#newSemester.startOfMappingPayment} <= s.endOfMappingPayment )" +
