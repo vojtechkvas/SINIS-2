@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -10,7 +11,7 @@ import lombok.Data;
         @UniqueConstraint(columnNames = {"type"}),
         @UniqueConstraint(columnNames = {"description"})
 })
-public class Role implements EntityWithId{
+public class Role implements EntityWithId {
 
     @Id
     @Column(name = "id_role")

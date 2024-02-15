@@ -1,13 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.EntityWithId;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDateTime;
-import java.util.Date;
 
 @Data
 @MappedSuperclass

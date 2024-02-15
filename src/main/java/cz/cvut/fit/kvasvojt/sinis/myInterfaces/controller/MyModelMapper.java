@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import org.modelmapper.ModelMapper;
 import java.util.List;
 import java.util.stream.Collectors;

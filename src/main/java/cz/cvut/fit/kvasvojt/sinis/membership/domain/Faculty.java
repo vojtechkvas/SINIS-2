@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -9,7 +10,7 @@ import lombok.Data;
         @UniqueConstraint(columnNames = {"id_university", "faculty"}),
         @UniqueConstraint(columnNames = {"id_university", "faculty_en"})
 })
-public class Faculty  implements EntityWithId{
+public class Faculty  implements EntityWithId {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

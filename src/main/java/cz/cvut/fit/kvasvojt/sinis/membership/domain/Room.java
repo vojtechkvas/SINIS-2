@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.DormitoryEnum;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -9,7 +10,7 @@ import lombok.Data;
 @Table(name = "room", uniqueConstraints = {
         @UniqueConstraint(columnNames = {"dormitory", "roomNumber"})
 })
-public class Room implements EntityWithId{
+public class Room implements EntityWithId {
 
     @Id
     @Column(name = "id_room")

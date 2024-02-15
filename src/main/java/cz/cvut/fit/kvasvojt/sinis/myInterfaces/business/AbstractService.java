@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.myInterfaces.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Service;
