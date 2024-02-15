@@ -1,0 +1,53 @@
+package cz.cvut.fit.kvasvojt.sinis.printer.domain;
+
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = "resource")
+public class Resource extends CreatedDeleted {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_resource")
+    private Long idResource;
+
+    @Column(name = "type", nullable = false, length = 256)
+    private PrinterResourceEnum type;
+
+    @Column(name = "price", nullable = false)
+    private double price;
+
+    @Column(name = "price_begin", nullable = false)
+    private LocalDateTime priceBegin;
+
+    @Column(name = "price_end", nullable = false)
+    private LocalDateTime priceEnd;
+
+    public Resource() {
+        super();
+    }
+
+    public Resource(
+            Member createdBy,
+            String createdComment,
+            PrinterResourceEnum type,
+            double price,
+            LocalDateTime priceBegin,
+            LocalDateTime priceEnd
+
+    ) {
+        super(createdBy, createdComment);
+
+        this.type = type;
+        this.price = price;
+        this.priceBegin = priceBegin;
+        this.priceEnd = priceEnd;
+    }
+}

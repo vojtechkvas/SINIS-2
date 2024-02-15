@@ -1,0 +1,47 @@
+package cz.cvut.fit.kvasvojt.sinis.printer.domain;
+
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.EntityWithId;
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name = "resource_use")
+public class ResourceUse implements EntityWithId {
+
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_resource_use")
+    private Long idResourceUse;
+
+    @ManyToOne
+    @JoinColumn(name = "id_print", nullable = false)
+    private Print print;
+
+    @ManyToOne
+    @JoinColumn(name = "id_resource")
+    private Resource resource;
+
+    @Column(name = "amount", nullable = false)
+    private double amount;
+
+    public ResourceUse() {
+        super();
+    }
+
+    public ResourceUse(
+            Print print,
+            Resource resource,
+            double amount
+    ) {
+        this.print = print;
+        this.resource = resource;
+        this.amount = amount;
+    }
+
+    @Override
+    public Long getId() {
+        return null;
+    }
+}

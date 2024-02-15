@@ -7,6 +7,9 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.*;
+import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
+import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
+import cz.cvut.fit.kvasvojt.sinis.printer.repository.ResourceRepository;
 import jakarta.annotation.PostConstruct;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -31,9 +34,10 @@ public class SinisApplication {
     private final UniversityRepository universityRepository;
     private final FacultyRepository facultyRepository;
     private final MembershipTypeRepository membershipTypeRepository;
+    private final ResourceRepository resourceRepository;
 
 
-    public SinisApplication(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, MemberService memberService, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository) {
+    public SinisApplication(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, MemberService memberService, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository) {
         this.semesterRepository = semesterRepository;
         this.countryRepository = countryRepository;
         this.roomRepository = roomRepository;
@@ -44,6 +48,7 @@ public class SinisApplication {
         this.universityRepository = universityRepository;
         this.facultyRepository = facultyRepository;
         this.membershipTypeRepository = membershipTypeRepository;
+        this.resourceRepository = resourceRepository;
     }
 
 
@@ -126,12 +131,35 @@ public class SinisApplication {
             System.out.println(e.getMessage());
         }
 
-
+        printerResource(sysMember);
         university();
         room();
         membershipType();
         semester(sysMember);
     }
+
+    public void printerResource(Member sysMember) {
+
+        List<Resource> printerResourceList = new ArrayList<>();
+
+/*
+
+ */
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.A4, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.A3, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.YELLOW, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.BLACK, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.CYAN, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.MAGENTA, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+
+
+        try {
+            resourceRepository.saveAll(printerResourceList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
 
     public void countries() {
 
@@ -602,8 +630,8 @@ public class SinisApplication {
 
         List<Semester> semesterTypeList = new ArrayList<>();
 
-        semesterTypeList.add(new Semester(sysMember, 2025, true, LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0),  LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0),  LocalDateTime.of(2020, Month.JANUARY, 1, 0, 0),  LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0)));
-        semesterTypeList.add(new Semester(sysMember, 2025, false, LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0),  LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0),  LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0),   LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0)));
+        semesterTypeList.add(new Semester(sysMember, 2025, true, LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2020, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0)));
+        semesterTypeList.add(new Semester(sysMember, 2025, false, LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0)));
 
         try {
             semesterRepository.saveAll(semesterTypeList);

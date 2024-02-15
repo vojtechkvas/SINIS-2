@@ -1,0 +1,73 @@
+package cz.cvut.fit.kvasvojt.sinis.printer.business;
+
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGap;
+import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
+import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
+import cz.cvut.fit.kvasvojt.sinis.printer.repository.ResourceRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class ResourceService extends AbstractDeleteService<Resource> {
+
+    private final ResourceRepository resourceRepository;
+
+
+    public ResourceService(ResourceRepository resourceRepository) {
+        this.resourceRepository = resourceRepository;
+    }
+
+    @Override
+    protected JpaRepository<Resource, Long> getRepository() {
+        return this.resourceRepository;
+    }
+
+    public Iterable<Resource> readAll(Boolean isDeletionRequested) {
+        if (isDeletionRequested) {
+            return resourceRepository.findDeleted();
+        } else {
+            return resourceRepository.findNotDeleted();
+        }
+    }
+
+    @Override
+    public Resource delete(Member login, String comment, Resource entity) {
+
+        if (!isPossibleToDelete(entity)) {
+            throw new PriceForPrinterResourceHasGap();
+        }
+
+        return super.delete(login, comment, entity);
+    }
+
+    public boolean isPossibleToDelete(Resource entity) {
+
+        List<Resource> resourceList = resourceRepository.findNotDeletedAndByType(entity.getType());
+
+        LocalDateTime furthestCovered = LocalDateTime.now();
+        for (Resource resource : resourceList) {
+            //  isBefore <=> <
+            if (resource.getPriceBegin().isBefore(furthestCovered)) {
+                furthestCovered = furthestCovered.isAfter(resource.getPriceEnd()) ? furthestCovered : resource.getPriceEnd();
+            } else {
+                return false;
+            }
+        }
+
+        if (furthestCovered.isBefore(LocalDateTime.of(2100, 1, 1, 0, 0))) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public Optional<Resource> getCurrentType(PrinterResourceEnum type) {
+        return resourceRepository.findCurrentType(type);
+    }
+}

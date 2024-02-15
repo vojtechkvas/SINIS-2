@@ -1,0 +1,43 @@
+package cz.cvut.fit.kvasvojt.sinis.printer.repository;
+
+import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
+import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface ResourceRepository extends JpaRepository<Resource, Long> {
+
+    @Query("SELECT e FROM Resource e WHERE  " +
+            " e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            "AND e.deletedComment IS NOT NULL   "
+
+    )
+    List<Resource> findDeleted();
+
+    @Query("SELECT e FROM Resource e WHERE  " +
+            " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedComment IS  NULL   "
+    )
+    List<Resource> findNotDeleted( );
+
+    @Query("SELECT e FROM Resource e WHERE " +
+            " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedComment IS NULL " +
+            "AND e.type = :type "
+    )
+    List<Resource> findNotDeletedAndByType(PrinterResourceEnum type);
+
+    @Query("SELECT e FROM Resource e WHERE " +
+            " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            " AND e.deletedComment IS NULL " +
+            " AND e.type = :type " +
+            " ORDER BY e.createdAt "
+    )
+      Optional<Resource> findCurrentType(PrinterResourceEnum type) ;
+
+}

@@ -1,0 +1,50 @@
+package cz.cvut.fit.kvasvojt.sinis.printer.repository;
+
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface TransactionRepository extends JpaRepository<Transaction, Long> {
+    @Query("SELECT e FROM Transaction e WHERE  " +
+            " e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            "AND e.deletedComment IS NOT NULL   "
+
+    )
+    List<Transaction> findDeleted();
+
+    @Query("SELECT e FROM Transaction e WHERE  " +
+            " e.deletedAt IS NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedComment IS  NULL   "
+    )
+    List<Transaction> findNotDeleted();
+
+    List<Transaction> findByMemberId(Long memberId);
+
+    @Query("SELECT e FROM Transaction e WHERE  " +
+            " e.member.idMember = :memberId " +
+            "AND e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            "AND e.deletedComment IS NOT NULL   "
+
+    )
+    List<Transaction> findByMemberIdDeleted(Long memberId);
+
+    @Query("SELECT e FROM Transaction e WHERE  " +
+            " e.member.idMember = :memberId " +
+            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedComment IS  NULL   "
+    )
+    List<Transaction> findByMemberIdNotDeleted(Long memberId);
+
+    @Query("SELECT new cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionSums(SUM(e.credit), SUM(e.bonusCredit)) " +
+            "FROM Transaction e WHERE  " +
+            " e.member = :member " +
+            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedComment IS  NULL   "
+    )
+    TransactionSums  findBalanceOfMember(Member member);
+}
