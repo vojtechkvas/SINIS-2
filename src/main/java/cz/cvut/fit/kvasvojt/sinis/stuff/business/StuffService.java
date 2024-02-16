@@ -1,0 +1,28 @@
+package cz.cvut.fit.kvasvojt.sinis.stuff.business;
+
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
+import cz.cvut.fit.kvasvojt.sinis.stuff.domain.enums.StuffTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+@Service
+public class StuffService extends AbstractService<Stuff> {
+    private final StuffRepository stuffRepository;
+
+    public StuffService(StuffRepository stuffRepository) {
+        this.stuffRepository = stuffRepository;
+    }
+
+    @Override
+    protected JpaRepository<Stuff, Long> getRepository() {
+        return this.stuffRepository;
+    }
+
+    public Optional<Stuff> readByType(StuffTypeEnum type) {
+        return stuffRepository.findByType(type);
+    }
+}
