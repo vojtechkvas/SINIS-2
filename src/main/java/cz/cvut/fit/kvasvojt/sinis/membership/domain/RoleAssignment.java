@@ -27,10 +27,11 @@ public class RoleAssignment extends CreatedDeleted {
     private Role role;
 
 
-    public RoleAssignment(Member member,
+    public RoleAssignment(
+                          Member createdBy,
                           String createdComment,
                           Role role,
-                          Member createdBy
+                          Member member
     ) {
         super(createdBy, createdComment);
 

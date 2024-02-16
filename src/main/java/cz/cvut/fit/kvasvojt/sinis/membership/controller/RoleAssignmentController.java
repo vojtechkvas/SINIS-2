@@ -9,6 +9,8 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximum;
+import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,7 +44,7 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
     @PostMapping("/members/{memberId}/role-assignments")
     // @PreAuthorize("hasRole('ROLE_GOD_ADMIN')")
 
-    public ResponseEntity<?> create(@RequestBody RoleAssignmentPostDto roleAssignmentPostDto, @PathVariable Long memberId) {
+    public ResponseEntity<?> create(@RequestBody @Validated RoleAssignmentPostDto roleAssignmentPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
         Optional<Member> memberOptional = this.memberService.getById(memberId);
 
@@ -52,7 +54,7 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
 
         RoleAssignment newRoleAssignment;
         try {
-            newRoleAssignment = this.roleAssignmentService.create(memberOptional.get(), roleAssignmentPostDto.getCreatedComment(), roleAssignmentPostDto.getRole());
+            newRoleAssignment = this.roleAssignmentService.create( loginMember,  roleAssignmentPostDto, memberOptional.get());
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<>("Role with name " + roleAssignmentPostDto.getRole() + " not found in database.", HttpStatus.CONFLICT);
         } catch (RoleAssignmentExistsException e) {
@@ -62,6 +64,8 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
         return new ResponseEntity<>(convertToDto(newRoleAssignment), HttpStatus.CREATED);
 
     }
+
+
 
 
     @Override

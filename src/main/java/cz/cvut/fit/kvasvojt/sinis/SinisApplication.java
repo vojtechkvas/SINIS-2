@@ -14,6 +14,9 @@ import cz.cvut.fit.kvasvojt.sinis.payment.repository.SemesterRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
 import cz.cvut.fit.kvasvojt.sinis.printer.repository.ResourceRepository;
+import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
+import cz.cvut.fit.kvasvojt.sinis.stuff.domain.enums.StuffTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffRepository;
 import jakarta.annotation.PostConstruct;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -37,9 +40,10 @@ public class SinisApplication {
     private final FacultyRepository facultyRepository;
     private final MembershipTypeRepository membershipTypeRepository;
     private final ResourceRepository resourceRepository;
+    private final StuffRepository stuffRepository;
 
 
-    public SinisApplication(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, MemberService memberService, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository) {
+    public SinisApplication(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, MemberService memberService, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository, StuffRepository stuffRepository) {
         this.semesterRepository = semesterRepository;
         this.countryRepository = countryRepository;
         this.roomRepository = roomRepository;
@@ -51,6 +55,7 @@ public class SinisApplication {
         this.facultyRepository = facultyRepository;
         this.membershipTypeRepository = membershipTypeRepository;
         this.resourceRepository = resourceRepository;
+        this.stuffRepository = stuffRepository;
     }
 
 
@@ -138,15 +143,25 @@ public class SinisApplication {
         room();
         membershipType();
         semester(sysMember);
+        stuff(sysMember);
     }
 
-    public void printerResource(Member sysMember) {
+    public void stuff(Member sysMember) {
+
+        List<Stuff> stuffList = new ArrayList<>();
+
+        stuffList.add(new Stuff(StuffTypeEnum.CUP, "Sincoolka plastic cup",1));
+
+
+        try {
+            stuffRepository.saveAll(stuffList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }   public void printerResource(Member sysMember) {
 
         List<Resource> printerResourceList = new ArrayList<>();
 
-/*
-
- */
         printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.A4, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
         printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.A3, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
         printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.YELLOW, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));

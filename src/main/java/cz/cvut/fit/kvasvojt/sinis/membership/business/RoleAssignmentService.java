@@ -1,12 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.RoleAssignmentExistsException;
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoleAssignmentPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximum;
+import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
@@ -32,38 +35,23 @@ public class RoleAssignmentService extends AbstractDeleteService<RoleAssignment>
     }
 
 
-    public RoleAssignment create(Member member, String createdComment, RoleTypeEnum roleType) {
+    public RoleAssignment create(Member loginMember, RoleAssignmentPostDto roleAssignmentPostDto, Member member) {
 
-        Role role = this.roleService.readByType(roleType).orElseThrow(
-                () -> new IllegalArgumentException(roleType + " does not exist in the database.")
+        Role role = this.roleService.readByType(roleAssignmentPostDto.getRole()).orElseThrow(
+                () -> new IllegalArgumentException(roleAssignmentPostDto.getRole() + " does not exist in the database.")
         );
+        RoleAssignment roleAssignment = new RoleAssignment(loginMember, roleAssignmentPostDto.getCreatedComment(), role, member);
 
-        System.out.println(   this.roleAssignmentRepository.existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNullAndDeletedCommentIsNull(member.getId(), role.getId()));
+        return create(roleAssignment);
+    }
 
-        if (this.roleAssignmentRepository.existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNullAndDeletedCommentIsNull(member.getId(), role.getId())
-        ) {
+    @Override
+    public RoleAssignment create(RoleAssignment e) {
+
+        if (this.roleAssignmentRepository.existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNullAndDeletedCommentIsNull(e.getMember().getId(), e.getRole().getId())) {
             throw new RoleAssignmentExistsException();
         }
-        System.out.println( "ererere"    );
 
-        Member createdByMember = (Member) this.memberService.getById(2L).orElseThrow(
-                () -> new IllegalArgumentException("Member with ID 2 does not exist in the database.")
-        );
-
-
-        RoleAssignment roleAssignment = new RoleAssignment(member,
-                createdComment, role, createdByMember
-        );
-
-        System.out.println("ererere ttttttttttttt");
-
-        create(roleAssignment);
-
-
-        System.out.println("ererere qqqqqqqqqqqqqq");
-
-        return roleAssignment;
-
-
+        return super.create(e);
     }
 }

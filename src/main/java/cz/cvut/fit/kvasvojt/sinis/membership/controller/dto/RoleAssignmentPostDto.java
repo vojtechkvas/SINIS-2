@@ -2,13 +2,14 @@ package cz.cvut.fit.kvasvojt.sinis.membership.controller.dto;
 
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
-public class RoleAssignmentPostDto {
+public class RoleAssignmentPostDto  extends CreatedPostDto {
 
-    private String createdComment;
+
 
     @NotNull(message = "Role cannot be blank")
     private RoleTypeEnum role;
