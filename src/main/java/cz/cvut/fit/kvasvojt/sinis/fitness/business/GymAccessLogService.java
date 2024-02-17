@@ -1,17 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.business;
 
-import cz.cvut.fit.kvasvojt.sinis.fitness.business.exception.FitnessCardIsAlreadyTaken;
 import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogPostDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
-import cz.cvut.fit.kvasvojt.sinis.fitness.domain.enums.FitnessReaderEnum;
-import cz.cvut.fit.kvasvojt.sinis.fitness.repository.FitnessCardRepository;
 import cz.cvut.fit.kvasvojt.sinis.fitness.repository.GymAccessLogRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
-import org.hibernate.ObjectNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
@@ -108,16 +102,4 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
 
         return this.create(gymAccessLog);
     }
-
-    public GymAccessLog create(GymAccessLog e) {
-
-/*
-        if (valid membership ) {
-            throw new  ();
-        }
-*/
-
-        return super.create(e);
-    }
-
 }

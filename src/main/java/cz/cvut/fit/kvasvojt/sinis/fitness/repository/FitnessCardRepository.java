@@ -23,10 +23,19 @@ public interface FitnessCardRepository extends JpaRepository<FitnessCard, Long> 
 
     @Query("SELECT e FROM FitnessCard e " +
             "JOIN Membership ms ON e.member = ms.member " +
+            "JOIN BlockMembership bms ON bms.member = e.member " +
             "WHERE  " +
             "  ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
             "AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
             "AND ms.membershipType.membershipType = :membershipType " +
+
+            "AND " +
+            "NOT( " +
+            " bms.membershipType.membershipType = :membershipType " +
+            "AND   CURRENT_TIMESTAMP < bms.blockedEnd " +
+            "AND bms.deletedAt IS NULL AND bms.deletedBy IS NULL " +
+            "AND bms.deletedComment IS NULL  " +
+            ")" +
 
             "AND (" +
             "(" +
