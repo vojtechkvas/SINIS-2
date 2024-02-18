@@ -3,7 +3,6 @@ package cz.cvut.fit.kvasvojt.sinis.network.controller;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.network.business.IpAddressService;
-import cz.cvut.fit.kvasvojt.sinis.network.business.exception.DeviceIsAlreadyTaken;
 import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.IPAddressGetDto;
 import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.IPAddressPostDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
@@ -36,7 +35,7 @@ public class IpAddressController extends MyModelMapper<IpAddress, IPAddressGetDt
 
 
     @PostMapping("/ip-addresses")
-    public ResponseEntity<?> create(@Validated @RequestBody IPAddressPostDto iPAddressPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody IPAddressPostDto iPAddressPostDto, @AuthenticationPrincipal Member loginMember) {
 
         IpAddress newIpAddress = convertToEntity(iPAddressPostDto);
         try {

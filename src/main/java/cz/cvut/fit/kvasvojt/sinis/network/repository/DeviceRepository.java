@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.net.InetAddress;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -92,15 +93,14 @@ public interface DeviceRepository extends JpaRepository<Device, Long> {
                         @Param("createdBy") Long createdBy,
                         @Param("createdComment") String createdComment,
                         @Param("description") String description,
-                        @Param("dns") String dns,
+                        @Param("dns") InetAddress dns,
                         @Param("enableIp6") boolean enableIp6,
                         @Param("lastActivity") LocalDateTime lastActivity,
                         @Param("macAddress") String macAddress,
                         @Param("idMember") Long idMember,
                         @Param("type") DeviceTypeEnum type,
-                        @Param("ipv6") String ipv6,
+                        @Param("ipv6") InetAddress ipv6,
                         @Param("id_ip_address") Long id_ip_address
-
     );
 
 
@@ -116,6 +116,13 @@ public interface DeviceRepository extends JpaRepository<Device, Long> {
                   @Param("deletedComment") String deletedComment
     );
 
+    @Query(value = "SELECT COUNT(d.id_device) > 0 " +
+            "FROM device d " +
+            "WHERE d.mac_address = CAST(? AS macaddr) " +
+            "AND d.deleted_at IS  NULL AND d.deleted_by IS  NULL " +
+            "AND d.deleted_comment IS  NULL "
+            , nativeQuery = true)
+    boolean existsMacAddress(String macAddress);
 }
 
 

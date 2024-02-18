@@ -6,6 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.net.InetAddress;
 import java.time.LocalDateTime;
 
 @Data
@@ -26,13 +27,13 @@ public class Device extends CreatedDeleted {
     private DeviceTypeEnum type;
 
     @Column(name = "ipv6", columnDefinition = "inet", nullable = false)
-    private String ipv6;
+    private InetAddress ipv6;
 
-    @Column(name = "dns", length = 30)
-    private String dns;
+    @Column(name = "dns", columnDefinition = "inet", length = 30)
+    private InetAddress dns;
 
     @Column(name = "last_activity", nullable = false)
-    private LocalDateTime lastActivity = LocalDateTime.now();;
+    private LocalDateTime lastActivity = LocalDateTime.now();
 
     @Column(name = "description", nullable = false, length = 256)
     private String description;

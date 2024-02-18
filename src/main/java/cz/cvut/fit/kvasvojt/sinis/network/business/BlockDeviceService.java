@@ -1,9 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.network.business;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.network.business.exception.DeviceIsAlreadyTaken;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.BlockDevice;
-import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.BlockDeviceRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;

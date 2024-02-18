@@ -6,7 +6,8 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
-import cz.cvut.fit.kvasvojt.sinis.network.business.exception.DeviceIsAlreadyTaken;
+
+import cz.cvut.fit.kvasvojt.sinis.network.business.exception.MacIsAlreadyTaken;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
@@ -16,7 +17,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 
+import java.net.InetAddress;
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 @Service
 public class DeviceService extends AbstractDeleteService<Device> {
@@ -51,7 +54,7 @@ public class DeviceService extends AbstractDeleteService<Device> {
         }
     }
 
-    public Device create(Device newDevice, String getIpv4) {
+    public Device create(Device newDevice, InetAddress getIpv4) {
 
         IpAddress ipAddress = this.ipAddressService.getByIpv4(getIpv4).orElseThrow(
                 () -> new IllegalArgumentException(getIpv4 + " does not exist in the database.")
@@ -65,20 +68,15 @@ public class DeviceService extends AbstractDeleteService<Device> {
 
     @Override
     public Device create(Device device) {
-        /*
-        if (deviceRepository.existsByMacAddress(e.getMacAddress()) ) {
-            throw new DeviceIsAlreadyTaken();
+
+        if (deviceRepository.existsMacAddress(device.getMacAddress()) ) {
+            throw new MacIsAlreadyTaken();
         }
-        */
 
         return deviceRepository.insertDevice(
-
                 device.getCreatedAt(),
                 device.getCreatedBy().getId(),
                 device.getCreatedComment(),
-                //   device.getDeletedAt(),
-                //   device.getDeletedBy().getId(),
-                //   device.getDeletedComment(),
                 device.getDescription(),
                 device.getDns(),
                 device.isEnableIp6(),
@@ -88,9 +86,7 @@ public class DeviceService extends AbstractDeleteService<Device> {
                 device.getType(),
                 device.getIpv6(),
                 device.getIpAddress().getId()
-
         );
-        //  return super.create(e);
     }
 
 

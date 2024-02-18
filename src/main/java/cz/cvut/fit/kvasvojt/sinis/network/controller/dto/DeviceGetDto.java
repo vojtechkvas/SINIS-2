@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 
+import java.net.InetAddress;
 import java.time.LocalDateTime;
 
 @Data
@@ -17,8 +18,8 @@ public class DeviceGetDto extends CreatedDeletedGetDto {
 
     private DeviceTypeEnum type;
 
-    private String ipv6;
-    private String dns;
+    private InetAddress ipv6;
+    private InetAddress dns;
     private LocalDateTime lastActivity;
     private String description;
 

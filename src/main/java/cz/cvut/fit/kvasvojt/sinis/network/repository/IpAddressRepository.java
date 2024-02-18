@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.net.InetAddress;
 import java.util.Optional;
 
 @Repository
@@ -38,10 +39,10 @@ public interface IpAddressRepository extends JpaRepository<IpAddress, Long> {
     @Query(value = "INSERT INTO ip_address (ipv4) " +
             "VALUES ( CAST(:ipv4 AS inet) ) " +
             "RETURNING *", nativeQuery = true)
-    IpAddress insertIpAddress(@Param("ipv4") String ipv4);
+    IpAddress insertIpAddress(@Param("ipv4") InetAddress ipv4);
 
 
     @Query(value = "SELECT * FROM ip_address " +
             "WHERE ipv4 = CAST(:ipv4 AS inet)", nativeQuery = true)
-    Optional<IpAddress> findByIPv4CAST(@Param("ipv4") String ipv4);
+    Optional<IpAddress> findByIPv4CAST(@Param("ipv4") InetAddress ipv4);
 }

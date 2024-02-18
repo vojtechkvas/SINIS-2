@@ -2,10 +2,15 @@ package cz.cvut.fit.kvasvojt.sinis.network.controller.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
+
+import java.net.Inet4Address;
+import java.net.Inet6Address;
+import java.net.InetAddress;
 
 @Data
 public class DevicePostDto extends CreatedPostDto {
@@ -19,14 +24,10 @@ public class DevicePostDto extends CreatedPostDto {
     @NotNull(message = "MAC address cannot be blank.")
     private DeviceTypeEnum type;
 
-    @Pattern(regexp = "^([a-fA-F0-9]{1,4}:){7}[a-fA-F0-9]{1,4}$", message = "Invalid IPv6 format.")
 
-    @NotBlank(message = "IPv6 address cannot be blank.")
-    private String ipv6;
+    private InetAddress ipv6;
 
-    @Pattern(regexp = "^$|^(([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9])$|^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$|^([0-9a-fA-F]{1,4}:){7}([0-9a-fA-F]{1,4}|:)$",
-            message = "Invalid format. Should be a valid DNS, IPv4, IPv6 address, or empty.")
-    private String dns;
+    private InetAddress dns;
 
     @NotBlank(message = "Description cannot be blank.")
     private String description;
@@ -35,11 +36,30 @@ public class DevicePostDto extends CreatedPostDto {
     private boolean isEnableIpv6;
 
 
-    @NotBlank(message = "IPv4 address cannot be blank.")
-    @Pattern(regexp = "^([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\." +
-            "([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\." +
-            "([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\." +
-            "([01]?\\d\\d?|2[0-4]\\d|25[0-5])$",
-            message = "Invalid IPv4 format.")
-    private String ipv4;
+    private InetAddress ipv4;
+
+
+    @AssertTrue(message = "IPv4 address must be valid.")
+    public boolean isIPv4Valid() {
+        if (ipv4 == null) {
+            return true;
+        }
+        return ipv4 instanceof Inet4Address;
+    }
+
+    @AssertTrue(message = "IPv6 address must be valid.")
+    public boolean isIPv6Valid() {
+        if (ipv6 == null) {
+            return true;
+        }
+        return ipv6 instanceof Inet6Address;
+    }
+
+    @AssertTrue(message = "Invalid format. Should be a valid DNS, IPv4, IPv6 address, or empty.")
+    public boolean isDNSValid() {
+        if (dns == null) {
+            return true;
+        }
+        return dns instanceof Inet6Address || dns instanceof Inet4Address;
+    }
 }

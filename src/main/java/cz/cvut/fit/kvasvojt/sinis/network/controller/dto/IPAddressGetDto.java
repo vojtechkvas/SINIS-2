@@ -2,8 +2,10 @@ package cz.cvut.fit.kvasvojt.sinis.network.controller.dto;
 
 import lombok.Data;
 
+import java.net.InetAddress;
+
 @Data
 public class IPAddressGetDto {
 
-    private String ipv4;
+    private InetAddress ipv4;
 }

@@ -5,6 +5,8 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.net.InetAddress;
+
 @Data
 @Entity
 @Table(name = "ip_address")
@@ -18,10 +20,10 @@ public class IpAddress implements EntityWithId {
     // @Column(name = "ipv4", nullable = false, length = 20)
 
     @Column(name = "ipv4", columnDefinition = "inet", unique = true, nullable = false)
-    private String ipv4;
+    private InetAddress ipv4;
 
     public IpAddress(
-            String ipv4
+            InetAddress ipv4
     ) {
         this.ipv4 = ipv4;
     }

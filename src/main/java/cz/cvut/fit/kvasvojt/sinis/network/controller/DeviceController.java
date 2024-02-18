@@ -6,7 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
-import cz.cvut.fit.kvasvojt.sinis.network.business.exception.DeviceIsAlreadyTaken;
+import cz.cvut.fit.kvasvojt.sinis.network.business.exception.MacIsAlreadyTaken;
 import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.DeviceGetDto;
 import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.DevicePostDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
@@ -62,7 +62,7 @@ public class DeviceController extends AbstractDeleteController<Device, DeviceGet
             newDevice = this.deviceService.create(newDevice, devicePostDto.getIpv4());
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
-        } catch (DeviceIsAlreadyTaken e) {
+        } catch (MacIsAlreadyTaken e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
         }
 

@@ -7,6 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.repository.IpAddressRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
+import java.net.InetAddress;
 import java.util.Optional;
 
 @Service
@@ -42,7 +43,7 @@ public class IpAddressService extends AbstractService<IpAddress> {
 
 */
 
-    public Optional<IpAddress> getByIpv4(String ipv4) {
+    public Optional<IpAddress> getByIpv4(InetAddress ipv4) {
         return ipAddressRepository.findByIPv4CAST(ipv4);
     }
 }
