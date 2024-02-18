@@ -36,7 +36,8 @@ public interface ResourceRepository extends JpaRepository<Resource, Long> {
             " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
             " AND e.deletedComment IS NULL " +
             " AND e.type = :type " +
-            " ORDER BY e.createdAt "
+            " ORDER BY e.createdAt DESC " +
+            " LIMIT 1 "
     )
       Optional<Resource> findCurrentType(PrinterResourceEnum type) ;
 

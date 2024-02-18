@@ -50,6 +50,11 @@ public class PrintService extends AbstractService<Print> {
 
         HashMap<PrinterResourceEnum, Resource> resources = getResources(printPostDto);
 
+        System.out.println(     resources      );
+        System.out.println(     resources      );
+        System.out.println(     resources      );
+
+
         double price = -calculatePrice(resources, printPostDto);
 
         int priceInt = (int) Math.ceil(price);

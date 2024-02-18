@@ -26,12 +26,14 @@ public class ResourcePostDto extends CreatedPostDto {
     private LocalDateTime priceEnd;
 
     @AssertTrue(message = "Start of price must be before end of price.")
-    public boolean isStartOfSemesterBeforeEndOfSemester() {
+    public boolean isStartOfPriceBeforeEndOfPrice() {
         return priceBegin.isBefore(priceEnd);
     }
 
+    /*
     @AssertTrue(message = "Price begin must be in the future.")
-    public boolean isBlockedEndInFuture() {
-        return priceBegin.isAfter(LocalDateTime.now());
+    public boolean isPriceBeginInFuture() {
+       return priceBegin.isAfter(LocalDateTime.now());
     }
-}
+*/
+        }
