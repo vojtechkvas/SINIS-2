@@ -20,7 +20,7 @@ public class RoleAssignmentGetDto {
 
     private LocalDateTime deletedAt;
 
-    private Member deletedBy;
+    private MemberGetDto deletedBy;
 
     private String deletedComment;
 

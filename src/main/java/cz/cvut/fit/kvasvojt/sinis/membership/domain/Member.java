@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -126,40 +127,32 @@ public class Member implements EntityWithId, UserDetails {
         return this.idMember;
     }
 
-/*
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        // Fetch roles using the getRoles() method
-        List<Role> roles = getRoles();
-
-        // Map roles to GrantedAuthority objects
-        List<GrantedAuthority> authorities = roles.stream()
-                .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
-                .collect(Collectors.toList());
-
-        return authorities;
-    }
-    */
-
-/*
-    public List<Role> getRoles() {
-        return roleAssignments.stream()
-                .filter(roleAssignment -> roleAssignment.getDeletedAt() == null)
-                .map(RoleAssignment::getRole)
-                .collect(Collectors.toList());
-    }
-*/
-
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
-        List<SimpleGrantedAuthority> listSimpleGrantedAuthority = getRoles().stream()
+        Set<SimpleGrantedAuthority> setSimpleGrantedAuthority = getRoles().stream()
                 .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getType().getValue()))
-                .collect(Collectors.toList());
+                .collect(Collectors.toSet());
 
-        listSimpleGrantedAuthority.add(new SimpleGrantedAuthority("ROLE_MEMBER"));
+        setSimpleGrantedAuthority.add(new SimpleGrantedAuthority("ROLE_MEMBER"));
 
-        return listSimpleGrantedAuthority;
+        if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.GOD_ADMIN))) {
+            setSimpleGrantedAuthority.addAll(Arrays.stream(RoleTypeEnum.values())
+                    .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getValue()))
+                    .collect(Collectors.toSet()));
+        }
+
+        if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.HEAD_OF_NET_ADMINS))) {
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority("ROLE_" + RoleTypeEnum.HEAD_OF_NET_ADMINS));
+        }
+
+        if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.HEAD_OF_GYM_ADMINS))) {
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority("ROLE_" + RoleTypeEnum.HEAD_OF_GYM_ADMINS));
+        }
+        System.out.println(  setSimpleGrantedAuthority );
+        System.out.println(  setSimpleGrantedAuthority );
+        System.out.println(  setSimpleGrantedAuthority );
+        return setSimpleGrantedAuthority;
     }
 
     @Override
