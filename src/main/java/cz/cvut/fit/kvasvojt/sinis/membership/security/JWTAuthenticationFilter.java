@@ -52,7 +52,7 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter {
             } catch (AuthenticationCredentialsNotFoundException ex) {
 
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                response.getWriter().write("Authentication failed: JWT was exprired or incorrect.");
+                response.getWriter().write("Authentication failed: JWT was expired or incorrect.");
 
                 return;
             }
