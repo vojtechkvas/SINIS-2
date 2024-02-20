@@ -11,6 +11,8 @@ import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionSums;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class TransactionService extends AbstractDeleteService<Transaction> {
 
@@ -85,5 +87,9 @@ public class TransactionService extends AbstractDeleteService<Transaction> {
 
         newTransaction = this.create(newTransaction);
         return newTransaction;
+    }
+
+    public List<Transaction> getByPaymentMappingNotDeleted(PaymentMapping paymentMapping) {
+        return transactionRepository.findByPaymentMappingNotDeleted(paymentMapping);
     }
 }

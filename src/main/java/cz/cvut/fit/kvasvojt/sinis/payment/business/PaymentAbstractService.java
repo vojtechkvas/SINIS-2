@@ -3,7 +3,9 @@ package cz.cvut.fit.kvasvojt.sinis.payment.business;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,5 +48,18 @@ public abstract class PaymentAbstractService<T extends Payment> extends Abstract
         paymentMappingService.createFromPayment(newPayment, payerOptional.get());
 
         return newPayment;
+    }
+
+
+    @Override
+    public T delete(Member login, String comment, T entity) {
+
+
+        for (PaymentMapping paymentMapping : paymentMappingService.getByPaymentNotDeleted(entity)) {
+            paymentMappingService.delete(login, "Cascade delete from payment: " + comment, paymentMapping);
+        }
+
+
+        return super.delete(login, comment, entity);
     }
 }

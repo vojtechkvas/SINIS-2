@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -47,4 +48,11 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
             "AND e.deletedComment IS  NULL   "
     )
     TransactionSums  findBalanceOfMember(Member member);
+
+    @Query("SELECT e FROM Transaction e WHERE  " +
+            " e.paymentMapping = :paymentMapping " +
+            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedComment IS  NULL   "
+    )
+    List<Transaction> findByPaymentMappingNotDeleted(PaymentMapping paymentMapping);
 }

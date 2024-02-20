@@ -22,7 +22,7 @@ public class PaymentMapping extends CreatedDeleted {
 
     @ManyToOne
     @JoinColumn(name = "id_payment", referencedColumnName = "id_payment", nullable = false)
-    private Payment idPayment;
+    private Payment payment;
 
     @Column(name = "is_automatic", nullable = false)
     private Boolean automatic;
@@ -45,12 +45,12 @@ public class PaymentMapping extends CreatedDeleted {
     public PaymentMapping(
             Member createdBy,
             String createdComment,
-            Payment idPayment,
+            Payment payment,
             Boolean automatic
     ) {
         super(createdBy, createdComment);
 
-        this.idPayment = idPayment;
+        this.payment = payment;
         this.automatic = automatic;
     }
 }

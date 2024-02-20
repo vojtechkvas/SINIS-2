@@ -86,6 +86,11 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         return paymentMapping;
     }
 
+    public  List<PaymentMapping>   getByPaymentNotDeleted(Payment payment) {
+
+        return  paymentMappingRepository.findByPaymentNotDeleted(  payment);
+    }
+
     /*
     @Override
     public PaymentMapping create(PaymentMapping e) {
@@ -99,5 +104,12 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
     }
     */
 
+    @Override
+    public PaymentMapping delete(Member login, String comment, PaymentMapping paymentMapping) {
 
+        for (Transaction transaction : transactionService.getByPaymentMappingNotDeleted(paymentMapping)) {
+            transactionService.delete(login, "Cascade delete from paymentMapping: " + comment, transaction);
+        }
+        return super.delete(login, comment, paymentMapping);
+    }
 }

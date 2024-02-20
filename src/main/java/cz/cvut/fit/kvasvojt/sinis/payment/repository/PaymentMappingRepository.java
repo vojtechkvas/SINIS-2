@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.repository;
 
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -44,5 +45,11 @@ public interface PaymentMappingRepository extends JpaRepository<PaymentMapping, 
     )
     List<PaymentMapping> findNotDeleted();
 
+    @Query("SELECT e FROM PaymentMapping e WHERE  " +
+            " e.payment = :payment " +
 
+            "AND e.deletedAt IS NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedComment IS  NULL   "
+    )
+    List<PaymentMapping> findByPaymentNotDeleted(Payment payment);
 }

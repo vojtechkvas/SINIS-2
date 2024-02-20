@@ -46,12 +46,12 @@ public class BankTransfer extends Payment {
 
     @Override
     public boolean isMappedToMembership() {
-        return true;
+        return false;
     }
 
     @Override
     public boolean isMappedToPrinter() {
-        return false;
+        return true ;
     }
 
     @Override

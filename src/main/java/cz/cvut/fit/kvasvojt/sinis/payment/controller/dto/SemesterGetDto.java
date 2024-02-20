@@ -1,14 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.controller.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
-import jakarta.persistence.Column;
 import lombok.Data;
 
 import java.time.LocalDateTime;
-import java.util.Date;
 
 @Data
-public class SemesterGetDto {
+public class SemesterGetDto{
 
     private Integer year;
     private Boolean isWinter;
