@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,15 +13,13 @@ import java.util.Optional;
 @Service
 public abstract class PaymentAbstractService<T extends Payment> extends AbstractDeleteService<T> {
 
+    protected final PaymentMappingService paymentMappingService;
+    protected final MemberService memberService;
 
-    private final PaymentMappingService paymentMappingService;
-    private final MembershipService membershipService;
 
-
-    public PaymentAbstractService(PaymentMappingService paymentMappingService, MembershipService membershipService) {
-
+    public PaymentAbstractService(PaymentMappingService paymentMappingService, MemberService memberService) {
         this.paymentMappingService = paymentMappingService;
-        this.membershipService = membershipService;
+        this.memberService = memberService;
     }
 
     @Override
@@ -33,26 +31,20 @@ public abstract class PaymentAbstractService<T extends Payment> extends Abstract
         newPayment.setCreatedBy(loginMember);
         newPayment = this.create(newPayment);
 
-        Optional<Member> payerOptional = findPayer(newPayment);
+        Optional<Member> payerOptional = Optional.empty();
+        try {
+            payerOptional = memberService.getById(newPayment.getPayerId());
+        } catch (NumberFormatException e) {
+            System.out.println("newPayment.getPayerId() cannot be converted to Long.");
+        }
 
         if (payerOptional.isEmpty()) {
             System.out.println("Payment not link to user.");
             return newPayment;
         }
 
-        PaymentMapping paymentMapping = new PaymentMapping(
-                loginMember,
-                "automatic mapping",
-                newPayment,
-                true
-        );
-
-        paymentMappingService.create(paymentMapping);
-        membershipService.creates(payerOptional.get(), paymentMapping, newPayment.getSum());
+        paymentMappingService.createFromPayment(newPayment, payerOptional.get());
 
         return newPayment;
     }
-
-
-    protected abstract Optional<Member> findPayer(T bankTransfer);
 }

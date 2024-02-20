@@ -4,9 +4,12 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentStatusEnum;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
+@Table(name = "credit_card")
 public class CreditCard extends Payment {
 
 
@@ -39,5 +42,20 @@ public class CreditCard extends Payment {
     ) {
         super(createdBy, createdComment, sum, note);
 
+    }
+
+    @Override
+    public boolean isMappedToMembership() {
+        return false;
+    }
+
+    @Override
+    public boolean isMappedToPrinter() {
+        return true;
+    }
+
+    @Override
+    public Long getPayerId() {
+        return  Long.valueOf(this.getMerchantId().trim());
     }
 }

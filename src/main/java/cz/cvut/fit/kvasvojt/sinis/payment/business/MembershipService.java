@@ -41,7 +41,7 @@ public class MembershipService extends AbstractService<Membership> {
     }
 
 
-    public List<Membership> creates(Member member, PaymentMapping paymentMapping, int sum) {
+    public List<Membership> createsFromPayment(Member member, PaymentMapping paymentMapping, int sum) {
         List<Membership> membershipList = new java.util.ArrayList<>(Collections.emptyList());
 
 
@@ -52,15 +52,16 @@ public class MembershipService extends AbstractService<Membership> {
             return membershipList;
         }
 
-        for (MembershipType membershipType : membershipTypeService.getMembershipTypesBySum(sum)) {
-            Membership Membership = new Membership(
+        for (MembershipType membershipType : membershipTypeService.getMembershipTypesBySum(sum,member, semesterOptional.get())) {
+            Membership membership = new Membership(
                     member,
                     membershipType,
                     semesterOptional.get()
 
             );
-            Membership.setPaymentMapping(paymentMapping);
-            this.create(Membership);
+            membership.setPaymentMapping(paymentMapping);
+            this.create(membership);
+            membershipList.add(membership);
         }
 
         return membershipList;

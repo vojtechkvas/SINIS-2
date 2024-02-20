@@ -4,9 +4,11 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.util.List;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "payment")
@@ -26,9 +28,11 @@ public abstract class Payment extends CreatedDeleted {
   //  @OneToMany(mappedBy = "payment", cascade = CascadeType.ALL)
  //   private List<PaymentMapping> paymentMappings;
 
-
+/*
     @OneToMany(fetch = FetchType.EAGER, mappedBy = "idPayment", cascade = CascadeType.ALL)
     private List<PaymentMapping> paymentMappings;
+*/
+
     public Payment() {
         super();
     }
@@ -49,4 +53,9 @@ public abstract class Payment extends CreatedDeleted {
         this.sum = sum;
         this.note = note;
     }
+
+    public abstract boolean isMappedToMembership();
+
+    public abstract boolean isMappedToPrinter();
+    public abstract Long getPayerId();
 }

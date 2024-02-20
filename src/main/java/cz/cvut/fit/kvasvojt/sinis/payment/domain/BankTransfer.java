@@ -5,16 +5,18 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
+@Table(name = "bank_transfer")
 public class BankTransfer extends Payment {
 
 
     public BankTransfer() {
         super();
     }
-
 
 
     @Column(name = "variable")
@@ -40,6 +42,20 @@ public class BankTransfer extends Payment {
             String note
     ) {
         super(createdBy, createdComment, sum, note);
+    }
 
+    @Override
+    public boolean isMappedToMembership() {
+        return true;
+    }
+
+    @Override
+    public boolean isMappedToPrinter() {
+        return false;
+    }
+
+    @Override
+    public Long getPayerId() {
+        return Long.valueOf(this.getVariable().trim());
     }
 }

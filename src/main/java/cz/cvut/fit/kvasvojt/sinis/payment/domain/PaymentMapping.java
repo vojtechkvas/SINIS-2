@@ -2,11 +2,14 @@ package cz.cvut.fit.kvasvojt.sinis.payment.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.util.List;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "payment_mapping")
@@ -27,8 +30,8 @@ public class PaymentMapping extends CreatedDeleted {
     @OneToMany(fetch = FetchType.EAGER, mappedBy = "paymentMapping", cascade = CascadeType.REMOVE)
     private List<Membership> memberships;
 
-    //  @Column(name = "type", nullable = false)
-    //   private String type;
+    @OneToOne(mappedBy = "paymentMapping")
+    private Transaction transaction;
 
     public PaymentMapping() {
         super();

@@ -21,8 +21,8 @@ public class Transaction extends CreatedDeleted {
     @JoinColumn(name = "id_member", nullable = false)
     private Member member;
 
-    @ManyToOne
-    @JoinColumn(name = "id_payment_mapping", unique = true, nullable = true)
+    @OneToOne
+    @JoinColumn(name = "payment_mapping_id", unique = true, nullable = true)
     private PaymentMapping paymentMapping;
 
     @OneToOne(mappedBy = "transaction")

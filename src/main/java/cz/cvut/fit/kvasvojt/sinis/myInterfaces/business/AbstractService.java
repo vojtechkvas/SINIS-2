@@ -42,4 +42,8 @@ this. repository = repository;
     }
 
     protected abstract CrudRepository<T, Long> getRepository();
+
+    public void delete(T e) {
+        getRepository().delete(e);
+    }
 }
