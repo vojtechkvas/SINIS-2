@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.MemberAlreadyHasValidMembership;
+import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.MemberAlreadyHasValidMembership;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;

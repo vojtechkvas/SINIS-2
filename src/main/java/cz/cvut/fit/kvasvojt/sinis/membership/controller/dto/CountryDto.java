@@ -6,13 +6,10 @@ import lombok.Data;
 
 @Data
 public class CountryDto {
-
-
-    @NotBlank(message = "CountryShort cannot be blank")
-    @Size(max = 3, message = "countryShort must be at most 3 characters long")
+    @NotBlank(message = "CountryShort cannot be blank.")
+    @Size(max = 3, message = "CountryShort must be at most 3 characters long.")
     private String countryShort;
 
-    @NotBlank(message = "CountryLong cannot be blank")
+    @NotBlank(message = "CountryLong cannot be blank.")
     private String countryLong;
-
 }

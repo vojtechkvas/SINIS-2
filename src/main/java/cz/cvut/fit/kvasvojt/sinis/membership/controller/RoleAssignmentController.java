@@ -57,10 +57,11 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
             newRoleAssignment = this.roleAssignmentService.create( loginMember,  roleAssignmentPostDto, memberOptional.get());
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<>("Role with name " + roleAssignmentPostDto.getRole() + " not found in database.", HttpStatus.CONFLICT);
-        } catch (RoleAssignmentExistsException e) {
+        }
+        /*catch (RoleAssignmentExistsException e) {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
         }
-
+*/
         return new ResponseEntity<>(convertToDto(newRoleAssignment), HttpStatus.CREATED);
 
     }

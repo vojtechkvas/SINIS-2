@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.business.exception;
+package cz.cvut.fit.kvasvojt.sinis.payment.business.exception;
 
 public class MemberAlreadyHasValidMembership extends RuntimeException {
     public MemberAlreadyHasValidMembership(String message) {
