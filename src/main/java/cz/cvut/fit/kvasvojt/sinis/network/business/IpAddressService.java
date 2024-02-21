@@ -23,25 +23,6 @@ public class IpAddressService extends AbstractService<IpAddress> {
         return this.ipAddressRepository;
     }
 
-/*
-    public Iterable<Device> getValid(Boolean isValid) {
-        if (isValid) {
-            return deviceRepository.findValid(MembershipTypeEnum.BASIC_MEMBERSHIP);
-        } else {
-            return getAll();
-        }
-    }
-
-    public Iterable<Device> readByMemberId(Long memberId, Boolean isDeletionRequested) {
-        System.out.println("isDeletionRequested");
-        if (isDeletionRequested) {
-            return deviceRepository.findByMemberIdDeleted(memberId);
-        } else {
-            return deviceRepository.findByMemberIdNotDeleted(memberId);
-        }
-    }
-
-*/
 
     public Optional<IpAddress> getByIpv4(InetAddress ipv4) {
         return ipAddressRepository.findByIPv4CAST(ipv4);

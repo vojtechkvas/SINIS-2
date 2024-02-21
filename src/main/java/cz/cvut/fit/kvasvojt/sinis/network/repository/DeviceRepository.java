@@ -33,17 +33,25 @@ public interface DeviceRepository extends JpaRepository<Device, Long> {
     )
     List<Device> findByMemberIdNotDeleted(Long memberId);
 
-    @Query("SELECT e FROM Device e " +
+    @Query("SELECT d FROM Device d " +
 
-            "JOIN BlockDevice bd ON bd.device = e " +
-            "JOIN Membership ms ON e.member = ms.member " +
-            "JOIN BlockMembership bms ON bms.member = e.member " +
+            "JOIN BlockDevice bd ON bd.device = d " +
+            "JOIN Membership ms ON d.member = ms.member " +
+            "JOIN BlockMembership bms ON bms.member = d.member " +
+            "JOIN  Member member ON    d.member = member " +
+            "JOIN  MembershipType mt ON    ms.membershipType = mt " +
+            "LEFT JOIN  PaymentMembershipForgiveness pf  ON    pf.membership = ms " +
+            "LEFT JOIN  PaymentMapping pm  ON    pm = ms.paymentMapping " +
+
+
+
             "WHERE  " +
             "  ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
             "AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
             "AND ms.membershipType.membershipType = :membershipType " +
 
             "AND " +
+
             "NOT( " +
             " bms.membershipType.membershipType = :membershipType " +
             "AND   CURRENT_TIMESTAMP < bms.blockedEnd " +
@@ -52,22 +60,26 @@ public interface DeviceRepository extends JpaRepository<Device, Long> {
             ")" +
 
 
-            "AND ((" +
-            "ms.paymentMembershipForgiveness IS NULL AND ms.paymentMapping IS NOT NULL" +
-            " AND ms.paymentMapping.deletedAt IS NULL" +
+            "AND " +
+
+            "((" +
+            "pm IS  NULL " +
+            "AND pf IS NOT NULL " +
+            "AND pf.deletedAt IS NULL " +
+
             ") OR (" +
+            "pf IS  NULL " +
+            "AND pm  IS NOT NULL " +
+            "AND pm.deletedAt IS NULL " +
+            "))" +
 
-            "ms.paymentMapping IS NULL AND ms.paymentMembershipForgiveness IS NOT NULL" +
-            " AND ms.paymentMembershipForgiveness.deletedAt IS NULL" +
-
-            ")) " +
 
             "AND  NOT ( CURRENT_TIMESTAMP < bd.blockedEnd " +
             "AND bd.deletedAt IS NULL AND bd.deletedBy IS NULL " +
             "AND bd.deletedComment IS NULL ) " +
 
-            "AND e.deletedAt IS NULL AND e.deletedBy IS NULL " +
-            "AND e.deletedComment IS NULL "
+            "AND d.deletedAt IS NULL AND d.deletedBy IS NULL " +
+            "AND d.deletedComment IS NULL "
     )
     List<Device> findValid(@Param("membershipType") MembershipTypeEnum membershipType);
 /*
