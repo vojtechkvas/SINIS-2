@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGap;
+import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
 import cz.cvut.fit.kvasvojt.sinis.printer.repository.ResourceRepository;
@@ -40,7 +40,7 @@ public class ResourceService extends AbstractDeleteService<Resource> {
     public Resource delete(Member login, String comment, Resource entity) {
 
         if (!isPossibleToDelete(entity)) {
-            throw new PriceForPrinterResourceHasGap();
+            throw new PriceForPrinterResourceHasGapException();
         }
 
         return super.delete(login, comment, entity);

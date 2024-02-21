@@ -67,7 +67,7 @@ public class SinisApplication {
 
     @PostConstruct
     public void init() {
-/*
+
         countries();
 
 
@@ -147,7 +147,7 @@ public class SinisApplication {
         List<RoleAssignment> roleAssignmentList = new ArrayList<>();
 
         roleAssignmentList.add( new RoleAssignment(www, "ff", roleRepository.findByType(RoleTypeEnum.GOD_ADMIN).get(), sysMember))  ;
-*/
+
 /*
         printerResource(sysMember);
         university();
@@ -158,7 +158,7 @@ public class SinisApplication {
 
         ipAddress(sysMember);
 
- */
+*/
     }
 
     public void stuff(Member sysMember) {
@@ -3493,12 +3493,18 @@ public class SinisApplication {
             // Handle the case where the IP address is invalid or cannot be resolved
             e.printStackTrace(); // or log the error, throw an exception, etc.
         }
+        /*
+            try {
+                for (IpAddress ipAddress : ipAddressList) {
+                    ipAddressRepository.insertIpAddress(ipAddress.getIpv4());
 
-        try {
-            for (IpAddress ipAddress : ipAddressList) {
-                ipAddressRepository.insertIpAddress(ipAddress.getIpv4());
-
+                }
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
             }
+        */
+        try {
+            ipAddressRepository.saveAll(ipAddressList);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

@@ -6,6 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.fitness.repository.GymAccessLogRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
@@ -60,7 +61,7 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
 
 
         FitnessCard fitnessCard = this.fitnessCardService.getActiveCardByMember(member).orElseThrow(
-                () -> new NoSuchElementException("Member does not exist in the database.")
+                () -> new EntityNotFoundException("Member with card does not exist in the database.")
         );
 
         System.out.println(gymAccessLogPostDto.getCardPrint());

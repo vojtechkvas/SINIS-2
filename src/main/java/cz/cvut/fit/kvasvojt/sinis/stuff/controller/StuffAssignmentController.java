@@ -6,11 +6,9 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffAssignmentService;
-import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffService;
-import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximum;
+import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
 import cz.cvut.fit.kvasvojt.sinis.stuff.controller.dto.StuffAssignmentGetDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.controller.dto.StuffAssignmentPostDto;
-import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -55,13 +53,9 @@ public class StuffAssignmentController extends AbstractDeleteController<StuffAss
 
         StuffAssignment newStuffAssignment  ;
 
-        try {
-            newStuffAssignment = this.stuffAssignmentService.create( loginMember, stuffAssignmentPostDto, memberOptional.get());
-        } catch (IllegalArgumentException e) {
-            return new ResponseEntity<>("Stuff with name " + stuffAssignmentPostDto.getStuff() + " not found in database.", HttpStatus.CONFLICT);
-        } catch (NumberOfStuffAssigmentExceededMaximum e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
-        }
+
+        newStuffAssignment = this.stuffAssignmentService.create( loginMember, stuffAssignmentPostDto, memberOptional.get());
+
 
         return new ResponseEntity<>(convertToDto(newStuffAssignment), HttpStatus.CREATED);
 

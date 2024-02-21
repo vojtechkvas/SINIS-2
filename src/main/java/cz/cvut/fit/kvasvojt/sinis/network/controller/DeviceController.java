@@ -56,11 +56,9 @@ public class DeviceController extends AbstractDeleteController<Device, DeviceGet
 
         Device newDevice = convertToEntity(devicePostDto, loginMember, memberOptional.get());
         System.out.println(newDevice);
-        try {
-            newDevice = this.deviceService.create(newDevice, devicePostDto.getIpv4());
-        } catch (IllegalArgumentException e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
-        }
+
+        newDevice = this.deviceService.create(newDevice, devicePostDto.getIpv4());
+
 
 
         return new ResponseEntity<>(convertToDto(newDevice), HttpStatus.CREATED);

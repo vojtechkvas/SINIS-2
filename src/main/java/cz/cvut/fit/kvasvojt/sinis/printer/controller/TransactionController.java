@@ -6,7 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalance;
+import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.TransactionGetDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.TransactionPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
@@ -46,15 +46,9 @@ public class TransactionController extends AbstractDeleteController<Transaction,
             return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
         }
 
-
         Transaction newTransaction = convertToEntity(loginMember, transactionPostDto, memberOptional.get());
 
-        try {
-            newTransaction = this.transactionService.create(newTransaction, memberOptional.get());
-        } catch (PrinterTransactionBalance e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
-        }
-
+        newTransaction = this.transactionService.create(newTransaction, memberOptional.get());
 
         return new ResponseEntity<>(convertToDto(newTransaction), HttpStatus.CREATED);
     }

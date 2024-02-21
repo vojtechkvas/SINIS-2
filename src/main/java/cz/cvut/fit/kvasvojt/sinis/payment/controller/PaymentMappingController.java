@@ -62,14 +62,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
             return new ResponseEntity<>("Payment not found with ID: " + paymentId, HttpStatus.NOT_FOUND);
         }
 
-        PaymentMapping newAPaymentMapping;
-        try {
-            newAPaymentMapping = paymentMappingService.create(loginMember, createdPostDto.getCreatedComment(), memberOptional.get(), paymentOptional.get());
-
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Cannot map user already has valid membership.");
-        }
-
+        PaymentMapping newAPaymentMapping = paymentMappingService.create(loginMember, createdPostDto.getCreatedComment(), memberOptional.get(), paymentOptional.get());
 
         return new ResponseEntity<>(convertToDto(newAPaymentMapping), HttpStatus.CREATED);
     }

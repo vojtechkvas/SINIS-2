@@ -7,6 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
@@ -35,7 +36,7 @@ public class RoleAssignmentService extends AbstractDeleteService<RoleAssignment>
     public RoleAssignment create(Member loginMember, RoleAssignmentPostDto roleAssignmentPostDto, Member member) {
 
         Role role = this.roleService.readByType(roleAssignmentPostDto.getRole()).orElseThrow(
-                () -> new IllegalArgumentException(roleAssignmentPostDto.getRole() + " does not exist in the database.")
+                () -> new EntityNotFoundException(roleAssignmentPostDto.getRole() + " does not exist in the database.")
         );
         RoleAssignment roleAssignment = new RoleAssignment(loginMember, roleAssignmentPostDto.getCreatedComment(), role, member);
 

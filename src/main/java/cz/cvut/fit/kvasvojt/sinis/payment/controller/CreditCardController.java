@@ -36,13 +36,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     public ResponseEntity<?> create(@Validated @RequestBody CreditCardPostDto creditCardPostDto, @AuthenticationPrincipal Member loginMember) {
         CreditCard newCreditCard = convertToEntity(creditCardPostDto);
 
-
-        try {
-            newCreditCard = this.creditCardService.createWithMapping(newCreditCard, loginMember);
-
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("BankTransactionId already exist.");
-        }
+        newCreditCard = this.creditCardService.createWithMapping(newCreditCard, loginMember);
 
         return new ResponseEntity<>(convertToDto(newCreditCard), HttpStatus.CREATED);
     }

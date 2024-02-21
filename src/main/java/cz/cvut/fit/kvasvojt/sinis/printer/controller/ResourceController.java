@@ -5,7 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.ResourceService;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGap;
+import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.ResourceGetDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.ResourcePostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
@@ -37,19 +37,13 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     public ResponseEntity<?> create(@Validated @RequestBody ResourcePostDto resourcePostDto, @AuthenticationPrincipal Member loginMember) {
         Resource newResource = convertToEntity(loginMember, resourcePostDto);
 
-
-        try {
-            newResource = this.resourceService.create(newResource);
-
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("BankTransactionId already exist.");
-        }
+        newResource = this.resourceService.create(newResource);
 
         return new ResponseEntity<>(convertToDto(newResource), HttpStatus.CREATED);
     }
 
 
-    protected Resource convertToEntity(Member createdBy,   ResourcePostDto dto) {
+    protected Resource convertToEntity(Member createdBy, ResourcePostDto dto) {
 
         Resource newResource = modelMapper.map(dto, getEntityClass());
         newResource.setCreatedBy(createdBy);
@@ -60,11 +54,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     @Override
     @PatchMapping("/printer-resources/{printerResourceId}")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long printerResourceId, @AuthenticationPrincipal Member loginMember) {
-        try {
-            return super.deletion(deletedPostDto, printerResourceId, loginMember);
-        } catch (PriceForPrinterResourceHasGap ec) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(ec.getMessage());
-        }
+        return super.deletion(deletedPostDto, printerResourceId, loginMember);
     }
 
     @Override

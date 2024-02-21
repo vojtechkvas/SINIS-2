@@ -2,15 +2,13 @@ package cz.cvut.fit.kvasvojt.sinis.myInterfaces.exception;
 
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.*;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.TimeConflictException;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGap;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalance;
-import cz.cvut.fit.kvasvojt.sinis.session.business.exception.FailToSaveOrInsertInDatabase;
-import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximum;
+import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
+import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
+import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
 import jakarta.persistence.EntityNotFoundException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
@@ -19,6 +17,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @ControllerAdvice
 @RestController
@@ -59,7 +59,7 @@ public class GlobalExceptionHandler {
     }
 
 
-    @ExceptionHandler({EntityAlreadyAssignedException.class, EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class, PriceForPrinterResourceHasGap.class, PrinterTransactionBalance.class, FailToSaveOrInsertInDatabase.class, NumberOfStuffAssigmentExceededMaximum.class})
+    @ExceptionHandler({EntityAlreadyAssignedException.class, EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class, PriceForPrinterResourceHasGapException.class, PrinterTransactionBalanceException.class, FailToSaveOrInsertInDatabaseException.class, NumberOfStuffAssigmentExceededMaximumException.class, EntityAlreadyCreatedException.class})
     @ResponseStatus(HttpStatus.CONFLICT)
     @ResponseBody
     public Map<String, Object> handleEntityAlreadyDeletedException(Exception ex) {
@@ -68,7 +68,22 @@ public class GlobalExceptionHandler {
         response.put("message", ex.getMessage());
         //     response.put("timestamp", LocalDateTime.now());
         //     response.put("status", HttpStatus.CONFLICT.value());
+        return response;
+    }
 
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ResponseBody
+    public Map<String, Object> handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
+        Map<String, Object> response = new HashMap<>();
+
+        String errorMessage = ex.getMessage();
+        String error = errorMessage.substring(errorMessage.indexOf("[ERROR:") + 7, errorMessage.indexOf("Detail:"));
+        String detail = errorMessage.substring(errorMessage.indexOf("Detail:") + 7, errorMessage.indexOf("]"));
+
+        response.put("ERROR", error.trim());
+        response.put("Detail", detail.trim());
         return response;
     }
 
@@ -84,9 +99,6 @@ public class GlobalExceptionHandler {
 
         return response;
     }
-
-
-
 
 
 }

@@ -4,8 +4,8 @@ import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.PrintService;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGap;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalance;
+import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
+import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintGetDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Print;
@@ -48,11 +48,7 @@ public class PrintController extends MyModelMapper<Print, PrintGetDto, PrintPost
 
         Print newPrint;
 
-        try {
-            newPrint = this.printService.create(loginMember, printPostDto, memberOptional.get());
-        } catch (PrinterTransactionBalance | PriceForPrinterResourceHasGap e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
-        }
+        newPrint = this.printService.create(loginMember, printPostDto, memberOptional.get());
 
         return new ResponseEntity<>(convertToDto(newPrint), HttpStatus.CREATED);
     }

@@ -2,8 +2,8 @@ package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGap;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalance;
+import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
+import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Print;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
@@ -50,9 +50,9 @@ public class PrintService extends AbstractService<Print> {
 
         HashMap<PrinterResourceEnum, Resource> resources = getResources(printPostDto);
 
-        System.out.println(     resources      );
-        System.out.println(     resources      );
-        System.out.println(     resources      );
+        System.out.println(resources);
+        System.out.println(resources);
+        System.out.println(resources);
 
 
         double price = -calculatePrice(resources, printPostDto);
@@ -60,8 +60,8 @@ public class PrintService extends AbstractService<Print> {
         int priceInt = (int) Math.ceil(price);
 
 
-        if (balance.getBonusCreditSum() + balance.getCreditSum() + priceInt < 0 ) {
-            throw new PrinterTransactionBalance("Not enough credit for print.");
+        if (balance.getBonusCreditSum() + balance.getCreditSum() + priceInt < 0) {
+            throw new PrinterTransactionBalanceException("Not enough credit for print.");
         }
 
         int bonusCredit = balance.getBonusCreditSum() + priceInt < 0 ? -balance.getBonusCreditSum() : priceInt;
@@ -136,7 +136,7 @@ public class PrintService extends AbstractService<Print> {
         Optional<Resource> a4 = resourceService.getCurrentType(PrinterResourceEnum.A4);
 
         if (cyan.isEmpty() || black.isEmpty() || magenta.isEmpty() || yellow.isEmpty() || a3.isEmpty() || a4.isEmpty()) {
-            throw new PriceForPrinterResourceHasGap("Current printer resources does not have price");
+            throw new PriceForPrinterResourceHasGapException("Current printer resources does not have price.");
         }
 
         HashMap<PrinterResourceEnum, Resource> hashMap = new HashMap<>();

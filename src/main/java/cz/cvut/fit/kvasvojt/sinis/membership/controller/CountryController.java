@@ -34,34 +34,14 @@ public class CountryController extends MyModelMapper<Country, CountryDto, Countr
     }
 
     @PostMapping("/countries")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR') or hasRole('ROLE_GOD_ADMIN')")
+    //  @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR') or hasRole('ROLE_GOD_ADMIN')")
     public ResponseEntity<?> create(@Validated @RequestBody CountryDto newCountry) {
 
-        try {
-            this.countryService.create(convertToEntity(newCountry));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Country already exists.");
-        }
+        this.countryService.create(convertToEntity(newCountry));
 
         return new ResponseEntity<>(newCountry, HttpStatus.CREATED);
     }
 
-    /*
-        private Country convertToEntity(CountryDto CountryDto) {
-            return modelMapper.map(CountryDto, Country.class);
-        }
-
-        private CountryDto convertToDto(Country Country) {
-            return modelMapper.map(Country, CountryDto.class);
-        }
-
-        private List<CountryDto> convertManyToDTO(Iterable<Country> nationality) {
-            return StreamSupport.stream(nationality.spliterator(), false).toList()
-                    .stream()
-                    .map(this::convertToDto)
-                    .collect(toList());
-        }
-    */
     @Override
     protected Class<Country> getEntityClass() {
         return Country.class;

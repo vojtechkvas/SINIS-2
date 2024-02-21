@@ -8,8 +8,8 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "role", uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"type"}),
-        @UniqueConstraint(columnNames = {"description"})
+        @UniqueConstraint(name = "role_type",columnNames = {"type"}),
+        @UniqueConstraint(name = "role_description",columnNames = {"description"})
 })
 public class Role implements EntityWithId {
 

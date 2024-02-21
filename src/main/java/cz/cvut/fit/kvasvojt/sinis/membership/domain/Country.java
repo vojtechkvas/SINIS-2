@@ -6,8 +6,11 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "country", uniqueConstraints = {@UniqueConstraint(name = "unique_constraint_country_short", columnNames = "country_short"),
-        @UniqueConstraint(name = "unique_constraint_country_long", columnNames = "country_long")})
+@Table(name = "country", uniqueConstraints =
+        {
+                @UniqueConstraint(name = "unique_constraint_country_short", columnNames = "country_short"),
+                @UniqueConstraint(name = "unique_constraint_country_long", columnNames = "country_long")
+        })
 public class Country implements EntityWithId {
 
     @Id

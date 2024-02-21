@@ -9,7 +9,7 @@ import java.net.InetAddress;
 
 @Data
 @Entity
-@Table(name = "ip_address")
+@Table(name = "ip_address", uniqueConstraints = @UniqueConstraint(name = "unique_ipv4", columnNames = "ipv4"))
 public class IpAddress implements EntityWithId {
 
     @Id
@@ -19,7 +19,7 @@ public class IpAddress implements EntityWithId {
 
     // @Column(name = "ipv4", nullable = false, length = 20)
 
-    @Column(name = "ipv4", columnDefinition = "inet", unique = true, nullable = false)
+    @Column(name = "ipv4", columnDefinition = "inet", nullable = false)
     private InetAddress ipv4;
 
     public IpAddress(

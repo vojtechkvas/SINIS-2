@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.myInterfaces.business;
 
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyCreatedException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.repository.CrudRepository;
@@ -17,14 +18,13 @@ this. repository = repository;
     }*/
 
     public T create(T e) {
+
         if (e.getId() != null && getRepository().existsById(e.getId())) {
-            throw new IllegalArgumentException("Cannot create already created entity.");
+            throw new EntityAlreadyCreatedException();
         }
-        try {
-            e = getRepository().save(e);
-        } catch (DataIntegrityViolationException e2) {
-            throw new IllegalArgumentException(e2.getMessage());
-        }
+
+        e = getRepository().save(e);
+
         return e;
     }
 

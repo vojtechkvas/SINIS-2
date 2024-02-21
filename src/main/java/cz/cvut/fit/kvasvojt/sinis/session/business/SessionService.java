@@ -1,16 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.session.business;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.session.business.exception.FailToSaveOrInsertInDatabase;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.FailToSaveOrInsertInDatabaseException;
 import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
 import cz.cvut.fit.kvasvojt.sinis.session.repository.SessionRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDateTime;
 
 @Service
 public class SessionService extends AbstractService<Session> {
@@ -65,7 +60,7 @@ public class SessionService extends AbstractService<Session> {
                 session. getIpv4(),
                 session. getIpv6()
 
-        ).orElseThrow(() -> new FailToSaveOrInsertInDatabase("Failed to insert session"));
+        ).orElseThrow(() -> new FailToSaveOrInsertInDatabaseException("Failed to insert session"));
 
 
     }

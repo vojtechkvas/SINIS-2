@@ -28,7 +28,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
     }
 
     @GetMapping("/bank-transfers")
-    List<BankTransferGetDto> getAll( @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
+    List<BankTransferGetDto> getAll(@RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
         return convertManyToDTO(bankTransferService.readAll(isDeletionRequested));
     }
 
@@ -36,13 +36,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
     public ResponseEntity<?> create(@Validated @RequestBody BankTransferPostDto bankTransferPostDto, @AuthenticationPrincipal Member loginMember) {
         BankTransfer newBankTransfer = convertToEntity(bankTransferPostDto);
 
-
-        try {
-            newBankTransfer = this.bankTransferService.createWithMapping(newBankTransfer, loginMember);
-
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("BankTransactionId already exist.");
-        }
+        newBankTransfer = this.bankTransferService.createWithMapping(newBankTransfer, loginMember);
 
         return new ResponseEntity<>(convertToDto(newBankTransfer), HttpStatus.CREATED);
     }

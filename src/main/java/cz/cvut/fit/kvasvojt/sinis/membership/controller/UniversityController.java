@@ -42,11 +42,9 @@ public class UniversityController {
         System.out.println(newUniversity);
         System.out.println(newUniversity);
 
-        try {
-            this.universityService.create(convertToEntity(newUniversity));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("University already exists.");
-        }
+
+        this.universityService.create(convertToEntity(newUniversity));
+
 
         return new ResponseEntity<>(newUniversity, HttpStatus.CREATED);
     }

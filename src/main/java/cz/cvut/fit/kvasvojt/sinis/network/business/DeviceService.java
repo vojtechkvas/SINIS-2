@@ -5,10 +5,12 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
 
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.FailToSaveOrInsertInDatabaseException;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
@@ -50,13 +52,11 @@ public class DeviceService extends AbstractDeleteService<Device> {
     public Device create(Device newDevice, InetAddress getIpv4) {
 
         IpAddress ipAddress = this.ipAddressService.getByIpv4(getIpv4).orElseThrow(
-                () -> new IllegalArgumentException(getIpv4 + " does not exist in the database.")
+                () -> new EntityNotFoundException(getIpv4.toString() + " does not exist in the database.")
         );
 
         newDevice.setIpAddress(ipAddress);
-
         return create(newDevice);
-
     }
 
     @Override
@@ -79,7 +79,7 @@ public class DeviceService extends AbstractDeleteService<Device> {
                 device.getType(),
                 device.getIpv6(),
                 device.getIpAddress().getId()
-        );
+        ).orElseThrow(() -> new FailToSaveOrInsertInDatabaseException("Device can not be saved."));
     }
 
 

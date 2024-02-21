@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 
 @Data
 @Entity
-@Table(name = "member")
+@Table(name = "member", uniqueConstraints = @UniqueConstraint(name = "unique_active_mail_constraint", columnNames = "active_mail"))
 public class Member implements EntityWithId, UserDetails {
 
     @Id

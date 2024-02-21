@@ -4,7 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalance;
+import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionSums;
@@ -56,11 +56,11 @@ public class TransactionService extends AbstractDeleteService<Transaction> {
         TransactionSums transactionSums = getBalanceOfMember(member);
 
         if (transactionSums.getCreditSum() + e.getCredit() < 0) {
-            throw new PrinterTransactionBalance("Not enough credit: " + transactionSums.getCreditSum());
+            throw new PrinterTransactionBalanceException("Not enough credit: " + transactionSums.getCreditSum());
         }
 
         if (transactionSums.getBonusCreditSum() + e.getBonusCredit() < 0) {
-            throw new PrinterTransactionBalance("Not enough bonus credit: " + transactionSums.getBonusCreditSum());
+            throw new PrinterTransactionBalanceException("Not enough bonus credit: " + transactionSums.getBonusCreditSum());
         }
 
         System.out.println(e.getBonusCredit());

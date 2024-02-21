@@ -2,11 +2,12 @@ package cz.cvut.fit.kvasvojt.sinis.stuff.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximum;
+import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
 import cz.cvut.fit.kvasvojt.sinis.stuff.controller.dto.StuffAssignmentPostDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffAssignmentRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
@@ -35,7 +36,7 @@ public class StuffAssignmentService extends AbstractDeleteService<StuffAssignmen
     public StuffAssignment create(Member loginMember, StuffAssignmentPostDto dto, Member memberAssign) {
 
         Stuff stuff = this.stuffService.readByType(dto.getStuff()).orElseThrow(
-                () -> new IllegalArgumentException(dto.getStuff() + " does not exist in the database.")
+                () -> new EntityNotFoundException(dto.getStuff() + " does not exist in the database.")
         );
 
         StuffAssignment stuffAssignment = new
@@ -53,7 +54,7 @@ public class StuffAssignmentService extends AbstractDeleteService<StuffAssignmen
     public StuffAssignment create(StuffAssignment e) {
 
         if (this.stuffAssignmentRepository.countStuffAssignment(e.getMember(), e.getStuff()) >= e.getStuff().getMaxQuantityForOneMember()) {
-            throw new NumberOfStuffAssigmentExceededMaximum();
+            throw new NumberOfStuffAssigmentExceededMaximumException();
         }
 
         return super.create(e);

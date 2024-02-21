@@ -15,6 +15,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -50,20 +51,12 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
         }
 
         RoleAssignment newRoleAssignment;
-        try {
-            newRoleAssignment = this.roleAssignmentService.create( loginMember,  roleAssignmentPostDto, memberOptional.get());
-        } catch (IllegalArgumentException e) {
-            return new ResponseEntity<>("Role with name " + roleAssignmentPostDto.getRole() + " not found in database.", HttpStatus.CONFLICT);
-        }
-        /*catch (RoleAssignmentExistsException e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.CONFLICT);
-        }
-*/
+
+        newRoleAssignment = this.roleAssignmentService.create(loginMember, roleAssignmentPostDto, memberOptional.get());
+
         return new ResponseEntity<>(convertToDto(newRoleAssignment), HttpStatus.CREATED);
 
     }
-
-
 
 
     @Override

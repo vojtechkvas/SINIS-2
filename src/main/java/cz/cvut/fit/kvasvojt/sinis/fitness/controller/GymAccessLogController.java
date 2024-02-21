@@ -49,16 +49,9 @@ public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAcces
             return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
         }
 
+        GymAccessLog newGymAccessLog;
 
-        GymAccessLog newGymAccessLog ;
-
-        try {
-            newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogPostDto, memberOptional.get());
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        } catch (NoSuchElementException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
-        }
+        newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogPostDto, memberOptional.get());
 
         return new ResponseEntity<>(convertToDto(newGymAccessLog), HttpStatus.CREATED);
     }
@@ -66,16 +59,7 @@ public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAcces
     @PostMapping("/gym-access-logs")
     public ResponseEntity<?> create(@Validated @RequestBody GymAccessLogPostDto gymAccessLogPostDto, @AuthenticationPrincipal Member loginMember) {
 
-
-        GymAccessLog newGymAccessLog ;
-
-        try {
-            newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogPostDto);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        } catch (NoSuchElementException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
-        }
+        GymAccessLog newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogPostDto);
 
         return new ResponseEntity<>(convertToDto(newGymAccessLog), HttpStatus.CREATED);
     }

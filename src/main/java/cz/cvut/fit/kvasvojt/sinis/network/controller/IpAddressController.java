@@ -38,11 +38,9 @@ public class IpAddressController extends MyModelMapper<IpAddress, IPAddressGetDt
     public ResponseEntity<?> create(@Validated @RequestBody IPAddressPostDto iPAddressPostDto, @AuthenticationPrincipal Member loginMember) {
 
         IpAddress newIpAddress = convertToEntity(iPAddressPostDto);
-        try {
+
             newIpAddress = this.ipAddressService.create(newIpAddress);
-        } catch (DataIntegrityViolationException e) {
-            return new ResponseEntity<>(  "IP address already exist."  , HttpStatus.CONFLICT);
-        }
+
 
         return new ResponseEntity<>(convertToDto(newIpAddress), HttpStatus.CREATED);
     }

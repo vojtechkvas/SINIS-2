@@ -7,8 +7,8 @@ import lombok.Data;
 @Entity
 @Data
 @Table(name = "faculty", uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"id_university", "faculty"}),
-        @UniqueConstraint(columnNames = {"id_university", "faculty_en"})
+        @UniqueConstraint(name = "unique_university_faculty", columnNames = {"id_university", "faculty"}),
+        @UniqueConstraint(name = "unique_university_faculty_en", columnNames = {"id_university", "faculty_en"})
 })
 public class Faculty  implements EntityWithId {
 

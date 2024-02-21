@@ -12,6 +12,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
+
 import java.util.Optional;
 
 public abstract class AbstractDeleteController<Entity extends CreatedDeleted, GetDto, PostDTO> extends MyModelMapper<Entity, GetDto, PostDTO> {
@@ -28,11 +29,8 @@ public abstract class AbstractDeleteController<Entity extends CreatedDeleted, Ge
         }
 
         Entity updateEntity = entityOptional.get();
-        try {
-            updateEntity = getService().delete(loginMember, deletedPostDto.getDeletedComment(), updateEntity);
-        } catch (EntityAlreadyDeletedException ex) {
-            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
-        }
+
+        updateEntity = getService().delete(loginMember, deletedPostDto.getDeletedComment(), updateEntity);
 
         return new ResponseEntity<>(convertToDto(updateEntity), HttpStatus.OK);
     }

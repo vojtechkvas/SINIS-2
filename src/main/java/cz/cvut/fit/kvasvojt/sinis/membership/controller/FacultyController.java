@@ -43,11 +43,8 @@ public class FacultyController extends MyModelMapper<Faculty, FacultyGetDto, Fac
             return new ResponseEntity<>("University not found with ID: " + universityId, HttpStatus.NOT_FOUND);
         }
         Faculty newEntityFaculty;
-        try {
-            newEntityFaculty = this.facultyService.create(convertToEntity(newFaculty, universityOptional.get()));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Faculty already exists.");
-        }
+
+        newEntityFaculty = this.facultyService.create(convertToEntity(newFaculty, universityOptional.get()));
 
         return new ResponseEntity<>(convertToDto(newEntityFaculty), HttpStatus.CREATED);
     }

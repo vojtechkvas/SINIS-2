@@ -41,11 +41,7 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
 
         Semester newSemester = convertToEntity(semesterPostDto, loginMember);
 
-        try {
-            newSemester = this.semesterService.create(newSemester);
-        } catch (TimeConflictException ex) {
-            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
-        }
+        newSemester = this.semesterService.create(newSemester);
 
         return new ResponseEntity<>(convertToDto(newSemester), HttpStatus.CREATED);
     }
@@ -64,13 +60,7 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
         Semester existingSemester = semesterOptional.get();
         existingSemester = updateEntity(semesterPostDto, existingSemester, loginMember);
 
-
-        try {
-            existingSemester = semesterService.update(existingSemester);
-        } catch (TimeConflictException ex) {
-            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
-        }
-
+        existingSemester = semesterService.update(existingSemester);
 
         return new ResponseEntity<>(convertToDto(existingSemester), HttpStatus.OK);
     }

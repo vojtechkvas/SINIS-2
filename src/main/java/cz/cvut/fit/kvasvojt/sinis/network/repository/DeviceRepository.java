@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 import java.net.InetAddress;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface DeviceRepository extends JpaRepository<Device, Long> {
@@ -89,18 +90,18 @@ public interface DeviceRepository extends JpaRepository<Device, Long> {
     @Query(value = "INSERT INTO device (created_at, created_by, created_comment, description, dns, enable_ip6, last_activity, mac_address, id_member, type, ipv6, id_ip_address) " +
             "VALUES (:createdAt, :createdBy, :createdComment, :description, :dns, :enableIp6, :lastActivity, CAST(:macAddress AS macaddr), :idMember, :type, CAST(:ipv6 AS inet), :id_ip_address ) " +
             "RETURNING *", nativeQuery = true)
-    Device insertDevice(@Param("createdAt") LocalDateTime createdAt,
-                        @Param("createdBy") Long createdBy,
-                        @Param("createdComment") String createdComment,
-                        @Param("description") String description,
-                        @Param("dns") InetAddress dns,
-                        @Param("enableIp6") boolean enableIp6,
-                        @Param("lastActivity") LocalDateTime lastActivity,
-                        @Param("macAddress") String macAddress,
-                        @Param("idMember") Long idMember,
-                        @Param("type") DeviceTypeEnum type,
-                        @Param("ipv6") InetAddress ipv6,
-                        @Param("id_ip_address") Long id_ip_address
+  Optional< Device>  insertDevice(@Param("createdAt") LocalDateTime createdAt,
+                               @Param("createdBy") Long createdBy,
+                               @Param("createdComment") String createdComment,
+                               @Param("description") String description,
+                               @Param("dns") InetAddress dns,
+                               @Param("enableIp6") boolean enableIp6,
+                               @Param("lastActivity") LocalDateTime lastActivity,
+                               @Param("macAddress") String macAddress,
+                               @Param("idMember") Long idMember,
+                               @Param("type") DeviceTypeEnum type,
+                               @Param("ipv6") InetAddress ipv6,
+                               @Param("id_ip_address") Long id_ip_address
     );
 
 

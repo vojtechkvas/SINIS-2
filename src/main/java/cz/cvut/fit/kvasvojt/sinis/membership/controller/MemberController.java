@@ -64,9 +64,6 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
 
     @PostMapping("/members")
     public ResponseEntity<?> create(@Validated @RequestBody MemberPostDto newMemberDto, @AuthenticationPrincipal Member loginMember) {
-        if (memberService.existsByActiveMail(newMemberDto.getActiveMail())) {
-            return new ResponseEntity<>("Email is already taken!", HttpStatus.CONFLICT);
-        }
 
         Optional<Country> countryOptional = this.countryService.readByCountryShort(newMemberDto.getCountryShort());
 
@@ -96,11 +93,10 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
             }
         }
 
-        try {
-            newMember = this.memberService.create(newMember);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Email already exist.");
-        }
+        System.out.println("newMember");
+        System.out.println("newMember");
+        System.out.println("newMember");
+        newMember = this.memberService.create(newMember);
 
         return new ResponseEntity<>(convertToDto(newMember), HttpStatus.CREATED);
     }
@@ -114,11 +110,9 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
         }
 
         Member updateMember = membersOptional.get();
-        try {
-            updateMember = this.memberService.deleteRequest(loginMember, deletedPostDto.getDeletedComment(), updateMember);
-        } catch (EntityAlreadyDeletedException ex) {
-            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
-        }
+
+        updateMember = this.memberService.deleteRequest(loginMember, deletedPostDto.getDeletedComment(), updateMember);
+
 
         return new ResponseEntity<>(convertToDto(updateMember), HttpStatus.OK);
     }
@@ -132,11 +126,8 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
         }
 
         Member updateMember = memberOptional.get();
-        try {
-            updateMember = this.memberService.changePassword(changePasswordPatchDto.getOldPassword(), changePasswordPatchDto.getNewPassword(), updateMember);
-        } catch (IllegalArgumentException ex) {
-            return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
-        }
+
+        updateMember = this.memberService.changePassword(changePasswordPatchDto.getOldPassword(), changePasswordPatchDto.getNewPassword(), updateMember);
 
         return new ResponseEntity<>(convertToDto(updateMember), HttpStatus.OK);
     }
@@ -181,11 +172,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
             }
         }
 
-        try {
-            newMember = this.memberService.update(newMember);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Email already exist.");
-        }
+        newMember = this.memberService.update(newMember);
 
         return new ResponseEntity<>(convertToDto(newMember), HttpStatus.CREATED);
     }
