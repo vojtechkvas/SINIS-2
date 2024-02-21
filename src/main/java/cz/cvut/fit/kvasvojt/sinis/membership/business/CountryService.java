@@ -24,4 +24,8 @@ public class CountryService extends AbstractService<Country> {
     public Optional<Country> readByCountryShort(String shortName) {
         return countryRepository.findByCountryShort(shortName);
     }
+
+    public Iterable<Country> getAllSorted() {
+        return countryRepository.findAllSorted();
+    }
 }

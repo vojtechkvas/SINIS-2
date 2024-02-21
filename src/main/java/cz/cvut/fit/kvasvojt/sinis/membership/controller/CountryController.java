@@ -30,7 +30,7 @@ public class CountryController extends MyModelMapper<Country, CountryDto, Countr
 
     @GetMapping("/countries")
     List<CountryDto> getAll() {
-        return convertManyToDTO(countryService.getAll());
+        return convertManyToDTO(countryService.getAllSorted());
     }
 
     @PostMapping("/countries")
