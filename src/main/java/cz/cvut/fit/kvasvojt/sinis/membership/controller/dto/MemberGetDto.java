@@ -19,7 +19,7 @@ public class MemberGetDto {
 
     //  private Integer identityCheckBy;
 
-    private String activeMail;
+    private String activeEmail;
 
     private String note;
 

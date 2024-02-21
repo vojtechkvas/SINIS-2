@@ -2,7 +2,6 @@ package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.ChangePasswordPatchDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
@@ -140,7 +139,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
             return new ResponseEntity<>("Block membership not found with ID: " + membersId, HttpStatus.NOT_FOUND);
         }
 
-        if (memberService.existsByActiveMail(newMemberDto.getActiveMail()) && !memberOptional.get().getActiveMail().equals(newMemberDto.getActiveMail())) {
+        if (memberService.existsByActiveEmail(newMemberDto.getActiveEmail()) && !memberOptional.get().getActiveEmail().equals(newMemberDto.getActiveEmail())) {
             return new ResponseEntity<>("Email is already taken!", HttpStatus.CONFLICT);
         }
 

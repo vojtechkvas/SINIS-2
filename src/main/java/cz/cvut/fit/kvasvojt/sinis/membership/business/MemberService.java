@@ -29,7 +29,7 @@ public class MemberService extends AbstractService<Member> {
 /*
     @Override
     public UserDetails loadUserByUsername(String activeEmail) throws UsernameNotFoundException {
-        Member member = memberRepository.findByActiveMail(activeEmail);
+        Member member = memberRepository.findByActiveEmail(activeEmail);
         if (member == null) {
             throw new UsernameNotFoundException("Member not found with email: " + activeEmail);
         }
@@ -43,12 +43,12 @@ public class MemberService extends AbstractService<Member> {
 */
 
 
-    public boolean existsByActiveMail(String email) {
-        return this.memberRepository.existsByActiveMail(email);
+    public boolean existsByActiveEmail(String email) {
+        return this.memberRepository.existsByActiveEmail(email);
     }
 
-    public Optional<Member> getByActiveMail(String email) {
-        return this.memberRepository.findValidMemberByActiveMail(email);
+    public Optional<Member> getByActiveEmail(String email) {
+        return this.memberRepository.findValidMemberByActiveEmail(email);
     }
 
     @Override

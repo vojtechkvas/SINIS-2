@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 
 @Data
 @Entity
-@Table(name = "member", uniqueConstraints = @UniqueConstraint(name = "unique_active_mail_constraint", columnNames = "active_mail"))
+@Table(name = "member", uniqueConstraints = @UniqueConstraint(name = "unique_active_email_constraint", columnNames = "active_email"))
 public class Member implements EntityWithId, UserDetails {
 
     @Id
@@ -61,8 +61,8 @@ public class Member implements EntityWithId, UserDetails {
     @Column(name = "password", nullable = false, length = 256)
     private String password;
 
-    @Column(name = "active_mail", nullable = false, unique = true, length = 50)
-    private String activeMail;
+    @Column(name = "active_email", nullable = false, unique = true, length = 50)
+    private String activeEmail;
 
     @Column(name = "note", nullable = false, length = 256)
     private String note;
@@ -157,7 +157,7 @@ public class Member implements EntityWithId, UserDetails {
 
     @Override
     public String getUsername() {
-        return getActiveMail();
+        return getActiveEmail();
     }
 
     @Override
@@ -185,7 +185,7 @@ public class Member implements EntityWithId, UserDetails {
                   String lastName,
                   Boolean identityCheck,
                   Member identityCheckBy,
-                  String activeMail,
+                  String activeEmail,
                   String note,
                   PreferredLangEnum preferredLang,
                   String birthCity,
@@ -196,7 +196,7 @@ public class Member implements EntityWithId, UserDetails {
         this.lastName = lastName;
         this.identityCheck = identityCheck;
         this.identityCheckBy = identityCheckBy;
-        this.activeMail = activeMail;
+        this.activeEmail = activeEmail;
         this.note = note;
         this.preferredLang = preferredLang;
         this.birthCity = birthCity;

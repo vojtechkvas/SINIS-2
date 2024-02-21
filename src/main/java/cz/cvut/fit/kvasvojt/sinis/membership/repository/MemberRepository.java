@@ -11,10 +11,10 @@ import java.util.Optional;
 
 @Repository
 public interface MemberRepository extends JpaRepository<Member, Long> {
-    @Query("SELECT e FROM Member e WHERE e.activeMail = :email " +
+    @Query("SELECT e FROM Member e WHERE e.activeEmail = :email " +
             "AND e.deletionRequestAt IS NULL AND e.deletionRequestBy IS NULL " +
             "AND e.deletionRequestComment IS NULL AND e.willBeDeleteAt IS NULL ")
-    Optional<Member> findValidMemberByActiveMail(String email);
+    Optional<Member> findValidMemberByActiveEmail(String email);
 
 
     @Query("SELECT e FROM Member e WHERE  " +
@@ -23,7 +23,7 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
             "AND e.willBeDeleteAt < CURRENT_TIMESTAMP")
     List<Member> findMembersToDelete();
 
-    boolean existsByActiveMail(String email);
+    boolean existsByActiveEmail(String email);
 
     @Query("SELECT e FROM Member e WHERE  " +
             " e.identityCheck = :isIdentityCheck " +

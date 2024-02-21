@@ -27,7 +27,7 @@ public class MemberPostDto {
 
     @NotBlank(message = "Active email cannot be blank")
     @Email(message = "Invalid email")
-    private String activeMail;
+    private String activeEmail;
 
     @NotBlank(message = "Note cannot be blank")
     private String note;
