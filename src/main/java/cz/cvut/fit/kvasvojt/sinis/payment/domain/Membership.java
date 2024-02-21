@@ -21,12 +21,8 @@ public class Membership implements EntityWithId {
     @JoinColumn(name = "id_member", nullable = false)
     private Member member;
 
-
     @OneToOne(mappedBy = "membership")
     private PaymentMembershipForgiveness paymentMembershipForgiveness;
-
-  //  @OneToOne(mappedBy = "payment_mapping")
- //   private PaymentMapping paymentMapping;
 
     @ManyToOne
     @JoinColumn(name = "payment_mapping_id")
@@ -52,7 +48,7 @@ public class Membership implements EntityWithId {
         this.member = member;
         this.membershipType = membershipType;
         this.semester = semester;
-        this.createdAt =LocalDateTime.now();
+        this.createdAt = LocalDateTime.now();
 
     }
 
@@ -63,5 +59,14 @@ public class Membership implements EntityWithId {
     @Override
     public Long getId() {
         return this.idMembership;
+    }
+
+
+    @PrePersist
+    public void enforceCreationConstraint() {
+        if ((paymentMapping == null && paymentMembershipForgiveness != null) ||
+                (paymentMapping != null && paymentMembershipForgiveness == null)) {
+            throw new IllegalStateException("Membership has to be link to paymentMapping or paymentMembershipForgiveness but not both at the same time.");
+        }
     }
 }
