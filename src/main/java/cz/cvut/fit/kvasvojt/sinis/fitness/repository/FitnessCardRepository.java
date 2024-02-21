@@ -21,40 +21,34 @@ public interface FitnessCardRepository extends JpaRepository<FitnessCard, Long> 
     List<FitnessCard> findDeleted();
 
 
-    @Query("SELECT e FROM FitnessCard e " +
-            "JOIN Membership ms ON e.member = ms.member " +
-            "JOIN BlockMembership bms ON bms.member = e.member " +
-            "WHERE  " +
-            "  ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
-            "AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
-            "AND ms.membershipType.membershipType = :membershipType " +
+    @Query("SELECT card FROM FitnessCard card " +
+            "JOIN  Member member ON    card.member = member " +
+            "JOIN  Membership m ON    m.member = member " +
+            "JOIN  MembershipType mt ON    m.membershipType = mt " +
+            "LEFT JOIN  PaymentMembershipForgiveness pf  ON    pf.membership = m " +
+            "LEFT JOIN  PaymentMapping pm  ON    pm = m.paymentMapping " +
 
-            "AND " +
-            "NOT( " +
-            " bms.membershipType.membershipType = :membershipType " +
-            "AND   CURRENT_TIMESTAMP < bms.blockedEnd " +
-            "AND bms.deletedAt IS NULL AND bms.deletedBy IS NULL " +
-            "AND bms.deletedComment IS NULL  " +
-            ")" +
+            "WHERE " +
 
-            "AND (" +
-            "(" +
-            "ms.paymentMembershipForgiveness IS NULL AND ms.paymentMapping IS NOT NULL" +
-            " AND ms.paymentMapping.deletedAt IS NULL" +
+            "((" +
+            "pm IS  NULL " +
+            "AND pf IS NOT NULL " +
+            "AND pf.deletedAt IS NULL " +
+
             ") OR (" +
-
-            "ms.paymentMapping IS NULL AND ms.paymentMembershipForgiveness IS NOT NULL" +
-            " AND ms.paymentMembershipForgiveness.deletedAt IS NULL" +
-
+            "pf IS  NULL " +
+            "AND pm  IS NOT NULL " +
+            "AND pm.deletedAt IS NULL " +
             "))" +
 
 
-            "AND e.deletedAt IS NULL AND e.deletedBy IS NULL " +
-            "AND e.deletedComment IS NULL "
+            "AND card.deletedAt IS NULL AND card.deletedBy IS NULL " +
+            "AND card.deletedComment IS NULL " +
+
+            "AND mt.membershipType = :membershipType "
     )
     List<FitnessCard> findValidCard(@Param("membershipType") MembershipTypeEnum membershipType);
 
-    ;
 
     @Query("SELECT e FROM FitnessCard e WHERE  " +
             " e.deletedAt IS NULL AND e.deletedBy IS NULL " +

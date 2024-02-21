@@ -6,6 +6,8 @@ import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.FitnessCardPostDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
@@ -16,8 +18,12 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @RestController
 public class FitnessCardController extends AbstractDeleteController<FitnessCard, FitnessCardGetDto, FitnessCardPostDto> {
@@ -32,8 +38,13 @@ public class FitnessCardController extends AbstractDeleteController<FitnessCard,
     }
 
     @GetMapping("/fitness-cards")
-    List<FitnessCardGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isCardValid) {
-        return convertManyToDTO(fitnessCardService.readAll(isCardValid));
+    Object getAll(@RequestParam(required = false, defaultValue = "true") boolean isCardForCardReader) {
+        Iterable<FitnessCard> fitnessCardList = fitnessCardService.readAll(isCardForCardReader);
+        if (isCardForCardReader) {
+            return generateCardReaderResponse(fitnessCardList);
+        }
+        return convertManyToDTO(fitnessCardList);
+
     }
 
     @GetMapping("/members/{memberId}/fitness-cards")
@@ -87,4 +98,29 @@ public class FitnessCardController extends AbstractDeleteController<FitnessCard,
     protected Class<FitnessCardGetDto> getDtoClass() {
         return FitnessCardGetDto.class;
     }
+
+    public Map<String, Object> generateCardReaderResponse(Iterable<FitnessCard> cards) {
+        Map<String, Object> dictionary = StreamSupport.stream(cards.spliterator(), true)
+                .collect(Collectors.toMap(
+                        FitnessCard::getCardPrint,
+                        i -> Map.of(
+                                "master_flag", true,
+                                "id_member", i.getMember().getId(),
+                                "first_name", i.getMember().getFirstName(),
+                                "last_name", i.getMember().getLastName(),
+                                //         "id_ref_member", i.getId_ref_member(),
+                                "mail", i.getMember().getActiveEmail(),
+                                "admin_gym", i.getMember().getRoles().stream()
+                                        .map(Role::getType)
+                                        .anyMatch(roleType -> roleType == RoleTypeEnum.GYM_ADMIN)
+                        )
+                ));
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("items", dictionary);
+
+        return response;
+    }
+
+
 }

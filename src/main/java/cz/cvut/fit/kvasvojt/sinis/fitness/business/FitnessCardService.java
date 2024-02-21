@@ -29,8 +29,8 @@ public class FitnessCardService extends AbstractDeleteService<FitnessCard> {
     }
 
 
-    public Iterable<FitnessCard> readAll(Boolean isCardValid) {
-        if (isCardValid) {
+    public Iterable<FitnessCard> readAll(Boolean isCardForCardReader) {
+        if (isCardForCardReader) {
             return fitnessCardRepository.findValidCard(MembershipTypeEnum.SPORTS_MEMBERSHIP);
         } else {
             return this.getAll();
@@ -49,7 +49,7 @@ public class FitnessCardService extends AbstractDeleteService<FitnessCard> {
     public FitnessCard create(FitnessCard e) {
 
         if (fitnessCardRepository.existsByCardPrint(e.getCardPrint())) {
-            throw new AttributeOfEntityTakenException("Card with CardPrint "+e.getCardPrint()+ " already exist.");
+            throw new AttributeOfEntityTakenException("Card with CardPrint " + e.getCardPrint() + " already exist.");
         }
 
         return super.create(e);
@@ -61,7 +61,8 @@ public class FitnessCardService extends AbstractDeleteService<FitnessCard> {
         return fitnessCardRepository.findActiveCardByMember(member);
 
     }
-    public Optional<FitnessCard> getByCardPrint(String  cardPrint) {
+
+    public Optional<FitnessCard> getByCardPrint(String cardPrint) {
 
         return fitnessCardRepository.findByCardPrint(cardPrint);
 
