@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.MemberAlreadyHasValidMembership;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
@@ -71,7 +71,7 @@ public class MembershipService extends AbstractService<Membership> {
     public Membership create(Membership e) {
 
         if (this.existsMembership(e)) {
-            throw new MemberAlreadyHasValidMembership();
+            throw new EntityAlreadyAssignedException("Cannot create membership because user already has valid membership.");
         }
 
         return super.create(e);
@@ -81,7 +81,7 @@ public class MembershipService extends AbstractService<Membership> {
     public Membership update(Membership e) {
 
         if (this.existsMembership(e)) {
-            throw new MemberAlreadyHasValidMembership();
+            throw new EntityAlreadyAssignedException("Cannot create membership because user already has valid membership.");
         }
 
         return super.update(e);

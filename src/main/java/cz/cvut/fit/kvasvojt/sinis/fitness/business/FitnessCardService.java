@@ -1,10 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.business;
 
-import cz.cvut.fit.kvasvojt.sinis.fitness.business.exception.FitnessCardIsAlreadyTaken;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.fitness.repository.FitnessCardRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
@@ -48,11 +48,9 @@ public class FitnessCardService extends AbstractDeleteService<FitnessCard> {
 
     public FitnessCard create(FitnessCard e) {
 
-
         if (fitnessCardRepository.existsByCardPrint(e.getCardPrint())) {
-            throw new FitnessCardIsAlreadyTaken();
+            throw new AttributeOfEntityTakenException("Card with CardPrint "+e.getCardPrint()+ " already exist.");
         }
-
 
         return super.create(e);
     }

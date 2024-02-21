@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business;
 
-import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.exception.EmailIsAlreadyTaken;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.repository.EmailSinisAliasRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
@@ -45,7 +45,7 @@ public class EmailSinisAliasService extends AbstractDeleteService<EmailSinisAlia
 
 
         if (emailSinisAliasRepository.existsByEmail(e.getEmail())) {
-            throw new EmailIsAlreadyTaken();
+            throw new AttributeOfEntityTakenException("Email is already taken.");
         }
 
 

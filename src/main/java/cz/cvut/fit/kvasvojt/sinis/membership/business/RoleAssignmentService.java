@@ -1,15 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.exception.RoleAssignmentExistsException;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoleAssignmentPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximum;
-import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
@@ -49,7 +46,7 @@ public class RoleAssignmentService extends AbstractDeleteService<RoleAssignment>
     public RoleAssignment create(RoleAssignment e) {
 
         if (this.roleAssignmentRepository.existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNullAndDeletedCommentIsNull(e.getMember().getId(), e.getRole().getId())) {
-            throw new RoleAssignmentExistsException();
+            throw new EntityAlreadyAssignedException("Member already owns this role.");
         }
 
         return super.create(e);

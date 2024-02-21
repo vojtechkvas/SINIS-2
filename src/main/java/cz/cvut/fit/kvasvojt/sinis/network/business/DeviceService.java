@@ -1,25 +1,18 @@
 package cz.cvut.fit.kvasvojt.sinis.network.business;
 
-import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.exception.EmailIsAlreadyTaken;
-import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
 
-import cz.cvut.fit.kvasvojt.sinis.network.business.exception.MacIsAlreadyTaken;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
-import org.hibernate.ObjectNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 
 import java.net.InetAddress;
-import java.time.LocalDateTime;
-import java.util.Optional;
 
 @Service
 public class DeviceService extends AbstractDeleteService<Device> {
@@ -69,8 +62,8 @@ public class DeviceService extends AbstractDeleteService<Device> {
     @Override
     public Device create(Device device) {
 
-        if (deviceRepository.existsMacAddress(device.getMacAddress()) ) {
-            throw new MacIsAlreadyTaken();
+        if (deviceRepository.existsMacAddress(device.getMacAddress())) {
+            throw new AttributeOfEntityTakenException("Mac " + device.getMacAddress() + " is already taken.");
         }
 
         return deviceRepository.insertDevice(

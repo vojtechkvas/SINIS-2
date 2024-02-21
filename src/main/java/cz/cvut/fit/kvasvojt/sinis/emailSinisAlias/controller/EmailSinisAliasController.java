@@ -1,7 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.EmailSinisAliasService;
-import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.exception.EmailIsAlreadyTaken;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.controller.dto.EmailSinisAliasGetDto;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.controller.dto.EmailSinisAliasPostDto;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
@@ -49,11 +48,8 @@ public class EmailSinisAliasController extends AbstractDeleteController<EmailSin
 
         EmailSinisAlias newEmailSinisAlias = convertToEntity(loginMember, emailSinisAliasPostDto, memberOptional.get());
 
-        try {
-            newEmailSinisAlias = this.emailSinisAliasService.create(newEmailSinisAlias);
-        } catch (EmailIsAlreadyTaken e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
-        }
+
+        newEmailSinisAlias = this.emailSinisAliasService.create(newEmailSinisAlias);
 
 
         return new ResponseEntity<>(convertToDto(newEmailSinisAlias), HttpStatus.CREATED);

@@ -1,7 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.business.FitnessCardService;
-import cz.cvut.fit.kvasvojt.sinis.fitness.business.exception.FitnessCardIsAlreadyTaken;
 import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.FitnessCardGetDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.FitnessCardPostDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
@@ -54,12 +53,7 @@ public class FitnessCardController extends AbstractDeleteController<FitnessCard,
 
         FitnessCard newFitnessCard = convertToEntity(loginMember, fitnessCardPostDto, memberOptional.get());
 
-        try {
-            newFitnessCard = this.fitnessCardService.create(newFitnessCard);
-        } catch (FitnessCardIsAlreadyTaken e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
-        }
-
+        newFitnessCard = this.fitnessCardService.create(newFitnessCard);
 
         return new ResponseEntity<>(convertToDto(newFitnessCard), HttpStatus.CREATED);
     }
