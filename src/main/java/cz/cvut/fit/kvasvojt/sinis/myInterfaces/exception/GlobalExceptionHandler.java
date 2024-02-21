@@ -100,5 +100,18 @@ public class GlobalExceptionHandler {
         return response;
     }
 
+    @ExceptionHandler(IllegalStateException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    @ResponseBody
+    public Map<String, Object> handleIllegalStateException(IllegalStateException ex) {
+        Map<String, Object> response = new HashMap<>();
+        //    response.put("error", "NOT_FOUND");
+        response.put("message", ex.getMessage());
+        //     response.put("timestamp", LocalDateTime.now());
+        //     response.put("status", HttpStatus.CONFLICT.value());
+
+        return response;
+    }
+
 
 }

@@ -149,9 +149,9 @@ public class Member implements EntityWithId, UserDetails {
         if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.HEAD_OF_GYM_ADMINS))) {
             setSimpleGrantedAuthority.add(new SimpleGrantedAuthority("ROLE_" + RoleTypeEnum.HEAD_OF_GYM_ADMINS));
         }
-        System.out.println(  setSimpleGrantedAuthority );
-        System.out.println(  setSimpleGrantedAuthority );
-        System.out.println(  setSimpleGrantedAuthority );
+        System.out.println(setSimpleGrantedAuthority);
+        System.out.println(setSimpleGrantedAuthority);
+        System.out.println(setSimpleGrantedAuthority);
         return setSimpleGrantedAuthority;
     }
 
@@ -205,4 +205,11 @@ public class Member implements EntityWithId, UserDetails {
         this.createdAt = LocalDateTime.now();
     }
 
+    @PrePersist
+    public void enforceDeleteConstraint() {
+        if (!((deletionRequestAt == null && deletionRequestBy == null && deletionRequestComment == null && willBeDeleteAt == null) ||
+                (deletionRequestAt != null && deletionRequestBy != null && deletionRequestComment != null && willBeDeleteAt == null))) {
+            throw new IllegalStateException("Invalid delete state: Either all delete fields should be null or all should have values.");
+        }
+    }
 }
