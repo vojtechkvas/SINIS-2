@@ -89,4 +89,11 @@ public interface FitnessCardRepository extends JpaRepository<FitnessCard, Long> 
     Optional<FitnessCard> findActiveCardByMember(Member member);
 
     Optional<FitnessCard> findByCardPrint(String cardPrint);
+
+    @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +
+            " e.member = :member " +
+            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedComment IS  NULL   "
+    )
+    boolean existsActiveCardByMember(Member member);
 }
