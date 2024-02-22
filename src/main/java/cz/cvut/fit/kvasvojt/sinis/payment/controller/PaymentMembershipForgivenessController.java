@@ -51,11 +51,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     @PostMapping("/members/{memberId}/semesters/{semesterId}/payment-membership-forgivenesses")
     public ResponseEntity<?> create(@RequestBody PaymentMembershipForgivenessPostDto paymentMembershipWaivedPostDto, @PathVariable Long memberId, @PathVariable Long semesterId, @AuthenticationPrincipal Member loginMember) {
 
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
-
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
+        Member member = this.memberService.getEntityById(memberId);
 
         Optional<Semester> semesterOptional = this.semesterService.getById(semesterId);
 
@@ -71,12 +67,9 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
 
         PaymentMembershipForgiveness paymentMembershipWaived;
 
-        paymentMembershipWaived = paymentMembershipForgivenessService.create(loginMember, paymentMembershipWaivedPostDto.getCreatedComment(), memberOptional.get(), membershipTypeOptional.get(), semesterOptional.get());
-
-
+        paymentMembershipWaived = paymentMembershipForgivenessService.create(loginMember, paymentMembershipWaivedPostDto.getCreatedComment(), member , membershipTypeOptional.get(), semesterOptional.get());
 
         return new ResponseEntity<>(convertToDto(paymentMembershipWaived), HttpStatus.CREATED);
-
     }
 
     @Override

@@ -44,15 +44,9 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
 
     public ResponseEntity<?> create(@RequestBody @Validated RoleAssignmentPostDto roleAssignmentPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
+        Member member = this.memberService.getEntityById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
-
-        RoleAssignment newRoleAssignment;
-
-        newRoleAssignment = this.roleAssignmentService.create(loginMember, roleAssignmentPostDto, memberOptional.get());
+        RoleAssignment   newRoleAssignment = this.roleAssignmentService.create(loginMember, roleAssignmentPostDto, member);
 
         return new ResponseEntity<>(convertToDto(newRoleAssignment), HttpStatus.CREATED);
 

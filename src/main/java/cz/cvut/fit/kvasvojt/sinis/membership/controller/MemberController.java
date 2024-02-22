@@ -52,13 +52,10 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     ResponseEntity<?> getById(@PathVariable Long memberId) {
 
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
+        Member member = this.memberService.getEntityById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
 
-        return new ResponseEntity<>(convertToDto(memberOptional.get()), HttpStatus.OK);
+        return new ResponseEntity<>(convertToDto(member), HttpStatus.OK);
     }
 
     @PostMapping("/members")
@@ -92,23 +89,15 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
             }
         }
 
-        System.out.println("newMember");
-        System.out.println("newMember");
-        System.out.println("newMember");
         newMember = this.memberService.create(newMember);
 
         return new ResponseEntity<>(convertToDto(newMember), HttpStatus.CREATED);
     }
 
-    @PatchMapping("/members/{membersId}")
-    public ResponseEntity<?> deletionRequest(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long membersId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Member> membersOptional = this.memberService.getById(membersId);
+    @PatchMapping("/members/{memberId}")
+    public ResponseEntity<?> deletionRequest(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        if (membersOptional.isEmpty()) {
-            return new ResponseEntity<>("Member member not found with ID: " + membersId, HttpStatus.NOT_FOUND);
-        }
-
-        Member updateMember = membersOptional.get();
+        Member updateMember = this.memberService.getEntityById(memberId);
 
         updateMember = this.memberService.deleteRequest(loginMember, deletedPostDto.getDeletedComment(), updateMember);
 
@@ -116,30 +105,21 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
         return new ResponseEntity<>(convertToDto(updateMember), HttpStatus.OK);
     }
 
-    @PatchMapping("/members/{membersId}/passwords")
-    public ResponseEntity<?> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto, @PathVariable Long membersId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Member> memberOptional = this.memberService.getById(membersId);
+    @PatchMapping("/members/{memberId}/passwords")
+    public ResponseEntity<?> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Block membership not found with ID: " + membersId, HttpStatus.NOT_FOUND);
-        }
-
-        Member updateMember = memberOptional.get();
+        Member updateMember = this.memberService.getEntityById(memberId);
 
         updateMember = this.memberService.changePassword(changePasswordPatchDto.getOldPassword(), changePasswordPatchDto.getNewPassword(), updateMember);
 
         return new ResponseEntity<>(convertToDto(updateMember), HttpStatus.OK);
     }
 
-    @PutMapping("/members/{membersId}")
-    public ResponseEntity<?> update(@Validated @RequestBody MemberPostDto newMemberDto, @PathVariable Long membersId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Member> memberOptional = this.memberService.getById(membersId);
+    @PutMapping("/members/{memberId}")
+    public ResponseEntity<?> update(@Validated @RequestBody MemberPostDto newMemberDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+        Member member = this.memberService.getEntityById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Block membership not found with ID: " + membersId, HttpStatus.NOT_FOUND);
-        }
-
-        if (memberService.existsByActiveEmail(newMemberDto.getActiveEmail()) && !memberOptional.get().getActiveEmail().equals(newMemberDto.getActiveEmail())) {
+        if (memberService.existsByActiveEmail(newMemberDto.getActiveEmail()) && !member.getActiveEmail().equals(newMemberDto.getActiveEmail())) {
             return new ResponseEntity<>("Email is already taken!", HttpStatus.CONFLICT);
         }
 
@@ -149,7 +129,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
             return new ResponseEntity<>("Short country not found: " + newMemberDto.getCountryShort(), HttpStatus.NOT_FOUND);
         }
 
-        Member newMember = convertToEntityUpdate(memberOptional.get(), newMemberDto, countryOptional.get());
+        Member newMember = convertToEntityUpdate(member, newMemberDto, countryOptional.get());
 
         if (newMemberDto.getIdentityCheck()) {
 
@@ -161,7 +141,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
                         .collect(Collectors.toSet());
 
                 if (roleTypes.contains(RoleTypeEnum.REGISTRAR) || roleTypes.contains(RoleTypeEnum.GOD_ADMIN)) {
-                    newMember = convertToEntityUpdate(memberOptional.get(), newMemberDto, loginMember, countryOptional.get());
+                    newMember = convertToEntityUpdate(member, newMemberDto, loginMember, countryOptional.get());
 
                 } else {
                     return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not have rights for identityCheck.");

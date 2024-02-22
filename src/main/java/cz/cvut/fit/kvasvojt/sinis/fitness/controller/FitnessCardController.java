@@ -55,14 +55,10 @@ public class FitnessCardController extends AbstractDeleteController<FitnessCard,
 
     @PostMapping("/members/{memberId}/fitness-cards")
     public ResponseEntity<?> create(@Validated @RequestBody FitnessCardPostDto fitnessCardPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
+        Member member = this.memberService.getEntityById(memberId);
 
-
-        FitnessCard newFitnessCard = convertToEntity(loginMember, fitnessCardPostDto, memberOptional.get());
+        FitnessCard newFitnessCard = convertToEntity(loginMember, fitnessCardPostDto, member);
 
         newFitnessCard = this.fitnessCardService.create(newFitnessCard);
 

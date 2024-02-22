@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.myInterfaces.business;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyCreatedException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.repository.CrudRepository;
@@ -32,6 +33,12 @@ this. repository = repository;
     public Optional<T> getById(Long id) {
         return getRepository().findById(id);
     }
+
+    public T getEntityById(Long id) {
+        return getRepository().findById(id)
+                .orElseThrow(() -> new MyEntityNotFoundException("Entity with id = " + id + " not found."));
+    }
+
 
     public Iterable<T> getAll() {
         return getRepository().findAll();

@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -34,7 +35,7 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
 
 
     @GetMapping("/members/{memberId}/room-accommodations")
-   // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
+        // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     List<RoomAccommodationGetDto> getAll(@PathVariable Long memberId) {
         return convertManyToDTO(roomAccommodationService.readByMemberId(memberId));
     }
@@ -43,11 +44,7 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
     @PostMapping("/members/{memberId}/rooms/{roomId}/room-accommodations")
     public ResponseEntity<?> create(@RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long roomId, @AuthenticationPrincipal Member loginMember) {
 
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
-
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
+        Member member = this.memberService.getEntityById(memberId);
 
         Optional<Room> roomOptional = this.roomService.getById(roomId);
 
@@ -55,8 +52,7 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
             return new ResponseEntity<>("Room not found with ID: " + roomId, HttpStatus.NOT_FOUND);
         }
 
-
-        RoomAccommodation newRoomAccommodation = new RoomAccommodation(loginMember, createdPostDto.getCreatedComment(), memberOptional.get(), roomOptional.get());
+        RoomAccommodation newRoomAccommodation = new RoomAccommodation(loginMember, createdPostDto.getCreatedComment(), member, roomOptional.get());
 
         newRoomAccommodation = roomAccommodationService.create(newRoomAccommodation);
 
@@ -68,7 +64,7 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
     @Override
     @PatchMapping(value = "/room-accommodations/{roomAccommodationId}")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long roomAccommodationId, @AuthenticationPrincipal Member loginMember) {
-        return  super.deletion(deletedPostDto, roomAccommodationId, loginMember);
+        return super.deletion(deletedPostDto, roomAccommodationId, loginMember);
     }
 
     @Override

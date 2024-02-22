@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-public class StuffAssignmentController extends AbstractDeleteController<StuffAssignment, StuffAssignmentGetDto , StuffAssignmentPostDto> {
+public class StuffAssignmentController extends AbstractDeleteController<StuffAssignment, StuffAssignmentGetDto, StuffAssignmentPostDto> {
 
     private final StuffAssignmentService stuffAssignmentService;
     private final MemberService memberService;
@@ -34,7 +34,7 @@ public class StuffAssignmentController extends AbstractDeleteController<StuffAss
 
 
     @GetMapping("/members/{memberId}/stuff-assignments")
-  //  @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
+        //  @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     List<StuffAssignmentGetDto> getAll(@PathVariable Long memberId) {
         return convertManyToDTO(stuffAssignmentService.readByMemberId(memberId));
     }
@@ -45,20 +45,11 @@ public class StuffAssignmentController extends AbstractDeleteController<StuffAss
 
     public ResponseEntity<?> create(@RequestBody @Validated StuffAssignmentPostDto stuffAssignmentPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
+        Member member = this.memberService.getEntityById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
-
-        StuffAssignment newStuffAssignment  ;
-
-
-        newStuffAssignment = this.stuffAssignmentService.create( loginMember, stuffAssignmentPostDto, memberOptional.get());
-
+        StuffAssignment newStuffAssignment = this.stuffAssignmentService.create(loginMember, stuffAssignmentPostDto, member);
 
         return new ResponseEntity<>(convertToDto(newStuffAssignment), HttpStatus.CREATED);
-
     }
 
 

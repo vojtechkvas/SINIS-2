@@ -43,15 +43,9 @@ public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAcces
 
     @PostMapping("/members/{memberId}/gym-access-logs")
     public ResponseEntity<?> create(@Validated @RequestBody GymAccessLogPostDto gymAccessLogPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
+        Member member = this.memberService.getEntityById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
-
-        GymAccessLog newGymAccessLog;
-
-        newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogPostDto, memberOptional.get());
+        GymAccessLog newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogPostDto, member);
 
         return new ResponseEntity<>(convertToDto(newGymAccessLog), HttpStatus.CREATED);
     }

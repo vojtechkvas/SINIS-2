@@ -39,18 +39,12 @@ public class EmailSinisAliasController extends AbstractDeleteController<EmailSin
 
     @PostMapping("/members/{memberId}/email-aliases")
     public ResponseEntity<?> create(@Validated @RequestBody EmailSinisAliasPostDto emailSinisAliasPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
+        Member member = this.memberService.getEntityById(memberId);
 
-
-        EmailSinisAlias newEmailSinisAlias = convertToEntity(loginMember, emailSinisAliasPostDto, memberOptional.get());
-
+        EmailSinisAlias newEmailSinisAlias = convertToEntity(loginMember, emailSinisAliasPostDto, member);
 
         newEmailSinisAlias = this.emailSinisAliasService.create(newEmailSinisAlias);
-
 
         return new ResponseEntity<>(convertToDto(newEmailSinisAlias), HttpStatus.CREATED);
     }

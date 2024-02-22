@@ -40,15 +40,11 @@ public class TransactionController extends AbstractDeleteController<Transaction,
 
     @PostMapping("/members/{memberId}/transactions")
     public ResponseEntity<?> create(@Validated @RequestBody TransactionPostDto transactionPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
+        Member member = this.memberService.getEntityById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
+        Transaction newTransaction = convertToEntity(loginMember, transactionPostDto, member);
 
-        Transaction newTransaction = convertToEntity(loginMember, transactionPostDto, memberOptional.get());
-
-        newTransaction = this.transactionService.create(newTransaction, memberOptional.get());
+        newTransaction = this.transactionService.create(newTransaction, member);
 
         return new ResponseEntity<>(convertToDto(newTransaction), HttpStatus.CREATED);
     }

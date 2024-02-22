@@ -46,12 +46,8 @@ public class AssociateFacultyController {
 
     @PostMapping("/members/{memberId}/faculties/{facultyId}/associate-faculty")
     public ResponseEntity<?> create(@Validated @RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long facultyId, @AuthenticationPrincipal Member loginMember) {
-        System.out.println("/members/{memberId}/faculties/{facultyId}/associate-faculty");
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
+        Member member = this.memberService.getEntityById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
 
         Optional<Faculty> facultyOptional = this.facultyService.getById(facultyId);
 
@@ -59,7 +55,7 @@ public class AssociateFacultyController {
             return new ResponseEntity<>("Faculty not found with ID: " + facultyId, HttpStatus.NOT_FOUND);
         }
 
-        AssociateFaculty newAssociateFaculty = this.associateFacultyService.create(memberOptional.get(), facultyOptional.get(), loginMember, createdPostDto.getCreatedComment());
+        AssociateFaculty newAssociateFaculty = this.associateFacultyService.create(member, facultyOptional.get(), loginMember, createdPostDto.getCreatedComment());
 
         return new ResponseEntity<>(convertToDto(newAssociateFaculty), HttpStatus.CREATED);
     }

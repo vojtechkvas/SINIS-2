@@ -39,16 +39,10 @@ public class PrintController extends MyModelMapper<Print, PrintGetDto, PrintPost
 
     @PostMapping("/members/{memberId}/prints")
     public ResponseEntity<?> create(@Validated @RequestBody PrintPostDto printPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
+        Member member = this.memberService.getEntityById(memberId);
 
-
-        Print newPrint;
-
-        newPrint = this.printService.create(loginMember, printPostDto, memberOptional.get());
+        Print newPrint = this.printService.create(loginMember, printPostDto, member);
 
         return new ResponseEntity<>(convertToDto(newPrint), HttpStatus.CREATED);
     }

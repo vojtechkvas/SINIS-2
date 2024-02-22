@@ -22,13 +22,7 @@ public abstract class AbstractDeleteController<Entity extends CreatedDeleted, Ge
     }
 
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long id, @AuthenticationPrincipal Member loginMember) {
-        Optional<Entity> entityOptional = getService().getById(id);
-
-        if (entityOptional.isEmpty()) {
-            return new ResponseEntity<>("Entity not found with ID: " + id, HttpStatus.NOT_FOUND);
-        }
-
-        Entity updateEntity = entityOptional.get();
+        Entity updateEntity = getService().getEntityById(id);
 
         updateEntity = getService().delete(loginMember, deletedPostDto.getDeletedComment(), updateEntity);
 

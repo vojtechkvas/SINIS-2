@@ -48,18 +48,12 @@ public class DeviceController extends AbstractDeleteController<Device, DeviceGet
 
     @PostMapping("/members/{memberId}/devices")
     public ResponseEntity<?> create(@Validated @RequestBody DevicePostDto devicePostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
+        Member member = this.memberService.getEntityById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
-
-        Device newDevice = convertToEntity(devicePostDto, loginMember, memberOptional.get());
+        Device newDevice = convertToEntity(devicePostDto, loginMember, member);
         System.out.println(newDevice);
 
         newDevice = this.deviceService.create(newDevice, devicePostDto.getIpv4());
-
-
 
         return new ResponseEntity<>(convertToDto(newDevice), HttpStatus.CREATED);
     }

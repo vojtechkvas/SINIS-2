@@ -42,12 +42,7 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
     @PostMapping("/members/{memberId}/block-memberships")
     public ResponseEntity<?> create(@Validated @RequestBody BlockMembershipPostDto blockMembershipPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
-
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
+        Member member = this.memberService.getEntityById(memberId);
 
         Optional<MembershipType> membershipTypeOptional = this.membershipTypeService.readByMembershipType(blockMembershipPostDto.getMembershipType());
 
@@ -55,7 +50,7 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
             return new ResponseEntity<>("MembershipType not found: " + blockMembershipPostDto.getMembershipType(), HttpStatus.NOT_FOUND);
         }
 
-        BlockMembership newBlockMembership = convertToEntity(blockMembershipPostDto, loginMember, membershipTypeOptional.get(), memberOptional.get());
+        BlockMembership newBlockMembership = convertToEntity(blockMembershipPostDto, loginMember, membershipTypeOptional.get(), member);
 
         newBlockMembership = this.blockMembershipService.create(newBlockMembership);
 

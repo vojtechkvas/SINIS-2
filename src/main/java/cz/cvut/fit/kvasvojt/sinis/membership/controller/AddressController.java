@@ -40,11 +40,8 @@ public class AddressController extends AbstractDeleteController<Address, Address
 
     @PostMapping("/members/{memberId}/addresses")
     public ResponseEntity<?> create(@Validated @RequestBody AddressPostDto addressPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
+        Member member = this.memberService.getEntityById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
 
         Optional<Country> countryOptional = this.countryService.readByCountryShort(addressPostDto.getCountryShort());
 
@@ -52,7 +49,7 @@ public class AddressController extends AbstractDeleteController<Address, Address
             return new ResponseEntity<>("Short country not found: " + addressPostDto.getCountryShort(), HttpStatus.NOT_FOUND);
         }
 
-        Address newAddress = convertToEntity(addressPostDto, loginMember, countryOptional.get(), memberOptional.get());
+        Address newAddress = convertToEntity(addressPostDto, loginMember, countryOptional.get(), member);
 
         newAddress = this.addressService.create(newAddress);
 
