@@ -1,0 +1,55 @@
+package cz.cvut.fit.kvasvojt.sinis.network.domain;
+
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Data
+@Entity
+@Table(
+        name = "port"
+    /*    uniqueConstraints = {
+                @UniqueConstraint(name = "switch_already_has_this_port", columnNames = {"id_switch", "name"})
+        }
+
+     */
+)
+public class Port extends CreatedDeleted {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_port")
+    private Long idPort;
+
+    @Column(name = "name", nullable = false)
+    private String name;
+
+    @ManyToOne
+    @JoinColumn(name = "id_switch", referencedColumnName = "id_switch", nullable = false)
+    private Switch switchEntity;
+
+
+    @ManyToOne
+    @JoinColumn(name = "socket_id", referencedColumnName = "id_socket")
+    private Socket socket;
+
+    public Port() {
+        super();
+    }
+
+    public Port(
+            Member createdBy,
+            String createdComment
+
+    ) {
+        super(createdBy, createdComment);
+    }
+
+
+    @Override
+    public Long getId() {
+        return idPort;
+    }
+}

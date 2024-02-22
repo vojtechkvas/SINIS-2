@@ -1,0 +1,47 @@
+package cz.cvut.fit.kvasvojt.sinis.network.domain;
+
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Room;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Data
+@Entity
+@Table(name = "socket")
+public class Socket extends CreatedDeleted {
+
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_socket")
+    private Long idSocket;
+
+
+    @Column(name = "name", nullable = false)
+    private String name;
+
+    @OneToMany(mappedBy = "socket")
+    private List<Port> ports = new ArrayList<>();
+
+    @ManyToOne
+    @JoinColumn(name = "id_room", referencedColumnName = "id_room", nullable = false)
+    private Room room;
+
+    public Socket() {
+        super();
+    }
+
+    public Socket(
+            String name
+    ) {
+        this.name = name;
+    }
+
+    @Override
+    public Long getId() {
+        return idSocket;
+    }
+}
