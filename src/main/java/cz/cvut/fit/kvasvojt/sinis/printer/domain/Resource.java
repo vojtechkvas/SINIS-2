@@ -50,4 +50,9 @@ public class Resource extends CreatedDeleted {
         this.priceBegin = priceBegin;
         this.priceEnd = priceEnd;
     }
+
+    @Override
+    public Long getId() {
+        return idResource;
+    }
 }

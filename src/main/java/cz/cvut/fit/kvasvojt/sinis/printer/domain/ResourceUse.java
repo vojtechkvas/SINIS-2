@@ -42,6 +42,6 @@ public class ResourceUse implements EntityWithId {
 
     @Override
     public Long getId() {
-        return null;
+        return idResourceUse;
     }
 }

@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 @Data
 @MappedSuperclass
-public class CreatedDeleted implements EntityWithId {
+public abstract class CreatedDeleted implements EntityWithId {
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_at", nullable = false)
@@ -62,13 +62,6 @@ public class CreatedDeleted implements EntityWithId {
     public boolean isDeleted() {
         return this.deletedAt != null && this.deletedBy != null && this.deletedComment != null;
     }
-
-
-    @Override
-    public Long getId() {
-        return null;
-    }
-
 
     @PrePersist
     public void enforceDeleteConstraint() {
