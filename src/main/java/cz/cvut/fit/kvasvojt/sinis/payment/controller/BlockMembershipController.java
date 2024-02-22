@@ -44,13 +44,9 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
 
         Member member = this.memberService.getEntityById(memberId);
 
-        Optional<MembershipType> membershipTypeOptional = this.membershipTypeService.readByMembershipType(blockMembershipPostDto.getMembershipType());
+        MembershipType membershipType  = this.membershipTypeService.getByMembershipType(blockMembershipPostDto.getMembershipType());
 
-        if (membershipTypeOptional.isEmpty()) {
-            return new ResponseEntity<>("MembershipType not found: " + blockMembershipPostDto.getMembershipType(), HttpStatus.NOT_FOUND);
-        }
-
-        BlockMembership newBlockMembership = convertToEntity(blockMembershipPostDto, loginMember, membershipTypeOptional.get(), member);
+        BlockMembership newBlockMembership = convertToEntity(blockMembershipPostDto, loginMember, membershipType, member);
 
         newBlockMembership = this.blockMembershipService.create(newBlockMembership);
 

@@ -16,7 +16,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.StreamSupport;
 
 import static java.util.stream.Collectors.toList;
@@ -48,14 +47,9 @@ public class AssociateFacultyController {
     public ResponseEntity<?> create(@Validated @RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long facultyId, @AuthenticationPrincipal Member loginMember) {
         Member member = this.memberService.getEntityById(memberId);
 
+        Faculty faculty = this.facultyService.getEntityById(facultyId);
 
-        Optional<Faculty> facultyOptional = this.facultyService.getById(facultyId);
-
-        if (facultyOptional.isEmpty()) {
-            return new ResponseEntity<>("Faculty not found with ID: " + facultyId, HttpStatus.NOT_FOUND);
-        }
-
-        AssociateFaculty newAssociateFaculty = this.associateFacultyService.create(member, facultyOptional.get(), loginMember, createdPostDto.getCreatedComment());
+        AssociateFaculty newAssociateFaculty = this.associateFacultyService.create(member, faculty, loginMember, createdPostDto.getCreatedComment());
 
         return new ResponseEntity<>(convertToDto(newAssociateFaculty), HttpStatus.CREATED);
     }

@@ -19,7 +19,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class PaymentMappingController extends AbstractDeleteController<PaymentMapping, PaymentMappingGetDto, PaymentMappingGetDto> {
@@ -50,19 +49,11 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
     @PostMapping("/members/{memberId}/payments/{paymentId}/payment-mappings")
     public ResponseEntity<?> create(@Validated @RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long paymentId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Member> memberOptional = this.memberService.getById(memberId);
+        Member member = this.memberService.getEntityById(memberId);
 
-        if (memberOptional.isEmpty()) {
-            return new ResponseEntity<>("Member not found with ID: " + memberId, HttpStatus.NOT_FOUND);
-        }
+        Payment payment = this.paymentService.getEntityById(paymentId);
 
-        Optional<Payment> paymentOptional = this.paymentService.getById(paymentId);
-
-        if (paymentOptional.isEmpty()) {
-            return new ResponseEntity<>("Payment not found with ID: " + paymentId, HttpStatus.NOT_FOUND);
-        }
-
-        PaymentMapping newAPaymentMapping = paymentMappingService.create(loginMember, createdPostDto.getCreatedComment(), memberOptional.get(), paymentOptional.get());
+        PaymentMapping newAPaymentMapping = paymentMappingService.create(loginMember, createdPostDto.getCreatedComment(), member, payment);
 
         return new ResponseEntity<>(convertToDto(newAPaymentMapping), HttpStatus.CREATED);
     }

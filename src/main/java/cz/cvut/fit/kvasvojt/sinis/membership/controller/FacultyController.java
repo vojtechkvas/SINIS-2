@@ -14,7 +14,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class FacultyController extends MyModelMapper<Faculty, FacultyGetDto, FacultyPostDto> {
@@ -37,14 +36,9 @@ public class FacultyController extends MyModelMapper<Faculty, FacultyGetDto, Fac
     @PostMapping("/universities/{universityId}/faculties")
     public ResponseEntity<?> create(@Validated @RequestBody FacultyPostDto newFaculty, @PathVariable Long universityId) {
 
-        Optional<University> universityOptional = this.universityService.getById(universityId);
+        University university = this.universityService.getEntityById(universityId);
 
-        if (universityOptional.isEmpty()) {
-            return new ResponseEntity<>("University not found with ID: " + universityId, HttpStatus.NOT_FOUND);
-        }
-        Faculty newEntityFaculty;
-
-        newEntityFaculty = this.facultyService.create(convertToEntity(newFaculty, universityOptional.get()));
+        Faculty newEntityFaculty = this.facultyService.create(convertToEntity(newFaculty, university));
 
         return new ResponseEntity<>(convertToDto(newEntityFaculty), HttpStatus.CREATED);
     }

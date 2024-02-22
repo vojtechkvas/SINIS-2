@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.membership.business;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.CountryRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
@@ -21,8 +22,9 @@ public class CountryService extends AbstractService<Country> {
         return this.countryRepository;
     }
 
-    public Optional<Country> readByCountryShort(String shortName) {
-        return countryRepository.findByCountryShort(shortName);
+    public Country getByCountryShort(String shortName) {
+        return countryRepository.findByCountryShort(shortName)
+                .orElseThrow(() -> new MyEntityNotFoundException("Short country not found: " + shortName));
     }
 
     public Iterable<Country> getAllSorted() {

@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
@@ -26,8 +27,9 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
         return this.membershipTypeRepository;
     }
 
-    public Optional<MembershipType> readByMembershipType(MembershipTypeEnum type) {
-        return membershipTypeRepository.findByMembershipType(type);
+    public MembershipType getByMembershipType(MembershipTypeEnum type) {
+        return membershipTypeRepository.findByMembershipType(type)
+                .orElseThrow(() -> new MyEntityNotFoundException("MembershipType " + type + "not found."));
     }
 
     public List<MembershipType> getMembershipTypesBySum(int sum, Member member, Semester semester) {

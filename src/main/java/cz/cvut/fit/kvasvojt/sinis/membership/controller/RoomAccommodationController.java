@@ -15,7 +15,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class RoomAccommodationController extends AbstractDeleteController<RoomAccommodation, RoomAccommodationGetDto, CreatedPostDto> {
@@ -46,18 +45,13 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
 
         Member member = this.memberService.getEntityById(memberId);
 
-        Optional<Room> roomOptional = this.roomService.getById(roomId);
+        Room room = this.roomService.getEntityById(roomId);
 
-        if (roomOptional.isEmpty()) {
-            return new ResponseEntity<>("Room not found with ID: " + roomId, HttpStatus.NOT_FOUND);
-        }
-
-        RoomAccommodation newRoomAccommodation = new RoomAccommodation(loginMember, createdPostDto.getCreatedComment(), member, roomOptional.get());
+        RoomAccommodation newRoomAccommodation = new RoomAccommodation(loginMember, createdPostDto.getCreatedComment(), member, room);
 
         newRoomAccommodation = roomAccommodationService.create(newRoomAccommodation);
 
         return new ResponseEntity<>(convertToDto(newRoomAccommodation), HttpStatus.CREATED);
-
     }
 
 

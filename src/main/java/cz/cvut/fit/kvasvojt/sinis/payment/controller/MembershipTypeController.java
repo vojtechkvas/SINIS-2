@@ -11,7 +11,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @Validated
@@ -34,14 +33,9 @@ public class MembershipTypeController extends MyModelMapper<MembershipType, Memb
     @PutMapping("/membership-types")
     ResponseEntity<?> update(@Validated @RequestBody MembershipTypeGetDto newMembershipTypeGetDto) {
 
-        Optional<MembershipType> membershipType = this.membershipTypeService.readByMembershipType(newMembershipTypeGetDto.getMembershipType());
+        MembershipType membershipType = this.membershipTypeService.getByMembershipType(newMembershipTypeGetDto.getMembershipType());
 
-        if (membershipType.isEmpty()) {
-            return new ResponseEntity<>("Membership type not found with: " + newMembershipTypeGetDto.getMembershipType(), HttpStatus.NOT_FOUND);
-        }
-
-        MembershipType updateMembershipType = convertToEntityUpdate(membershipType.get(), newMembershipTypeGetDto);
-
+        MembershipType updateMembershipType = convertToEntityUpdate(membershipType, newMembershipTypeGetDto);
 
         this.membershipTypeService.update(updateMembershipType);
 

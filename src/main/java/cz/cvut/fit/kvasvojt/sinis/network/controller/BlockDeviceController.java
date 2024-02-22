@@ -53,13 +53,9 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     /*  */
     @PostMapping("/devices/{netDeviceId}/block-devices")
     public ResponseEntity<?> create(@Validated @RequestBody BlockDevicePostDto blockDevicePostDto, @PathVariable Long netDeviceId, @AuthenticationPrincipal Member loginMember) {
-        Optional<Device> deviceOptional = this.deviceService.getById(netDeviceId);
+        Device device = this.deviceService.getEntityById(netDeviceId);
 
-        if (deviceOptional.isEmpty()) {
-            return new ResponseEntity<>("Device not found with ID: " + netDeviceId, HttpStatus.NOT_FOUND);
-        }
-
-        BlockDevice newBlockDevice = convertToEntity(blockDevicePostDto, loginMember, deviceOptional.get());
+        BlockDevice newBlockDevice = convertToEntity(blockDevicePostDto, loginMember, device);
 
         newBlockDevice = this.blockDeviceService.create(newBlockDevice);
 

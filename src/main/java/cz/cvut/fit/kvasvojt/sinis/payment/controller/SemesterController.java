@@ -15,7 +15,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, SemesterPostDto> {
@@ -51,13 +50,8 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
 
     public ResponseEntity<?> create(@Validated @RequestBody SemesterPostDto semesterPostDto, @PathVariable Long semestersId, @AuthenticationPrincipal Member loginMember) {
 
-        Optional<Semester> semesterOptional = this.semesterService.getById(semestersId);
+        Semester existingSemester = this.semesterService.getEntityById(semestersId);
 
-        if (semesterOptional.isEmpty()) {
-            return new ResponseEntity<>("Semester not found with ID: " + semestersId, HttpStatus.NOT_FOUND);
-        }
-
-        Semester existingSemester = semesterOptional.get();
         existingSemester = updateEntity(semesterPostDto, existingSemester, loginMember);
 
         existingSemester = semesterService.update(existingSemester);

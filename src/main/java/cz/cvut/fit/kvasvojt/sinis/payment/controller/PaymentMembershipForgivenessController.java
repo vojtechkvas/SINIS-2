@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
@@ -22,7 +22,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @Validated
@@ -53,21 +52,14 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
 
         Member member = this.memberService.getEntityById(memberId);
 
-        Optional<Semester> semesterOptional = this.semesterService.getById(semesterId);
+        Semester semester = this.semesterService.getEntityById(semesterId);
 
-        if (semesterOptional.isEmpty()) {
-            return new ResponseEntity<>("Semester not found with ID: " + semesterId, HttpStatus.NOT_FOUND);
-        }
+        MembershipType membershipType = this.membershipTypeService.getByMembershipType(paymentMembershipWaivedPostDto.getMembershipType());
 
-        Optional<MembershipType> membershipTypeOptional = this.membershipTypeService.readByMembershipType(paymentMembershipWaivedPostDto.getMembershipType());
-
-        if (membershipTypeOptional.isEmpty()) {
-            return new ResponseEntity<>("MembershipType not found: " + paymentMembershipWaivedPostDto.getMembershipType(), HttpStatus.NOT_FOUND);
-        }
 
         PaymentMembershipForgiveness paymentMembershipWaived;
 
-        paymentMembershipWaived = paymentMembershipForgivenessService.create(loginMember, paymentMembershipWaivedPostDto.getCreatedComment(), member , membershipTypeOptional.get(), semesterOptional.get());
+        paymentMembershipWaived = paymentMembershipForgivenessService.create(loginMember, paymentMembershipWaivedPostDto.getCreatedComment(), member, membershipType, semester);
 
         return new ResponseEntity<>(convertToDto(paymentMembershipWaived), HttpStatus.CREATED);
     }

@@ -13,8 +13,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class AddressController extends AbstractDeleteController<Address, AddressGetDto, AddressPostDto> {
@@ -33,7 +33,7 @@ public class AddressController extends AbstractDeleteController<Address, Address
 
 
     @GetMapping("/members/{memberId}/addresses")
-    List<AddressGetDto> getAllByMemberId(@PathVariable Long memberId,  @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
+    List<AddressGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
         return convertManyToDTO(addressService.readByMemberId(memberId, isDeletionRequested));
     }
 
@@ -42,20 +42,14 @@ public class AddressController extends AbstractDeleteController<Address, Address
     public ResponseEntity<?> create(@Validated @RequestBody AddressPostDto addressPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
         Member member = this.memberService.getEntityById(memberId);
 
+        Country country = this.countryService.getByCountryShort(addressPostDto.getCountryShort());
 
-        Optional<Country> countryOptional = this.countryService.readByCountryShort(addressPostDto.getCountryShort());
-
-        if (countryOptional.isEmpty()) {
-            return new ResponseEntity<>("Short country not found: " + addressPostDto.getCountryShort(), HttpStatus.NOT_FOUND);
-        }
-
-        Address newAddress = convertToEntity(addressPostDto, loginMember, countryOptional.get(), member);
+        Address newAddress = convertToEntity(addressPostDto, loginMember, country, member);
 
         newAddress = this.addressService.create(newAddress);
 
         return new ResponseEntity<>(convertToDto(newAddress), HttpStatus.CREATED);
     }
-
 
 
     @Override

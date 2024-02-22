@@ -45,4 +45,9 @@ public interface IpAddressRepository extends JpaRepository<IpAddress, Long> {
     @Query(value = "SELECT * FROM ip_address " +
             "WHERE ipv4 = CAST(:ipv4 AS inet)", nativeQuery = true)
     Optional<IpAddress> findByIPv4CAST(@Param("ipv4") InetAddress ipv4);
+
+    @Query(value = "SELECT * FROM ip_address " +
+            "WHERE ipv4 = :ipv4", nativeQuery = true)
+    Optional<IpAddress> findByIPv4(@Param("ipv4") InetAddress ipv4);
+
 }

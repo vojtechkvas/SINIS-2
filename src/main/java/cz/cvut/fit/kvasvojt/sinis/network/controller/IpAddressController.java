@@ -23,7 +23,7 @@ public class IpAddressController extends MyModelMapper<IpAddress, IPAddressGetDt
     private final IpAddressService ipAddressService;
 
     IpAddressController(IpAddressService ipAddressService, ModelMapper modelMapper) {
-         super(modelMapper);
+        super(modelMapper);
         this.ipAddressService = ipAddressService;
     }
 
@@ -39,7 +39,7 @@ public class IpAddressController extends MyModelMapper<IpAddress, IPAddressGetDt
 
         IpAddress newIpAddress = convertToEntity(iPAddressPostDto);
 
-            newIpAddress = this.ipAddressService.create(newIpAddress);
+        newIpAddress = this.ipAddressService.create(newIpAddress);
 
 
         return new ResponseEntity<>(convertToDto(newIpAddress), HttpStatus.CREATED);

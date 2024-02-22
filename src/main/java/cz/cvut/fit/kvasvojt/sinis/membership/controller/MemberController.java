@@ -21,7 +21,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -61,13 +60,9 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     @PostMapping("/members")
     public ResponseEntity<?> create(@Validated @RequestBody MemberPostDto newMemberDto, @AuthenticationPrincipal Member loginMember) {
 
-        Optional<Country> countryOptional = this.countryService.readByCountryShort(newMemberDto.getCountryShort());
+        Country country = this.countryService.getByCountryShort(newMemberDto.getCountryShort());
 
-        if (countryOptional.isEmpty()) {
-            return new ResponseEntity<>("Short country not found: " + newMemberDto.getCountryShort(), HttpStatus.NOT_FOUND);
-        }
-
-        Member newMember = convertToEntity(newMemberDto, countryOptional.get());
+        Member newMember = convertToEntity(newMemberDto, country);
 
         if (newMemberDto.getIdentityCheck()) {
 
@@ -79,7 +74,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
                         .collect(Collectors.toSet());
 
                 if (roleTypes.contains(RoleTypeEnum.REGISTRAR) || roleTypes.contains(RoleTypeEnum.GOD_ADMIN)) {
-                    newMember = convertToEntity(newMemberDto, loginMember, countryOptional.get());
+                    newMember = convertToEntity(newMemberDto, loginMember, country);
 
                 } else {
                     return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not have rights for identityCheck.");
@@ -123,13 +118,9 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
             return new ResponseEntity<>("Email is already taken!", HttpStatus.CONFLICT);
         }
 
-        Optional<Country> countryOptional = this.countryService.readByCountryShort(newMemberDto.getCountryShort());
+        Country country = this.countryService.getByCountryShort(newMemberDto.getCountryShort());
 
-        if (countryOptional.isEmpty()) {
-            return new ResponseEntity<>("Short country not found: " + newMemberDto.getCountryShort(), HttpStatus.NOT_FOUND);
-        }
-
-        Member newMember = convertToEntityUpdate(member, newMemberDto, countryOptional.get());
+        Member newMember = convertToEntityUpdate(member, newMemberDto, country);
 
         if (newMemberDto.getIdentityCheck()) {
 
@@ -141,7 +132,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
                         .collect(Collectors.toSet());
 
                 if (roleTypes.contains(RoleTypeEnum.REGISTRAR) || roleTypes.contains(RoleTypeEnum.GOD_ADMIN)) {
-                    newMember = convertToEntityUpdate(member, newMemberDto, loginMember, countryOptional.get());
+                    newMember = convertToEntityUpdate(member, newMemberDto, loginMember, country);
 
                 } else {
                     return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not have rights for identityCheck.");
