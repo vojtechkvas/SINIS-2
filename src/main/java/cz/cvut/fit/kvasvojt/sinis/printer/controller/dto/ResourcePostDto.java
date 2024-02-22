@@ -16,7 +16,7 @@ public class ResourcePostDto extends CreatedPostDto {
     @NotNull(message = "Printer Resource cannot be blank.")
     private PrinterResourceEnum type;
 
-    @Positive(message = "Price cannot be blank.")
+    @Positive(message = "Price cannot be negative.")
     private double price;
 
     @NotNull(message = "Price begin cannot be blank.")
