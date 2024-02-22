@@ -19,7 +19,7 @@ public class SessionGetDto extends CreatedGetDto {
 
     private LocalDateTime sessionStop;
 
-   private String macAddress;
+    private String macAddress;
 
     private Integer radius;
 
@@ -27,5 +27,7 @@ public class SessionGetDto extends CreatedGetDto {
 
     private InetAddress ipv6;
 
+    private String switchName;
 
+    private String postName;
 }

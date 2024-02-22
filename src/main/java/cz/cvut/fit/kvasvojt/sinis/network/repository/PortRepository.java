@@ -39,13 +39,28 @@ public interface PortRepository extends JpaRepository<Port, Long> {
             "AND e.deletedComment IS NULL " +
             "AND e.switchEntity = :sw " +
             "AND e.name = :name")
-    Optional<Port>  findExistsPort(@Param("sw") Switch sw, @Param("name") String name);
+    Optional<Port> findExistsPort(@Param("sw") Switch sw, @Param("name") String name);
 
 
     @Query("SELECT e FROM Port e WHERE  " +
             " e.deletedAt IS NULL AND e.deletedBy IS NULL " +
-            "AND e.deletedComment IS  NULL   "+
+            "AND e.deletedComment IS  NULL   " +
             "AND e.socket = :socket   "
     )
     Optional<Port> findByActiveSocket(Socket socket);
+
+
+    @Query("SELECT e FROM Port e   " +
+            "JOIN Switch sw  ON  e.switchEntity = sw " +
+
+            "WHERE e.deletedAt IS NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedComment IS  NULL   " +
+
+            " AND sw.deletedAt IS NULL AND sw.deletedBy IS NULL " +
+            " AND sw.deletedComment IS  NULL   " +
+
+            "AND e.name = :portName   "+
+            "AND sw.name = :switchName   "
+    )
+    Port findPortByNameAndSwitch(String portName, String switchName);
 }

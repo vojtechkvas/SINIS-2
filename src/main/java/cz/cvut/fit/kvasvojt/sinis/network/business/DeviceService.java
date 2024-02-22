@@ -98,4 +98,8 @@ public class DeviceService extends AbstractDeleteService<Device> {
         );
         return entity;
     }
+
+    public Device getDeviceByMacAndIpv4AndIpv6(String macAddress, InetAddress ipv4, InetAddress ipv6) {
+        return deviceRepository.findDeviceByMacAndIpv4AndIpv6(macAddress, ipv4, ipv6);
+    }
 }

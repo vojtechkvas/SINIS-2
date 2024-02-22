@@ -44,7 +44,6 @@ public interface DeviceRepository extends JpaRepository<Device, Long> {
             "LEFT JOIN  PaymentMapping pm  ON    pm = ms.paymentMapping " +
 
 
-
             "WHERE  " +
             "  ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
             "AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
@@ -102,18 +101,18 @@ public interface DeviceRepository extends JpaRepository<Device, Long> {
     @Query(value = "INSERT INTO device (created_at, created_by, created_comment, description, dns, enable_ip6, last_activity, mac_address, id_member, type, ipv6, id_ip_address) " +
             "VALUES (:createdAt, :createdBy, :createdComment, :description, :dns, :enableIp6, :lastActivity, CAST(:macAddress AS macaddr), :idMember, :type, CAST(:ipv6 AS inet), :id_ip_address ) " +
             "RETURNING *", nativeQuery = true)
-  Optional< Device>  insertDevice(@Param("createdAt") LocalDateTime createdAt,
-                               @Param("createdBy") Long createdBy,
-                               @Param("createdComment") String createdComment,
-                               @Param("description") String description,
-                               @Param("dns") InetAddress dns,
-                               @Param("enableIp6") boolean enableIp6,
-                               @Param("lastActivity") LocalDateTime lastActivity,
-                               @Param("macAddress") String macAddress,
-                               @Param("idMember") Long idMember,
-                               @Param("type") DeviceTypeEnum type,
-                               @Param("ipv6") InetAddress ipv6,
-                               @Param("id_ip_address") Long id_ip_address
+    Optional<Device> insertDevice(@Param("createdAt") LocalDateTime createdAt,
+                                  @Param("createdBy") Long createdBy,
+                                  @Param("createdComment") String createdComment,
+                                  @Param("description") String description,
+                                  @Param("dns") InetAddress dns,
+                                  @Param("enableIp6") boolean enableIp6,
+                                  @Param("lastActivity") LocalDateTime lastActivity,
+                                  @Param("macAddress") String macAddress,
+                                  @Param("idMember") Long idMember,
+                                  @Param("type") DeviceTypeEnum type,
+                                  @Param("ipv6") InetAddress ipv6,
+                                  @Param("id_ip_address") Long id_ip_address
     );
 
 
@@ -136,6 +135,17 @@ public interface DeviceRepository extends JpaRepository<Device, Long> {
             "AND d.deleted_comment IS  NULL "
             , nativeQuery = true)
     boolean existsMacAddress(String macAddress);
+
+    @Query(value = "SELECT d " +
+            "FROM device d " +
+            " JOIN ip_address ip ON d.id_ip_address = ip_address.id_ip_address" +
+            "WHERE d.mac_address = CAST(:macAddress AS macaddr) " +
+            "WHERE d.ipv6 = :ipv6 " +
+            "WHERE ip.ipv4 = :ipv4 " +
+            "AND d.deleted_at IS  NULL AND d.deleted_by IS  NULL " +
+            "AND d.deleted_comment IS  NULL "
+            , nativeQuery = true)
+    Device findDeviceByMacAndIpv4AndIpv6(String macAddress, InetAddress ipv4, InetAddress ipv6);
 }
 
 

@@ -54,4 +54,8 @@ public class PortService extends AbstractDeleteService<Port> {
 
         return super.create(e);
     }
+
+    public Port getPortByNameAndSwitch(String portName, String switchName) {
+        return portRepository.findPortByNameAndSwitch(portName, switchName);
+    }
 }

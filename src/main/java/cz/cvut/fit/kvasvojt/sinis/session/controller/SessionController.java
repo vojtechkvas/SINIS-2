@@ -61,7 +61,6 @@ public class SessionController extends MyModelMapper<Session, SessionGetDto, Ses
     }
 
 
-
     @Override
     protected Class<Session> getEntityClass() {
         return Session.class;
@@ -75,11 +74,8 @@ public class SessionController extends MyModelMapper<Session, SessionGetDto, Ses
     protected Session convertToEntity(SessionPostDto sessionPostDto, Member createdBy) {
         Session newSession = convertToEntity(sessionPostDto);
         newSession.setCreatedBy(createdBy);
-        System.out.println(  sessionPostDto.getMacAddress()     );
-        System.out.println(  sessionPostDto.getMacAddress()     );
-        System.out.println(  sessionPostDto.getMacAddress()     );
-        System.out.println(  newSession.getMacAddress()     );
-        System.out.println(  newSession.getMacAddress()     );
+        newSession.setDevice(sessionService.deviceMapping(newSession));
+        newSession.setPort(sessionService.portMapping(newSession));
         return newSession;
     }
 

@@ -39,6 +39,10 @@ public class SessionPostDto extends CreatedPostDto {
 
     private InetAddress ipv6;
 
+    private String switchName;
+
+    private String postName;
+
     @AssertTrue(message = "IPv4 address must be valid.")
     public boolean isIPv4Valid() {
         if (ipv4 == null) {
@@ -46,6 +50,7 @@ public class SessionPostDto extends CreatedPostDto {
         }
         return ipv4 instanceof Inet4Address;
     }
+
     @AssertTrue(message = "IPv6 address must be valid.")
     public boolean isIPv6Valid() {
         if (ipv6 == null) {

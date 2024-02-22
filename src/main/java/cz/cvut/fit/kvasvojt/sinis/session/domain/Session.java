@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.Created;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
+import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -12,7 +13,6 @@ import org.hibernate.dialect.PostgreSQLCastingInetJdbcType;
 import org.hibernate.dialect.PostgreSQLInetJdbcType;
 
 import javax.crypto.Mac;
-import javax.sound.sampled.Port;
 import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetAddress;
@@ -49,12 +49,13 @@ public class Session extends Created {
     @Column(name = "ipv6", columnDefinition = "inet", nullable = true, length = 256)
     private InetAddress ipv6;
 
+    private String switchName;
 
-    /*
-        @ManyToOne
-        @JoinColumn(name = "id_port", nullable = true)
-        private Port port;
-    */
+    private String postName;
+
+    @ManyToOne
+    @JoinColumn(name = "id_port", nullable = true)
+    private Port port;
 
     @ManyToOne
     @JoinColumn(name = "id_device", nullable = true)
