@@ -1,0 +1,27 @@
+package cz.cvut.fit.kvasvojt.sinis.election.repository;
+
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+
+@Repository
+public interface CommissarRepository extends JpaRepository<Commissar, Long> {
+    List<Commissar> findByMemberId(Long memberId);
+
+    @Query("SELECT e FROM Commissar e WHERE  " +
+            " e.member.idMember = :memberId " +
+            "AND e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            "AND e.deletedComment IS NOT NULL   "
+
+    )
+    List<Commissar> findByMemberIdDeleted(Long memberId);
+
+    @Query("SELECT e FROM Commissar e WHERE  " +
+            " e.member.idMember = :memberId " +
+            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedComment IS  NULL   "
+    )
+    List<Commissar> findByMemberIdNotDeleted(Long memberId);
+}

@@ -1,0 +1,13 @@
+package cz.cvut.fit.kvasvojt.sinis.election.controller.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class UniversityDto {
+    @NotBlank(message = "University cannot be blank")
+    private String university;
+
+    @NotBlank(message = "University english cannot be blank")
+    private String universityEn;
+}
