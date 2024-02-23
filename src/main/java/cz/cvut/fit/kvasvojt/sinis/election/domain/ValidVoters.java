@@ -8,19 +8,21 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "valid_voters")
-public class ValidVoters  implements EntityWithId {
+public class ValidVoters implements EntityWithId {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_valid_voters")
     private Long idValidVoters;
 
-    @Column(name = "type", nullable = false, length = 256)
-    @Enumerated(EnumType.STRING)
-    private ValidVotersTypeEnum type;
+    @Column(name = "name", length = 256, nullable = false, unique = true)
+    private ValidVotersTypeEnum name;
 
-    @Column(unique = true)
+    @Column(name = "description", length = 256, nullable = false)
     private String description;
+
+    @Column(name = "min_percentage", nullable = false)
+    private Double minPercentage;
 
     public ValidVoters() {
         super();

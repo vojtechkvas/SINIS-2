@@ -15,16 +15,23 @@ public class Candidate extends CreatedDeleted {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idCandidate;
 
+    @Column(name = "file", length = 256, nullable = false)
+    private String file;
+
+    @Column(name = "online_vote_counter", nullable = false)
+    private Integer onlineVoteCounter = 0;
+
     @ManyToOne
     @JoinColumn(name = "id_member")
     private Member member;
 
-
-
+    @ManyToOne
+    @JoinColumn(name = "id_election", referencedColumnName = "id_election")
+    private Election election;
 
     public Candidate(Member createdBy,
-                             String createdComment,
-                             Member member
+                     String createdComment,
+                     Member member
     ) {
         super(createdBy, createdComment);
         this.member = member;
@@ -37,5 +44,9 @@ public class Candidate extends CreatedDeleted {
     @Override
     public Long getId() {
         return this.idCandidate;
+    }
+
+    public void addVote() {
+        this.onlineVoteCounter++;
     }
 }

@@ -1,17 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
+import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ElectionGetDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ElectionPostDto;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.*;
-import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -22,30 +21,31 @@ import java.util.List;
 public class ElectionController extends AbstractDeleteController<Election, ElectionGetDto, ElectionPostDto> {
 
     private final ElectionService electionService;
-    private final MemberService memberService;
 
-    ElectionController(ElectionService electionService, MemberService memberService, ModelMapper modelMapper) {
+    ElectionController(ElectionService electionService, ModelMapper modelMapper) {
         super(modelMapper);
         this.electionService = electionService;
-        this.memberService = memberService;
     }
 
-/*
-    @GetMapping("/members/{memberId}/role-assignments")
-    @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    List<ElectionGetDto> getAll(@PathVariable Long memberId) {
-        return convertManyToDTO(electionService.readByMemberId(memberId));
+
+    @GetMapping("/elections")
+        //  @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
+    List<ElectionGetDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(electionService.getDeleted(isNotDeleted));
     }
-*/
 
-    @PostMapping("/memdfsdsbers/{memberId}/role-assignments")
-    // @PreAuthorize("hasRole('ROLE_GOD_ADMIN')")
+    @GetMapping("/elections/{electionsId}")
+        // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
+    ElectionGetDto getValid(@PathVariable Long electionsId) {
+        return convertToDto(electionService.getEntityById(electionsId));
+    }
 
-    public ResponseEntity<?> create(@RequestBody @Validated ElectionPostDto electionPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    @PostMapping("/elections")
+    public ResponseEntity<?> create(@RequestBody @Validated ElectionPostDto electionPostDto, @AuthenticationPrincipal Member loginMember) {
 
-        Member member = this.memberService.getEntityById(memberId);
+        Election newElection = this.convertToEntity(electionPostDto, loginMember);
 
-        Election   newElection = this.electionService.create(loginMember, electionPostDto, member);
+        newElection = this.electionService.create(newElection);
 
         return new ResponseEntity<>(convertToDto(newElection), HttpStatus.CREATED);
 
@@ -53,7 +53,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
 
     @Override
-    @PatchMapping("/rosdfle-assignments/{electionsId}")
+    @PatchMapping("/elections/{electionsId}")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long electionsId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, electionsId, loginMember);
     }

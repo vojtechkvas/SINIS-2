@@ -16,6 +16,16 @@ public class OfflineVotes extends CreatedDeleted {
     @Column(name = "id_offline_votes")
     private Long idOfflineVotes;
 
+    @ManyToOne
+    @JoinColumn(name = "id_candidate", referencedColumnName = "id_candidate", nullable = false)
+    private Candidate candidate;
+
+    @Column(name = "vote_counter", nullable = false)
+    private Integer voteCounter;
+
+    @Column(name = "priority_for_result_order", nullable = false)
+    private Integer priorityForResultOrder;
+
 
     public OfflineVotes() {
         super();

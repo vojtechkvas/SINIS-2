@@ -6,8 +6,7 @@ import lombok.Data;
 
 @Data
 public class CandidateGetDto extends CreatedDeletedGetDto {
-
     private MemberGetDto member;
-    private VoteDto vote;
-
+    private String file;
+    private Integer onlineVoteCounter;
 }

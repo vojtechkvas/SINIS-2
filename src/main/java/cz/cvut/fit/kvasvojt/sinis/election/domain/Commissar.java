@@ -19,6 +19,10 @@ public class Commissar extends CreatedDeleted {
     @JoinColumn(name = "id_member")
     private Member member;
 
+    @ManyToOne
+    @JoinColumn(name = "id_election", referencedColumnName = "id_election", nullable = false)
+    private Election election;
+
     public Commissar() {
         super();
     }

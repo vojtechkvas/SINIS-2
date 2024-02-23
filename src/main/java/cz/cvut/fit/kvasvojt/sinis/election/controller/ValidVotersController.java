@@ -1,7 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.ValidVotersService;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ValidVotersDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ValidVotersGetDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ValidVotersPostDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.ValidVoters;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
@@ -11,17 +12,17 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-public class ValidVotersController extends MyModelMapper<ValidVoters, ValidVotersDto, ValidVotersDto> {
+public class ValidVotersController extends MyModelMapper<ValidVoters, ValidVotersGetDto, ValidVotersPostDto> {
 
     private final ValidVotersService validVotersService;
 
-    ValidVotersController( ModelMapper modelMapper, ValidVotersService validVotersService) {
+    ValidVotersController(ModelMapper modelMapper, ValidVotersService validVotersService) {
         super(modelMapper);
         this.validVotersService = validVotersService;
     }
 
-    @GetMapping("/vvvvv")
-    List<ValidVotersDto> getAll() {
+    @GetMapping("/valid-voters")
+    List<ValidVotersGetDto> getAll() {
         return convertManyToDTO(validVotersService.getAll());
     }
 
@@ -31,7 +32,7 @@ public class ValidVotersController extends MyModelMapper<ValidVoters, ValidVoter
     }
 
     @Override
-    protected Class<ValidVotersDto> getDtoClass() {
-        return ValidVotersDto.class;
+    protected Class<ValidVotersGetDto> getDtoClass() {
+        return ValidVotersGetDto.class;
     }
 }

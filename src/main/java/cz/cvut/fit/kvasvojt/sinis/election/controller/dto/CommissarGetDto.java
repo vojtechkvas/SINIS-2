@@ -6,6 +6,5 @@ import lombok.Data;
 
 @Data
 public class CommissarGetDto extends CreatedDeletedGetDto {
-    private CountryDto country;
     private MemberGetDto member;
 }

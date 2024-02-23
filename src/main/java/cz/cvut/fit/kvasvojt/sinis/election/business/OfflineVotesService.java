@@ -1,13 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.election.business;
 
-import cz.cvut.fit.kvasvojt.sinis.election.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.OfflineVotes;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.OfflineVotesRepository;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Faculty;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.TimeConflictException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 
 @Service
 public class OfflineVotesService extends AbstractDeleteService<OfflineVotes> {
@@ -23,19 +24,54 @@ public class OfflineVotesService extends AbstractDeleteService<OfflineVotes> {
         return this.offlineVotesRepository;
     }
 
-    /*
-    public Iterable<OfflineVotes> readByMemberId(Long memberId) {
-        return offlineVotesRepository.findByMemberId(memberId);
+
+    public Iterable<OfflineVotes> getByCandidateId(Long candidateId, boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return offlineVotesRepository.findByCandidateIdAndDeletedAtIsNull(candidateId);
+        } else {
+            return offlineVotesRepository.findByCandidateId(candidateId);
+        }
     }
-*/
 
-    public OfflineVotes create(Member member, Faculty faculty, Member createdBy, String createdComment) {
+    public boolean isTimeOfPublish(OfflineVotes e) {
 
-        OfflineVotes offlineVotes = new OfflineVotes(
-                createdBy, createdComment
-        );
+        if (e.getCandidate().getElection().getResultPublish().isBefore(LocalDateTime.now())) {
+            return true;
+        }
+        return false;
+    }
 
-         offlineVotes =  create(offlineVotes);
-        return offlineVotes ;
+    @Override
+    public OfflineVotes create(OfflineVotes e) {
+
+
+        return super.create(e);
+    }
+
+    @Override
+    public OfflineVotes getEntityById(Long id) {
+        OfflineVotes offlineVotes = super.getEntityById(id);
+
+        if (!isTimeOfPublish(offlineVotes)) {
+            throw new TimeConflictException("Time conflict offlineVotes can be publish after: " + offlineVotes.getCandidate().getElection().getResultPublish());
+        }
+
+
+        return offlineVotes;
+    }
+
+
+    @Override
+    public Iterable<OfflineVotes> getAll() {
+
+        Iterable<OfflineVotes> offlineVotesIterable = super.getAll();
+
+        for (OfflineVotes offlineVote : offlineVotesIterable) {
+            if (!isTimeOfPublish(offlineVote)) {
+                throw new TimeConflictException("Time conflict some offlineVotes can be publish after: " + offlineVote.getCandidate().getElection().getResultPublish());
+            }
+        }
+
+        return offlineVotesIterable;
     }
 }

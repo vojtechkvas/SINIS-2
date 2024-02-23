@@ -1,14 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.election.business.*;
+import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
+import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidateGetDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidatePostDto;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidateGetDto;
-import cz.cvut.fit.kvasvojt.sinis.election.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,52 +18,58 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-public class CandidateController extends AbstractDeleteController<Candidate, CandidateGetDto, CreatedPostDto> {
+public class CandidateController extends AbstractDeleteController<Candidate, CandidateGetDto, CandidatePostDto> {
 
 
     private final CandidateService candidateService;
-    private final VoteService voteService;
+    private final ElectionService electionService;
     private final MemberService memberService;
 
 
-    public CandidateController(CandidateService candidateService, VoteService voteService, MemberService memberService, ModelMapper modelMapper) {
+    public CandidateController(CandidateService candidateService, MemberService memberService, ModelMapper modelMapper, ElectionService electionService) {
         super(modelMapper);
         this.candidateService = candidateService;
-        this.voteService = voteService;
         this.memberService = memberService;
+        this.electionService = electionService;
     }
 
 
-    @GetMapping("/members/{memberId}/vote-candidates")
+    @GetMapping("/elections/{electionId}/candidates")
         // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    List<CandidateGetDto> getAll(@PathVariable Long memberId) {
-        return convertManyToDTO(candidateService.readByMemberId(memberId));
+    Iterable<CandidateGetDto> getAllByElection(@PathVariable Long electionId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(candidateService.getByElectionId(electionId, isNotDeleted));
     }
 
 
-    @PostMapping("/members/{memberId}/votes/{voteId}/vote-candidates")
-    public ResponseEntity<?> create(@RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long voteId, @AuthenticationPrincipal Member loginMember) {
+    @PostMapping("/elections/{electionId}/member/{memberId}/candidates")
+    public ResponseEntity<?> create(@RequestBody CandidatePostDto candidatePostDto, @PathVariable Long memberId, @PathVariable Long electionId, @AuthenticationPrincipal Member loginMember) {
 
-        Member member = this.memberService.getEntityById(memberId);
+        Candidate newCandidate = convertToEntity(candidatePostDto, loginMember, memberId, electionId);
 
-        Vote vote = this.voteService.getEntityById(voteId);
-
-     //   Candidate newCandidate = new Candidate(loginMember, createdPostDto.getCreatedComment());
-        Candidate newCandidate = new Candidate( );
-
-           newCandidate = candidateService.create(newCandidate);
+        newCandidate = candidateService.create(newCandidate);
 
         return new ResponseEntity<>(convertToDto(newCandidate), HttpStatus.CREATED);
     }
 
 
     @Override
-    @PatchMapping(value = "/vote-candidates/{candidateId}")
+    @PatchMapping(value = "/candidates/{candidateId}")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long candidateId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, candidateId, loginMember);
+    }
+
+
+    protected Candidate convertToEntity(CandidatePostDto candidatePostDto, Member loginMember, Long memberId, Long electionId) {
+
+        Member member = this.memberService.getEntityById(memberId);
+        Election election = this.electionService.getEntityById(electionId);
+
+        Candidate newCandidate = convertToEntity(candidatePostDto, loginMember);
+        newCandidate.setMember(member);
+        newCandidate.setElection(election);
+
+        return newCandidate;
     }
 
     @Override

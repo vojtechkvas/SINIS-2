@@ -1,11 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller.dto;
 
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
 public class VoteDto {
 
-  //  private DormitoryEnum dormitory;
-    private String voteNumber;
+  @NotNull(message = "isOnline cannot be blank.")
+  private Boolean isOnline;
 
 }

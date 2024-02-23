@@ -1,16 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.election.business.*;
+import cz.cvut.fit.kvasvojt.sinis.election.business.CommissarService;
 import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CommissarGetDto;
 import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CommissarPostDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.business.CountryService;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
-import cz.cvut.fit.kvasvojt.sinis.election.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,19 +25,16 @@ public class CommissarController extends AbstractDeleteController<Commissar, Com
 
     private final CommissarService commissarService;
     private final MemberService memberService;
-    private final CountryService countryService;
 
-    CommissarController(CommissarService commissarService, ModelMapper modelMapper, MemberService memberService, CountryService countryService) {
+    CommissarController(CommissarService commissarService, ModelMapper modelMapper, MemberService memberService) {
         super(modelMapper);
         this.commissarService = commissarService;
         this.memberService = memberService;
-        this.countryService = countryService;
     }
 
-
-    @GetMapping("/members/{memberId}/commissares")
-    List<CommissarGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(commissarService.readByMemberId(memberId, isDeletionRequested));
+    @GetMapping("/elections/{electionsId}/commissar")
+    List<CommissarGetDto> getAllByMemberId(@PathVariable Long electionsId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(commissarService.getByElectionsId(electionsId, isNotDeleted));
     }
 
 
@@ -46,9 +42,9 @@ public class CommissarController extends AbstractDeleteController<Commissar, Com
     public ResponseEntity<?> create(@Validated @RequestBody CommissarPostDto commissarPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
         Member member = this.memberService.getEntityById(memberId);
 
-      //  Country country = this.countryService.getByCountryShort(commissarPostDto.getCountryShort());
+        //  Country country = this.countryService.getByCountryShort(commissarPostDto.getCountryShort());
 
-        Commissar newCommissar = new Commissar() ;//= convertToEntity(commissarPostDto, loginMember, country, member);
+        Commissar newCommissar = new Commissar();//= convertToEntity(commissarPostDto, loginMember, country, member);
 
         newCommissar = this.commissarService.create(newCommissar);
 
@@ -70,7 +66,7 @@ public class CommissarController extends AbstractDeleteController<Commissar, Com
     protected Commissar convertToEntity(CommissarPostDto commissarPostDto, Member createdBy, Country country, Member member) {
         Commissar newCommissar = convertToEntity(commissarPostDto);
         newCommissar.setCreatedBy(createdBy);
-     //   newCommissar.setCountry(country);
+        //   newCommissar.setCountry(country);
         newCommissar.setMember(member);
 
         return newCommissar;

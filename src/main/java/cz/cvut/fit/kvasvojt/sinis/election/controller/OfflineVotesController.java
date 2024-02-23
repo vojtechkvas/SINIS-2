@@ -1,12 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.OfflineVotesService;
 import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.OfflineVotesGetDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.business.FacultyService;
-import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.OfflineVotesPostDto;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.OfflineVotes;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,54 +18,65 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.stream.StreamSupport;
-
-import static java.util.stream.Collectors.toList;
 
 @RestController
-public class OfflineVotesController {
+public class OfflineVotesController extends AbstractDeleteController<OfflineVotes, OfflineVotesGetDto, OfflineVotesPostDto> {
 
     private final OfflineVotesService offlineVotesService;
+    private final CandidateService candidateService;
 
-    private final FacultyService facultyService;
-
-    private final ModelMapper modelMapper;
-    private final MemberService memberService;
-
-    OfflineVotesController(OfflineVotesService offlineVotesService, FacultyService facultyService, MemberService memberService, ModelMapper modelMapper) {
+    public OfflineVotesController(OfflineVotesService offlineVotesService, ModelMapper modelMapper, CandidateService candidateService) {
+        super(modelMapper);
         this.offlineVotesService = offlineVotesService;
-        this.facultyService = facultyService;
-        this.memberService = memberService;
-        this.modelMapper = modelMapper;
+        this.candidateService = candidateService;
     }
 
-/*
-    @GetMapping("/members/{memberId}/associate-faculty")
-    List<OfflineVotesGetDto> getAllMemberId(@PathVariable Long memberId) {
-        return convertManyToDTO(offlineVotesService.readByMemberId(memberId));
+
+    @GetMapping("/candidates/{candidateId}/offline-votes")
+    List<OfflineVotesGetDto> getAllByMemberId(@PathVariable Long candidateId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(offlineVotesService.getByCandidateId(candidateId, isNotDeleted));
     }
-*/
-    @PostMapping("/membcvers/{memberId}/faculties/{facultyId}/associate-faculty")
-    public ResponseEntity<?> create(@Validated @RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long facultyId, @AuthenticationPrincipal Member loginMember) {
-        Member member = this.memberService.getEntityById(memberId);
 
+    @PostMapping("/candidates/{candidateId}/offline-votes")
+    public ResponseEntity<?> create(@Validated @RequestBody OfflineVotesPostDto offlineVotesPostDto, @PathVariable Long candidateId, @AuthenticationPrincipal Member loginMember) {
 
-        OfflineVotes newOfflineVotes = new OfflineVotes();
+        OfflineVotes newOfflineVotes = convertToEntity(offlineVotesPostDto, loginMember, candidateId);
 
-           //     this.offlineVotesService.create(member, faculty, loginMember, createdPostDto.getCreatedComment());
+        newOfflineVotes = offlineVotesService.create(newOfflineVotes);
 
         return new ResponseEntity<>(convertToDto(newOfflineVotes), HttpStatus.CREATED);
     }
 
-
-    private OfflineVotesGetDto convertToDto(OfflineVotes offlineVotes) {
-        return modelMapper.map(offlineVotes, OfflineVotesGetDto.class);
+    @Override
+    @PatchMapping("/offline-votes/{offlineVotesId}")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long offlineVotesId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedPostDto, offlineVotesId, loginMember);
     }
 
-    private List<OfflineVotesGetDto> convertManyToDTO(Iterable<OfflineVotes> associateFaculties) {
-        return StreamSupport.stream(associateFaculties.spliterator(), false).toList()
-                .stream()
-                .map(this::convertToDto)
-                .collect(toList());
+
+    protected OfflineVotes convertToEntity(OfflineVotesPostDto dto, Member member, Long candidateId) {
+
+        Candidate candidate = candidateService.getEntityById(candidateId);
+
+        OfflineVotes entity = convertToEntity(dto);
+        entity.setCreatedBy(member);
+        entity.setCandidate(candidate);
+
+        return modelMapper.map(dto, getEntityClass());
+    }
+
+    @Override
+    protected Class<OfflineVotes> getEntityClass() {
+        return null;
+    }
+
+    @Override
+    protected Class<OfflineVotesGetDto> getDtoClass() {
+        return null;
+    }
+
+    @Override
+    protected AbstractDeleteService<OfflineVotes> getService() {
+        return null;
     }
 }
