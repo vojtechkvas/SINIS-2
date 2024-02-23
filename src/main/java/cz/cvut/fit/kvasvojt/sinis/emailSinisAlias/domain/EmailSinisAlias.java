@@ -4,8 +4,9 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "email_sinis_alias")
@@ -26,17 +27,6 @@ public class EmailSinisAlias extends CreatedDeleted {
         super();
     }
 
-    public EmailSinisAlias(
-            Member createdBy,
-            String createdComment,
-            Member member,
-            String email
-    ) {
-        super(createdBy, createdComment);
-
-        this.member = member;
-        this.email = email;
-    }
 
     @Override
     public Long getId() {

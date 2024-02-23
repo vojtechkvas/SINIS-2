@@ -1,14 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
-import org.springframework.data.jpa.repository.JpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 @Repository
-public interface EmailSinisAliasRepository extends JpaRepository<EmailSinisAlias, Long> {
+public interface EmailSinisAliasRepository extends MyInterfaceDeleteJpaRepository<EmailSinisAlias, Long> {
     @Query("SELECT e FROM EmailSinisAlias e WHERE  " +
             " e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
             "AND e.deletedComment IS NOT NULL "

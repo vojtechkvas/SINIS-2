@@ -4,7 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.repository.EmailSinisAliasRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
-import org.springframework.data.jpa.repository.JpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -20,7 +20,7 @@ public class EmailSinisAliasService extends AbstractDeleteService<EmailSinisAlia
 
 
     @Override
-    protected JpaRepository<EmailSinisAlias, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<EmailSinisAlias, Long> getRepository() {
         return this.emailSinisAliasRepository;
     }
 

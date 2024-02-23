@@ -3,7 +3,9 @@ package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.controller.dto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
 import jakarta.validation.constraints.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class EmailSinisAliasPostDto extends CreatedPostDto {
 
