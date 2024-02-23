@@ -1,10 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,8 +11,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
-
-import java.util.Optional;
 
 public abstract class AbstractDeleteController<Entity extends CreatedDeleted, GetDto, PostDTO> extends MyModelMapper<Entity, GetDto, PostDTO> {
 
@@ -28,6 +25,14 @@ public abstract class AbstractDeleteController<Entity extends CreatedDeleted, Ge
 
         return new ResponseEntity<>(convertToDto(updateEntity), HttpStatus.OK);
     }
+
+    protected Entity convertToEntity(PostDTO dto, Member member) {
+        Entity entity = convertToEntity(dto);
+        entity.setCreatedBy(member);
+
+        return modelMapper.map(dto, getEntityClass());
+    }
+
 
     protected abstract AbstractDeleteService<Entity> getService();
 }

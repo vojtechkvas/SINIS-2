@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.CreditCard;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.CreditCardRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -19,7 +20,7 @@ public class CreditCardService extends PaymentAbstractService<CreditCard> {
 
 
     @Override
-    protected JpaRepository<CreditCard, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<CreditCard, Long> getRepository() {
         return this.creditCardRepository;
     }
 

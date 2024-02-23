@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.TimeConflictException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
@@ -20,7 +21,7 @@ public class CandidateService extends AbstractDeleteService<Candidate> {
     }
 
     @Override
-    protected JpaRepository<Candidate, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<Candidate, Long> getRepository() {
         return this.candidateRepository;
     }
 

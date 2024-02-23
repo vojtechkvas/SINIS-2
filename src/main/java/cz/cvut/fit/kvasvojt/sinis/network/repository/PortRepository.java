@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.repository;
 
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
@@ -12,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface PortRepository extends JpaRepository<Port, Long> {
+public interface PortRepository extends MyInterfaceDeleteJpaRepository<Port, Long> {
 
     @Query("SELECT e FROM Port e WHERE  " +
             " e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +

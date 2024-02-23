@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentMembershipForgivenessRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
@@ -21,7 +22,7 @@ public class PaymentMembershipForgivenessService extends AbstractDeleteService<P
     }
 
     @Override
-    protected JpaRepository<PaymentMembershipForgiveness, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<PaymentMembershipForgiveness, Long> getRepository() {
         return this.paymentMembershipForgivenessRepository;
     }
 

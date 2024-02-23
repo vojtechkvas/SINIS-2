@@ -7,6 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
@@ -24,7 +25,7 @@ public class RoleAssignmentService extends AbstractDeleteService<RoleAssignment>
     }
 
     @Override
-    protected JpaRepository<RoleAssignment, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<RoleAssignment, Long> getRepository() {
         return this.roleAssignmentRepository;
     }
 

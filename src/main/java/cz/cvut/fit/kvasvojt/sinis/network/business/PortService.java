@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.network.business;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.PortRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -21,7 +22,7 @@ public class PortService extends AbstractDeleteService<Port> {
     }
 
     @Override
-    protected JpaRepository<Port, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<Port, Long> getRepository() {
         return this.portRepository;
     }
 

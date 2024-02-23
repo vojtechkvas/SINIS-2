@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -16,7 +17,7 @@ public class PaymentService extends PaymentAbstractService<Payment> {
     }
 
     @Override
-    protected JpaRepository<Payment, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<Payment, Long> getRepository() {
         return this.paymentRepository;
     }
 

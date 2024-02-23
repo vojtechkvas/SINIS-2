@@ -4,8 +4,10 @@ import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,7 +27,7 @@ public abstract class PaymentAbstractService<T extends Payment> extends Abstract
     }
 
     @Override
-    protected abstract JpaRepository<T, Long> getRepository();
+    protected abstract MyInterfaceDeleteJpaRepository<T, Long> getRepository();
 
 
     @Transactional
@@ -33,19 +35,15 @@ public abstract class PaymentAbstractService<T extends Payment> extends Abstract
         newPayment.setCreatedBy(loginMember);
         newPayment = this.create(newPayment);
 
-        Optional<Member> payerOptional = Optional.empty();
+        Member payer = null;
         try {
-            payerOptional = memberService.getById(newPayment.getPayerId());
-        } catch (NumberFormatException e) {
+            payer = memberService.getEntityById(newPayment.getPayerId());
+        } catch (NumberFormatException | EntityNotFoundException e) {
             System.out.println("newPayment.getPayerId() cannot be converted to Long.");
         }
 
-        if (payerOptional.isEmpty()) {
-            System.out.println("Payment not link to user.");
-            return newPayment;
-        }
 
-        paymentMappingService.createFromPayment(newPayment, payerOptional.get());
+        paymentMappingService.createFromPayment(newPayment, payer);
 
         return newPayment;
     }

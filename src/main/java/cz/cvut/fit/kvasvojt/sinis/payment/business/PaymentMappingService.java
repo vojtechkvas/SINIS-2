@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
@@ -26,7 +27,7 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
     }
 
     @Override
-    protected JpaRepository<PaymentMapping, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<PaymentMapping, Long> getRepository() {
         return this.paymentMappingRepository;
     }
 

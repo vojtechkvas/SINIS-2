@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.stuff.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
 import cz.cvut.fit.kvasvojt.sinis.stuff.controller.dto.StuffAssignmentPostDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
@@ -24,7 +25,7 @@ public class StuffAssignmentService extends AbstractDeleteService<StuffAssignmen
     }
 
     @Override
-    protected JpaRepository<StuffAssignment, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<StuffAssignment, Long> getRepository() {
         return this.stuffAssignmentRepository;
     }
 

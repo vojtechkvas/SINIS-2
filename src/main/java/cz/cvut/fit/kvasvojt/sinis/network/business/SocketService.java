@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.network.business;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.SocketRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -17,7 +18,7 @@ public class SocketService extends AbstractDeleteService<Socket> {
     }
 
     @Override
-    protected JpaRepository<Socket, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<Socket, Long> getRepository() {
         return this.socketRepository;
     }
 

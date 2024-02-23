@@ -45,12 +45,6 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchGet
         return new ResponseEntity<>(convertToDto(newSwitch), HttpStatus.CREATED);
     }
 
-    private Switch convertToEntity(SwitchPostDto switchPostDto, Member loginMember) {
-        Switch newSwitch = convertToEntity(switchPostDto);
-        newSwitch.setCreatedBy(loginMember);
-
-        return newSwitch;
-    }
 
     @Override
     @PatchMapping("/switches/{switchId}")

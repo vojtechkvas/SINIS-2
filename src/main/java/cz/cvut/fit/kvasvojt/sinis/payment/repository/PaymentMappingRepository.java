@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.repository;
 
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -9,7 +10,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface PaymentMappingRepository extends JpaRepository<PaymentMapping, Long> {
+public interface PaymentMappingRepository extends MyInterfaceDeleteJpaRepository<PaymentMapping, Long> {
 
     /*
     List<PaymentMapping> findByMemberId(Long memberId);

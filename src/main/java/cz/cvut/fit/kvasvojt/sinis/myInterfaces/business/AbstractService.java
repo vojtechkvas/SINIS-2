@@ -3,20 +3,12 @@ package cz.cvut.fit.kvasvojt.sinis.myInterfaces.business;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyCreatedException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public abstract class AbstractService<T extends EntityWithId> {
 
-/*
-    protected final CrudRepository<T, Long> repository;
-    AbstractService(   CrudRepository<T, Long> repository ){
-this. repository = repository;
-    }*/
 
     public T create(T e) {
 
@@ -29,10 +21,6 @@ this. repository = repository;
         return e;
     }
 
-
-    public Optional<T> getById(Long id) {
-        return getRepository().findById(id);
-    }
 
     public T getEntityById(Long id) {
         return getRepository().findById(id)
@@ -48,7 +36,7 @@ this. repository = repository;
         return getRepository().save(e);
     }
 
-    protected abstract CrudRepository<T, Long> getRepository();
+    protected abstract JpaRepository<T, Long> getRepository();
 
     public void delete(T e) {
         getRepository().delete(e);

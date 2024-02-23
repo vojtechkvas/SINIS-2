@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.network.business;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.SwitchRepository;
@@ -25,7 +26,7 @@ public class SwitchService extends AbstractDeleteService<Switch> {
     }
 
     @Override
-    protected JpaRepository<Switch, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<Switch, Long> getRepository() {
         return this.switchRepository;
     }
 

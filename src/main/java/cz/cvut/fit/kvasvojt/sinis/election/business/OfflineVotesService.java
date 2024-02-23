@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.election.business;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.OfflineVotes;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.OfflineVotesRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.TimeConflictException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -20,7 +21,7 @@ public class OfflineVotesService extends AbstractDeleteService<OfflineVotes> {
     }
 
     @Override
-    protected JpaRepository<OfflineVotes, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<OfflineVotes, Long> getRepository() {
         return this.offlineVotesRepository;
     }
 

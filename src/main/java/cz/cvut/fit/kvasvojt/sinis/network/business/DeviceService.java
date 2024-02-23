@@ -6,6 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEnt
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.FailToSaveOrInsertInDatabaseException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
@@ -26,7 +27,7 @@ public class DeviceService extends AbstractDeleteService<Device> {
     }
 
     @Override
-    protected JpaRepository<Device, Long> getRepository() {
+    protected MyInterfaceDeleteJpaRepository<Device, Long> getRepository() {
         return this.deviceRepository;
     }
 
