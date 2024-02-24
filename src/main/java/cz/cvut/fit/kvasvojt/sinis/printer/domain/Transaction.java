@@ -5,8 +5,10 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @Data
 @Table(name = "transaction")
@@ -22,7 +24,7 @@ public class Transaction extends CreatedDeleted {
     private Member member;
 
     @OneToOne
-    @JoinColumn(name = "payment_mapping_id", unique = true, nullable = true)
+    @JoinColumn(name = "payment_mapping_id", unique = true)
     private PaymentMapping paymentMapping;
 
     @OneToOne(mappedBy = "transaction")

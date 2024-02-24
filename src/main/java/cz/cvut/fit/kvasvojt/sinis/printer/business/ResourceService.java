@@ -7,7 +7,6 @@ import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterReso
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
 import cz.cvut.fit.kvasvojt.sinis.printer.repository.ResourceRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;

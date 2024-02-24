@@ -50,11 +50,6 @@ public class PrintService extends AbstractService<Print> {
 
         HashMap<PrinterResourceEnum, Resource> resources = getResources(printPostDto);
 
-        System.out.println(resources);
-        System.out.println(resources);
-        System.out.println(resources);
-
-
         double price = -calculatePrice(resources, printPostDto);
 
         int priceInt = (int) Math.ceil(price);
@@ -155,12 +150,11 @@ public class PrintService extends AbstractService<Print> {
         return hashMap;
     }
 
-    public Iterable<Print> getByMemberId(Long memberId, Boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return printRepository.findByMemberIdDeleted(memberId);
+    public Iterable<Print> getByMemberId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return printRepository.findByMemberIdAndDeletedAtIsNull(memberId);
         } else {
-            return printRepository.findByMemberIdNotDeleted(memberId);
+            return printRepository.findByMemberId(memberId);
         }
     }
-
 }

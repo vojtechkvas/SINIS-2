@@ -4,8 +4,6 @@ import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.PrintService;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintGetDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Print;
@@ -17,7 +15,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class PrintController extends MyModelMapper<Print, PrintGetDto, PrintPostDto> {
@@ -32,8 +29,8 @@ public class PrintController extends MyModelMapper<Print, PrintGetDto, PrintPost
     }
 
     @GetMapping("/members/{memberId}/prints")
-    List<PrintGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(printService.getByMemberId(memberId, isDeletionRequested));
+    List<PrintGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(printService.getByMemberId(memberId, isNotDeleted));
     }
 
 

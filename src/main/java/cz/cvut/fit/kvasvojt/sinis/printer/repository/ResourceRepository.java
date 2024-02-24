@@ -3,7 +3,6 @@ package cz.cvut.fit.kvasvojt.sinis.printer.repository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -24,7 +23,7 @@ public interface ResourceRepository extends MyInterfaceDeleteJpaRepository<Resou
             " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
             "AND e.deletedComment IS  NULL   "
     )
-    List<Resource> findNotDeleted( );
+    List<Resource> findNotDeleted();
 
     @Query("SELECT e FROM Resource e WHERE " +
             " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
@@ -40,6 +39,6 @@ public interface ResourceRepository extends MyInterfaceDeleteJpaRepository<Resou
             " ORDER BY e.createdAt DESC " +
             " LIMIT 1 "
     )
-      Optional<Resource> findCurrentType(PrinterResourceEnum type) ;
+    Optional<Resource> findCurrentType(PrinterResourceEnum type);
 
 }

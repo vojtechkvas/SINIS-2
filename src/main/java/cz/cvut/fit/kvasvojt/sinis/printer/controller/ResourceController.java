@@ -5,7 +5,6 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.ResourceService;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.ResourceGetDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.ResourcePostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
@@ -29,26 +28,19 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     }
 
     @GetMapping("/printer-resources")
-    List<ResourceGetDto> getAll(@RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(resourceService.getAll(isDeletionRequested));
+    List<ResourceGetDto> getAll( @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(resourceService.getAll(isNotDeleted));
     }
 
     @PostMapping("/printer-resources")
     public ResponseEntity<?> create(@Validated @RequestBody ResourcePostDto resourcePostDto, @AuthenticationPrincipal Member loginMember) {
-        Resource newResource = convertToEntity(loginMember, resourcePostDto);
+        Resource newResource = convertToEntity(resourcePostDto, loginMember );
 
         newResource = this.resourceService.create(newResource);
 
         return new ResponseEntity<>(convertToDto(newResource), HttpStatus.CREATED);
     }
 
-
-    protected Resource convertToEntity(Member createdBy, ResourcePostDto dto) {
-
-        Resource newResource = modelMapper.map(dto, getEntityClass());
-        newResource.setCreatedBy(createdBy);
-        return newResource;
-    }
 
 
     @Override

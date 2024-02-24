@@ -3,13 +3,12 @@ package cz.cvut.fit.kvasvojt.sinis.printer.business;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionSums;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -43,18 +42,18 @@ public class TransactionService extends AbstractDeleteService<Transaction> {
         }
     }
 
-    public Iterable<Transaction> getByMemberId(Long memberId, Boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return transactionRepository.findByMemberIdDeleted(memberId);
+    public Iterable<Transaction> getByMemberId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return transactionRepository.findByMemberIdAndDeletedAtIsNull(memberId);
         } else {
-            return transactionRepository.findByMemberIdNotDeleted(memberId);
+            return transactionRepository.findByMemberId(memberId);
         }
     }
 
+    @Override
+    public Transaction create(Transaction e) {
 
-    public Transaction create(Transaction e, Member member) {
-
-        TransactionSums transactionSums = getBalanceOfMember(member);
+        TransactionSums transactionSums = getBalanceOfMember( e.getMember() );
 
         if (transactionSums.getCreditSum() + e.getCredit() < 0) {
             throw new PrinterTransactionBalanceException("Not enough credit: " + transactionSums.getCreditSum());
@@ -64,17 +63,12 @@ public class TransactionService extends AbstractDeleteService<Transaction> {
             throw new PrinterTransactionBalanceException("Not enough bonus credit: " + transactionSums.getBonusCreditSum());
         }
 
-        System.out.println(e.getBonusCredit());
-        System.out.println(transactionSums.getBonusCreditSum() + e.getBonusCredit());
-        System.out.println(transactionSums.getBonusCreditSum() + e.getBonusCredit() < 0);
-        System.out.println(transactionSums.getBonusCreditSum());
-        System.out.println(transactionSums.getBonusCreditSum());
-        System.out.println(transactionSums.getCreditSum());
+
 
         return super.create(e);
     }
 
-    public Transaction createFromPayment(Payment newPayment, Member payer, PaymentMapping paymentMapping) {
+    public Transaction createFromPayment(PaymentAbstract newPayment, Member payer, PaymentMapping paymentMapping) {
 
         Transaction newTransaction = new Transaction(
                 newPayment.getCreatedBy(),

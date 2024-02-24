@@ -6,7 +6,6 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.TransactionGetDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.TransactionPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
@@ -18,7 +17,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class TransactionController extends AbstractDeleteController<Transaction, TransactionGetDto, TransactionPostDto> {
@@ -33,8 +31,8 @@ public class TransactionController extends AbstractDeleteController<Transaction,
     }
 
     @GetMapping("/members/{memberId}/transactions")
-    List<TransactionGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(transactionService.getByMemberId(memberId, isDeletionRequested));
+    List<TransactionGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(transactionService.getByMemberId(memberId, isNotDeleted));
     }
 
 
@@ -44,7 +42,7 @@ public class TransactionController extends AbstractDeleteController<Transaction,
 
         Transaction newTransaction = convertToEntity(loginMember, transactionPostDto, member);
 
-        newTransaction = this.transactionService.create(newTransaction, member);
+        newTransaction = this.transactionService.create(newTransaction);
 
         return new ResponseEntity<>(convertToDto(newTransaction), HttpStatus.CREATED);
     }
