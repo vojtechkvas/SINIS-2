@@ -48,8 +48,8 @@ public class FitnessCardController extends AbstractDeleteController<FitnessCard,
     }
 
     @GetMapping("/members/{memberId}/fitness-cards")
-    List<FitnessCardGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(fitnessCardService.getByMemberId(memberId, isDeletionRequested));
+    List<FitnessCardGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(fitnessCardService.getByMemberId(memberId, isNotDeleted));
     }
 
 

@@ -114,4 +114,6 @@ public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<Fi
             "AND e.deletedComment IS  NULL   "
     )
     boolean existsActiveCardByMember(Member member);
+
+    Iterable<FitnessCard> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }

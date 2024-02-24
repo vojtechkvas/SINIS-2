@@ -39,11 +39,11 @@ public class FitnessCardService extends AbstractDeleteService<FitnessCard> {
         }
     }
 
-    public Iterable<FitnessCard> getByMemberId(Long memberId, Boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return fitnessCardRepository.findByMemberIdDeleted(memberId);
+    public Iterable<FitnessCard> getByMemberId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return fitnessCardRepository.findByMemberIdAndDeletedAtIsNull(memberId);
         } else {
-            return fitnessCardRepository.findByMemberIdNotDeleted(memberId);
+            return fitnessCardRepository.findByMemberId(memberId);
         }
     }
 
@@ -61,16 +61,10 @@ public class FitnessCardService extends AbstractDeleteService<FitnessCard> {
 
 
     public Optional<FitnessCard> getActiveCardByMember(Member member) {
-
         return fitnessCardRepository.findActiveCardByMember(member);
-
     }
 
     public Optional<FitnessCard> getByCardPrint(String cardPrint) {
-
         return fitnessCardRepository.findByCardPrint(cardPrint);
-
     }
-
-
 }
