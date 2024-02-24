@@ -19,7 +19,7 @@ public abstract class AbstractDeleteService<T extends CreatedDeleted> extends Ab
         return entity;
     }
 
-    public Iterable<T> get(boolean isNotDeleted) {
+    public Iterable<T> getAll(boolean isNotDeleted) {
         if (isNotDeleted) {
             return getRepository().findByDeletedAtIsNull();
         } else {
