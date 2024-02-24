@@ -25,4 +25,6 @@ public interface AddressRepository extends MyInterfaceDeleteJpaRepository<Addres
             "AND e.deletedComment IS  NULL   "
     )
     List<Address> findByMemberIdNotDeleted(Long memberId);
+
+    Iterable<Address> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }

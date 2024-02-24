@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class RoomService extends AbstractService<Room> {
-    private RoomRepository roomRepository;
+    private final RoomRepository roomRepository;
 
     public RoomService(RoomRepository roomRepository) {
         this.roomRepository = roomRepository;

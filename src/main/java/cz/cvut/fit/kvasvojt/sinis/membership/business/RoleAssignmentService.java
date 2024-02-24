@@ -1,27 +1,19 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoleAssignmentPostDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
-import jakarta.persistence.EntityNotFoundException;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
 public class RoleAssignmentService extends AbstractDeleteService<RoleAssignment> {
     private final RoleAssignmentRepository roleAssignmentRepository;
-    private final MemberService memberService;
-    private final RoleService roleService;
 
-    public RoleAssignmentService(RoleAssignmentRepository roleAssignmentRepository, MemberService memberService, RoleService roleService) {
+    public RoleAssignmentService(RoleAssignmentRepository roleAssignmentRepository) {
         this.roleAssignmentRepository = roleAssignmentRepository;
-        this.memberService = memberService;
-        this.roleService = roleService;
+
     }
 
     @Override
@@ -34,16 +26,6 @@ public class RoleAssignmentService extends AbstractDeleteService<RoleAssignment>
     }
 
 
-    public RoleAssignment create(Member loginMember, RoleAssignmentPostDto roleAssignmentPostDto, Member member) {
-
-        Role role = this.roleService.getByType(roleAssignmentPostDto.getRole()).orElseThrow(
-                () -> new EntityNotFoundException(roleAssignmentPostDto.getRole() + " does not exist in the database.")
-        );
-        RoleAssignment roleAssignment = new RoleAssignment(loginMember, roleAssignmentPostDto.getCreatedComment(), role, member);
-
-        return create(roleAssignment);
-    }
-
     @Override
     public RoleAssignment create(RoleAssignment e) {
 
@@ -52,5 +34,13 @@ public class RoleAssignmentService extends AbstractDeleteService<RoleAssignment>
         }
 
         return super.create(e);
+    }
+
+    public Iterable<RoleAssignment> getByMemberId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return roleAssignmentRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+        } else {
+            return roleAssignmentRepository.findByMemberId(memberId);
+        }
     }
 }

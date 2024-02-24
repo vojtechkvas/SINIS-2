@@ -1,11 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.RoleAssignmentService;
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.RoleService;
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoleAssignmentGetDto;
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoleAssignmentPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
@@ -23,18 +26,20 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
 
     private final RoleAssignmentService roleAssignmentService;
     private final MemberService memberService;
+    private final RoleService roleService;
 
-    RoleAssignmentController(RoleAssignmentService roleAssignmentService, MemberService memberService, ModelMapper modelMapper) {
+    RoleAssignmentController(RoleAssignmentService roleAssignmentService, MemberService memberService, ModelMapper modelMapper, RoleService roleService) {
         super(modelMapper);
         this.roleAssignmentService = roleAssignmentService;
         this.memberService = memberService;
+        this.roleService = roleService;
     }
 
 
     @GetMapping("/members/{memberId}/role-assignments")
     @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    List<RoleAssignmentGetDto> getAll(@PathVariable Long memberId) {
-        return convertManyToDTO(roleAssignmentService.getByMemberId(memberId));
+    List<RoleAssignmentGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(roleAssignmentService.getByMemberId(memberId, isNotDeleted));
     }
 
 
@@ -43,9 +48,9 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
 
     public ResponseEntity<?> create(@RequestBody @Validated RoleAssignmentPostDto roleAssignmentPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        Member member = this.memberService.getEntityById(memberId);
 
-        RoleAssignment   newRoleAssignment = this.roleAssignmentService.create(loginMember, roleAssignmentPostDto, member);
+        RoleAssignment newRoleAssignment = convertToEntity(roleAssignmentPostDto, loginMember, memberId);
+        newRoleAssignment = this.roleAssignmentService.create(newRoleAssignment);
 
         return new ResponseEntity<>(convertToDto(newRoleAssignment), HttpStatus.CREATED);
 
@@ -56,6 +61,20 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
     @PatchMapping("/role-assignments/{roleAssignmentsId}")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long roleAssignmentsId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, roleAssignmentsId, loginMember);
+    }
+
+
+    protected RoleAssignment convertToEntity(RoleAssignmentPostDto roleAssignmentPostDto, Member loginMember, Long memberId) {
+
+        Member member = this.memberService.getEntityById(memberId);
+        Role role = this.roleService.getByType(roleAssignmentPostDto.getRole());
+
+        RoleAssignment newRoleAssignment = convertToEntity(roleAssignmentPostDto);
+        newRoleAssignment.setCreatedBy(loginMember);
+        newRoleAssignment.setMember(member);
+        newRoleAssignment.setRole(role);
+
+        return newRoleAssignment;
     }
 
     @Override

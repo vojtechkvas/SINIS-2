@@ -1,10 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
-import org.springframework.beans.factory.annotation.Autowired;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -17,30 +16,14 @@ import java.util.Optional;
 @Service
 public class MemberService extends AbstractService<Member> {
 
-    @Autowired
-    private MemberRepository memberRepository;
-
+    private final MemberRepository memberRepository;
 
     private final PasswordEncoder passwordEncoder;
 
-    public MemberService(PasswordEncoder passwordEncoder) {
+    public MemberService(MemberRepository memberRepository, PasswordEncoder passwordEncoder) {
+        this.memberRepository = memberRepository;
         this.passwordEncoder = passwordEncoder;
     }
-/*
-    @Override
-    public UserDetails loadUserByUsername(String activeEmail) throws UsernameNotFoundException {
-        Member member = memberRepository.findByActiveEmail(activeEmail);
-        if (member == null) {
-            throw new UsernameNotFoundException("Member not found with email: " + activeEmail);
-        }
-
-        return new org.springframework.security.core.userdetails.User(
-                member.getFirstName(),
-                member.getPassword(),
-                new ArrayList<>()
-        );
-    }
-*/
 
 
     public boolean existsByActiveEmail(String email) {

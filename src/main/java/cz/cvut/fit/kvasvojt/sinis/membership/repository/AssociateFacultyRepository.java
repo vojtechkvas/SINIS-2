@@ -11,4 +11,5 @@ import java.util.List;
 public interface AssociateFacultyRepository extends MyInterfaceDeleteJpaRepository<AssociateFaculty, Long> {
     List<AssociateFaculty> findByMemberId(Long memberId);
 
+    Iterable<AssociateFaculty> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }

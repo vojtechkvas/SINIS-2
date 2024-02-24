@@ -11,4 +11,6 @@ import java.util.List;
 public interface RoomAccommodationRepository extends MyInterfaceDeleteJpaRepository<RoomAccommodation, Long> {
 
     List<RoomAccommodation> findByMemberId(Long memberId);
+
+    Iterable<RoomAccommodation> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }

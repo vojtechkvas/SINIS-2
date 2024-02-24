@@ -1,10 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Address;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.AddressRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -21,12 +20,11 @@ public class AddressService extends AbstractDeleteService<Address> {
     }
 
 
-    public Iterable<Address> getByMemberId(Long memberId, Boolean isDeletionRequested) {
-        System.out.println( "isDeletionRequested" );
-        if (isDeletionRequested){
-            return addressRepository.findByMemberIdDeleted(memberId);
+    public Iterable<Address> getByMemberId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted){
+            return addressRepository.findByMemberIdAndDeletedAtIsNull(memberId);
         }else {
-            return addressRepository.findByMemberIdNotDeleted(memberId);
+            return addressRepository.findByMemberId(memberId);
         }
     }
 }

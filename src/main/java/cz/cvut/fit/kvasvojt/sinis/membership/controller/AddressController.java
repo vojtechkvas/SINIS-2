@@ -33,18 +33,15 @@ public class AddressController extends AbstractDeleteController<Address, Address
 
 
     @GetMapping("/members/{memberId}/addresses")
-    List<AddressGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(addressService.getByMemberId(memberId, isDeletionRequested));
+    List<AddressGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(addressService.getByMemberId(memberId, isNotDeleted));
     }
 
 
     @PostMapping("/members/{memberId}/addresses")
     public ResponseEntity<?> create(@Validated @RequestBody AddressPostDto addressPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
-        Member member = this.memberService.getEntityById(memberId);
 
-        Country country = this.countryService.getByCountryShort(addressPostDto.getCountryShort());
-
-        Address newAddress = convertToEntity(addressPostDto, loginMember, country, member);
+        Address newAddress = convertToEntity(addressPostDto, loginMember, memberId);
 
         newAddress = this.addressService.create(newAddress);
 
@@ -63,7 +60,11 @@ public class AddressController extends AbstractDeleteController<Address, Address
         return addressService;
     }
 
-    protected Address convertToEntity(AddressPostDto addressPostDto, Member createdBy, Country country, Member member) {
+    protected Address convertToEntity(AddressPostDto addressPostDto, Member createdBy,   Long memberId) {
+
+        Member member = this.memberService.getEntityById(memberId);
+        Country country = this.countryService.getByCountryShort(addressPostDto.getCountryShort());
+
         Address newAddress = convertToEntity(addressPostDto);
         newAddress.setCreatedBy(createdBy);
         newAddress.setCountry(country);

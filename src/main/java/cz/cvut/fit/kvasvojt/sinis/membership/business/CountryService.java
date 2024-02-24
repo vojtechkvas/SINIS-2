@@ -7,8 +7,6 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFou
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 public class CountryService extends AbstractService<Country> {
     private final CountryRepository countryRepository;

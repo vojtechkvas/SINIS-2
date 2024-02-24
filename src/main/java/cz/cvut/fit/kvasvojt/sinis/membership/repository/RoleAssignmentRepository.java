@@ -15,4 +15,5 @@ public interface RoleAssignmentRepository extends MyInterfaceDeleteJpaRepository
 
     boolean existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNullAndDeletedCommentIsNull(Long memberId, Long roleId);
 
+    Iterable<RoleAssignment> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }

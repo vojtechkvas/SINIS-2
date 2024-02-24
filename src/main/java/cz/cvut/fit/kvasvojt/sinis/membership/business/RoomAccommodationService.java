@@ -4,7 +4,6 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoomAccommodation;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoomAccommodationRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -23,5 +22,12 @@ public class RoomAccommodationService extends AbstractDeleteService<RoomAccommod
 
     public Iterable<RoomAccommodation> getByMemberId(Long memberId) {
         return roomAccommodationRepository.findByMemberId(memberId);
+    }
+    public Iterable<RoomAccommodation> getByMemberId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return roomAccommodationRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+        } else {
+            return roomAccommodationRepository.findByMemberId(memberId);
+        }
     }
 }

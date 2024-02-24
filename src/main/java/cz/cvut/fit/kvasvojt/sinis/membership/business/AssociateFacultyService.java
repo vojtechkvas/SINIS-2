@@ -1,11 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.AssociateFaculty;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.AssociateFacultyRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -26,14 +25,12 @@ public class AssociateFacultyService extends AbstractDeleteService<AssociateFacu
         return associateFacultyRepository.findByMemberId(memberId);
     }
 
-
-    public AssociateFaculty create(Member member, Faculty faculty, Member createdBy, String createdComment) {
-
-        AssociateFaculty associateFaculty = new AssociateFaculty(
-                createdBy, createdComment, member, faculty
-        );
-
-         associateFaculty =  create(associateFaculty);
-        return associateFaculty ;
+    public Iterable<AssociateFaculty> getByMemberId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted){
+            return associateFacultyRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+        }else {
+            return associateFacultyRepository.findByMemberId(memberId);
+        }
     }
+
 }
