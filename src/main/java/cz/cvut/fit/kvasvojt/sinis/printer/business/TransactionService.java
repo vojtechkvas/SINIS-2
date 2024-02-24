@@ -35,7 +35,7 @@ public class TransactionService extends AbstractDeleteService<Transaction> {
         return this.transactionRepository;
     }
 
-    public Iterable<Transaction> readAll(Boolean isDeletionRequested) {
+    public Iterable<Transaction> getAll(Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return transactionRepository.findDeleted();
         } else {
@@ -43,7 +43,7 @@ public class TransactionService extends AbstractDeleteService<Transaction> {
         }
     }
 
-    public Iterable<Transaction> readByMemberId(Long memberId, Boolean isDeletionRequested) {
+    public Iterable<Transaction> getByMemberId(Long memberId, Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return transactionRepository.findByMemberIdDeleted(memberId);
         } else {

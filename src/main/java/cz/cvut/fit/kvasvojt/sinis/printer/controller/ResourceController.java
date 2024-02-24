@@ -30,7 +30,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
 
     @GetMapping("/printer-resources")
     List<ResourceGetDto> getAll(@RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(resourceService.readAll(isDeletionRequested));
+        return convertManyToDTO(resourceService.getAll(isDeletionRequested));
     }
 
     @PostMapping("/printer-resources")

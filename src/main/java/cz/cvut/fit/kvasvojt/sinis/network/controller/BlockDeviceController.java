@@ -47,7 +47,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
 
     @GetMapping("/devices/{netDeviceId}/block-devices")
     List<BlockDeviceGetDto> getAllByMemberId(@PathVariable Long netDeviceId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(blockDeviceService.readByMemberId(netDeviceId, isDeletionRequested));
+        return convertManyToDTO(blockDeviceService.getByMemberId(netDeviceId, isDeletionRequested));
     }
 
     /*  */

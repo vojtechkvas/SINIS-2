@@ -34,11 +34,11 @@ public class SessionService extends AbstractService<Session> {
     }
 
   /*
-    public Iterable<Session> readByMemberId(Long memberId) {
+    public Iterable<Session> getByMemberId(Long memberId) {
         return blockMembershipRepository.findByMemberId(memberId);
     }
 
-    public Iterable<Session> readByMemberId(Long memberId, Boolean isDeletionRequested) {
+    public Iterable<Session> getByMemberId(Long memberId, Boolean isDeletionRequested) {
         System.out.println( "isDeletionRequested" );
         if (isDeletionRequested){
             return blockMembershipRepository.findByMemberIdDeleted(memberId);

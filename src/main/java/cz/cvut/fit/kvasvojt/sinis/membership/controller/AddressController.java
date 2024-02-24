@@ -34,7 +34,7 @@ public class AddressController extends AbstractDeleteController<Address, Address
 
     @GetMapping("/members/{memberId}/addresses")
     List<AddressGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(addressService.readByMemberId(memberId, isDeletionRequested));
+        return convertManyToDTO(addressService.getByMemberId(memberId, isDeletionRequested));
     }
 
 

@@ -22,7 +22,7 @@ public class CommissarService extends AbstractDeleteService<Commissar> {
     }
 
 
-    public Iterable<Commissar> readByMemberId(Long memberId, Boolean isDeletionRequested) {
+    public Iterable<Commissar> getByMemberId(Long memberId, Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return commissarRepository.findByMemberIdDeleted(memberId);
         } else {

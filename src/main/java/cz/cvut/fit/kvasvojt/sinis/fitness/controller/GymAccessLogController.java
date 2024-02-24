@@ -37,7 +37,7 @@ public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAcces
 
     @GetMapping("/members/{memberId}/gym-access-logs")
     List<GymAccessLogGetDto> getAllByMemberId(@PathVariable Long memberId) {
-        return convertManyToDTO(gymAccessLogService.readByMemberId(memberId));
+        return convertManyToDTO(gymAccessLogService.getByMemberId(memberId));
     }
 
 

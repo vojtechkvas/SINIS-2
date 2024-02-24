@@ -22,7 +22,7 @@ public class AssociateFacultyService extends AbstractDeleteService<AssociateFacu
         return this.associateFacultyRepository;
     }
 
-    public Iterable<AssociateFaculty> readByMemberId(Long memberId) {
+    public Iterable<AssociateFaculty> getByMemberId(Long memberId) {
         return associateFacultyRepository.findByMemberId(memberId);
     }
 

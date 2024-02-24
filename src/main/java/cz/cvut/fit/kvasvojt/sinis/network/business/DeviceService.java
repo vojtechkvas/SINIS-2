@@ -40,7 +40,7 @@ public class DeviceService extends AbstractDeleteService<Device> {
         }
     }
 
-    public Iterable<Device> readByMemberId(Long memberId, Boolean isDeletionRequested) {
+    public Iterable<Device> getByMemberId(Long memberId, Boolean isDeletionRequested) {
         System.out.println("isDeletionRequested");
         if (isDeletionRequested) {
             return deviceRepository.findByMemberIdDeleted(memberId);

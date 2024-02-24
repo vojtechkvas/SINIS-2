@@ -21,7 +21,7 @@ public class RoomAccommodationService extends AbstractDeleteService<RoomAccommod
         return this.roomAccommodationRepository;
     }
 
-    public Iterable<RoomAccommodation> readByMemberId(Long memberId) {
+    public Iterable<RoomAccommodation> getByMemberId(Long memberId) {
         return roomAccommodationRepository.findByMemberId(memberId);
     }
 }

@@ -32,7 +32,7 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
     }
 
 /*
-    public Iterable<PaymentMapping> readByMemberId(Long memberId, Boolean isDeletionRequested) {
+    public Iterable<PaymentMapping> getByMemberId(Long memberId, Boolean isDeletionRequested) {
         if (isDeletionRequested){
             return paymentMappingRepository.findByMemberIdDeleted(memberId);
         }else {
@@ -41,7 +41,7 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
     }
     */
 
-    public Iterable<PaymentMapping> readAll(Boolean isDeletionRequested) {
+    public Iterable<PaymentMapping> getAll(Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return paymentMappingRepository.findDeleted();
         } else {

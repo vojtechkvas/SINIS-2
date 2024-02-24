@@ -30,7 +30,7 @@ public class MembershipController extends MyModelMapper<Membership, MembershipGe
 
     @GetMapping("/members/{memberId}/memberships")
     List<MembershipGetDto> getAll(@PathVariable Long memberId) {
-        return convertManyToDTO(membershipService.readByMemberId(memberId));
+        return convertManyToDTO(membershipService.getByMemberId(memberId));
     }
 
     @Override

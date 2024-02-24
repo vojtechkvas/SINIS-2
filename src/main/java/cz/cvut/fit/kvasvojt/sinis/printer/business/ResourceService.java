@@ -29,7 +29,7 @@ public class ResourceService extends AbstractDeleteService<Resource> {
         return this.resourceRepository;
     }
 
-    public Iterable<Resource> readAll(Boolean isDeletionRequested) {
+    public Iterable<Resource> getAll(Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return resourceRepository.findDeleted();
         } else {

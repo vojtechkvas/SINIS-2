@@ -31,7 +31,7 @@ public class FitnessCardService extends AbstractDeleteService<FitnessCard> {
     }
 
 
-    public Iterable<FitnessCard> readAll(Boolean isCardForCardReader) {
+    public Iterable<FitnessCard> getAll(Boolean isCardForCardReader) {
         if (isCardForCardReader) {
             return fitnessCardRepository.findValidCard(MembershipTypeEnum.SPORTS_MEMBERSHIP);
         } else {
@@ -39,7 +39,7 @@ public class FitnessCardService extends AbstractDeleteService<FitnessCard> {
         }
     }
 
-    public Iterable<FitnessCard> readByMemberId(Long memberId, Boolean isDeletionRequested) {
+    public Iterable<FitnessCard> getByMemberId(Long memberId, Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return fitnessCardRepository.findByMemberIdDeleted(memberId);
         } else {

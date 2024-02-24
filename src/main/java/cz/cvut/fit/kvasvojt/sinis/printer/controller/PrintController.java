@@ -33,7 +33,7 @@ public class PrintController extends MyModelMapper<Print, PrintGetDto, PrintPost
 
     @GetMapping("/members/{memberId}/prints")
     List<PrintGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(printService.readByMemberId(memberId, isDeletionRequested));
+        return convertManyToDTO(printService.getByMemberId(memberId, isDeletionRequested));
     }
 
 

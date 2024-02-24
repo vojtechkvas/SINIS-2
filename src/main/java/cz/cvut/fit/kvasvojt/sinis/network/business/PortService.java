@@ -26,7 +26,7 @@ public class PortService extends AbstractDeleteService<Port> {
         return this.portRepository;
     }
 
-    public Iterable<Port> readAll(Boolean isDeletionRequested) {
+    public Iterable<Port> getAll(Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return portRepository.findDeleted();
         } else {

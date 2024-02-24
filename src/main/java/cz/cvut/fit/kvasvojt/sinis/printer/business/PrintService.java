@@ -155,7 +155,7 @@ public class PrintService extends AbstractService<Print> {
         return hashMap;
     }
 
-    public Iterable<Print> readByMemberId(Long memberId, Boolean isDeletionRequested) {
+    public Iterable<Print> getByMemberId(Long memberId, Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return printRepository.findByMemberIdDeleted(memberId);
         } else {

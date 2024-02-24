@@ -24,7 +24,7 @@ public class BankTransferService extends PaymentAbstractService<BankTransfer> {
         return this.bankTransferRepository;
     }
 
-    public Iterable<BankTransfer> readAll(Boolean isDeletionRequested) {
+    public Iterable<BankTransfer> getAll(Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return bankTransferRepository.findDeleted();
         } else {

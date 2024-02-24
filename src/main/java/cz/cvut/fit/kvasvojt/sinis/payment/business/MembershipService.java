@@ -36,7 +36,7 @@ public class MembershipService extends AbstractService<Membership> {
     }
 
 
-    public Iterable<Membership> readByMemberId(Long memberId) {
+    public Iterable<Membership> getByMemberId(Long memberId) {
         return membershipRepository.findByMemberId(memberId);
     }
 

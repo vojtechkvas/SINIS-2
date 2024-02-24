@@ -21,7 +21,7 @@ public class BlockMembershipService extends AbstractDeleteService<BlockMembershi
     }
 
 
-    public Iterable<BlockMembership> readByMemberId(Long memberId) {
+    public Iterable<BlockMembership> getByMemberId(Long memberId) {
         return blockMembershipRepository.findByMemberId(memberId);
     }
 

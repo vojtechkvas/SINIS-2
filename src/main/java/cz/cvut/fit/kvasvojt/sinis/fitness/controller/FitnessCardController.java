@@ -39,7 +39,7 @@ public class FitnessCardController extends AbstractDeleteController<FitnessCard,
 
     @GetMapping("/fitness-cards")
     Object getAll(@RequestParam(required = false, defaultValue = "true") boolean isCardForCardReader) {
-        Iterable<FitnessCard> fitnessCardList = fitnessCardService.readAll(isCardForCardReader);
+        Iterable<FitnessCard> fitnessCardList = fitnessCardService.getAll(isCardForCardReader);
         if (isCardForCardReader) {
             return generateCardReaderResponse(fitnessCardList);
         }
@@ -49,7 +49,7 @@ public class FitnessCardController extends AbstractDeleteController<FitnessCard,
 
     @GetMapping("/members/{memberId}/fitness-cards")
     List<FitnessCardGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(fitnessCardService.readByMemberId(memberId, isDeletionRequested));
+        return convertManyToDTO(fitnessCardService.getByMemberId(memberId, isDeletionRequested));
     }
 
 

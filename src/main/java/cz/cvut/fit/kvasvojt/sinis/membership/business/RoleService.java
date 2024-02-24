@@ -22,7 +22,7 @@ public class RoleService extends AbstractService<Role> {
         return this.roleRepository;
     }
 
-    public Optional<Role> readByType(RoleTypeEnum type) {
+    public Optional<Role> getByType(RoleTypeEnum type) {
         return roleRepository.findByType(type);
     }
 

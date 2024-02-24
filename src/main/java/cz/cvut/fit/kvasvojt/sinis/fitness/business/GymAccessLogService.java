@@ -33,7 +33,7 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
     }
 
     /*
-    public Iterable<GymAccessLog> readAll(Boolean isCardValid) {
+    public Iterable<GymAccessLog> getAll(Boolean isCardValid) {
         if (isCardValid) {
             return gymAccessLogRepository.findDeleted();
         } else {
@@ -41,7 +41,7 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
         }
     }
 
-    public Iterable<GymAccessLog> readByMemberId(Long memberId, Boolean isDeletionRequested) {
+    public Iterable<GymAccessLog> getByMemberId(Long memberId, Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return gymAccessLogRepository.findByMemberIdDeleted(memberId);
         } else {
@@ -50,7 +50,7 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
     }
 */
 
-    public Iterable<GymAccessLog> readByMemberId(Long memberId) {
+    public Iterable<GymAccessLog> getByMemberId(Long memberId) {
 
         return gymAccessLogRepository.findByMemberId(memberId);
 

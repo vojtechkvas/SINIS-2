@@ -42,7 +42,7 @@ public class DeviceController extends AbstractDeleteController<Device, DeviceGet
 
     @GetMapping("/members/{memberId}/devices")
     List<DeviceGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(deviceService.readByMemberId(memberId, isDeletionRequested));
+        return convertManyToDTO(deviceService.getByMemberId(memberId, isDeletionRequested));
     }
 
 

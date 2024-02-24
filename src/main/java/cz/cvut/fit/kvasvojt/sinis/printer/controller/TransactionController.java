@@ -34,7 +34,7 @@ public class TransactionController extends AbstractDeleteController<Transaction,
 
     @GetMapping("/members/{memberId}/transactions")
     List<TransactionGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(transactionService.readByMemberId(memberId, isDeletionRequested));
+        return convertManyToDTO(transactionService.getByMemberId(memberId, isDeletionRequested));
     }
 
 

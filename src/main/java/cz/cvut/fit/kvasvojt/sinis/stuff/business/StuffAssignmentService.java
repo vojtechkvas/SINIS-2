@@ -29,14 +29,14 @@ public class StuffAssignmentService extends AbstractDeleteService<StuffAssignmen
         return this.stuffAssignmentRepository;
     }
 
-    public Iterable<StuffAssignment> readByMemberId(Long memberId) {
+    public Iterable<StuffAssignment> getByMemberId(Long memberId) {
         return stuffAssignmentRepository.findByMemberId(memberId);
     }
 
 
     public StuffAssignment create(Member loginMember, StuffAssignmentPostDto dto, Member memberAssign) {
 
-        Stuff stuff = this.stuffService.readByType(dto.getStuff()).orElseThrow(
+        Stuff stuff = this.stuffService.getByType(dto.getStuff()).orElseThrow(
                 () -> new EntityNotFoundException(dto.getStuff() + " does not exist in the database.")
         );
 

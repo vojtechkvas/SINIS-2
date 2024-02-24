@@ -21,11 +21,11 @@ public class BlockDeviceService extends AbstractDeleteService<BlockDevice> {
     }
 
 
-    public Iterable<BlockDevice> readByMemberId(Long memberId) {
+    public Iterable<BlockDevice> getByMemberId(Long memberId) {
         return blockMembershipRepository.findByMemberId(memberId);
     }
 
-    public Iterable<BlockDevice> readByMemberId(Long memberId, Boolean isDeletionRequested) {
+    public Iterable<BlockDevice> getByMemberId(Long memberId, Boolean isDeletionRequested) {
         System.out.println( "isDeletionRequested" );
         if (isDeletionRequested){
             return blockMembershipRepository.findByMemberIdDeleted(memberId);

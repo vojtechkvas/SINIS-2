@@ -21,7 +21,7 @@ public class PaymentService extends PaymentAbstractService<Payment> {
         return this.paymentRepository;
     }
 
-    public Iterable<Payment> readAll(Boolean isDeletionRequested) {
+    public Iterable<Payment> getAll(Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return paymentRepository.findDeleted();
         } else {

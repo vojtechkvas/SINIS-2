@@ -43,7 +43,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
 
     @GetMapping("/members/{memberId}/payment-membership-forgivenesses")
     List<PaymentMembershipForgivenessGetDto> getAll(@PathVariable Long memberId) {
-        return convertManyToDTO(paymentMembershipForgivenessService.readByMembership_Member_Id(memberId));
+        return convertManyToDTO(paymentMembershipForgivenessService.getByMembership_Member_Id(memberId));
     }
 
     @Transactional

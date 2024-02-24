@@ -38,12 +38,12 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
     @GetMapping("/payment-mappings")
     List<PaymentMappingGetDto> getAllByMemberId(@RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(paymentMappingService.readAll(isDeletionRequested));
+        return convertManyToDTO(paymentMappingService.getAll(isDeletionRequested));
     }
 /*
     @GetMapping("/members/{memberId}/payment-mappings")
     List<PaymentMappingGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(paymentMappingService.readByMemberId(memberId, isDeletionRequested));
+        return convertManyToDTO(paymentMappingService.getByMemberId(memberId, isDeletionRequested));
     }
 */
 

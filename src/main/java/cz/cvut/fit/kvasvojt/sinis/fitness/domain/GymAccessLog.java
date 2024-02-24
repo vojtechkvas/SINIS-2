@@ -23,7 +23,7 @@ public class GymAccessLog extends Created {
     @JoinColumn(name = "id_fitness_card", nullable = false)
     private FitnessCard fitnessCard;
 
-    @Column(name = "card_print", nullable = false)
+    @Column(name = "reader", nullable = false)
     private FitnessReaderEnum reader;
 
     @Temporal(TemporalType.TIMESTAMP)

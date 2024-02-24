@@ -34,7 +34,7 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
     @GetMapping("/members/{memberId}/role-assignments")
     @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     List<RoleAssignmentGetDto> getAll(@PathVariable Long memberId) {
-        return convertManyToDTO(roleAssignmentService.readByMemberId(memberId));
+        return convertManyToDTO(roleAssignmentService.getByMemberId(memberId));
     }
 
 

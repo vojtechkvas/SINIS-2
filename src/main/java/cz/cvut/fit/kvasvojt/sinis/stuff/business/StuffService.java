@@ -22,7 +22,7 @@ public class StuffService extends AbstractService<Stuff> {
         return this.stuffRepository;
     }
 
-    public Optional<Stuff> readByType(StuffTypeEnum type) {
+    public Optional<Stuff> getByType(StuffTypeEnum type) {
         return stuffRepository.findByType(type);
     }
 }

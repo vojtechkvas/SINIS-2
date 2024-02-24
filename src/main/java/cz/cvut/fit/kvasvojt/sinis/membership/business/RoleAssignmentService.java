@@ -29,14 +29,14 @@ public class RoleAssignmentService extends AbstractDeleteService<RoleAssignment>
         return this.roleAssignmentRepository;
     }
 
-    public Iterable<RoleAssignment> readByMemberId(Long memberId) {
+    public Iterable<RoleAssignment> getByMemberId(Long memberId) {
         return roleAssignmentRepository.findByMemberId(memberId);
     }
 
 
     public RoleAssignment create(Member loginMember, RoleAssignmentPostDto roleAssignmentPostDto, Member member) {
 
-        Role role = this.roleService.readByType(roleAssignmentPostDto.getRole()).orElseThrow(
+        Role role = this.roleService.getByType(roleAssignmentPostDto.getRole()).orElseThrow(
                 () -> new EntityNotFoundException(roleAssignmentPostDto.getRole() + " does not exist in the database.")
         );
         RoleAssignment roleAssignment = new RoleAssignment(loginMember, roleAssignmentPostDto.getCreatedComment(), role, member);

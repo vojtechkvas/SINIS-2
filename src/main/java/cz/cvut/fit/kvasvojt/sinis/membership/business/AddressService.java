@@ -21,7 +21,7 @@ public class AddressService extends AbstractDeleteService<Address> {
     }
 
 
-    public Iterable<Address> readByMemberId(Long memberId, Boolean isDeletionRequested) {
+    public Iterable<Address> getByMemberId(Long memberId, Boolean isDeletionRequested) {
         System.out.println( "isDeletionRequested" );
         if (isDeletionRequested){
             return addressRepository.findByMemberIdDeleted(memberId);

@@ -36,7 +36,7 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
     @GetMapping("/members/{memberId}/room-accommodations")
         // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     List<RoomAccommodationGetDto> getAll(@PathVariable Long memberId) {
-        return convertManyToDTO(roomAccommodationService.readByMemberId(memberId));
+        return convertManyToDTO(roomAccommodationService.getByMemberId(memberId));
     }
 
 

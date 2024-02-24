@@ -32,7 +32,7 @@ public class EmailSinisAliasController extends AbstractDeleteController<EmailSin
 
     @GetMapping("/members/{memberId}/email-aliases")
     List<EmailSinisAliasGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(emailSinisAliasService.readByMemberId(memberId, isDeletionRequested));
+        return convertManyToDTO(emailSinisAliasService.getByMemberId(memberId, isDeletionRequested));
     }
 
 

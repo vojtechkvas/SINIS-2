@@ -25,7 +25,7 @@ public class CreditCardService extends PaymentAbstractService<CreditCard> {
     }
 
 
-    public Iterable<CreditCard> readAll(Boolean isDeletionRequested) {
+    public Iterable<CreditCard> getAll(Boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return creditCardRepository.findDeleted();
         } else {

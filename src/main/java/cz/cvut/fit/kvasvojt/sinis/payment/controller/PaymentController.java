@@ -27,7 +27,7 @@ public class PaymentController extends AbstractDeleteController<Payment, Payment
 
     @GetMapping("/payments")
     List<PaymentGetDto> getAll(@RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(paymentService.readAll(isDeletionRequested));
+        return convertManyToDTO(paymentService.getAll(isDeletionRequested));
     }
 
 
