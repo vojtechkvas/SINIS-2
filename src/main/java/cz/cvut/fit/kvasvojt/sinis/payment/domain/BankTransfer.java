@@ -3,14 +3,13 @@ package cz.cvut.fit.kvasvojt.sinis.payment.domain;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
-public class BankTransfer extends Payment {
+public class BankTransfer extends PaymentAbstract {
 
 
     public BankTransfer() {

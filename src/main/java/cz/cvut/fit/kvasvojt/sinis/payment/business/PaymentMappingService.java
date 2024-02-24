@@ -4,12 +4,11 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentMappingRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -31,25 +30,7 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         return this.paymentMappingRepository;
     }
 
-/*
-    public Iterable<PaymentMapping> getByMemberId(Long memberId, Boolean isDeletionRequested) {
-        if (isDeletionRequested){
-            return paymentMappingRepository.findByMemberIdDeleted(memberId);
-        }else {
-            return paymentMappingRepository.findByMemberIdNotDeleted(memberId);
-        }
-    }
-    */
-
-    public Iterable<PaymentMapping> getAll(Boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return paymentMappingRepository.findDeleted();
-        } else {
-            return paymentMappingRepository.findNotDeleted();
-        }
-    }
-
-    public PaymentMapping create(Member createdBy, String createdComment, Member member, Payment payment) {
+    public PaymentMapping create(Member createdBy, String createdComment, Member member, PaymentAbstract payment) {
 
 
         PaymentMapping paymentMapping = new PaymentMapping(createdBy, createdComment, payment, false);
@@ -61,7 +42,7 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         return paymentMapping;
     }
 
-    public PaymentMapping createFromPayment(Payment newPayment, Member payer) {
+    public PaymentMapping createFromPayment(PaymentAbstract newPayment, Member payer) {
         PaymentMapping paymentMapping = new PaymentMapping(
                 newPayment.getCreatedBy(),
                 "system mapping: " + newPayment.getCreatedComment(),
@@ -87,23 +68,10 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         return paymentMapping;
     }
 
-    public  List<PaymentMapping>   getByPaymentNotDeleted(Payment payment) {
-
-        return  paymentMappingRepository.findByPaymentNotDeleted(  payment);
+    public List<PaymentMapping> getByPaymentNotDeleted(PaymentAbstract payment) {
+        return paymentMappingRepository.findByPaymentNotDeleted(payment);
     }
 
-    /*
-    @Override
-    public PaymentMapping create(PaymentMapping e) {
-
-        if (paymentMappingRepository.findDeleted()  ){
-            throw new IllegalArgumentException("Cannot create already created entity.");
-
-        }
-
-        return     super.create( e );
-    }
-    */
 
     @Override
     public PaymentMapping delete(Member login, String comment, PaymentMapping paymentMapping) {
@@ -112,5 +80,14 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
             transactionService.delete(login, "Cascade delete from paymentMapping: " + comment, transaction);
         }
         return super.delete(login, comment, paymentMapping);
+    }
+
+
+    public Iterable<PaymentMapping> getByMemberId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return paymentMappingRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+        } else {
+            return paymentMappingRepository.findByMemberId(memberId);
+        }
     }
 }

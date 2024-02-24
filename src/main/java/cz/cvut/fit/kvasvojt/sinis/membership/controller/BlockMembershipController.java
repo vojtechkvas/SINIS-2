@@ -34,8 +34,9 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
 
 
     @GetMapping("/members/{memberId}/block-memberships")
-    List<BlockMembershipGetDto> getAll(@PathVariable Long memberId) {
-        return convertManyToDTO(blockMembershipService.getByMemberId(memberId));
+    List<BlockMembershipGetDto> getAll(@PathVariable Long memberId , @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+
+        return convertManyToDTO(blockMembershipService.getByMemberId(memberId,isNotDeleted ));
     }
 
 

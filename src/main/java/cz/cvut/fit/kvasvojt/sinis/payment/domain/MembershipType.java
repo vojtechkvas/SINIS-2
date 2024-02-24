@@ -22,7 +22,7 @@ public class MembershipType implements EntityWithId {
     @Column(unique = true, nullable = false)
     private String description;
 
-    @Column(unique = false, nullable = false)
+    @Column(nullable = false)
     private Integer price;
 
 

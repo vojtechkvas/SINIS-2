@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.SemesterRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;

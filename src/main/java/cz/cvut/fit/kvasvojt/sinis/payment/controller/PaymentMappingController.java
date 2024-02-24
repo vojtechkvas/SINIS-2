@@ -9,7 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentMappingService;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentService;
 import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentMappingGetDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.Payment;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -37,21 +37,21 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
 
     @GetMapping("/payment-mappings")
-    List<PaymentMappingGetDto> getAllByMemberId(@RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(paymentMappingService.getAll(isDeletionRequested));
+    List<PaymentMappingGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(paymentMappingService.getAll(isNotDeleted));
     }
-/*
+
     @GetMapping("/members/{memberId}/payment-mappings")
     List<PaymentMappingGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
         return convertManyToDTO(paymentMappingService.getByMemberId(memberId, isDeletionRequested));
     }
-*/
+
 
     @PostMapping("/members/{memberId}/payments/{paymentId}/payment-mappings")
     public ResponseEntity<?> create(@Validated @RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long paymentId, @AuthenticationPrincipal Member loginMember) {
         Member member = this.memberService.getEntityById(memberId);
 
-        Payment payment = this.paymentService.getEntityById(paymentId);
+        PaymentAbstract payment = this.paymentService.getEntityById(paymentId);
 
         PaymentMapping newAPaymentMapping = paymentMappingService.create(loginMember, createdPostDto.getCreatedComment(), member, payment);
 

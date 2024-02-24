@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.myInterfaces.exception;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.*;
-import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
@@ -17,8 +17,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 @ControllerAdvice
 @RestController

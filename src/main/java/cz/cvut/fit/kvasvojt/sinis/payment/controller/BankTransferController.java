@@ -22,14 +22,14 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
 
     private final BankTransferService bankTransferService;
 
-    BankTransferController(ModelMapper modelMapper, BankTransferService bankTransferService) {
+  public  BankTransferController(ModelMapper modelMapper, BankTransferService bankTransferService) {
         super(modelMapper);
         this.bankTransferService = bankTransferService;
     }
 
     @GetMapping("/bank-transfers")
-    List<BankTransferGetDto> getAll(@RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(bankTransferService.getAll(isDeletionRequested));
+    List<BankTransferGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(bankTransferService.getAll(isNotDeleted));
     }
 
     @PostMapping("/bank-transfers")

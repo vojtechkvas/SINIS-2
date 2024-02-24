@@ -1,14 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
-import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentMembershipForgivenessRepository;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMembershipForgiveness;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
-import org.springframework.data.jpa.repository.JpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentMembershipForgivenessRepository;
 import org.springframework.stereotype.Service;
 
 @Service

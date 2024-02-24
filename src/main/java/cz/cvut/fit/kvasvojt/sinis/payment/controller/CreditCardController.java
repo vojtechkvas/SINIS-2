@@ -28,8 +28,8 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     }
 
     @GetMapping("/credit-card-payments")
-    List<CreditCardGetDto> getAll(@RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(creditCardService.getAll(isDeletionRequested));
+    List<CreditCardGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(creditCardService.getAll(isNotDeleted));
     }
 
     @PostMapping("/credit-card-payments")

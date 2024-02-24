@@ -6,13 +6,11 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.util.List;
-
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "payment")
-public abstract class Payment extends CreatedDeleted {
+public abstract class PaymentAbstract extends CreatedDeleted {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,15 +23,7 @@ public abstract class Payment extends CreatedDeleted {
     @Column(name = "note", nullable = false)
     private String note;
 
-  //  @OneToMany(mappedBy = "payment", cascade = CascadeType.ALL)
- //   private List<PaymentMapping> paymentMappings;
-
-/*
-    @OneToMany(fetch = FetchType.EAGER, mappedBy = "idPayment", cascade = CascadeType.ALL)
-    private List<PaymentMapping> paymentMappings;
-*/
-
-    public Payment() {
+    public PaymentAbstract() {
         super();
     }
 
@@ -42,7 +32,7 @@ public abstract class Payment extends CreatedDeleted {
     }
 
 
-    public Payment(
+    public PaymentAbstract(
             Member createdBy,
             String createdComment,
             int sum,

@@ -1,7 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.payment.business.SemesterService;
-import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.SemesterGetDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.SemesterPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
@@ -52,11 +51,11 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
 
         Semester existingSemester = this.semesterService.getEntityById(semestersId);
 
-        existingSemester = updateEntity(semesterPostDto, existingSemester, loginMember);
+        Semester updateSemester = updateEntity(semesterPostDto, existingSemester, loginMember);
 
-        existingSemester = semesterService.update(existingSemester);
+        updateSemester = semesterService.update(updateSemester);
 
-        return new ResponseEntity<>(convertToDto(existingSemester), HttpStatus.OK);
+        return new ResponseEntity<>(convertToDto(updateSemester), HttpStatus.OK);
     }
 
 
@@ -68,7 +67,6 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
     }
 
 
-    /* */
 
 
     protected Semester convertToEntity(SemesterPostDto semesterPostDto, Member updatedBy) {

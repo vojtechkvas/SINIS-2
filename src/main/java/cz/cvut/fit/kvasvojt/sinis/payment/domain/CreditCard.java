@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
-public class CreditCard extends Payment {
+public class CreditCard extends PaymentAbstract {
 
 
     public CreditCard() {

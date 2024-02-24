@@ -8,6 +8,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -28,10 +29,12 @@ public class MembershipController extends MyModelMapper<Membership, MembershipGe
         return convertManyToDTO(membershipService.getAll());
     }
 
+
     @GetMapping("/members/{memberId}/memberships")
-    List<MembershipGetDto> getAll(@PathVariable Long memberId) {
-        return convertManyToDTO(membershipService.getByMemberId(memberId));
+    List<MembershipGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(membershipService.getByMemberId(memberId, isNotDeleted));
     }
+
 
     @Override
     protected Class<Membership> getEntityClass() {

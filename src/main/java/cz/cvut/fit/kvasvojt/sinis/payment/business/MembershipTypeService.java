@@ -38,28 +38,29 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
         System.out.println(alreadyOwnsMembershipTypeList);
 
         int spend = 0;
-        Optional<MembershipType> basicMembershipOptional = Optional.empty();
+        Optional<MembershipType> basicMembershipOptional = membershipTypeRepository.findByMembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP);
+        if ( basicMembershipOptional.isEmpty() ){
+            return membershipTypeList;
+        }
+
         if (!alreadyOwnsMembershipTypeList.contains(MembershipTypeEnum.BASIC_MEMBERSHIP)) {
 
-            basicMembershipOptional = membershipTypeRepository.findByMembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP);
-
-            if (basicMembershipOptional.isEmpty() || basicMembershipOptional.get().getPrice() > sum) {
-
-                System.out.println("(basicMembershipOptional.isEmpty() || basicMembershipOptional.get().getPrice() > sum) ");
-
+            if (basicMembershipOptional.get().getPrice() > sum) {
                 return membershipTypeList;
+
             } else if (sum == basicMembershipOptional.get().getPrice()) {
                 membershipTypeList.add(basicMembershipOptional.get());
-                System.out.println("sum == basicMembershipOptional.get().getPrice()");
 
                 return membershipTypeList;
-            } else if (basicMembershipOptional.get().getPrice() < sum) {
-                System.out.println("(basicMembershipOptional.get().getPrice() < sum)");
+            } else // if (basicMembershipOptional.get().getPrice() < sum)
+            {
 
                 membershipTypeList.add(basicMembershipOptional.get());
                 spend += basicMembershipOptional.get().getPrice();
             }
         }
+
+
 
         if (
                 !alreadyOwnsMembershipTypeList.contains(MembershipTypeEnum.SPORTS_MEMBERSHIP)
@@ -69,14 +70,10 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
 
             Optional<MembershipType> sportMembershipOptional = membershipTypeRepository.findByMembershipType(MembershipTypeEnum.SPORTS_MEMBERSHIP);
             if (sportMembershipOptional.isEmpty()) {
-                System.out.println("MembershipTypeEnum found");
-
-                return membershipTypeList;
+                return null;
             }
 
             if (sum == spend + sportMembershipOptional.get().getPrice()) {
-
-                System.out.println("(sum == spend + sportMembershipOptional.get().getPrice())");
 
                 membershipTypeList.add(sportMembershipOptional.get());
                 return membershipTypeList;

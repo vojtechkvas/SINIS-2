@@ -1,13 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.MembershipRepository;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
@@ -40,6 +40,14 @@ public class MembershipService extends AbstractService<Membership> {
         return membershipRepository.findByMemberId(memberId);
     }
 
+    public Iterable<Membership> getByMemberId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return membershipRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+        } else {
+            return membershipRepository.findByMemberId(memberId);
+        }
+    }
+
 
     public List<Membership> createsFromPayment(Member member, PaymentMapping paymentMapping, int sum) {
         List<Membership> membershipList = new java.util.ArrayList<>(Collections.emptyList());
@@ -52,7 +60,7 @@ public class MembershipService extends AbstractService<Membership> {
             return membershipList;
         }
 
-        for (MembershipType membershipType : membershipTypeService.getMembershipTypesBySum(sum,member, semesterOptional.get())) {
+        for (MembershipType membershipType : membershipTypeService.getMembershipTypesBySum(sum, member, semesterOptional.get())) {
             Membership membership = new Membership(
                     member,
                     membershipType,
@@ -89,16 +97,10 @@ public class MembershipService extends AbstractService<Membership> {
 
     public boolean existsMembership(Membership e) {
 
-
-
-      return  membershipRepository.existsMembershipPaymentMembershipForgivenessIsNull(
-              e.getSemester(),
-              e.getMembershipType(),
-              e.getMember()
-      ) || membershipRepository.existsMembershipPaymentMappingIsNull(
-              e.getSemester(),
-              e.getMembershipType(),
-              e.getMember()
-      );
-          }
+        return !membershipRepository.findValidCurrent(
+                e.getSemester(),
+                e.getMembershipType(),
+                e.getMember()
+        ).isEmpty();
+    }
 }

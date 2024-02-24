@@ -4,7 +4,6 @@ import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.BankTransfer;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.BankTransferRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -24,11 +23,4 @@ public class BankTransferService extends PaymentAbstractService<BankTransfer> {
         return this.bankTransferRepository;
     }
 
-    public Iterable<BankTransfer> getAll(Boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return bankTransferRepository.findDeleted();
-        } else {
-            return bankTransferRepository.findNotDeleted();
-        }
-    }
 }

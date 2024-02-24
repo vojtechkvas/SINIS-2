@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.MembershipTypeGetDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.MembershipTypePutDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
@@ -31,11 +32,10 @@ public class MembershipTypeController extends MyModelMapper<MembershipType, Memb
 
 
     @PutMapping("/membership-types")
-    ResponseEntity<?> update(@Validated @RequestBody MembershipTypeGetDto newMembershipTypeGetDto) {
+    ResponseEntity<?> update(@Validated @RequestBody MembershipTypePutDto membershipTypePutDto) {
 
-        MembershipType membershipType = this.membershipTypeService.getByMembershipType(newMembershipTypeGetDto.getMembershipType());
 
-        MembershipType updateMembershipType = convertToEntityUpdate(membershipType, newMembershipTypeGetDto);
+        MembershipType updateMembershipType = convertToEntityUpdate(membershipTypePutDto);
 
         this.membershipTypeService.update(updateMembershipType);
 
@@ -43,9 +43,11 @@ public class MembershipTypeController extends MyModelMapper<MembershipType, Memb
     }
 
 
-    private MembershipType convertToEntityUpdate(MembershipType membershipType, MembershipTypeGetDto newMembershipTypeGetDto) {
-        //   modelMapper.map(memberPostDto, member);
-        modelMapper.map(newMembershipTypeGetDto, membershipType);
+    private MembershipType convertToEntityUpdate(MembershipTypePutDto membershipTypePutDto) {
+
+        MembershipType membershipType = this.membershipTypeService.getByMembershipType(membershipTypePutDto.getMembershipType());
+
+        modelMapper.map(membershipTypePutDto, membershipType);
         return membershipType;
     }
 

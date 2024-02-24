@@ -5,7 +5,9 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "payment_membership_forgiveness")
@@ -15,10 +17,6 @@ public class PaymentMembershipForgiveness extends CreatedDeleted implements Enti
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_payment_membership_forgiveness")
     private Long idPaymentMembershipForgiveness;
-
-
-    //   @OneToOne(mappedBy = "paymentMembershipForgiveness", cascade = CascadeType.REMOVE)
-    //   private Membership membership;
 
     @OneToOne(cascade = CascadeType.REMOVE)
     @JoinColumn(name = "id_membership", referencedColumnName = "id_membership", nullable = false)
