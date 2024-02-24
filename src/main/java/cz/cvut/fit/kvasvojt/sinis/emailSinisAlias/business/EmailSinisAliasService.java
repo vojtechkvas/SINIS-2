@@ -32,11 +32,11 @@ public class EmailSinisAliasService extends AbstractDeleteService<EmailSinisAlia
         }
     }
 
-    public Iterable<EmailSinisAlias> getByMemberId(Long memberId, Boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return emailSinisAliasRepository.findByMemberIdDeleted(memberId);
+    public Iterable<EmailSinisAlias> getByMemberId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return emailSinisAliasRepository.findByMemberIdAndDeletedAtIsNull(memberId);
         } else {
-            return emailSinisAliasRepository.findByMemberIdNotDeleted(memberId);
+            return emailSinisAliasRepository.findByMemberId(memberId);
         }
     }
 

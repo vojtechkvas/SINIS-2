@@ -45,4 +45,6 @@ public interface EmailSinisAliasRepository extends MyInterfaceDeleteJpaRepositor
             "AND e.deletedComment IS  NULL   "
     )
   boolean  existsByEmail(String email);
+
+    Iterable<EmailSinisAlias> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }
