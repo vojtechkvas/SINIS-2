@@ -2,10 +2,8 @@ package cz.cvut.fit.kvasvojt.sinis.network.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
-import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -147,6 +145,8 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
             "AND d.deleted_comment IS  NULL "
             , nativeQuery = true)
     Device findDeviceByMacAndIpv4AndIpv6(String macAddress, InetAddress ipv4, InetAddress ipv6);
+
+    Iterable<Device> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }
 
 

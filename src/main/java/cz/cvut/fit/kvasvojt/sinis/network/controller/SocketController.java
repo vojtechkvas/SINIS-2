@@ -5,7 +5,6 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
-import cz.cvut.fit.kvasvojt.sinis.network.business.PortService;
 import cz.cvut.fit.kvasvojt.sinis.network.business.SocketService;
 import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.SocketGetDto;
 import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.SocketPostDto;
@@ -24,39 +23,26 @@ public class SocketController extends AbstractDeleteController<Socket, SocketGet
 
     private final SocketService socketService;
     private final RoomService roomService;
-    private final PortService portService;
 
-    SocketController(ModelMapper modelMapper, SocketService socketService, RoomService roomService, PortService portService) {
+    public SocketController(ModelMapper modelMapper, SocketService socketService, RoomService roomService) {
         super(modelMapper);
         this.socketService = socketService;
         this.roomService = roomService;
-        this.portService = portService;
     }
 
     @GetMapping("/sockets")
-    List<SocketGetDto> getAllByMemberId(@RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(socketService.getAllByDeletion(isDeletionRequested));
+    List<SocketGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(socketService.getAllByDeletion(isNotDeleted));
     }
 
 
     @PostMapping("rooms/{roomId}/sockets")
     public ResponseEntity<?> create(@Validated @RequestBody SocketPostDto socketPostDto, @PathVariable Long roomId, @AuthenticationPrincipal Member loginMember) {
 
-        System.out.println(      socketPostDto     );
-        System.out.println(      socketPostDto     );
-        System.out.println(      socketPostDto     );
-
         Socket newSocket = convertToEntity(socketPostDto, loginMember, roomId);
 
-        System.out.println(      newSocket     );
-        System.out.println(      newSocket     );
-        System.out.println(      newSocket     );
-        System.out.println(      newSocket     );
         newSocket = this.socketService.create(newSocket);
-        System.out.println(      newSocket     );
-        System.out.println(      newSocket     );
-        System.out.println(      newSocket     );
-        System.out.println(      newSocket     );
+
         return new ResponseEntity<>(convertToDto(newSocket), HttpStatus.CREATED);
     }
 
@@ -71,13 +57,6 @@ public class SocketController extends AbstractDeleteController<Socket, SocketGet
     private Socket convertToEntity(SocketPostDto socketPostDto, Member loginMember, Long roomId) {
         Socket newSocket = convertToEntity(socketPostDto);
         newSocket.setCreatedBy(loginMember);
-
-        /*
-        if (socketPostDto.getPortId() != null) {
-            newSocket.setPorts(portService.getEntityById(roomId));
-        }
-*/
-
         newSocket.setRoom(roomService.getEntityById(roomId));
 
         return newSocket;

@@ -3,13 +3,11 @@ package cz.cvut.fit.kvasvojt.sinis.network.business;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
-import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.IpAddressRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.net.InetAddress;
-import java.util.Optional;
 
 @Service
 public class IpAddressService extends AbstractService<IpAddress> {

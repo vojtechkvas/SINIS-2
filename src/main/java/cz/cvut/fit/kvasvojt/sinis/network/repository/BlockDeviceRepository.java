@@ -31,4 +31,8 @@ public interface BlockDeviceRepository extends MyInterfaceDeleteJpaRepository<Bl
             "AND e.deletedComment IS  NULL   "
     )
     List<BlockDevice> findByMemberIdNotDeleted(Long memberId);
+
+    Iterable<BlockDevice> findByDeviceIdAndDeletedAtIsNull(Long deviceId);
+
+    Iterable<BlockDevice> findByDeviceId(Long memberId);
 }

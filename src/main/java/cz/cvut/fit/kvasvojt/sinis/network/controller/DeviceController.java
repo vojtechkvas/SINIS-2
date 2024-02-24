@@ -1,10 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.DeviceGetDto;
 import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.DevicePostDto;
@@ -17,7 +17,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class DeviceController extends AbstractDeleteController<Device, DeviceGetDto, DevicePostDto> {
@@ -25,13 +24,11 @@ public class DeviceController extends AbstractDeleteController<Device, DeviceGet
 
     private final DeviceService deviceService;
     private final MemberService memberService;
-    private final CountryService countryService;
 
-    DeviceController(DeviceService deviceService, ModelMapper modelMapper, MemberService memberService, CountryService countryService) {
+    public DeviceController(DeviceService deviceService, ModelMapper modelMapper, MemberService memberService) {
         super(modelMapper);
         this.deviceService = deviceService;
         this.memberService = memberService;
-        this.countryService = countryService;
     }
 
 
@@ -41,8 +38,8 @@ public class DeviceController extends AbstractDeleteController<Device, DeviceGet
     }
 
     @GetMapping("/members/{memberId}/devices")
-    List<DeviceGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(deviceService.getByMemberId(memberId, isDeletionRequested));
+    List<DeviceGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(deviceService.getByMemberId(memberId, isNotDeleted));
     }
 
 

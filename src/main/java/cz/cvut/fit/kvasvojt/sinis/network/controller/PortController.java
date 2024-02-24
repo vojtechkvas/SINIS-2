@@ -26,7 +26,7 @@ public class PortController extends AbstractDeleteController<Port, PortGetDto, P
     private final SocketService socketService;
     private final SwitchService switchService;
 
-    PortController(ModelMapper modelMapper, PortService portService, SocketService socketService, SwitchService switchService) {
+    public PortController(ModelMapper modelMapper, PortService portService, SocketService socketService, SwitchService switchService) {
         super(modelMapper);
         this.portService = portService;
         this.socketService = socketService;
@@ -34,15 +34,15 @@ public class PortController extends AbstractDeleteController<Port, PortGetDto, P
     }
 
     @GetMapping("/ports")
-    List<PortGetDto> getAll(@RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(portService.getAllByDeletion(isDeletionRequested));
+    List<PortGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(portService.getAll(isNotDeleted));
     }
 
     @PostMapping("/switches/{switchId}/ports")
     public ResponseEntity<?> create(@Validated @RequestBody PortPostDto portPostDto, @PathVariable Long switchId, @AuthenticationPrincipal Member loginMember) {
         Port newPort = convertToEntity(loginMember, portPostDto, switchId);
 
-        newPort = this.portService.create(newPort );
+        newPort = this.portService.create(newPort);
 
         return new ResponseEntity<>(convertToDto(newPort), HttpStatus.CREATED);
     }

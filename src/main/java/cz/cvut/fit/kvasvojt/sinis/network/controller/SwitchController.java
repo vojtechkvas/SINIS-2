@@ -22,17 +22,15 @@ import java.util.List;
 public class SwitchController extends AbstractDeleteController<Switch, SwitchGetDto, SwitchPostDto> {
 
     private final SwitchService switchService;
-    private final MemberService memberService;
 
-    SwitchController(ModelMapper modelMapper, SwitchService switchService, MemberService memberService) {
+    SwitchController(ModelMapper modelMapper, SwitchService switchService) {
         super(modelMapper);
         this.switchService = switchService;
-        this.memberService = memberService;
     }
 
     @GetMapping("/switches")
-    List<SwitchGetDto> getAllByMemberId(@RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(switchService.getAllByDeletion(isDeletionRequested));
+    List<SwitchGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(switchService.getAll(isNotDeleted));
     }
 
 

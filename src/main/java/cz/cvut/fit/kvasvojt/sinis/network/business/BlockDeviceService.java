@@ -4,7 +4,6 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.BlockDevice;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.BlockDeviceRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -25,21 +24,11 @@ public class BlockDeviceService extends AbstractDeleteService<BlockDevice> {
         return blockMembershipRepository.findByMemberId(memberId);
     }
 
-    public Iterable<BlockDevice> getByMemberId(Long memberId, Boolean isDeletionRequested) {
-        System.out.println( "isDeletionRequested" );
-        if (isDeletionRequested){
-            return blockMembershipRepository.findByMemberIdDeleted(memberId);
-        }else {
-            return blockMembershipRepository.findByMemberIdNotDeleted(memberId);
+    public Iterable<BlockDevice> getByDeviceId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return blockMembershipRepository.findByDeviceIdAndDeletedAtIsNull(memberId);
+        } else {
+            return blockMembershipRepository.findByDeviceId(memberId);
         }
     }
-
-  /*
-    public BlockDevice delete(Member login, String comment, BlockDevice blockMembership) {
-        blockMembership.delete(login, comment);
-        blockMembership = getRepository().save(blockMembership);
-
-        return blockMembership;
-    }
-    */
 }

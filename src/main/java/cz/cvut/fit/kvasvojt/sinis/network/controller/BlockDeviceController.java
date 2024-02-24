@@ -1,7 +1,5 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.CountryService;
-import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
@@ -20,7 +18,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class BlockDeviceController extends AbstractDeleteController<BlockDevice, BlockDeviceGetDto, BlockDevicePostDto> {
@@ -28,29 +25,25 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
 
     private final BlockDeviceService blockDeviceService;
     private final DeviceService deviceService;
-    private final MemberService memberService;
-    private final CountryService countryService;
 
-    BlockDeviceController(ModelMapper modelMapper, BlockDeviceService blockDeviceService, DeviceService deviceService, MemberService memberService, CountryService countryService) {
+    public BlockDeviceController(ModelMapper modelMapper, BlockDeviceService blockDeviceService, DeviceService deviceService) {
         super(modelMapper);
         this.blockDeviceService = blockDeviceService;
         this.deviceService = deviceService;
-        this.memberService = memberService;
-        this.countryService = countryService;
     }
 
 
     @GetMapping("/block-devices")
-    List<BlockDeviceGetDto> getAll() {
-        return convertManyToDTO(blockDeviceService.getAll());
+    List<BlockDeviceGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(blockDeviceService.getAll(isNotDeleted));
     }
 
     @GetMapping("/devices/{netDeviceId}/block-devices")
-    List<BlockDeviceGetDto> getAllByMemberId(@PathVariable Long netDeviceId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(blockDeviceService.getByMemberId(netDeviceId, isDeletionRequested));
+    List<BlockDeviceGetDto> getAllByMemberId(@PathVariable Long netDeviceId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(blockDeviceService.getByDeviceId(netDeviceId, isNotDeleted));
     }
 
-    /*  */
+
     @PostMapping("/devices/{netDeviceId}/block-devices")
     public ResponseEntity<?> create(@Validated @RequestBody BlockDevicePostDto blockDevicePostDto, @PathVariable Long netDeviceId, @AuthenticationPrincipal Member loginMember) {
         Device device = this.deviceService.getEntityById(netDeviceId);

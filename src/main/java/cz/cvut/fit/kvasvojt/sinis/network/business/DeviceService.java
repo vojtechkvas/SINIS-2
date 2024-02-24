@@ -1,17 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.network.business;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Address;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
-
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.FailToSaveOrInsertInDatabaseException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.net.InetAddress;
@@ -40,12 +39,11 @@ public class DeviceService extends AbstractDeleteService<Device> {
         }
     }
 
-    public Iterable<Device> getByMemberId(Long memberId, Boolean isDeletionRequested) {
-        System.out.println("isDeletionRequested");
-        if (isDeletionRequested) {
-            return deviceRepository.findByMemberIdDeleted(memberId);
-        } else {
-            return deviceRepository.findByMemberIdNotDeleted(memberId);
+    public Iterable<Device> getByMemberId(Long memberId, Boolean isNotDeleted) {
+        if (isNotDeleted){
+            return deviceRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+        }else {
+            return deviceRepository.findByMemberId(memberId);
         }
     }
 

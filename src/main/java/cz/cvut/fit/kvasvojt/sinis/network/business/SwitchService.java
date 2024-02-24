@@ -13,16 +13,9 @@ import org.springframework.stereotype.Service;
 public class SwitchService extends AbstractDeleteService<Switch> {
 
     private final SwitchRepository switchRepository;
-    private final TransactionService transactionService;
-    private final PortService portService;
-    private final SocketService socketService;
 
-
-    public SwitchService(SwitchRepository switchRepository, TransactionService transactionService, PortService portService, SocketService socketService) {
+    public SwitchService(SwitchRepository switchRepository) {
         this.switchRepository = switchRepository;
-        this.transactionService = transactionService;
-        this.portService = portService;
-        this.socketService = socketService;
     }
 
     @Override
@@ -31,17 +24,10 @@ public class SwitchService extends AbstractDeleteService<Switch> {
     }
 
 
-    public Iterable<Switch> getAllByDeletion(boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return switchRepository.findDeleted();
-        }
-        return switchRepository.findNotDeleted();
-    }
-
     @Override
     public Switch create(Switch e) {
 
-        if (this.switchRepository.existActiveSwitch( e.getName())) {
+        if (this.switchRepository.existActiveSwitch(e.getName())) {
             throw new AttributeOfEntityTakenException("Switch already exist with name: " + e.getName());
         }
 
