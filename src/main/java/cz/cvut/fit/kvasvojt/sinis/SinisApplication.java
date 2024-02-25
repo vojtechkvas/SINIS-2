@@ -4,7 +4,13 @@ import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.DormitoryEnum;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
+import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
+import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
+import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.IpAddressRepository;
+import cz.cvut.fit.kvasvojt.sinis.network.repository.PortRepository;
+import cz.cvut.fit.kvasvojt.sinis.network.repository.SocketRepository;
+import cz.cvut.fit.kvasvojt.sinis.network.repository.SwitchRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
@@ -46,9 +52,12 @@ public class SinisApplication {
     private final ResourceRepository resourceRepository;
     private final StuffRepository stuffRepository;
     private final IpAddressRepository ipAddressRepository;
+    private final SwitchRepository switchRepository;
+    private final SocketRepository socketRepository;
+    private final PortRepository portRepository;
 
 
-    public SinisApplication(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, MemberService memberService, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository, StuffRepository stuffRepository, IpAddressRepository ipAddressRepository) {
+    public SinisApplication(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, MemberService memberService, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository, StuffRepository stuffRepository, IpAddressRepository ipAddressRepository, SwitchRepository switchRepository, SocketRepository socketRepository, PortRepository portRepository) {
         this.semesterRepository = semesterRepository;
         this.countryRepository = countryRepository;
         this.roomRepository = roomRepository;
@@ -62,6 +71,9 @@ public class SinisApplication {
         this.resourceRepository = resourceRepository;
         this.stuffRepository = stuffRepository;
         this.ipAddressRepository = ipAddressRepository;
+        this.switchRepository = switchRepository;
+        this.socketRepository = socketRepository;
+        this.portRepository = portRepository;
     }
 
 
@@ -146,19 +158,30 @@ public class SinisApplication {
 
         List<RoleAssignment> roleAssignmentList = new ArrayList<>();
 
-        roleAssignmentList.add( new RoleAssignment(www, "ff", roleRepository.findByType(RoleTypeEnum.GOD_ADMIN).get(), sysMember))  ;
+        roleAssignmentList.add(new RoleAssignment(www, "ff", roleRepository.findByType(RoleTypeEnum.GOD_ADMIN).get(), sysMember));
 
-/*
         printerResource(sysMember);
         university();
-        room();
+        room(sysMember);
         membershipType();
         semester(sysMember);
         stuff(sysMember);
 
         ipAddress(sysMember);
+    }
 
-*/
+    public void switchAndPort(Member sysMember) {
+
+        List<Stuff> stuffList = new ArrayList<>();
+
+        stuffList.add(new Stuff(StuffTypeEnum.CUP, "Sincoolka plastic cup", 1));
+
+
+        try {
+            stuffRepository.saveAll(stuffList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     public void stuff(Member sysMember) {
@@ -552,7 +575,7 @@ public class SinisApplication {
         }
     }
 
-    public void room() {
+    public void room(Member sysMember) {
 
         List<Room> roomList = new ArrayList<>();
 
@@ -637,7 +660,61 @@ public class SinisApplication {
         roomList.add(new Room(DormitoryEnum.DEJVICKA, "604B"));
 
         try {
-            roomRepository.saveAll(roomList);
+            roomList = roomRepository.saveAll(roomList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        switchAndPort(sysMember, roomList);
+    }
+
+    public void switchAndPort(Member sysMember, List<Room> roomList) {
+
+        List<Switch> switchList = new ArrayList<>();
+
+
+        switchList.add(new Switch("Switch"));
+        switchList.add(new Switch("Switch2"));
+
+        for (Switch switch2 : switchList) {
+            switch2.setCreatedBy(sysMember);
+        }
+
+        try {
+            switchList = switchRepository.saveAll(switchList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        List<Socket> socketList = new ArrayList<>();
+        Socket socket = (new Socket("Socket"));
+        socket.setRoom(roomList.getFirst());
+
+        Socket socket2 = (new Socket("Socket2"));
+        socket2.setRoom(roomList.getLast());
+
+
+        socketList.add(socket);
+        socketList.add(socket2);
+
+        for (Socket socket22 : socketList) {
+            socket22.setCreatedBy(sysMember);
+        }
+
+        try {
+            socketList = socketRepository.saveAll(socketList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        Port port = new Port(sysMember, "d");
+        port.setName("port");
+        port.setSocket(socketList.getFirst());
+        port.setSwitchEntity(switchList.getFirst());
+
+
+        try {
+            port = portRepository.save(port);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

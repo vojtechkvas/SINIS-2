@@ -1,24 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.session.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.Created;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import jakarta.persistence.*;
 import lombok.Data;
-import org.hibernate.annotations.Type;
-import org.hibernate.dialect.PostgreSQLCastingInetJdbcType;
-import org.hibernate.dialect.PostgreSQLInetJdbcType;
+import lombok.EqualsAndHashCode;
 
-import javax.crypto.Mac;
-import java.net.Inet4Address;
-import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "session")
@@ -43,22 +35,24 @@ public class Session extends Created {
     private Integer radius;
 
 
-    @Column(name = "ipv4", columnDefinition = "inet", nullable = true, length = 256)
+    @Column(name = "ipv4", columnDefinition = "inet", length = 256)
     private InetAddress ipv4;
 
-    @Column(name = "ipv6", columnDefinition = "inet", nullable = true, length = 256)
+    @Column(name = "ipv6", columnDefinition = "inet", length = 256)
     private InetAddress ipv6;
 
+    @Column(name = "switch_name", columnDefinition = "inet", length = 256)
     private String switchName;
 
+    @Column(name = "post_name", columnDefinition = "inet", length = 256)
     private String postName;
 
     @ManyToOne
-    @JoinColumn(name = "id_port", nullable = true)
+    @JoinColumn(name = "id_port")
     private Port port;
 
     @ManyToOne
-    @JoinColumn(name = "id_device", nullable = true)
+    @JoinColumn(name = "id_device")
     private Device device;
 
 

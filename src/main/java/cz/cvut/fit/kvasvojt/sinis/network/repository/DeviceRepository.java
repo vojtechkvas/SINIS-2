@@ -80,22 +80,10 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
             "AND d.deletedComment IS NULL "
     )
     List<Device> findValid(@Param("membershipType") MembershipTypeEnum membershipType);
-/*
-    @Query("SELECT COUNT(e) > 0 FROM Device e WHERE  " +
-            " cast(e.macAddress as text) = :macAddress " +
-            "AND e.deletedAt IS NULL AND e.deletedBy IS NULL " +
-            "AND e.deletedComment IS  NULL   "
-    )
-    boolean existsByMacAddress(String macAddress);
-*/
 
-    // @Query(value = "INSERT INTO device (created_at, created_by, created_comment, deleted_at, deleted_by, deleted_comment, description, dns, enable_ip6, last_activity, mac_address, id_member, type) VALUES (:createdAt, :createdBy, :createdComment, :deletedAt, :deletedBy, :deletedComment, :description, :dns, :enableIp6, :lastActivity, CAST(:macAddress AS macaddr), :idMember, :type)", nativeQuery = true)
-    //   void insertDevice(@Param("createdAt") LocalDateTime createdAt, @Param("createdBy") String createdBy, @Param("createdComment") String createdComment, @Param("deletedAt") LocalDateTime deletedAt, @Param("deletedBy") String deletedBy, @Param("deletedComment") String deletedComment, @Param("description") String description, @Param("dns") String dns, @Param("enableIp6") boolean enableIp6, @Param("lastActivity") LocalDateTime lastActivity, @Param("macAddress") String macAddress, @Param("idMember") Long idMember, @Param("type") String type);
 
-/*
-    @Query(value = "INSERT INTO device (created_at, created_by, created_comment, description, dns, enable_ip6, last_activity, mac_address, id_member, type) VALUES (:createdAt, :createdBy, :createdComment, :description, :dns, :enableIp6, :lastActivity, CAST(:macAddress AS macaddr), :idMember, :type) RETURNING *", nativeQuery = true)
-    Device insertDevice(@Param("createdAt") LocalDateTime createdAt, @Param("createdBy") Long createdBy, @Param("createdComment") String createdComment, @Param("description") String description, @Param("dns") String dns, @Param("enableIp6") boolean enableIp6, @Param("lastActivity") LocalDateTime lastActivity, @Param("macAddress") String macAddress, @Param("idMember") Long idMember, @Param("type") DeviceTypeEnum type);
-*/
+
+
 
     @Query(value = "INSERT INTO device (created_at, created_by, created_comment, description, dns, enable_ip6, last_activity, mac_address, id_member, type, ipv6, id_ip_address) " +
             "VALUES (:createdAt, :createdBy, :createdComment, :description, :dns, :enableIp6, :lastActivity, CAST(:macAddress AS macaddr), :idMember, :type, CAST(:ipv6 AS inet), :id_ip_address ) " +
@@ -135,16 +123,26 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
             , nativeQuery = true)
     boolean existsMacAddress(String macAddress);
 
-    @Query(value = "SELECT d " +
+
+
+    @Query(value = "SELECT d.id_device " +
+
             "FROM device d " +
-            " JOIN ip_address ip ON d.id_ip_address = ip_address.id_ip_address" +
-            "WHERE d.mac_address = CAST(:macAddress AS macaddr) " +
-            "WHERE d.ipv6 = :ipv6 " +
-            "WHERE ip.ipv4 = :ipv4 " +
-            "AND d.deleted_at IS  NULL AND d.deleted_by IS  NULL " +
-            "AND d.deleted_comment IS  NULL "
-            , nativeQuery = true)
-    Device findDeviceByMacAndIpv4AndIpv6(String macAddress, InetAddress ipv4, InetAddress ipv6);
+            " JOIN ip_address ip ON d.id_ip_address = ip.id_ip_address " +
+
+
+            "WHERE d.mac_address = CAST(?1 AS macaddr) " +
+
+            "AND ip.ipv4 = ?2  " +
+            "AND d.ipv6 = ?3  " +
+
+            "AND d.deleted_at IS NULL AND d.deleted_by IS NULL " +
+            "AND d.deleted_comment IS NULL ", nativeQuery = true)
+    Long findDeviceByMacAndIpv4AndIpv6(@Param("macAddress") String macAddress, @Param("ipv4") InetAddress ipv4, @Param("ipv6") InetAddress ipv6);
+
+
+
+
 
     Iterable<Device> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }

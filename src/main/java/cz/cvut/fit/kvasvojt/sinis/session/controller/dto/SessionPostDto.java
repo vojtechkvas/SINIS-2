@@ -6,22 +6,17 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.time.LocalDateTime;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class SessionPostDto extends CreatedPostDto {
-    /*
-        @NotBlank(message = "Message for block member cannot be blank.")
-        private String messageForBlockMember;
 
-        @NotNull(message = "Blocked end cannot be blank.")
-        private LocalDateTime blockedEnd;
-
-        */
     @NotNull(message = "Session start cannot be blank.")
     private LocalDateTime sessionStart;
 

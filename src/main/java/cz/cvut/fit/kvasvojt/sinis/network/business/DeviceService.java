@@ -14,6 +14,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.stereotype.Service;
 
 import java.net.InetAddress;
+import java.util.Optional;
 
 @Service
 public class DeviceService extends AbstractDeleteService<Device> {
@@ -40,9 +41,9 @@ public class DeviceService extends AbstractDeleteService<Device> {
     }
 
     public Iterable<Device> getByMemberId(Long memberId, Boolean isNotDeleted) {
-        if (isNotDeleted){
+        if (isNotDeleted) {
             return deviceRepository.findByMemberIdAndDeletedAtIsNull(memberId);
-        }else {
+        } else {
             return deviceRepository.findByMemberId(memberId);
         }
     }
@@ -98,7 +99,16 @@ public class DeviceService extends AbstractDeleteService<Device> {
         return entity;
     }
 
-    public Device getDeviceByMacAndIpv4AndIpv6(String macAddress, InetAddress ipv4, InetAddress ipv6) {
-        return deviceRepository.findDeviceByMacAndIpv4AndIpv6(macAddress, ipv4, ipv6);
+    public Device getByMacAddressAndIpv6AndIpv4(String macAddress, InetAddress ipv4, InetAddress ipv6) {
+
+        Long deviceId = deviceRepository.findDeviceByMacAndIpv4AndIpv6(macAddress, ipv4, ipv6);
+
+        if (deviceId == null) {
+            return null;
+        }
+
+        return getEntityById(deviceId);
+
+
     }
 }

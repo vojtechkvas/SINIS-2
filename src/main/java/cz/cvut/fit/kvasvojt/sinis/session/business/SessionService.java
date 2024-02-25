@@ -11,86 +11,95 @@ import cz.cvut.fit.kvasvojt.sinis.session.repository.SessionRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
-import javax.swing.text.html.Option;
-import java.util.Optional;
+import java.net.InetAddress;
+import java.time.LocalDateTime;
 
 @Service
 public class SessionService extends AbstractService<Session> {
-    private final SessionRepository blockMembershipRepository;
-
+    private final SessionRepository sessionRepository;
     private final PortService portService;
     private final DeviceService deviceService;
 
 
-    public SessionService(SessionRepository blockMembershipRepository, PortService portService, DeviceService deviceService) {
-        this.blockMembershipRepository = blockMembershipRepository;
+    public SessionService(SessionRepository sessionRepository, PortService portService, DeviceService deviceService) {
+        this.sessionRepository = sessionRepository;
         this.portService = portService;
         this.deviceService = deviceService;
     }
 
     @Override
     protected JpaRepository<Session, Long> getRepository() {
-        return this.blockMembershipRepository;
+        return this.sessionRepository;
     }
 
-  /*
+
     public Iterable<Session> getByMemberId(Long memberId) {
-        return blockMembershipRepository.findByMemberId(memberId);
+        return sessionRepository.findByMemberId(memberId);
     }
 
-    public Iterable<Session> getByMemberId(Long memberId, Boolean isDeletionRequested) {
-        System.out.println( "isDeletionRequested" );
-        if (isDeletionRequested){
-            return blockMembershipRepository.findByMemberIdDeleted(memberId);
-        }else {
-            return blockMembershipRepository.findByMemberIdNotDeleted(memberId);
-        }
+    public Iterable<Session> getByDeviceId(Long memberId) {
+        return sessionRepository.findByDeviceId(memberId);
     }
 
-
-    public Session delete(Member login, String comment, Session blockMembership) {
-        blockMembership.delete(login, comment);
-        blockMembership = getRepository().save(blockMembership);
-
-        return blockMembership;
-    }
-    */
 
     @Override
     public Session create(Session session) {
 
-        //    Port port = portMapping(session);
-
-        //  Device device = deviceMapping(session);
-
-
-        return blockMembershipRepository.insertSession(
-
+        return sessionRepository.insertSession(
                 session.getCreatedAt(),
-                session.getCreatedBy().getId(),
+                session.getCreatedBy().getId() == null ? null : session.getCreatedBy().getId(),
                 session.getCreatedComment(),
-
-
                 session.getSessionStart(),
                 session.getSessionStop(),
                 session.getMacAddress(),
                 session.getRadius(),
                 session.getIpv4(),
-                session.getIpv6()
+                session.getIpv6(),
+                session.getDevice() == null ? null : session.getDevice().getIdDevice(),
+                session.getPort() == null ? null : session.getPort().getIdPort()
 
         ).orElseThrow(() -> new FailToSaveOrInsertInDatabaseException("Failed to insert session"));
-
-
     }
 
+    public Iterable<Session> findFiltered(
+            Long memberId,
+            Long deviceId,
+            LocalDateTime sessionStart,
+            LocalDateTime sessionStop,
+            String macAddress,
+            int radius,
+            InetAddress ipv4Address,
+            InetAddress ipv6Address
+
+    ) {
+
+        System.out.println(memberId);
+        System.out.println(deviceId);
+        System.out.println(sessionStart);
+        System.out.println(sessionStop);
+        System.out.println(macAddress);
+        System.out.println(radius);
+        System.out.println(ipv4Address);
+        System.out.println(ipv6Address);
+
+        return sessionRepository.findFiltered(
+                memberId,
+                deviceId,
+                sessionStart,
+                sessionStop,
+                macAddress,
+                radius,
+                ipv4Address,
+                ipv6Address
+        );
+
+    }
 
     public Port portMapping(Session session) {
         return portService.getPortByNameAndSwitch(session.getPostName(), session.getSwitchName());
     }
 
     public Device deviceMapping(Session session) {
-
-        return deviceService.getDeviceByMacAndIpv4AndIpv6(session.getMacAddress(), session.getIpv4(), session.getIpv6());
-
+        return deviceService.getByMacAddressAndIpv6AndIpv4(session.getMacAddress(), session.getIpv4(), session.getIpv6());
     }
 }

@@ -51,17 +51,17 @@ public interface PortRepository extends MyInterfaceDeleteJpaRepository<Port, Lon
     Optional<Port> findByActiveSocket(Socket socket);
 
 
-    @Query("SELECT e FROM Port e   " +
-            "JOIN Switch sw  ON  e.switchEntity = sw " +
+    @Query("SELECT p FROM Port p   " +
+       //     "JOIN FETCH p.switchEntity sw " +
 
-            "WHERE e.deletedAt IS NULL AND e.deletedBy IS NULL " +
-            "AND e.deletedComment IS  NULL   " +
+            "WHERE p.deletedAt IS NULL AND p.deletedBy IS NULL " +
+            "AND p.deletedComment IS  NULL   " +
 
-            " AND sw.deletedAt IS NULL AND sw.deletedBy IS NULL " +
-            " AND sw.deletedComment IS  NULL   " +
+       //     " AND sw.deletedAt IS NULL AND sw.deletedBy IS NULL " +
+       //     " AND sw.deletedComment IS  NULL   " +
 
-            "AND e.name = :portName   "+
-            "AND sw.name = :switchName   "
+            "AND p.name = :portName   "+
+            "AND  p.switchEntity.name = :switchName   "
     )
-    Port findPortByNameAndSwitch(String portName, String switchName);
+   Port   findPortByNameAndSwitch(String portName, String switchName);
 }

@@ -1,17 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.session.controller.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedGetDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedDeletedGetDto;
-import jakarta.persistence.Column;
-import jakarta.validation.constraints.NotNull;
+import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.PortGetDto;
+import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.time.LocalDateTime;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class SessionGetDto extends CreatedGetDto {
 
@@ -30,4 +28,8 @@ public class SessionGetDto extends CreatedGetDto {
     private String switchName;
 
     private String postName;
+
+    private Device device;
+
+    private PortGetDto port;
 }
