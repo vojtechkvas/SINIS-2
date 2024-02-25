@@ -1,8 +1,11 @@
-package cz.cvut.fit.kvasvojt.sinis.payment.controller;
+package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.business.*;
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.*;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.BlockMembershipService;
+import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.BlockMembershipGetDto;
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.BlockMembershipPostDto;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.BlockMembership;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
@@ -16,7 +19,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class BlockMembershipController extends AbstractDeleteController<BlockMembership, BlockMembershipGetDto, BlockMembershipPostDto> {
@@ -34,9 +36,8 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
 
 
     @GetMapping("/members/{memberId}/block-memberships")
-    List<BlockMembershipGetDto> getAll(@PathVariable Long memberId , @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-
-        return convertManyToDTO(blockMembershipService.getByMemberId(memberId,isNotDeleted ));
+    List<BlockMembershipGetDto> getAll(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(blockMembershipService.getByMemberId(memberId, isNotDeleted));
     }
 
 
@@ -45,7 +46,7 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
 
         Member member = this.memberService.getEntityById(memberId);
 
-        MembershipType membershipType  = this.membershipTypeService.getByMembershipType(blockMembershipPostDto.getMembershipType());
+        MembershipType membershipType = this.membershipTypeService.getByMembershipType(blockMembershipPostDto.getMembershipType());
 
         BlockMembership newBlockMembership = convertToEntity(blockMembershipPostDto, loginMember, membershipType, member);
 

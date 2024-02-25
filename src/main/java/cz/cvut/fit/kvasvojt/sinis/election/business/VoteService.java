@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.election.business;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.VoteRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 

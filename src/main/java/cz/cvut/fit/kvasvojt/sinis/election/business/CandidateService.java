@@ -5,8 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
-import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.TimeConflictException;
-import org.springframework.data.jpa.repository.JpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
