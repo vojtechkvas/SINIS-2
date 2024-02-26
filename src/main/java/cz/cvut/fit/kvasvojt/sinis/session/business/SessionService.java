@@ -11,7 +11,6 @@ import cz.cvut.fit.kvasvojt.sinis.session.repository.SessionRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
-import java.net.InetAddress;
 import java.time.LocalDateTime;
 
 @Service
@@ -68,19 +67,10 @@ public class SessionService extends AbstractService<Session> {
             LocalDateTime sessionStop,
             String macAddress,
             int radius,
-            InetAddress ipv4Address,
-            InetAddress ipv6Address
+            String ipv4Address,
+            String ipv6Address
 
     ) {
-
-        System.out.println(memberId);
-        System.out.println(deviceId);
-        System.out.println(sessionStart);
-        System.out.println(sessionStop);
-        System.out.println(macAddress);
-        System.out.println(radius);
-        System.out.println(ipv4Address);
-        System.out.println(ipv6Address);
 
         return sessionRepository.findFiltered(
                 memberId,

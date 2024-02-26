@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.session.controller.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedGetDto;
+import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.DeviceGetDto;
 import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.PortGetDto;
-import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -29,7 +29,7 @@ public class SessionGetDto extends CreatedGetDto {
 
     private String postName;
 
-    private Device device;
+    private DeviceGetDto device;
 
     private PortGetDto port;
 }

@@ -2,12 +2,11 @@ package cz.cvut.fit.kvasvojt.sinis.session.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
-import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
-import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.session.business.SessionService;
 import cz.cvut.fit.kvasvojt.sinis.session.controller.dto.SessionGetDto;
 import cz.cvut.fit.kvasvojt.sinis.session.controller.dto.SessionPostDto;
 import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
+import jakarta.validation.constraints.Min;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +14,10 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.Inet4Address;
+import java.net.Inet6Address;
 import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -33,26 +35,24 @@ public class SessionController extends MyModelMapper<Session, SessionGetDto, Ses
 
     @GetMapping("/sessions")
     List<SessionGetDto> getAll(
-
             @RequestParam(required = false) Long memberId,
             @RequestParam(required = false) Long deviceId,
             @RequestParam(defaultValue = "2000-01-01T00:00:00") LocalDateTime sessionStart,
-            @RequestParam(defaultValue = "3000-01-01T00:00:00")  LocalDateTime sessionStop,
+            @RequestParam(defaultValue = "3000-01-01T00:00:00") LocalDateTime sessionStop,
             @RequestParam(required = false) String macAddress,
-            @RequestParam(defaultValue = "-1") int radius,
-            @RequestParam(required = false) InetAddress ipv4Address,
-            @RequestParam(required = false) InetAddress ipv6Address
-
+            @RequestParam(defaultValue = "-1") @Min(-1) int radius,
+            @RequestParam(required = false) String ipv4Address,
+            @RequestParam(required = false) String ipv6Address
     ) {
 
-        System.out.println(memberId);
-        System.out.println(deviceId);
-        System.out.println(sessionStart);
-        System.out.println(sessionStop);
-        System.out.println(macAddress);
-        System.out.println(radius);
-        System.out.println(ipv4Address);
-        System.out.println(ipv6Address);
+        if (ipv4Address != null && !isIPv4(ipv4Address)) {
+            throw new IllegalArgumentException("Invalid ipv4Address : " + ipv4Address);
+        }
+
+        if (ipv6Address != null && !isIPv6(ipv4Address)) {
+            throw new IllegalArgumentException("Invalid ipv6Address : " + ipv6Address);
+        }
+
 
         Iterable<Session> sessionList = sessionService.findFiltered(
                 memberId,
@@ -72,18 +72,11 @@ public class SessionController extends MyModelMapper<Session, SessionGetDto, Ses
     @PostMapping("/sessions")
     public ResponseEntity<SessionGetDto> create(@Validated @RequestBody SessionPostDto sessionPostDto, @AuthenticationPrincipal Member loginMember) {
 
-        System.out.println("newSession");
-        System.out.println("newSession");
         Session newSession = convertToEntity(sessionPostDto, loginMember);
 
-        System.out.println("newSession");
-        System.out.println("newSession");
-        System.out.println(newSession);
         newSession = this.sessionService.create(newSession);
-        System.out.println(newSession);
-        System.out.println(newSession);
-        System.out.println(newSession);
-        return new ResponseEntity<SessionGetDto>(convertToDto(newSession), HttpStatus.CREATED);
+
+        return new ResponseEntity<>(convertToDto(newSession), HttpStatus.CREATED);
     }
 
 
@@ -106,4 +99,22 @@ public class SessionController extends MyModelMapper<Session, SessionGetDto, Ses
         return newSession;
     }
 
+    public static boolean isIPv4(String input) {
+        try {
+            InetAddress inetAddress = InetAddress.getByName(input);
+            return (inetAddress instanceof Inet4Address) && inetAddress.getHostAddress().equals(input);
+        } catch (UnknownHostException ex) {
+            return false;
+        }
+    }
+
+
+    public static boolean isIPv6(String input) {
+        try {
+            InetAddress inetAddress = InetAddress.getByName(input);
+            return (inetAddress instanceof Inet6Address);
+        } catch (UnknownHostException ex) {
+            return false;
+        }
+    }
 }
