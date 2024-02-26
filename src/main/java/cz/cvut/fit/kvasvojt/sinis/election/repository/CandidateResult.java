@@ -1,14 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.election.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import lombok.Data;
 
 @Data
-public class CandidateResult implements EntityWithId {
+public class CandidateResult  {
 
-    private Long idCandidate;
-    private MemberGetDto member;
+    private Member member;
     private String file;
     private Integer onlineVoteCounter;
     private Integer offlineVoteCounter;
@@ -17,7 +17,7 @@ public class CandidateResult implements EntityWithId {
     private Integer priorityForResultOrder;
 
 
-    public CandidateResult(MemberGetDto member,
+    public CandidateResult(Member member,
                            String file,
                            Integer onlineVoteCounter,
                            Integer offlineVoteCounter,
@@ -35,8 +35,15 @@ public class CandidateResult implements EntityWithId {
 
     }
 
-    @Override
-    public Long getId() {
-        return idCandidate;
+    public CandidateResult(Member member,
+                           String file,
+                           Integer onlineVoteCounter
+    ) {
+        this.member = member;
+        this.file = file;
+        this.onlineVoteCounter = onlineVoteCounter;
+
     }
+
+
 }
