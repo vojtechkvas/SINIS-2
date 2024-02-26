@@ -4,7 +4,6 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -27,4 +26,6 @@ public interface StuffAssignmentRepository extends MyInterfaceDeleteJpaRepositor
             @Param("member") Member member,
             @Param("stuff") Stuff stuff
     );
+
+    Iterable<StuffAssignment> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }

@@ -5,8 +5,10 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "stuff_assignment")
@@ -17,8 +19,6 @@ public class StuffAssignment extends CreatedDeleted {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idStuffAssignment;
 
-    @JsonIgnore
-    @ToString.Exclude
     @ManyToOne
     @JoinColumn(name = "id_member")
     private Member member;
@@ -31,9 +31,9 @@ public class StuffAssignment extends CreatedDeleted {
     public StuffAssignment(
 
             Member createdBy,
-                          String createdComment,
+            String createdComment,
             Member member,
-                           Stuff stuff
+            Stuff stuff
     ) {
         super(createdBy, createdComment);
 

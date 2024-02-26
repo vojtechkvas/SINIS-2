@@ -1,29 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.stuff.controller.dto;
 
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedDeletedGetDto;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-import java.time.LocalDateTime;
-
+@EqualsAndHashCode(callSuper = true)
 @Data
-public class StuffAssignmentGetDto {
-
-    private LocalDateTime createdAt;
-
-    @JsonIgnore
-    private MemberGetDto createdBy;
-
-    private String createdComment;
-
-    private LocalDateTime deletedAt;
-
-    private Member deletedBy;
-
-    private String deletedComment;
+public class StuffAssignmentGetDto extends CreatedDeletedGetDto {
 
     private StuffDto stuff;
+    private MemberGetDto member;
 
 }

@@ -11,5 +11,4 @@ import java.util.Optional;
 @Repository
 public interface StuffRepository extends JpaRepository<Stuff, Long> {
     Optional<Stuff> findByType(StuffTypeEnum type);
-
 }

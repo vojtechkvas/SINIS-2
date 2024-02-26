@@ -6,9 +6,10 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffAssignmentService;
-import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
+import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffService;
 import cz.cvut.fit.kvasvojt.sinis.stuff.controller.dto.StuffAssignmentGetDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.controller.dto.StuffAssignmentPostDto;
+import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -18,36 +19,36 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class StuffAssignmentController extends AbstractDeleteController<StuffAssignment, StuffAssignmentGetDto, StuffAssignmentPostDto> {
 
     private final StuffAssignmentService stuffAssignmentService;
     private final MemberService memberService;
+    private final StuffService stuffService;
 
-    StuffAssignmentController(StuffAssignmentService stuffAssignmentService, MemberService memberService, ModelMapper modelMapper) {
+    StuffAssignmentController(StuffAssignmentService stuffAssignmentService, MemberService memberService, ModelMapper modelMapper, StuffService stuffService) {
         super(modelMapper);
         this.stuffAssignmentService = stuffAssignmentService;
         this.memberService = memberService;
+        this.stuffService = stuffService;
     }
 
 
     @GetMapping("/members/{memberId}/stuff-assignments")
         //  @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    List<StuffAssignmentGetDto> getAll(@PathVariable Long memberId) {
-        return convertManyToDTO(stuffAssignmentService.getByMemberId(memberId));
+    List<StuffAssignmentGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(stuffAssignmentService.getByMemberId(memberId, isNotDeleted));
     }
-
 
     @PostMapping("/members/{memberId}/stuff-assignments")
     // @PreAuthorize("hasRole('ROLE_GOD_ADMIN')")
 
     public ResponseEntity<?> create(@RequestBody @Validated StuffAssignmentPostDto stuffAssignmentPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        Member member = this.memberService.getEntityById(memberId);
+        StuffAssignment newStuffAssignment = convertToEntity(stuffAssignmentPostDto, loginMember, memberId);
 
-        StuffAssignment newStuffAssignment = this.stuffAssignmentService.create(loginMember, stuffAssignmentPostDto, member);
+        newStuffAssignment = this.stuffAssignmentService.create(newStuffAssignment);
 
         return new ResponseEntity<>(convertToDto(newStuffAssignment), HttpStatus.CREATED);
     }
@@ -58,6 +59,20 @@ public class StuffAssignmentController extends AbstractDeleteController<StuffAss
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long stuffAssignmentsId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, stuffAssignmentsId, loginMember);
     }
+
+    protected StuffAssignment convertToEntity(StuffAssignmentPostDto dto, Member loginMember, Long memberId) {
+
+        Member member = this.memberService.getEntityById(memberId);
+        Stuff stuff = this.stuffService.getByType(dto.getStuff());
+
+        StuffAssignment newStuffAssignment = convertToEntity(dto, loginMember);
+        System.out.println(newStuffAssignment.getCreatedBy());
+        newStuffAssignment.setMember(member);
+        newStuffAssignment.setStuff(stuff);
+
+        return newStuffAssignment;
+    }
+
 
     @Override
     protected AbstractDeleteService<StuffAssignment> getService() {

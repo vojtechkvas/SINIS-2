@@ -4,10 +4,9 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.enums.StuffTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public class StuffService extends AbstractService<Stuff> {
@@ -22,7 +21,9 @@ public class StuffService extends AbstractService<Stuff> {
         return this.stuffRepository;
     }
 
-    public Optional<Stuff> getByType(StuffTypeEnum type) {
-        return stuffRepository.findByType(type);
+    public Stuff getByType(StuffTypeEnum type) {
+        return stuffRepository.findByType(type).orElseThrow(
+                () -> new EntityNotFoundException(type + " does not exist in the database.")
+        );
     }
 }
