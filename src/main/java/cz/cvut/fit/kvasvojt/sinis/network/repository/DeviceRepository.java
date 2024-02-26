@@ -35,7 +35,7 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
     @Query("SELECT d FROM Device d " +
 
             "JOIN BlockDevice bd ON bd.device = d " +
-            "JOIN Membership ms ON d.member = ms.member " +
+            "LEFT JOIN Membership ms ON d.member = ms.member " +
             "JOIN BlockMembership bms ON bms.member = d.member " +
             "JOIN  Member member ON    d.member = member " +
             "JOIN  MembershipType mt ON    ms.membershipType = mt " +
@@ -58,9 +58,14 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
             ")" +
 
 
-            "AND " +
+            "AND member.identityCheck = true " +
 
-            "((" +
+            "AND ( " +
+
+
+            " (   DATEDIFF(day, member.identityCheckAt, CURRENT_DATE()) < 10 )" +
+             " OR " +
+            "( " +
             "pm IS  NULL " +
             "AND pf IS NOT NULL " +
             "AND pf.deletedAt IS NULL " +

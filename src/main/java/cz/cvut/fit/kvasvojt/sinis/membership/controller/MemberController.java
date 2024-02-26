@@ -20,6 +20,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -141,6 +142,9 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
 
         Member member = convertToEntity(memberPostDto);
         member.setIdentityCheckBy(identityCheckBy);
+        member.setIdentityCheck(true);
+        member.setIdentityCheckAt(LocalDateTime.now());
+
         return member;
     }
 
@@ -158,6 +162,8 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
 
         Member newMember = convertToEntityUpdate(member, memberPostDto);
         newMember.setIdentityCheckBy(identityCheckBy);
+        newMember.setIdentityCheck(true);
+        newMember.setIdentityCheckAt(LocalDateTime.now());
         return newMember;
     }
 

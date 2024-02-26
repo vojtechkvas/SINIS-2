@@ -97,7 +97,7 @@ public class MembershipService extends AbstractService<Membership> {
 
     public boolean existsMembership(Membership e) {
 
-        return !membershipRepository.findValidCurrent(
+        return !membershipRepository.existsValidCurrent(
                 e.getSemester(),
                 e.getMembershipType(),
                 e.getMember()

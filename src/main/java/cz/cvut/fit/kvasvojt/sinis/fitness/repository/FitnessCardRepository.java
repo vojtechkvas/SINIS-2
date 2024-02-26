@@ -38,6 +38,9 @@ public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<Fi
             "AND ms.membershipType.membershipType = :membershipType " +
 
             "AND  " +
+            "m.identityCheck = true " +
+            "AND  " +
+
 
             "NOT( " +
             " bms.membershipType.membershipType = :membershipType " +

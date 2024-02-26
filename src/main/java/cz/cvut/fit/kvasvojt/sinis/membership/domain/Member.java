@@ -58,6 +58,9 @@ public class Member implements EntityWithId, UserDetails {
     @JoinColumn(name = "identity_check_by")
     private Member identityCheckBy;
 
+    @Column(name = "identity_check_at", nullable = false)
+    private LocalDateTime identityCheckAt;
+
     @Column(name = "password", nullable = false, length = 256)
     private String password;
 
@@ -102,7 +105,6 @@ public class Member implements EntityWithId, UserDetails {
     private Set<Role> roles = new HashSet<>();
 
 
-
     public Member() {
         this.createdAt = LocalDateTime.now();
     }
@@ -124,28 +126,9 @@ public class Member implements EntityWithId, UserDetails {
 
 
     public boolean hasRole(RoleTypeEnum roleTypeEnum) {
-
-        /*
-        Set<RoleTypeEnum> roleTypes = this.getAuthorities() .stream()
-                .map(SimpleGrantedAuthority::getAuthority)
-                .collect(Collectors.toSet());
-
-
-        System.out.println("roleTypeEnum");
-        System.out.println(roleTypeEnum);
-        System.out.println(  getAuthorities());
-        System.out.println(  getAuthorities().contains(roleTypeEnum));
-        System.out.println(  getAuthorities().contains(roleTypeEnum));
-        System.out.println(   getAuthorities().parallelStream()
-                .map(authority -> authority.getAuthority())
-                .anyMatch(authority -> authority.equals("ROLE_" +roleTypeEnum.getValue()))
-
-        );  */
-        // System.out.println(roleTypes.contains(roleTypeEnum));
-        return  getAuthorities().parallelStream()
+        return getAuthorities().parallelStream()
                 .map(GrantedAuthority::getAuthority)
-                 .anyMatch(authority -> authority.equals("ROLE_" +roleTypeEnum.getValue()));
-    //    return roleTypes.contains(roleTypeEnum);
+                .anyMatch(authority -> authority.equals("ROLE_" + roleTypeEnum.getValue()));
     }
 
     @Override
@@ -235,5 +218,11 @@ public class Member implements EntityWithId, UserDetails {
                 (deletionRequestAt != null && deletionRequestBy != null && deletionRequestComment != null && willBeDeleteAt == null))) {
             throw new IllegalStateException("Invalid delete state: Either all delete fields should be null or all should have values.");
         }
+        if (!((identityCheck == false && identityCheckBy == null && identityCheckAt== null ) ||
+                (identityCheck == true && identityCheckBy != null && identityCheckAt != null ))) {
+            throw new IllegalStateException("Invalid identity check state: Either all identityCheck fields should be null or all should have values.");
+        }
     }
+
+
 }

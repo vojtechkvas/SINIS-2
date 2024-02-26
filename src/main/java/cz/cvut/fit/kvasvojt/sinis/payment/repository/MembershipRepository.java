@@ -40,7 +40,7 @@ public interface MembershipRepository extends JpaRepository<Membership, Long> {
     Iterable<Membership> findByMemberIdAndDeletedAtIsNull(Long memberId);
 
 
-    @Query("SELECT ms FROM Membership ms " +
+    @Query("SELECT COUNT(ms) > 0 FROM Membership ms " +
             "JOIN Member m ON ms.member = m " +
             "JOIN MembershipType mt ON ms.membershipType = mt " +
             "JOIN BlockMembership bms ON bms.member = m " +
@@ -49,13 +49,13 @@ public interface MembershipRepository extends JpaRepository<Membership, Long> {
             "LEFT JOIN PaymentMapping pm ON pm = ms.paymentMapping " +
 
             "WHERE " +
-
+/*
             "  ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
             "AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
             "AND ms.membershipType.membershipType = :membershipType " +
 
             "AND  " +
-
+            */
 
             "((" +
             "pm IS  NULL " +
@@ -73,7 +73,7 @@ public interface MembershipRepository extends JpaRepository<Membership, Long> {
             "AND ms.semester = :m_semester "+
             "AND m = :m_member "
     )
-    List<FitnessCard> findValidCurrent(@Param("m_semester") Semester m_semester,
+    List<Membership> existsValidCurrent(@Param("m_semester") Semester m_semester,
                                 @Param("m_membershipType") MembershipType m_membershipType,
                                 @Param("m_member") Member m_member);
 

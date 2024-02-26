@@ -118,6 +118,7 @@ public class SinisApplication {
 
         www.setIdentityCheck(true);
         www.setIdentityCheckBy(sysMember);
+        www.setIdentityCheckAt(LocalDateTime.now());
         www.setPassword("$2a$10$V78fkp0V.Qd0KFxVRVDqe.0m6Wdb.ogmXTFdIS2lZAVIlOK16.Hge");
 
         try {
