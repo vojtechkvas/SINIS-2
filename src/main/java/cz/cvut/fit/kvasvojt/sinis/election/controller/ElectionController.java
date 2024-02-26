@@ -1,9 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidateResultGetDto;
 import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ElectionGetDto;
 import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ElectionPostDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
@@ -15,6 +17,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -40,6 +43,12 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
         return convertToDto(electionService.getEntityById(electionsId));
     }
 
+    @GetMapping("/elections/{electionId}/results")
+    List<CandidateResultGetDto> getAllElectionId(@PathVariable Long electionId) {
+        return convertCandidateResultManyToDTO(electionService.getCandidateResult(electionId));
+    }
+
+
     @PostMapping("/elections")
     public ResponseEntity<?> create(@RequestBody @Validated ElectionPostDto electionPostDto, @AuthenticationPrincipal Member loginMember) {
 
@@ -57,6 +66,19 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long electionsId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, electionsId, loginMember);
     }
+
+
+    private List<CandidateResultGetDto> convertCandidateResultManyToDTO(Iterable<CandidateResult> candidateResults) {
+        List<CandidateResultGetDto> dtos = new ArrayList<>();
+
+        for (CandidateResult candidateResult : candidateResults) {
+            CandidateResultGetDto dto = modelMapper.map(candidateResult, CandidateResultGetDto.class);
+            dtos.add(dto);
+        }
+
+        return dtos;
+    }
+
 
     @Override
     protected AbstractDeleteService<Election> getService() {

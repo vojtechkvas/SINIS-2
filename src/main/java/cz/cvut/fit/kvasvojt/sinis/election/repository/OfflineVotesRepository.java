@@ -10,4 +10,6 @@ public interface OfflineVotesRepository extends MyInterfaceDeleteJpaRepository<O
     Iterable<OfflineVotes> findByCandidateIdAndDeletedAtIsNull(Long candidateId);
 
     Iterable<OfflineVotes> findByCandidateId(Long candidateId);
+
+    boolean existsByCandidateId(Long idCandidate);
 }

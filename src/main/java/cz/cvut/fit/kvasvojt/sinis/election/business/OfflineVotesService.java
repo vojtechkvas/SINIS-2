@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.election.business;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.OfflineVotes;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.OfflineVotesRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,10 +43,13 @@ public class OfflineVotesService extends AbstractDeleteService<OfflineVotes> {
     }
 
     @Override
-    public OfflineVotes create(OfflineVotes e) {
+    public OfflineVotes create(OfflineVotes ov) {
 
+        if (offlineVotesRepository.existsByCandidateId(ov.getCandidate().getIdCandidate())) {
+            throw new EntityAlreadyAssignedException("Candidate already has offline votes, maybe try to delete them.");
+        }
 
-        return super.create(e);
+        return super.create(ov);
     }
 
     @Override

@@ -1,6 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.election.business;
 
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidateResultGetDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.ElectionRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
@@ -29,5 +31,9 @@ public class ElectionService extends AbstractDeleteService<Election> {
         } else {
             return getAll();
         }
+    }
+
+    public Iterable<CandidateResult> getCandidateResult(Long electionId) {
+        return electionRepository.findCandidateResultByElectionId(electionId);
     }
 }
