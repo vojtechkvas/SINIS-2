@@ -30,7 +30,7 @@ public abstract class AbstractDeleteController<Entity extends CreatedDeleted, Ge
         Entity entity = convertToEntity(dto);
         entity.setCreatedBy(member);
 
-        return modelMapper.map(dto, getEntityClass());
+        return entity;
     }
 
 

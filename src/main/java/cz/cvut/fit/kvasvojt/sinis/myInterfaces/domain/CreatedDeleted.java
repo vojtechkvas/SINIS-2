@@ -25,14 +25,14 @@ public abstract class CreatedDeleted implements EntityWithId {
 
 
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name = "deleted_at", nullable = true)
+    @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 
     @ManyToOne
-    @JoinColumn(name = "deleted_by", referencedColumnName = "id_member", nullable = true)
+    @JoinColumn(name = "deleted_by", referencedColumnName = "id_member")
     private Member deletedBy;
 
-    @Column(name = "deleted_comment", nullable = true, length = 256)
+    @Column(name = "deleted_comment", length = 256)
     private String deletedComment;
 
 
