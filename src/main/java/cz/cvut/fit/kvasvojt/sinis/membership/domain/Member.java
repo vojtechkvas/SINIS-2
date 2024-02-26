@@ -102,6 +102,7 @@ public class Member implements EntityWithId, UserDetails {
     private Set<Role> roles = new HashSet<>();
 
 
+
     public Member() {
         this.createdAt = LocalDateTime.now();
     }
@@ -121,6 +122,31 @@ public class Member implements EntityWithId, UserDetails {
         return !(this.deletionRequestAt == null && this.deletionRequestBy == null && this.deletionRequestComment == null && this.willBeDeleteAt == null);
     }
 
+
+    public boolean hasRole(RoleTypeEnum roleTypeEnum) {
+
+        /*
+        Set<RoleTypeEnum> roleTypes = this.getAuthorities() .stream()
+                .map(SimpleGrantedAuthority::getAuthority)
+                .collect(Collectors.toSet());
+
+
+        System.out.println("roleTypeEnum");
+        System.out.println(roleTypeEnum);
+        System.out.println(  getAuthorities());
+        System.out.println(  getAuthorities().contains(roleTypeEnum));
+        System.out.println(  getAuthorities().contains(roleTypeEnum));
+        System.out.println(   getAuthorities().parallelStream()
+                .map(authority -> authority.getAuthority())
+                .anyMatch(authority -> authority.equals("ROLE_" +roleTypeEnum.getValue()))
+
+        );  */
+        // System.out.println(roleTypes.contains(roleTypeEnum));
+        return  getAuthorities().parallelStream()
+                .map(GrantedAuthority::getAuthority)
+                 .anyMatch(authority -> authority.equals("ROLE_" +roleTypeEnum.getValue()));
+    //    return roleTypes.contains(roleTypeEnum);
+    }
 
     @Override
     public Long getId() {
@@ -149,6 +175,7 @@ public class Member implements EntityWithId, UserDetails {
         if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.HEAD_OF_GYM_ADMINS))) {
             setSimpleGrantedAuthority.add(new SimpleGrantedAuthority("ROLE_" + RoleTypeEnum.HEAD_OF_GYM_ADMINS));
         }
+        System.out.println(setSimpleGrantedAuthority);
         return setSimpleGrantedAuthority;
     }
 

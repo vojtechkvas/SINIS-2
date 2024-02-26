@@ -3,14 +3,14 @@ package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.ChangePasswordPatchDto;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,8 +21,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 @RestController
 @Validated
@@ -40,7 +38,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     }
 
     @GetMapping("/members")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_GOD_ADMIN')")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
     List<MemberGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
                               @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested
     ) {
@@ -48,11 +46,9 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     }
 
     @GetMapping("/members/{memberId}")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    ResponseEntity<?> getById(@PathVariable Long memberId) {
-
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
+    ResponseEntity<MemberGetDto> getById(@PathVariable Long memberId) {
         Member member = this.memberService.getEntityById(memberId);
-
 
         return new ResponseEntity<>(convertToDto(member), HttpStatus.OK);
     }
@@ -60,27 +56,20 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     @PostMapping("/members")
     public ResponseEntity<?> create(@Validated @RequestBody MemberPostDto newMemberDto, @AuthenticationPrincipal Member loginMember) {
 
-        Country country = this.countryService.getByCountryShort(newMemberDto.getCountryShort());
-
-        Member newMember = convertToEntity(newMemberDto, country);
+        Member newMember = convertToEntity(newMemberDto);
 
         if (newMemberDto.getIdentityCheck()) {
 
             if (loginMember != null) {
-                Set<Role> roles = loginMember.getRoles();
 
-                Set<RoleTypeEnum> roleTypes = roles.stream()
-                        .map(Role::getType)
-                        .collect(Collectors.toSet());
-
-                if (roleTypes.contains(RoleTypeEnum.REGISTRAR) || roleTypes.contains(RoleTypeEnum.GOD_ADMIN)) {
-                    newMember = convertToEntity(newMemberDto, loginMember, country);
-
+                if (loginMember.hasRole(RoleTypeEnum.REGISTRAR) || loginMember.hasRole(RoleTypeEnum.NET_ADMIN)) {
+                    newMember = convertToEntity(newMemberDto, loginMember);
                 } else {
                     return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not have rights for identityCheck.");
                 }
+
             } else {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("You are not log in.");
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("You have to be log in for identity check.");
             }
         }
 
@@ -90,17 +79,18 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     }
 
     @PatchMapping("/members/{memberId}")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
     public ResponseEntity<?> deletionRequest(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
         Member updateMember = this.memberService.getEntityById(memberId);
 
         updateMember = this.memberService.deleteRequest(loginMember, deletedPostDto.getDeletedComment(), updateMember);
 
-
         return new ResponseEntity<>(convertToDto(updateMember), HttpStatus.OK);
     }
 
     @PatchMapping("/members/{memberId}/passwords")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     public ResponseEntity<?> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
         Member updateMember = this.memberService.getEntityById(memberId);
@@ -111,32 +101,31 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     }
 
     @PutMapping("/members/{memberId}")
-    public ResponseEntity<?> update(@Validated @RequestBody MemberPostDto newMemberDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
-        Member member = this.memberService.getEntityById(memberId);
+    public ResponseEntity<?> update(@Validated @RequestBody MemberPostDto updateMemberDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        if (memberService.existsByActiveEmail(newMemberDto.getActiveEmail()) && !member.getActiveEmail().equals(newMemberDto.getActiveEmail())) {
-            return new ResponseEntity<>("Email is already taken!", HttpStatus.CONFLICT);
+        if (updateMemberDto.getIdentityCheck() && !loginMember.hasRole(RoleTypeEnum.GOD_ADMIN)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not have rights to change attributes of identity check user.");
         }
 
-        Country country = this.countryService.getByCountryShort(newMemberDto.getCountryShort());
+        Member member = this.memberService.getEntityById(memberId);
 
-        Member newMember = convertToEntityUpdate(member, newMemberDto, country);
+        if (memberService.existsByActiveEmail(updateMemberDto.getActiveEmail()) && !member.getActiveEmail().equals(updateMemberDto.getActiveEmail())) {
+            throw new AttributeOfEntityTakenException("Email is already taken!");
+        }
 
-        if (newMemberDto.getIdentityCheck()) {
+
+        Member newMember = convertToEntityUpdate(member, updateMemberDto);
+
+        if (updateMemberDto.getIdentityCheck()) {
 
             if (loginMember != null) {
-                Set<Role> roles = loginMember.getRoles();
 
-                Set<RoleTypeEnum> roleTypes = roles.stream()
-                        .map(Role::getType)
-                        .collect(Collectors.toSet());
-
-                if (roleTypes.contains(RoleTypeEnum.REGISTRAR) || roleTypes.contains(RoleTypeEnum.GOD_ADMIN)) {
-                    newMember = convertToEntityUpdate(member, newMemberDto, loginMember, country);
-
+                if (loginMember.hasRole(RoleTypeEnum.REGISTRAR) || loginMember.hasRole(RoleTypeEnum.NET_ADMIN)) {
+                    newMember = convertToEntityUpdate(member, updateMemberDto, loginMember);
                 } else {
                     return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not have rights for identityCheck.");
                 }
+
             } else {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("You are not log in.");
             }
@@ -148,27 +137,33 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     }
 
 
-    private Member convertToEntity(MemberPostDto memberPostDto, Member identityCheckBy, Country country) {
-        Member member = convertToEntity(memberPostDto, country);
+    private Member convertToEntity(MemberPostDto memberPostDto, Member identityCheckBy) {
+
+        Member member = convertToEntity(memberPostDto);
         member.setIdentityCheckBy(identityCheckBy);
         return member;
     }
 
+    @Override
+    public Member convertToEntity(MemberPostDto memberPostDto) {
+        Country country = this.countryService.getByCountryShort(memberPostDto.getCountryShort());
 
-    private Member convertToEntity(MemberPostDto memberPostDto, Country country) {
         Member member = modelMapper.map(memberPostDto, Member.class);
         member.setPassword(passwordEncoder.encode(memberPostDto.getPassword()));
         member.setCountry(country);
         return member;
     }
 
-    private Member convertToEntityUpdate(Member member, MemberPostDto memberPostDto, Member identityCheckBy, Country country) {
-        Member newMember = convertToEntityUpdate(member, memberPostDto, country);
+    private Member convertToEntityUpdate(Member member, MemberPostDto memberPostDto, Member identityCheckBy) {
+
+        Member newMember = convertToEntityUpdate(member, memberPostDto);
         newMember.setIdentityCheckBy(identityCheckBy);
         return newMember;
     }
 
-    private Member convertToEntityUpdate(Member member, MemberPostDto memberPostDto, Country country) {
+    private Member convertToEntityUpdate(Member member, MemberPostDto memberPostDto) {
+        Country country = this.countryService.getByCountryShort(memberPostDto.getCountryShort());
+
         modelMapper.map(memberPostDto, member);
 
         if (memberPostDto.getPassword() != null) {
