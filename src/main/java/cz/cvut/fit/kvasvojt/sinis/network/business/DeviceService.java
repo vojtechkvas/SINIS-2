@@ -1,6 +1,5 @@
 package cz.cvut.fit.kvasvojt.sinis.network.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Address;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
@@ -14,7 +13,6 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.stereotype.Service;
 
 import java.net.InetAddress;
-import java.util.Optional;
 
 @Service
 public class DeviceService extends AbstractDeleteService<Device> {
@@ -61,6 +59,14 @@ public class DeviceService extends AbstractDeleteService<Device> {
 
         if (deviceRepository.existsMacAddress(device.getMacAddress())) {
             throw new AttributeOfEntityTakenException("Mac " + device.getMacAddress() + " is already taken.");
+        }
+
+        if (device.getIpv6() != null && deviceRepository.existsByIpv6(device.getIpv6())) {
+            throw new AttributeOfEntityTakenException("IPv6 " + device.getIpv6().getHostAddress() + " is already taken.");
+        }
+
+        if (device.getIpAddress() != null && deviceRepository.existsByIpv4(device.getIpAddress().getIpv4())) {
+            throw new AttributeOfEntityTakenException("IPv4 " + device.getIpAddress().getIpv4().getHostAddress() + " is already taken.");
         }
 
         return deviceRepository.insertDevice(

@@ -82,9 +82,6 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
     List<Device> findValid(@Param("membershipType") MembershipTypeEnum membershipType);
 
 
-
-
-
     @Query(value = "INSERT INTO device (created_at, created_by, created_comment, description, dns, enable_ip6, last_activity, mac_address, id_member, type, ipv6, id_ip_address) " +
             "VALUES (:createdAt, :createdBy, :createdComment, :description, :dns, :enableIp6, :lastActivity, CAST(:macAddress AS macaddr), :idMember, :type, CAST(:ipv6 AS inet), :id_ip_address ) " +
             "RETURNING *", nativeQuery = true)
@@ -124,7 +121,6 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
     boolean existsMacAddress(String macAddress);
 
 
-
     @Query(value = "SELECT d.id_device " +
 
             "FROM device d " +
@@ -141,10 +137,24 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
     Long findDeviceByMacAndIpv4AndIpv6(@Param("macAddress") String macAddress, @Param("ipv4") InetAddress ipv4, @Param("ipv6") InetAddress ipv6);
 
 
-
-
-
     Iterable<Device> findByMemberIdAndDeletedAtIsNull(Long memberId);
+
+    @Query(value = "SELECT COUNT(d.idDevice) > 0 " +
+            "FROM Device d " +
+            "WHERE d.ipv6 = :ipv6 " +
+            "AND d.deletedAt IS  NULL AND d.deletedBy IS  NULL " +
+            "AND d.deletedComment IS  NULL "
+    )
+    boolean existsByIpv6(InetAddress ipv6);
+
+    @Query(value = "SELECT COUNT(d.idDevice) > 0 " +
+            "FROM Device d " +
+            "JOIN IpAddress ip ON d.ipAddress = ip " +
+            "WHERE ip.ipv4 = :ipv4 " +
+            "AND d.deletedAt IS  NULL AND d.deletedBy IS  NULL " +
+            "AND d.deletedComment IS  NULL "
+    )
+    boolean existsByIpv4(InetAddress ipv4);
 }
 
 
