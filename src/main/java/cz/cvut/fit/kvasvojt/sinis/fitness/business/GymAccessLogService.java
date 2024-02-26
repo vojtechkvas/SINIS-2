@@ -64,11 +64,6 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
                 () -> new EntityNotFoundException("Member with card does not exist in the database.")
         );
 
-        System.out.println(gymAccessLogPostDto.getCardPrint());
-        System.out.println(!Objects.equals(gymAccessLogPostDto.getCardPrint(), fitnessCard.getCardPrint()));
-        System.out.println(fitnessCard.getCardPrint());
-
-
         if (gymAccessLogPostDto.getCardPrint() != null && !gymAccessLogPostDto.getCardPrint().equals(fitnessCard.getCardPrint())) {
             throw new IllegalArgumentException("cardPrint is not equal to card which is own by member.");
         }

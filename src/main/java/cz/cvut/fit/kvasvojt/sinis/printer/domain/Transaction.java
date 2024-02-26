@@ -60,13 +60,11 @@ public class Transaction extends CreatedDeleted {
     }
 
     public void setPaymentMapping(PaymentMapping paymentMapping) {
-        System.out.println("setPaymentMapping");
         this.print = null;
         this.paymentMapping = paymentMapping;
     }
 
     public void setPrintedPage(Print print) {
-        System.out.println("setPrintedPage");
         this.paymentMapping = null;
         this.print = print;
     }

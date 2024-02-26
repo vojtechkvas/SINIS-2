@@ -59,7 +59,6 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
             }
 
         } else if (newPayment.isMappedToPrinter()) {
-            System.out.println(" isMappedToPrinter ");
             transactionService.createFromPayment(newPayment, payer, paymentMapping);
             return paymentMapping;
         } else {

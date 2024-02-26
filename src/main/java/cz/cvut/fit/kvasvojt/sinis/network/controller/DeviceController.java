@@ -48,7 +48,6 @@ public class DeviceController extends AbstractDeleteController<Device, DeviceGet
         Member member = this.memberService.getEntityById(memberId);
 
         Device newDevice = convertToEntity(devicePostDto, loginMember, member);
-        System.out.println(newDevice);
 
         newDevice = this.deviceService.create(newDevice, devicePostDto.getIpv4());
 

@@ -149,9 +149,6 @@ public class Member implements EntityWithId, UserDetails {
         if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.HEAD_OF_GYM_ADMINS))) {
             setSimpleGrantedAuthority.add(new SimpleGrantedAuthority("ROLE_" + RoleTypeEnum.HEAD_OF_GYM_ADMINS));
         }
-        System.out.println(setSimpleGrantedAuthority);
-        System.out.println(setSimpleGrantedAuthority);
-        System.out.println(setSimpleGrantedAuthority);
         return setSimpleGrantedAuthority;
     }
 

@@ -29,7 +29,6 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
 
     @GetMapping("/semesters")
     List<SemesterGetDto> getAll() {
-        System.out.println(semesterService.getAll());
         return convertManyToDTO(semesterService.getAll());
     }
 

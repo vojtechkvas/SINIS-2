@@ -66,7 +66,6 @@ public class StuffAssignmentController extends AbstractDeleteController<StuffAss
         Stuff stuff = this.stuffService.getByType(dto.getStuff());
 
         StuffAssignment newStuffAssignment = convertToEntity(dto, loginMember);
-        System.out.println(newStuffAssignment.getCreatedBy());
         newStuffAssignment.setMember(member);
         newStuffAssignment.setStuff(stuff);
 

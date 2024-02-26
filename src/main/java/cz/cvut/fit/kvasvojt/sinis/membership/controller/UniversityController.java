@@ -38,13 +38,7 @@ public class UniversityController {
     @PostMapping("/universities")
     public ResponseEntity<?> create(@Validated @RequestBody UniversityDto newUniversity) {
 
-        System.out.println(newUniversity);
-        System.out.println(newUniversity);
-        System.out.println(newUniversity);
-
-
         this.universityService.create(convertToEntity(newUniversity));
-
 
         return new ResponseEntity<>(newUniversity, HttpStatus.CREATED);
     }

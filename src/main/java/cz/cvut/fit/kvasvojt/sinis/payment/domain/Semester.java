@@ -61,8 +61,6 @@ public class Semester implements EntityWithId {
             LocalDateTime startOfMappingPayment,
             LocalDateTime endOfMappingPayment
     ) {
-        System.out.println(  startOfSemester   );
-        System.out.println(  endOfSemester   );
         this.updatedAt = LocalDateTime.now();
         this.updatedBy = updatedBy;
         this.year = year;

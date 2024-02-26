@@ -35,7 +35,6 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
     public List<MembershipType> getMembershipTypesBySum(int sum, Member member, Semester semester) {
         List<MembershipType> membershipTypeList = new java.util.ArrayList<>(Collections.emptyList());
         List<MembershipTypeEnum> alreadyOwnsMembershipTypeList = membershipTypeRepository.findActiveMembershipTypes(member, semester);
-        System.out.println(alreadyOwnsMembershipTypeList);
 
         int spend = 0;
         Optional<MembershipType> basicMembershipOptional = membershipTypeRepository.findByMembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP);
