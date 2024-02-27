@@ -10,6 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteControll
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -31,13 +32,13 @@ public class AddressController extends AbstractDeleteController<Address, Address
         this.countryService = countryService;
     }
 
-
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     @GetMapping("/members/{memberId}/addresses")
     List<AddressGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(addressService.getByMemberId(memberId, isNotDeleted));
     }
 
-
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     @PostMapping("/members/{memberId}/addresses")
     public ResponseEntity<?> create(@Validated @RequestBody AddressPostDto addressPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
@@ -51,6 +52,7 @@ public class AddressController extends AbstractDeleteController<Address, Address
 
     @Override
     @PatchMapping("/addresses/{addressId}")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long addressId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, addressId, loginMember);
     }

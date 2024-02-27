@@ -10,9 +10,11 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -38,18 +40,27 @@ public class AssociateFacultyController extends AbstractDeleteController<Associa
     }
 
 
-    @GetMapping("/members/{memberId}/associate-faculty")
+    @GetMapping("/members/{memberId}/associate-faculties")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     List<AssociateFacultyGetDto> getAllMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(associateFacultyService.getByMemberId(memberId, isNotDeleted));
     }
 
-    @PostMapping("/members/{memberId}/faculties/{facultyId}/associate-faculty")
+    @PostMapping("/members/{memberId}/faculties/{facultyId}/associate-faculties")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     public ResponseEntity<?> create(@Validated @RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long facultyId, @AuthenticationPrincipal Member loginMember) {
 
         AssociateFaculty newAssociateFaculty = convertToEntity(createdPostDto, loginMember, memberId, facultyId);
         newAssociateFaculty = this.associateFacultyService.create(newAssociateFaculty);
 
         return new ResponseEntity<>(convertToDto(newAssociateFaculty), HttpStatus.CREATED);
+    }
+
+    @Override
+    @PatchMapping("/associate-faculties/{associateFacultyId}")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long addressId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedPostDto, addressId, loginMember);
     }
 
 

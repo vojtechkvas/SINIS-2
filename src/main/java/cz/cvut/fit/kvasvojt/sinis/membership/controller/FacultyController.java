@@ -10,6 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,6 +35,7 @@ public class FacultyController extends MyModelMapper<Faculty, FacultyGetDto, Fac
     }
 
     @PostMapping("/universities/{universityId}/faculties")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR')")
     public ResponseEntity<?> create(@Validated @RequestBody FacultyPostDto newFaculty, @PathVariable Long universityId) {
 
         University university = this.universityService.getEntityById(universityId);

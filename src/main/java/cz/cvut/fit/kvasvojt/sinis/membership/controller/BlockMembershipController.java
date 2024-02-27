@@ -14,6 +14,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -36,12 +37,14 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
 
 
     @GetMapping("/members/{memberId}/block-memberships")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     List<BlockMembershipGetDto> getAll(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(blockMembershipService.getByMemberId(memberId, isNotDeleted));
     }
 
 
     @PostMapping("/members/{memberId}/block-memberships")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
     public ResponseEntity<?> create(@Validated @RequestBody BlockMembershipPostDto blockMembershipPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
         Member member = this.memberService.getEntityById(memberId);
@@ -58,6 +61,7 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
 
     @Override
     @PatchMapping("/block-memberships/{blockMembershipId}")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long blockMembershipId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, blockMembershipId, loginMember);
     }

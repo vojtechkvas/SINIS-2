@@ -6,6 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.University;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -30,12 +31,12 @@ public class UniversityController {
 
 
     @GetMapping("/universities")
-        // @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR') or hasRole('ROLE_GOD_ADMIN')")
     List<UniversityDto> getAll() {
         return convertManyToDTO(universityService.getAll());
     }
 
     @PostMapping("/universities")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR')")
     public ResponseEntity<?> create(@Validated @RequestBody UniversityDto newUniversity) {
 
         this.universityService.create(convertToEntity(newUniversity));

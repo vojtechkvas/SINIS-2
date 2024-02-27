@@ -19,7 +19,15 @@ public enum RoleTypeEnum {
     private final String value;
 
     RoleTypeEnum(String value) {
+        if (value.startsWith("ROLE_")) {
+            System.out.println("remove ROLE_");
+            value = value.substring(5);
+        }
         this.value = value;
     }
 
+
+    public String getRole() {
+        return "ROLE_" + value;
+    }
 }
