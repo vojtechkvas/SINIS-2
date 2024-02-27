@@ -11,6 +11,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
@@ -85,7 +86,7 @@ public class GlobalExceptionHandler {
         return response;
     }
 
-    @ExceptionHandler(EntityNotFoundException.class)
+    @ExceptionHandler({EntityNotFoundException.class})
     @ResponseStatus(HttpStatus.NOT_FOUND)
     @ResponseBody
     public Map<String, Object> handleEntityNotFoundException(EntityNotFoundException ex) {
@@ -103,7 +104,6 @@ public class GlobalExceptionHandler {
     @ResponseBody
     public Map<String, Object> handleIllegalStateException(IllegalStateException ex) {
         Map<String, Object> response = new HashMap<>();
-        //    response.put("error", "NOT_FOUND");
         response.put("message", ex.getMessage());
         //     response.put("timestamp", LocalDateTime.now());
         //     response.put("status", HttpStatus.CONFLICT.value());
@@ -111,5 +111,25 @@ public class GlobalExceptionHandler {
         return response;
     }
 
+    @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    @ResponseBody
+    public Map<String, Object> handleAccessDeniedException(org.springframework.security.access.AccessDeniedException ex) {
 
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", ex.getMessage());
+
+        return response;
+    }
+
+
+    @ExceptionHandler(MyAuthenticationException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    @ResponseBody
+    public Map<String, Object> handleResourceForbiddenException(MyAuthenticationException ex) {
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", ex.getMessage());
+
+        return response;
+    }
 }

@@ -9,16 +9,20 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyAuthenticationException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.AuthenticationException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -66,11 +70,10 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
                 if (loginMember.hasRole(RoleTypeEnum.REGISTRAR) || loginMember.hasRole(RoleTypeEnum.NET_ADMIN)) {
                     newMember = convertToEntity(newMemberDto, loginMember);
                 } else {
-                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not have rights for identityCheck.");
+                    throw new AccessDeniedException("You do not have rights for identityCheck.");
                 }
-
             } else {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("You have to be log in for identity check.");
+                throw new MyAuthenticationException("You have to be log in for identity check.");
             }
         }
 
@@ -105,7 +108,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     public ResponseEntity<?> update(@Validated @RequestBody MemberPostDto updateMemberDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
         if (updateMemberDto.getIdentityCheck() && !loginMember.hasRole(RoleTypeEnum.GOD_ADMIN)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not have rights to change attributes of identity check user.");
+            throw new AccessDeniedException("You do not have rights to change attributes of identity check user.");
         }
 
         Member member = this.memberService.getEntityById(memberId);
@@ -124,11 +127,10 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
                 if (loginMember.hasRole(RoleTypeEnum.REGISTRAR) || loginMember.hasRole(RoleTypeEnum.NET_ADMIN)) {
                     newMember = convertToEntityUpdate(member, updateMemberDto, loginMember);
                 } else {
-                    return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not have rights for identityCheck.");
+                    throw new AccessDeniedException("You do not have rights for identityCheck.");
                 }
-
             } else {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("You are not log in.");
+                throw new MyAuthenticationException("You have to be log in for identity check.");
             }
         }
 
