@@ -82,6 +82,23 @@ public class SinisApplication {
 
         countries();
 
+        Member sysMember = members(countryRepository);
+
+
+        printerResource(sysMember);
+        university();
+        room(sysMember);
+        membershipType();
+        semester(sysMember);
+        stuff(sysMember);
+
+        ipAddress(sysMember);
+    }
+
+    public Member members(CountryRepository countryRepository) {
+
+        roles();
+
 
         Member sysMember = new Member(
                 "SYSTEM",
@@ -98,91 +115,69 @@ public class SinisApplication {
         sysMember.setPassword("$2a$10$V78fkp0V.Qd0KFxVRVDqe.0m6Wdb.ogmXTFdIS2lZAVIlOK16.Hge");
 
         try {
-            sysMember = memberService.create(sysMember);
+            sysMember = memberRepository.save(sysMember);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        System.out.println("sysMember");
+        System.out.println("sysMember");
+        System.out.println("sysMember");
+        System.out.println("sysMember");
+
+        try {
+            roleAssignmentRepository.save(new RoleAssignment(sysMember, "ff", roleRepository.findByType(RoleTypeEnum.GOD_ADMIN).get(), sysMember));
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 
-        Member www = new Member(
-                "www",
-                "www",
-                "www",
+        Member netAdmin = createUser("netAdmin", RoleTypeEnum.NET_ADMIN, sysMember);
+        Member gymAdmin = createUser("gymAdmin", RoleTypeEnum.GYM_ADMIN, sysMember);
+        Member headNetAdmin = createUser("headNetAdmin", RoleTypeEnum.HEAD_OF_NET_ADMINS, sysMember);
+        Member headGymAdmin = createUser("headGymAdmin", RoleTypeEnum.HEAD_OF_GYM_ADMINS, sysMember);
+        Member chairAdmin = createUser("chairAdmin", RoleTypeEnum.CHAIR_MAN, sysMember);
+        Member accountant = createUser("accountant", RoleTypeEnum.ACCOUNTANT, sysMember);
+        Member registrator = createUser("registrator", RoleTypeEnum.REGISTRAR, sysMember);
+        //   Member accountant = createUser("accountant", RoleTypeEnum.ACCOUNTANT, sysMember);
+
+
+        return sysMember;
+    }
+
+    public Member createUser(String name, RoleTypeEnum role, Member createdBy) {
+
+        Member member = new Member(
+                name,
+                name,
+                name,
                 false,
                 null,
-                "www@www.www",
+                name + "@sinis.cz",
                 "Something for testing",
                 PreferredLangEnum.CZ,
                 "Praha",
                 countryRepository.findByCountryShort("CZE").get()
         );
 
-        www.setIdentityCheck(true);
-        www.setIdentityCheckBy(sysMember);
-        www.setIdentityCheckAt(LocalDateTime.now());
-        www.setPassword("$2a$10$V78fkp0V.Qd0KFxVRVDqe.0m6Wdb.ogmXTFdIS2lZAVIlOK16.Hge");
+        member.setIdentityCheck(true);
+        member.setIdentityCheckBy(createdBy);
+        member.setIdentityCheckAt(LocalDateTime.now());
+        member.setPassword("$2a$10$V78fkp0V.Qd0KFxVRVDqe.0m6Wdb.ogmXTFdIS2lZAVIlOK16.Hge");
+
 
         try {
-            www = memberRepository.save(www);
+            member = memberRepository.save(member);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 
-        Member aaa = new Member(
-                "aaa",
-                "aaa",
-                "aaa",
-                false,
-                null,
-                "aaa@aaa.aaa",
-                "aaa",
-                PreferredLangEnum.CZ,
-                "Praha",
-                countryRepository.findByCountryShort("CZE").get()
-        );
-
-        aaa.setPassword("$2a$10$lokMY84NDBv5z4AzrS.H3euEKx6JYAYh7TTBzwi4bJrDRDAX.dZ0W");
-
         try {
-            aaa = memberRepository.save(aaa);
+            roleAssignmentRepository.save(new RoleAssignment(member, "ff", roleRepository.findByType(role).get(), createdBy));
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 
 
-        roles();
-
-        try {
-            roleAssignmentRepository.save(new RoleAssignment(www, "ff", roleRepository.findByType(RoleTypeEnum.GOD_ADMIN).get(), sysMember));
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-
-        List<RoleAssignment> roleAssignmentList = new ArrayList<>();
-
-        roleAssignmentList.add(new RoleAssignment(www, "ff", roleRepository.findByType(RoleTypeEnum.GOD_ADMIN).get(), sysMember));
-
-        printerResource(sysMember);
-        university();
-        room(sysMember);
-        membershipType();
-        semester(sysMember);
-        stuff(sysMember);
-
-        ipAddress(sysMember);
-    }
-
-    public void switchAndPort(Member sysMember) {
-
-        List<Stuff> stuffList = new ArrayList<>();
-
-        stuffList.add(new Stuff(StuffTypeEnum.CUP, "Sincoolka plastic cup", 1));
-
-
-        try {
-            stuffRepository.saveAll(stuffList);
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
+        return member;
     }
 
     public void stuff(Member sysMember) {
@@ -445,8 +440,11 @@ public class SinisApplication {
         roleList.add(new Role(RoleTypeEnum.NET_ADMIN, "Spravuje síť"));
         roleList.add(new Role(RoleTypeEnum.GYM_ADMIN, "Spravuje posilovnu a saunu"));
         roleList.add(new Role(RoleTypeEnum.GOD_ADMIN, "Spravuje vše"));
+        roleList.add(new Role(RoleTypeEnum.HEAD_OF_GYM_ADMINS, "Spravuje fitness adminy"));
+        roleList.add(new Role(RoleTypeEnum.HEAD_OF_NET_ADMINS, "Spravuje síťové adminy"));
         roleList.add(new Role(RoleTypeEnum.REGISTRAR, "Registruje uživatele"));
         roleList.add(new Role(RoleTypeEnum.CHAIR_MAN, "Předseda"));
+        roleList.add(new Role(RoleTypeEnum.ACCOUNTANT, "Účetní"));
         roleList.add(new Role(RoleTypeEnum.MULTI_MEDIA, "Správce multimediální místnosti"));
 
 

@@ -13,6 +13,7 @@ public enum RoleTypeEnum {
     HEAD_OF_NET_ADMINS("HEAD_OF_NET_ADMINS"),
     HEAD_OF_GYM_ADMINS("HEAD_OF_GYM_ADMINS"),
     GOD_ADMIN("GOD_ADMIN"),
+    ACCOUNTANT("ACCOUNTANT"),
     REGISTRAR("REGISTRAR");
 
     private final String value;

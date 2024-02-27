@@ -8,6 +8,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.ToString;
 import org.hibernate.annotations.Where;
+import org.hibernate.annotations.WhereJoinTable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -58,7 +59,7 @@ public class Member implements EntityWithId, UserDetails {
     @JoinColumn(name = "identity_check_by")
     private Member identityCheckBy;
 
-    @Column(name = "identity_check_at", nullable = false)
+    @Column(name = "identity_check_at")
     private LocalDateTime identityCheckAt;
 
     @Column(name = "password", nullable = false, length = 256)
@@ -81,19 +82,19 @@ public class Member implements EntityWithId, UserDetails {
     private LocalDateTime createdAt;
 
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name = "deletion_request_at", nullable = true)
+    @Column(name = "deletion_request_at")
     private LocalDateTime deletionRequestAt;
 
     @ManyToOne
     @JsonIgnore
-    @JoinColumn(name = "deletion_request_by", referencedColumnName = "id_member", nullable = true)
+    @JoinColumn(name = "deletion_request_by", referencedColumnName = "id_member")
     private Member deletionRequestBy;
 
-    @Column(name = "deletion_request_comment", nullable = true, length = 256)
+    @Column(name = "deletion_request_comment", length = 256)
     private String deletionRequestComment;
 
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name = "will_be_delete_at", nullable = true)
+    @Column(name = "will_be_delete_at")
     private LocalDateTime willBeDeleteAt;
 
     @ManyToMany(fetch = FetchType.EAGER)
@@ -218,11 +219,9 @@ public class Member implements EntityWithId, UserDetails {
                 (deletionRequestAt != null && deletionRequestBy != null && deletionRequestComment != null && willBeDeleteAt == null))) {
             throw new IllegalStateException("Invalid delete state: Either all delete fields should be null or all should have values.");
         }
-        if (!((identityCheck == false && identityCheckBy == null && identityCheckAt== null ) ||
-                (identityCheck == true && identityCheckBy != null && identityCheckAt != null ))) {
+        if (!((identityCheck == false && identityCheckBy == null && identityCheckAt == null) ||
+                (identityCheck == true && identityCheckBy != null && identityCheckAt != null))) {
             throw new IllegalStateException("Invalid identity check state: Either all identityCheck fields should be null or all should have values.");
         }
     }
-
-
 }
