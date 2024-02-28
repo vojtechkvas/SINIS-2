@@ -67,7 +67,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
 
             if (loginMember != null) {
 
-                if (loginMember.hasRole(RoleTypeEnum.REGISTRAR) || loginMember.hasRole(RoleTypeEnum.NET_ADMIN)) {
+                if (loginMember.hasRole(RoleTypeEnum.ROLE_REGISTRAR) || loginMember.hasRole(RoleTypeEnum.ROLE_NET_ADMIN)) {
                     newMember = convertToEntity(newMemberDto, loginMember);
                 } else {
                     throw new AccessDeniedException("You do not have rights for identityCheck.");
@@ -107,7 +107,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     @PutMapping("/members/{memberId}")
     public ResponseEntity<?> update(@Validated @RequestBody MemberPostDto updateMemberDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        if (updateMemberDto.getIdentityCheck() && !loginMember.hasRole(RoleTypeEnum.GOD_ADMIN)) {
+        if (updateMemberDto.getIdentityCheck() && !loginMember.hasRole(RoleTypeEnum.ROLE_GOD_ADMIN)) {
             throw new AccessDeniedException("You do not have rights to change attributes of identity check user.");
         }
 
@@ -124,7 +124,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
 
             if (loginMember != null) {
 
-                if (loginMember.hasRole(RoleTypeEnum.REGISTRAR) || loginMember.hasRole(RoleTypeEnum.NET_ADMIN)) {
+                if (loginMember.hasRole(RoleTypeEnum.ROLE_REGISTRAR) || loginMember.hasRole(RoleTypeEnum.ROLE_NET_ADMIN)) {
                     newMember = convertToEntityUpdate(member, updateMemberDto, loginMember);
                 } else {
                     throw new AccessDeniedException("You do not have rights for identityCheck.");

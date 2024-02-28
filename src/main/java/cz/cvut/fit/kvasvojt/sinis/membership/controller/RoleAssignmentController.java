@@ -52,7 +52,7 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
     @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or hasRole('ROLE_HEAD_OF_NET_ADMINS') or hasRole('ROLE_HEAD_OF_GYM_ADMINS')")
     public ResponseEntity<?> create(@RequestBody @Validated RoleAssignmentPostDto roleAssignmentPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        if ( roleAssignmentPostDto.getRole() == RoleTypeEnum.GYM_ADMIN &&  (loginMember.hasRole(RoleTypeEnum.HEAD_OF_NET_ADMINS )) ){
+        if ( roleAssignmentPostDto.getRole() == RoleTypeEnum.ROLE_GYM_ADMIN &&  (loginMember.hasRole(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS )) ){
 
         }
 

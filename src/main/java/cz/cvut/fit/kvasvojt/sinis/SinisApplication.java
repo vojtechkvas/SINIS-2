@@ -125,18 +125,18 @@ public class SinisApplication {
         System.out.println("sysMember");
 
         try {
-            roleAssignmentRepository.save(new RoleAssignment(sysMember, "ff", roleRepository.findByType(RoleTypeEnum.GOD_ADMIN).get(), sysMember));
+            roleAssignmentRepository.save(new RoleAssignment(sysMember, "ff", roleRepository.findByType(RoleTypeEnum.ROLE_GOD_ADMIN).get(), sysMember));
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 
-        Member netAdmin = createUser("netAdmin", RoleTypeEnum.NET_ADMIN, sysMember);
-        Member gymAdmin = createUser("gymAdmin", RoleTypeEnum.GYM_ADMIN, sysMember);
-        Member headNetAdmin = createUser("headNetAdmin", RoleTypeEnum.HEAD_OF_NET_ADMINS, sysMember);
-        Member headGymAdmin = createUser("headGymAdmin", RoleTypeEnum.HEAD_OF_GYM_ADMINS, sysMember);
-        Member chairAdmin = createUser("chairAdmin", RoleTypeEnum.CHAIR_MAN, sysMember);
-        Member accountant = createUser("accountant", RoleTypeEnum.ACCOUNTANT, sysMember);
-        Member registrator = createUser("registrator", RoleTypeEnum.REGISTRAR, sysMember);
+        Member netAdmin = createUser("netAdmin", RoleTypeEnum.ROLE_NET_ADMIN, sysMember);
+        Member gymAdmin = createUser("gymAdmin", RoleTypeEnum.ROLE_GYM_ADMIN, sysMember);
+        Member headNetAdmin = createUser("headNetAdmin", RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS, sysMember);
+        Member headGymAdmin = createUser("headGymAdmin", RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS, sysMember);
+        Member chairAdmin = createUser("chairAdmin", RoleTypeEnum.ROLE_CHAIR_MAN, sysMember);
+        Member accountant = createUser("accountant", RoleTypeEnum.ROLE_ACCOUNTANT, sysMember);
+        Member registrator = createUser("registrator", RoleTypeEnum.ROLE_REGISTRAR, sysMember);
         //   Member accountant = createUser("accountant", RoleTypeEnum.ACCOUNTANT, sysMember);
 
 
@@ -437,15 +437,15 @@ public class SinisApplication {
 
         List<Role> roleList = new ArrayList<>();
 
-        roleList.add(new Role(RoleTypeEnum.NET_ADMIN, "Spravuje síť"));
-        roleList.add(new Role(RoleTypeEnum.GYM_ADMIN, "Spravuje posilovnu a saunu"));
-        roleList.add(new Role(RoleTypeEnum.GOD_ADMIN, "Spravuje vše"));
-        roleList.add(new Role(RoleTypeEnum.HEAD_OF_GYM_ADMINS, "Spravuje fitness adminy"));
-        roleList.add(new Role(RoleTypeEnum.HEAD_OF_NET_ADMINS, "Spravuje síťové adminy"));
-        roleList.add(new Role(RoleTypeEnum.REGISTRAR, "Registruje uživatele"));
-        roleList.add(new Role(RoleTypeEnum.CHAIR_MAN, "Předseda"));
-        roleList.add(new Role(RoleTypeEnum.ACCOUNTANT, "Účetní"));
-        roleList.add(new Role(RoleTypeEnum.MULTI_MEDIA, "Správce multimediální místnosti"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_NET_ADMIN, "Spravuje síť"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_GYM_ADMIN, "Spravuje posilovnu a saunu"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_GOD_ADMIN, "Spravuje vše"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS, "Spravuje fitness adminy"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS, "Spravuje síťové adminy"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_REGISTRAR, "Registruje uživatele"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_CHAIR_MAN, "Předseda"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_ACCOUNTANT, "Účetní"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_MULTI_MEDIA, "Správce multimediální místnosti"));
 
 
         try {

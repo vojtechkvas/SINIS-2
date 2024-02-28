@@ -108,7 +108,7 @@ public class FitnessCardController extends AbstractDeleteController<FitnessCard,
                                 "mail", i.getMember().getActiveEmail(),
                                 "admin_gym", i.getMember().getRoles().stream()
                                         .map(Role::getType)
-                                        .anyMatch(roleType -> roleType == RoleTypeEnum.GYM_ADMIN)
+                                        .anyMatch(roleType -> roleType == RoleTypeEnum.ROLE_GYM_ADMIN)
                         )
                 ));
 

@@ -130,7 +130,7 @@ public class Member implements EntityWithId, UserDetails {
 
         return getAuthorities().parallelStream()
                 .map(GrantedAuthority::getAuthority)
-                .anyMatch(authority -> authority.equals(  roleTypeEnum.getRole()));
+                .anyMatch(authority -> authority.equals(  roleTypeEnum.getValue()));
     }
 
     @Override
@@ -142,23 +142,23 @@ public class Member implements EntityWithId, UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
         Set<SimpleGrantedAuthority> setSimpleGrantedAuthority = getRoles().stream()
-                .map(role -> new SimpleGrantedAuthority(  role.getType().getRole()))
+                .map(role -> new SimpleGrantedAuthority(  role.getType().getValue()))
                 .collect(Collectors.toSet());
 
-        setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.MEMBER.getRole()) );
+        setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_MEMBER.getValue()) );
 
-        if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.GOD_ADMIN))) {
+        if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_GOD_ADMIN))) {
             setSimpleGrantedAuthority.addAll(Arrays.stream(RoleTypeEnum.values())
-                    .map(role -> new SimpleGrantedAuthority( role.getRole()))
+                    .map(role -> new SimpleGrantedAuthority( role.getValue()))
                     .collect(Collectors.toSet()));
         }
 
-        if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.HEAD_OF_NET_ADMINS))) {
-            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority( RoleTypeEnum.HEAD_OF_NET_ADMINS.getRole()));
+        if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS))) {
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority( RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS.getValue()));
         }
 
-        if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.HEAD_OF_GYM_ADMINS))) {
-            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(  RoleTypeEnum.HEAD_OF_GYM_ADMINS.getRole()));
+        if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS))) {
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(  RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS.getValue()));
         }
         System.out.println(setSimpleGrantedAuthority);
         return setSimpleGrantedAuthority;
