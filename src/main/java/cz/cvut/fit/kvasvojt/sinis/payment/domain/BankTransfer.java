@@ -26,7 +26,7 @@ public class BankTransfer extends PaymentAbstract {
     @Column(name = "constant")
     private String constant;
 
-    @Column(name = "bank_transaction_id", unique = true)
+    @Column(name = "bank_transaction_id")
     private String bankTransactionId;
 
     @Column(name = "transaction_info_json")

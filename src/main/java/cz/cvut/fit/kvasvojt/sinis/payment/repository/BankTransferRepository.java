@@ -7,4 +7,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface BankTransferRepository extends MyInterfaceDeleteJpaRepository<BankTransfer, Long> {
 
+    boolean existsByBankTransactionIdAndDeletedAtIsNull(String bankTransactionId);
 }
