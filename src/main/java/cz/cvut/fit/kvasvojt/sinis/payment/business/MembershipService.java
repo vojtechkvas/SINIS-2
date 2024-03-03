@@ -18,13 +18,10 @@ import java.util.List;
 @Service
 public class MembershipService extends AbstractService<Membership> {
     private final MembershipRepository membershipRepository;
-
     private final MembershipTypeService membershipTypeService;
     private final BlockMembershipService blockMembershipService;
 
-
     public MembershipService(MembershipRepository membershipRepository, MembershipTypeService membershipTypeService, BlockMembershipService blockMembershipService) {
-        super();
         this.membershipRepository = membershipRepository;
         this.membershipTypeService = membershipTypeService;
         this.blockMembershipService = blockMembershipService;
@@ -34,7 +31,6 @@ public class MembershipService extends AbstractService<Membership> {
     protected JpaRepository<Membership, Long> getRepository() {
         return this.membershipRepository;
     }
-
 
     public Iterable<Membership> getByMemberId(Long memberId) {
         return membershipRepository.findByMemberId(memberId);
@@ -48,8 +44,7 @@ public class MembershipService extends AbstractService<Membership> {
         }
     }
 
-
-    public List<Membership> createsFromPayment(Member member, PaymentMapping paymentMapping, int sum, Semester semester) {
+    public List<Membership> createsFromPaymentMapping(Member member, PaymentMapping paymentMapping, int sum, Semester semester) {
         List<Membership> membershipList = new java.util.ArrayList<>(Collections.emptyList());
 
         for (MembershipType membershipType : membershipTypeService.getMembershipTypesBySum(sum, member, semester)) {
@@ -63,25 +58,20 @@ public class MembershipService extends AbstractService<Membership> {
             this.create(membership);
             membershipList.add(membership);
         }
-
         return membershipList;
     }
 
     @Override
     public Membership create(Membership e) {
 
-
-        System.out.println("  Membership create( 000000000 ");
-
         if (blockMembershipService.isBlockByMembership(e.getMember())) {
             throw new EntityAlreadyAssignedException("Cannot create membership because user is block.");
         }
-        System.out.println("  Membership create( 1111 ");
+
         if (this.existsMembership(e)) {
-            System.out.println("  Membership create( 22222 ");
             throw new EntityAlreadyAssignedException("Cannot create membership because user already has valid membership.");
         }
-        System.out.println("  Membership create(  end ");
+
         return super.create(e);
     }
 
@@ -97,13 +87,10 @@ public class MembershipService extends AbstractService<Membership> {
 
     public boolean existsMembership(Membership e) {
 
-        return   /*false;
-         */
-                membershipRepository.existsMembership(
+        return membershipRepository.existsMembership(
                 e.getSemester(),
                 e.getMembershipType(),
                 e.getMember()
         );
-
     }
 }

@@ -4,10 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentMappingPostDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentMappingRepository;
@@ -24,12 +21,14 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
     private final MembershipService membershipService;
     private final TransactionService transactionService;
     private final SemesterService semesterService;
+    private final MembershipTypeService membershipTypeService;
 
-    public PaymentMappingService(PaymentMappingRepository paymentMappingRepository, MembershipService membershipService, TransactionService transactionService, SemesterService semesterService) {
+    public PaymentMappingService(PaymentMappingRepository paymentMappingRepository, MembershipService membershipService, TransactionService transactionService, SemesterService semesterService, MembershipTypeService membershipTypeService) {
         this.paymentMappingRepository = paymentMappingRepository;
         this.membershipService = membershipService;
         this.transactionService = transactionService;
         this.semesterService = semesterService;
+        this.membershipTypeService = membershipTypeService;
     }
 
     @Override
@@ -46,21 +45,20 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         }
 
         PaymentMapping paymentMapping = new PaymentMapping(createdBy, paymentMappingPostDto.getCreatedComment(), payment, false);
-
-        if (paymentMappingPostDto.getType() == PaymentMappingTypeEnum.MEMBERSHIP) {
-            for (MembershipTypeEnum membershipTypeEnum : paymentMappingPostDto.getMembershipType()) {
-                //create
-            }
-
-            //  } else if (paymentMappingPostDto.getType() == PaymentMappingTypeEnum.PRINTER) {
-        } else {
-
-        }
-
-
         paymentMapping = this.create(paymentMapping);
 
-        membershipService.createsFromPayment(member, paymentMapping, payment.getSum(), semester);
+        if (paymentMappingPostDto.getType() == PaymentMappingTypeEnum.MEMBERSHIP) {
+            for (MembershipTypeEnum membershipTypeEnum : paymentMappingPostDto.getMembershipTypeList()) {
+                MembershipType membershipType = membershipTypeService.getByMembershipType(membershipTypeEnum);
+                Membership membership = new Membership(member, membershipType, semester);
+
+                membership.setPaymentMapping(paymentMapping);
+
+                membershipService.create(membership);
+            }
+        } else if (paymentMappingPostDto.getType() == PaymentMappingTypeEnum.PRINTER) {
+            transactionService.createFromPaymentMapping(payment, member, paymentMapping);
+        }
 
         return paymentMapping;
     }
@@ -89,14 +87,14 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
 
         if (newPayment.isMappedToMembership()) {
             System.out.println(" isMappedToMembership ");
-            List<Membership> membershipList = membershipService.createsFromPayment(payer, paymentMapping, newPayment.getSum(), semesterOptional.get());
+            List<Membership> membershipList = membershipService.createsFromPaymentMapping(payer, paymentMapping, newPayment.getSum(), semesterOptional.get());
             if (membershipList.isEmpty()) {
                 this.delete(paymentMapping);
             }
 
         } else if (newPayment.isMappedToPrinter()) {
             System.out.println(" isMappedToPrinter ");
-            transactionService.createFromPayment(newPayment, payer, paymentMapping);
+            transactionService.createFromPaymentMapping(newPayment, payer, paymentMapping);
         } else {
             this.delete(paymentMapping);
         }

@@ -68,7 +68,7 @@ public class TransactionService extends AbstractDeleteService<Transaction> {
         return super.create(e);
     }
 
-    public Transaction createFromPayment(PaymentAbstract newPayment, Member payer, PaymentMapping paymentMapping) {
+    public Transaction createFromPaymentMapping(PaymentAbstract newPayment, Member payer, PaymentMapping paymentMapping) {
 
         Transaction newTransaction = new Transaction(
                 newPayment.getCreatedBy(),

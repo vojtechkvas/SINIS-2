@@ -32,7 +32,6 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
     private final PaymentService paymentService;
 
 
-
     PaymentMappingController(PaymentMappingService paymentMappingService, ModelMapper modelMapper, MemberService memberService, SemesterService semesterService, PaymentService paymentService) {
         super(modelMapper);
         this.paymentMappingService = paymentMappingService;
@@ -51,7 +50,6 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
     List<PaymentMappingGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
         return convertManyToDTO(paymentMappingService.getByMemberId(memberId, isDeletionRequested));
     }
-
 
     @PostMapping("/members/{memberId}/semesters/{semesterId}/payments/{paymentId}/payment-mappings")
     public ResponseEntity<?> create(@Validated @RequestBody PaymentMappingPostDto paymentMappingPostDto, @PathVariable Long memberId, @PathVariable Long semesterId, @PathVariable Long paymentId, @AuthenticationPrincipal Member loginMember) {

@@ -4,7 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
 import jakarta.validation.constraints.AssertTrue;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -14,14 +14,17 @@ import java.util.List;
 @Data
 public class PaymentMappingPostDto extends CreatedPostDto {
 
-    @NotBlank(message = "Type cannot be blank.")
+    @NotNull(message = "Type cannot be blank.")
     private PaymentMappingTypeEnum type;
-    private List<MembershipTypeEnum> membershipType;
+
+    private List<MembershipTypeEnum> membershipTypeList;
 
     @AssertTrue(message = "If type is equal to MEMBERSHIP than membershipType cannot be empty.")
-    public boolean isStartOfMappingPaymentBeforeEndOfMappingPayment() {
-        if (type == PaymentMappingTypeEnum. MEMBERSHIP){
-            return !membershipType.isEmpty();
+    public boolean isValidMembershipTypeList() {
+
+        System.out.println(type);
+        if (type == PaymentMappingTypeEnum.MEMBERSHIP) {
+            return membershipTypeList != null && !membershipTypeList.isEmpty();
         }
         return true;
     }
