@@ -6,12 +6,8 @@ import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.fitness.repository.GymAccessLogRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.NoSuchElementException;
-import java.util.Objects;
 
 @Service
 public class GymAccessLogService extends AbstractService<GymAccessLog> {
@@ -21,7 +17,6 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
 
 
     public GymAccessLogService(GymAccessLogRepository gymAccessLogRepository, FitnessCardService fitnessCardService) {
-
         this.gymAccessLogRepository = gymAccessLogRepository;
         this.fitnessCardService = fitnessCardService;
     }
@@ -32,44 +27,20 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
         return this.gymAccessLogRepository;
     }
 
-    /*
-    public Iterable<GymAccessLog> getAll(Boolean isCardValid) {
-        if (isCardValid) {
-            return gymAccessLogRepository.findDeleted();
-        } else {
-            return super.getAll();
-        }
-    }
-
-    public Iterable<GymAccessLog> getByMemberId(Long memberId, Boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return gymAccessLogRepository.findByMemberIdDeleted(memberId);
-        } else {
-            return gymAccessLogRepository.findByMemberIdNotDeleted(memberId);
-        }
-    }
-*/
 
     public Iterable<GymAccessLog> getByMemberId(Long memberId) {
-
         return gymAccessLogRepository.findByMemberId(memberId);
-
     }
 
 
     public GymAccessLog create(Member loginMember, GymAccessLogPostDto gymAccessLogPostDto, Member member) {
 
-
-        FitnessCard fitnessCard = this.fitnessCardService.getActiveCardByMember(member).orElseThrow(
-                () -> new EntityNotFoundException("Member with card does not exist in the database.")
-        );
+        FitnessCard fitnessCard = this.fitnessCardService.getActiveCardByMember(member);
 
         if (gymAccessLogPostDto.getCardPrint() != null && !gymAccessLogPostDto.getCardPrint().equals(fitnessCard.getCardPrint())) {
             throw new IllegalArgumentException("cardPrint is not equal to card which is own by member.");
         }
-
         gymAccessLogPostDto.setCardPrint(fitnessCard.getCardPrint());
-
 
         return create(loginMember, gymAccessLogPostDto);
     }
@@ -81,10 +52,7 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
             throw new IllegalArgumentException("CardPrint cannot be null.");
         }
 
-        FitnessCard fitnessCard = this.fitnessCardService.getByCardPrint(gymAccessLogPostDto.getCardPrint()).orElseThrow(
-                () -> new NoSuchElementException("Card do not exist in the database.")
-        );
-
+        FitnessCard fitnessCard = this.fitnessCardService.getByCardPrint(gymAccessLogPostDto.getCardPrint());
 
         GymAccessLog gymAccessLog = new GymAccessLog(
                 loginMember,

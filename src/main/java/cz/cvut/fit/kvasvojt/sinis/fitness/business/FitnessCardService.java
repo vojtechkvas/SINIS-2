@@ -6,12 +6,10 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public class FitnessCardService extends AbstractDeleteService<FitnessCard> {
@@ -60,11 +58,15 @@ public class FitnessCardService extends AbstractDeleteService<FitnessCard> {
     }
 
 
-    public Optional<FitnessCard> getActiveCardByMember(Member member) {
-        return fitnessCardRepository.findActiveCardByMember(member);
+    public FitnessCard getActiveCardByMember(Member member) {
+        return fitnessCardRepository.findActiveCardByMember(member).orElseThrow(
+                () -> new MyEntityNotFoundException("Member does not have activeCard.")
+        );
     }
 
-    public Optional<FitnessCard> getByCardPrint(String cardPrint) {
-        return fitnessCardRepository.findByCardPrint(cardPrint);
+    public FitnessCard getByCardPrint(String cardPrint) {
+        return fitnessCardRepository.findByCardPrintAndDeletedAtIsNull(cardPrint).orElseThrow(
+                () -> new MyEntityNotFoundException("FitnessCard with cardPrint " + cardPrint + " does not exist.")
+        );
     }
 }

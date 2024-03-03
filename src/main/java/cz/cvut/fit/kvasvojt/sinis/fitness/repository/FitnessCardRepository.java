@@ -4,7 +4,6 @@ import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -79,21 +78,6 @@ public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<Fi
 
     List<FitnessCard> findByMemberId(Long memberId);
 
-    @Query("SELECT e FROM FitnessCard e WHERE  " +
-            " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
-            "AND e.deletedComment IS NOT NULL   "
-
-    )
-    List<FitnessCard> findByMemberIdDeleted(Long memberId);
-
-    @Query("SELECT e FROM FitnessCard e WHERE  " +
-            " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
-            "AND e.deletedComment IS  NULL   "
-    )
-    List<FitnessCard> findByMemberIdNotDeleted(Long memberId);
-
     @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +
             " e.cardPrint = :cardPrint " +
             "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
@@ -104,12 +88,13 @@ public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<Fi
 
     @Query("SELECT e FROM FitnessCard e WHERE  " +
             " e.member = :member " +
+            " AND e.member IS NOT NULL " +
             "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
             "AND e.deletedComment IS  NULL   "
     )
     Optional<FitnessCard> findActiveCardByMember(Member member);
 
-    Optional<FitnessCard> findByCardPrint(String cardPrint);
+    Optional<FitnessCard> findByCardPrintAndDeletedAtIsNull(String cardPrint);
 
     @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +
             " e.member = :member " +
