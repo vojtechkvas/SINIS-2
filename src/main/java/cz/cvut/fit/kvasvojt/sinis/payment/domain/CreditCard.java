@@ -1,10 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentStatusEnum;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+
+import java.time.LocalDateTime;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -30,7 +33,7 @@ public class CreditCard extends PaymentAbstract {
     private String statusDescription;
 
     @Column(name = "pays_payment_start")
-    private String paymentStart;
+    private LocalDateTime paymentStart;
 
 
     public CreditCard(
@@ -45,16 +48,33 @@ public class CreditCard extends PaymentAbstract {
 
     @Override
     public boolean isMappedToMembership() {
-        return false;
+        return getTypeOfMapping().equalsIgnoreCase(PaymentMappingTypeEnum.MEMBERSHIP.getType());
     }
 
     @Override
     public boolean isMappedToPrinter() {
-        return true;
+        return getTypeOfMapping().equalsIgnoreCase(PaymentMappingTypeEnum.PRINTER.getType());
     }
+
 
     @Override
     public Long getPayerId() {
-        return  Long.valueOf(this.getMerchantId().trim());
+        return Long.valueOf(this.getMemberId().trim());
+    }
+
+    public String getTypeOfMapping() {
+        String[] parts = merchantId.split("-");
+        if (parts.length != 2) {
+            return "";
+        }
+        return parts[0];
+    }
+
+    public String getMemberId() {
+        String[] parts = merchantId.split("-");
+        if (parts.length != 2) {
+            return "";
+        }
+        return parts[1];
     }
 }

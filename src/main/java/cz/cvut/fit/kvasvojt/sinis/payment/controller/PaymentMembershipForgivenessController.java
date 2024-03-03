@@ -51,21 +51,15 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     public ResponseEntity<?> create(@RequestBody PaymentMembershipForgivenessPostDto paymentMembershipWaivedPostDto, @PathVariable Long memberId, @PathVariable Long semesterId, @AuthenticationPrincipal Member loginMember) {
 
         Member member = this.memberService.getEntityById(memberId);
-
         Semester semester = this.semesterService.getEntityById(semesterId);
-
         MembershipType membershipType = this.membershipTypeService.getByMembershipType(paymentMembershipWaivedPostDto.getMembershipType());
 
-
-        PaymentMembershipForgiveness paymentMembershipWaived;
-
-        paymentMembershipWaived = paymentMembershipForgivenessService.create(loginMember, paymentMembershipWaivedPostDto.getCreatedComment(), member, membershipType, semester);
+        PaymentMembershipForgiveness paymentMembershipWaived = paymentMembershipForgivenessService.create(loginMember, paymentMembershipWaivedPostDto.getCreatedComment(), member, membershipType, semester);
 
         return new ResponseEntity<>(convertToDto(paymentMembershipWaived), HttpStatus.CREATED);
     }
 
     @Override
-
     @PatchMapping("/payment-membership-forgivenesses/{paymentMembershipForgivenessId}")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long paymentMembershipForgivenessId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, paymentMembershipForgivenessId, loginMember);

@@ -1,23 +1,30 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.controller.dto;
 
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentStatusEnum;
+import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
+import java.time.LocalDateTime;
+
 @Data
 public class CreditCardPostDto extends PaymentPostDto {
 
-    @Size(max = 3, message = "CountryShort must be at most 3 characters long")
-    @NotBlank(message = "Country cannot be blank.")
-    private String countryShort ;
+    @NotBlank(message = "MerchantId cannot be blank.")
+    private String merchantId;
 
-    @NotBlank(message = "City cannot be blank.")
-    private String city;
+    @NotBlank(message = "OrderId cannot be blank.")
+    private String orderId;
 
-    @NotBlank(message = "Street cannot be blank.")
-    private String street;
+    @NotNull(message = "Status cannot be blank.")
+    private PaymentStatusEnum status;
 
-    @Positive(message = "Street number must be a positive integer.")
-    private int streetNumber;
+    @NotBlank(message = "StatusDescription cannot be blank.")
+    private String statusDescription;
+
+    @NotNull(message = "PaymentStart cannot be blank.")
+    private LocalDateTime paymentStart;
 }

@@ -32,11 +32,10 @@ public class PaymentMembershipForgivenessService extends AbstractDeleteService<P
 
     public PaymentMembershipForgiveness create(Member loginMember, String createdComment, Member member, MembershipType membershipType, Semester semester) {
 
-        Membership membership = new Membership(member, membershipType, semester);
-        membership = membershipService.create(membership);
+        Membership newMembership = new Membership(member, membershipType, semester);
+        newMembership = membershipService.create(newMembership);
 
-
-        PaymentMembershipForgiveness paymentMembershipForgiveness = new PaymentMembershipForgiveness(loginMember, createdComment, membership);
+        PaymentMembershipForgiveness paymentMembershipForgiveness = new PaymentMembershipForgiveness(loginMember, createdComment, newMembership);
         paymentMembershipForgiveness = create(paymentMembershipForgiveness);
 
         return paymentMembershipForgiveness;

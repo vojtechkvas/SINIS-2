@@ -43,21 +43,14 @@ public interface MembershipRepository extends JpaRepository<Membership, Long> {
     @Query("SELECT COUNT(ms) > 0 FROM Membership ms " +
             "JOIN Member m ON ms.member = m " +
             "JOIN MembershipType mt ON ms.membershipType = mt " +
-            "JOIN BlockMembership bms ON bms.member = m " +
 
             "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership = ms " +
             "LEFT JOIN PaymentMapping pm ON pm = ms.paymentMapping " +
 
             "WHERE " +
-/*
-            "  ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
-            "AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
-            "AND ms.membershipType.membershipType = :membershipType " +
 
-            "AND  " +
-            */
 
-            "((" +
+            "(( " +
             "pm IS  NULL " +
             "AND pf IS NOT NULL " +
             "AND pf.deletedAt IS NULL " +
@@ -66,15 +59,15 @@ public interface MembershipRepository extends JpaRepository<Membership, Long> {
             "pf IS  NULL " +
             "AND pm  IS NOT NULL " +
             "AND pm.deletedAt IS NULL " +
-            "))" +
+            ")) " +
 
 
-            "AND mt.membershipType = :m_membershipType "+
-            "AND ms.semester = :m_semester "+
+            "AND mt = :m_membershipType " +
+            "AND ms.semester = :m_semester " +
             "AND m = :m_member "
     )
-    List<Membership> existsValidCurrent(@Param("m_semester") Semester m_semester,
-                                @Param("m_membershipType") MembershipType m_membershipType,
-                                @Param("m_member") Member m_member);
+    boolean existsMembership(@Param("m_semester") Semester m_semester,
+                             @Param("m_membershipType") MembershipType m_membershipType,
+                             @Param("m_member") Member m_member);
 
 }

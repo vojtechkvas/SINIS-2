@@ -136,7 +136,7 @@ public class SinisApplication {
         Member headGymAdmin = createUser("headGymAdmin", RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS, sysMember);
         Member chairAdmin = createUser("chairAdmin", RoleTypeEnum.ROLE_CHAIR_MAN, sysMember);
         Member accountant = createUser("accountant", RoleTypeEnum.ROLE_ACCOUNTANT, sysMember);
-        Member registrator = createUser("registrator", RoleTypeEnum.ROLE_REGISTRAR, sysMember);
+        Member registrar = createUser("registrar", RoleTypeEnum.ROLE_REGISTRAR, sysMember);
         //   Member accountant = createUser("accountant", RoleTypeEnum.ACCOUNTANT, sysMember);
 
 
@@ -171,7 +171,7 @@ public class SinisApplication {
         }
 
         try {
-            roleAssignmentRepository.save(new RoleAssignment(member, "ff", roleRepository.findByType(role).get(), createdBy));
+            roleAssignmentRepository.save(new RoleAssignment(createdBy, "ff", roleRepository.findByType(role).get(), member));
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -740,8 +740,8 @@ public class SinisApplication {
 
         List<Semester> semesterTypeList = new ArrayList<>();
 
-        semesterTypeList.add(new Semester(sysMember, 2025, true, LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2020, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0)));
-        semesterTypeList.add(new Semester(sysMember, 2025, false, LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2025, Month.JANUARY, 1, 0, 0), LocalDateTime.of(2026, Month.JANUARY, 1, 0, 0)));
+        semesterTypeList.add(new Semester(sysMember, 2025, true, LocalDateTime.of(2025, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2025, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0)));
+        semesterTypeList.add(new Semester(sysMember, 2025, false, LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2026, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2026, Month.SEPTEMBER, 1, 0, 0)));
 
         try {
             semesterRepository.saveAll(semesterTypeList);

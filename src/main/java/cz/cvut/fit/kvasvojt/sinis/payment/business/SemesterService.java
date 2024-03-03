@@ -25,12 +25,11 @@ public class SemesterService extends AbstractService<Semester> {
 
 
     public boolean hasTimeConflict(Semester semester) {
-        return semesterRepository.hasTimeConflict(semester);
+        return semesterRepository.hasTimeConflict(semester.getStartOfMappingPayment(), semester.getEndOfMappingPayment(), semester.getIdSemester());
     }
 
-    public Optional<Semester> getCurrentSemesterForMapping(     ) {
-
-        return semesterRepository. findCurrentSemesterForMapping( );
+    public Optional<Semester> getCurrentSemesterForMapping() {
+        return semesterRepository.findCurrentSemesterForMapping();
     }
 
     @Override
@@ -45,7 +44,7 @@ public class SemesterService extends AbstractService<Semester> {
     @Override
     public Semester update(Semester e) {
         if (hasTimeConflict(e)) {
-            throw new TimeConflictException("Time conflict detected in mapping payment. Cannot create semester.");
+            throw new TimeConflictException("Time conflict detected in mapping payment. Cannot update semester.");
         }
         return super.create(e);
     }

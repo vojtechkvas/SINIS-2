@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface PaymentMappingRepository extends MyInterfaceDeleteJpaRepository<PaymentMapping, Long> {
@@ -58,4 +59,11 @@ public interface PaymentMappingRepository extends MyInterfaceDeleteJpaRepository
             "AND pm.deletedComment IS  NULL "
     )
     Iterable<PaymentMapping> findByMemberIdAndDeletedAtIsNull(Long memberId);
+
+    @Query("SELECT pm FROM PaymentMapping pm   " +
+            "WHERE pm.payment = :payment " +
+            "AND pm.deletedAt IS NULL AND pm.deletedBy IS NULL " +
+            "AND pm.deletedComment IS  NULL "
+    )
+    Optional<PaymentMapping> findActiveMapping(PaymentAbstract payment);
 }

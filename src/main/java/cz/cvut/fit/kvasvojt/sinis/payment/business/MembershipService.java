@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.business.BlockMembershipService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
@@ -13,21 +14,20 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class MembershipService extends AbstractService<Membership> {
     private final MembershipRepository membershipRepository;
 
     private final MembershipTypeService membershipTypeService;
-    private final SemesterService semesterService;
+    private final BlockMembershipService blockMembershipService;
 
 
-    public MembershipService(MembershipRepository membershipRepository, MembershipTypeService membershipTypeService, SemesterService semesterService) {
+    public MembershipService(MembershipRepository membershipRepository, MembershipTypeService membershipTypeService, BlockMembershipService blockMembershipService) {
         super();
         this.membershipRepository = membershipRepository;
         this.membershipTypeService = membershipTypeService;
-        this.semesterService = semesterService;
+        this.blockMembershipService = blockMembershipService;
     }
 
     @Override
@@ -49,24 +49,16 @@ public class MembershipService extends AbstractService<Membership> {
     }
 
 
-    public List<Membership> createsFromPayment(Member member, PaymentMapping paymentMapping, int sum) {
+    public List<Membership> createsFromPayment(Member member, PaymentMapping paymentMapping, int sum, Semester semester) {
         List<Membership> membershipList = new java.util.ArrayList<>(Collections.emptyList());
 
-
-        Optional<Semester> semesterOptional = semesterService.getCurrentSemesterForMapping();
-
-        if (semesterOptional.isEmpty()) {
-            System.out.println("Semester not found.");
-            return membershipList;
-        }
-
-        for (MembershipType membershipType : membershipTypeService.getMembershipTypesBySum(sum, member, semesterOptional.get())) {
+        for (MembershipType membershipType : membershipTypeService.getMembershipTypesBySum(sum, member, semester)) {
             Membership membership = new Membership(
                     member,
                     membershipType,
-                    semesterOptional.get()
-
+                    semester
             );
+
             membership.setPaymentMapping(paymentMapping);
             this.create(membership);
             membershipList.add(membership);
@@ -78,10 +70,18 @@ public class MembershipService extends AbstractService<Membership> {
     @Override
     public Membership create(Membership e) {
 
+
+        System.out.println("  Membership create( 000000000 ");
+
+        if (blockMembershipService.isBlockByMembership(e.getMember())) {
+            throw new EntityAlreadyAssignedException("Cannot create membership because user is block.");
+        }
+        System.out.println("  Membership create( 1111 ");
         if (this.existsMembership(e)) {
+            System.out.println("  Membership create( 22222 ");
             throw new EntityAlreadyAssignedException("Cannot create membership because user already has valid membership.");
         }
-
+        System.out.println("  Membership create(  end ");
         return super.create(e);
     }
 
@@ -97,10 +97,13 @@ public class MembershipService extends AbstractService<Membership> {
 
     public boolean existsMembership(Membership e) {
 
-        return !membershipRepository.existsValidCurrent(
+        return   /*false;
+         */
+                membershipRepository.existsMembership(
                 e.getSemester(),
                 e.getMembershipType(),
                 e.getMember()
-        ).isEmpty();
+        );
+
     }
 }

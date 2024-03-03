@@ -6,18 +6,27 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Repository
 public interface SemesterRepository extends JpaRepository<Semester, Long> {
 
-    @Query("SELECT COUNT(s) > 0 FROM Semester s " +
-            "WHERE ((s.startOfMappingPayment <= :#{#newSemester.endOfMappingPayment} AND :#{#newSemester.startOfMappingPayment} <= s.endOfMappingPayment )" +
-            "OR     (:#{#newSemester.endOfMappingPayment} <= s.startOfMappingPayment AND :#{#newSemester.startOfMappingPayment} <= s.endOfMappingPayment )" +
-            "OR     (s.startOfMappingPayment <= :#{#newSemester.endOfMappingPayment} AND s.endOfMappingPayment <= :#{#newSemester.startOfMappingPayment} ))" +
 
-            "AND s.idSemester != :#{#newSemester.idSemester}")
-    boolean hasTimeConflict(@Param("newSemester") Semester newSemester);
+    @Query("SELECT  COUNT(s) > 0 FROM Semester s " +
+            "WHERE (:newSemesterStart BETWEEN s.startOfMappingPayment AND s.endOfMappingPayment) " +
+            "OR (:newSemesterEnd BETWEEN s.startOfMappingPayment AND s.endOfMappingPayment) " +
+            "OR (s.startOfMappingPayment BETWEEN :newSemesterStart AND :newSemesterEnd) " +
+            "OR (s.endOfMappingPayment BETWEEN :newSemesterStart AND :newSemesterEnd)" +
+
+            "AND (s.idSemester != :idSemester OR :idSemester IS NULL)")
+    boolean hasTimeConflict(@Param("newSemesterStart") LocalDateTime newSemesterStart,
+                            @Param("newSemesterEnd") LocalDateTime newSemesterEnd,
+                            @Param("idSemester") Long idSemester
+
+                            );
+
+
 
     @Query("SELECT s FROM Semester s " +
             "WHERE s.startOfMappingPayment <= CURRENT_TIMESTAMP AND CURRENT_TIMESTAMP <= s.endOfMappingPayment"

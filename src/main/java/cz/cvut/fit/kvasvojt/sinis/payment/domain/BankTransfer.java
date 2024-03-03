@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.BankTransferTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import lombok.Data;
@@ -19,7 +19,7 @@ public class BankTransfer extends PaymentAbstract {
 
 
     @Column(name = "variable")
-    private String variable= "";
+    private String variable = "";
 
     @Column(name = "specific")
     private String specific = "";
@@ -45,13 +45,14 @@ public class BankTransfer extends PaymentAbstract {
 
     @Override
     public boolean isMappedToMembership() {
-        return specific.equals(BankTransferTypeEnum.MEMBERSHIP.getType());
+        return specific.equalsIgnoreCase(PaymentMappingTypeEnum.MEMBERSHIP.getType());
     }
 
     @Override
     public boolean isMappedToPrinter() {
-        return specific.equals(BankTransferTypeEnum.PRINTER.getType());
+        return specific.equalsIgnoreCase(PaymentMappingTypeEnum.PRINTER.getType());
     }
+
     @Override
     public Long getPayerId() {
         return Long.valueOf(this.getVariable().trim());

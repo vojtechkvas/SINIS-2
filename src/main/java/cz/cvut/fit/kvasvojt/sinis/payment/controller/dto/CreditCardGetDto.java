@@ -1,11 +1,17 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.controller.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.CountryDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentStatusEnum;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+import java.time.LocalDateTime;
+
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class CreditCardGetDto extends PaymentGetDto {
-    private CountryDto country;
-    private MemberGetDto member;
+    private String merchantId;
+    private String orderId;
+    private PaymentStatusEnum status;
+    private String statusDescription;
+    private LocalDateTime paymentStart;
 }
