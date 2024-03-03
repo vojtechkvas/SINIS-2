@@ -3,7 +3,6 @@ package cz.cvut.fit.kvasvojt.sinis.myInterfaces.exceptionHandler;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.*;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
@@ -11,7 +10,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
@@ -41,11 +40,9 @@ public class GlobalExceptionHandler {
     @ResponseBody
     public Map<String, Object> handleHttpMessageNotReadableException(HttpMessageNotReadableException ex) {
         Map<String, Object> errorResponse = new HashMap<>();
-        if (ex.getCause() instanceof JsonMappingException) {
-            JsonMappingException jsonMappingException = (JsonMappingException) ex.getCause();
-            if (jsonMappingException instanceof InvalidFormatException) {
-                InvalidFormatException invalidFormatException = (InvalidFormatException) jsonMappingException;
-                String fieldName = invalidFormatException.getPath().get(0).getFieldName();
+        if (ex.getCause() instanceof JsonMappingException jsonMappingException) {
+            if (jsonMappingException instanceof InvalidFormatException invalidFormatException) {
+                String fieldName = invalidFormatException.getPath().getFirst().getFieldName();
                 Object fieldValue = invalidFormatException.getValue();
                 String message = "Invalid value for field '" + fieldName + "': " + fieldValue + ".";
                 errorResponse.put("message", message);
@@ -63,10 +60,7 @@ public class GlobalExceptionHandler {
     @ResponseBody
     public Map<String, Object> handleEntityAlreadyDeletedException(Exception ex) {
         Map<String, Object> response = new HashMap<>();
-        //  response.put("error", "Conflict");
         response.put("message", ex.getMessage());
-        //     response.put("timestamp", LocalDateTime.now());
-        //     response.put("status", HttpStatus.CONFLICT.value());
         return response;
     }
 
@@ -91,10 +85,7 @@ public class GlobalExceptionHandler {
     @ResponseBody
     public Map<String, Object> handleEntityNotFoundException(EntityNotFoundException ex) {
         Map<String, Object> response = new HashMap<>();
-        //    response.put("error", "NOT_FOUND");
         response.put("message", ex.getMessage());
-        //     response.put("timestamp", LocalDateTime.now());
-        //     response.put("status", HttpStatus.CONFLICT.value());
 
         return response;
     }
@@ -105,13 +96,11 @@ public class GlobalExceptionHandler {
     public Map<String, Object> handleIllegalStateException(IllegalStateException ex) {
         Map<String, Object> response = new HashMap<>();
         response.put("message", ex.getMessage());
-        //     response.put("timestamp", LocalDateTime.now());
-        //     response.put("status", HttpStatus.CONFLICT.value());
 
         return response;
     }
 
-    @ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
+    @ExceptionHandler({org.springframework.security.access.AccessDeniedException.class, UsernameNotFoundException.class })
     @ResponseStatus(HttpStatus.FORBIDDEN)
     @ResponseBody
     public Map<String, Object> handleAccessDeniedException(org.springframework.security.access.AccessDeniedException ex) {
