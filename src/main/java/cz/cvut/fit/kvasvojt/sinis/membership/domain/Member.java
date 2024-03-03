@@ -1,12 +1,21 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
+import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberEntityListener;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
+import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
+import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.ToString;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.Where;
 import org.hibernate.annotations.WhereJoinTable;
 import org.springframework.security.core.GrantedAuthority;
@@ -20,6 +29,7 @@ import java.util.stream.Collectors;
 @Data
 @Entity
 @Table(name = "member", uniqueConstraints = @UniqueConstraint(name = "unique_active_email_constraint", columnNames = "active_email"))
+@EntityListeners(MemberEntityListener.class)
 public class Member implements EntityWithId, UserDetails {
 
     @Id
@@ -27,21 +37,50 @@ public class Member implements EntityWithId, UserDetails {
     @Column(name = "id_member")
     private Long idMember;
 
-    @JsonIgnore
     @ToString.Exclude
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER, mappedBy = "member")
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
     private List<Address> addresses;
+
+    @ToString.Exclude
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
+    private List<BlockMembership> blockMemberships;
+
+
+    @ToString.Exclude
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
+    private List<RoomAccommodation> roomAccommodations;
+
+    @ToString.Exclude
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
+    private List<EmailSinisAlias> emailSinisAlias;
+
+    @ToString.Exclude
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
+    private List<Device> devices;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "member")
+    private List<Transaction> transactions;
+
+//    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "member")
+    private List<FitnessCard> fitnessCards;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "member")
+    private List<StuffAssignment> stuffAssignments;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "member")
+    private List<Membership> memberships;
+
+
 
     @ManyToOne
     @JoinColumn(name = "id_country", referencedColumnName = "id_country", nullable = false)
     private Country country;
-
-
-    @JsonIgnore
-    @ToString.Exclude
-    @OneToMany(mappedBy = "member", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<RoleAssignment> roleAssignments;
-
 
     @Column(name = "first_name", nullable = false, length = 30)
     private String firstName;
@@ -86,7 +125,7 @@ public class Member implements EntityWithId, UserDetails {
     private LocalDateTime deletionRequestAt;
 
     @ManyToOne
-    @JsonIgnore
+    @ToString.Exclude
     @JoinColumn(name = "deletion_request_by", referencedColumnName = "id_member")
     private Member deletionRequestBy;
 
@@ -130,7 +169,7 @@ public class Member implements EntityWithId, UserDetails {
 
         return getAuthorities().parallelStream()
                 .map(GrantedAuthority::getAuthority)
-                .anyMatch(authority -> authority.equals(  roleTypeEnum.getValue()));
+                .anyMatch(authority -> authority.equals(roleTypeEnum.getValue()));
     }
 
     @Override
@@ -142,23 +181,23 @@ public class Member implements EntityWithId, UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
         Set<SimpleGrantedAuthority> setSimpleGrantedAuthority = getRoles().stream()
-                .map(role -> new SimpleGrantedAuthority(  role.getType().getValue()))
+                .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
                 .collect(Collectors.toSet());
 
-        setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_MEMBER.getValue()) );
+        setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_MEMBER.getValue()));
 
         if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_GOD_ADMIN))) {
             setSimpleGrantedAuthority.addAll(Arrays.stream(RoleTypeEnum.values())
-                    .map(role -> new SimpleGrantedAuthority( role.getValue()))
+                    .map(role -> new SimpleGrantedAuthority(role.getValue()))
                     .collect(Collectors.toSet()));
         }
 
         if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS))) {
-            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority( RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS.getValue()));
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS.getValue()));
         }
 
         if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS))) {
-            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(  RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS.getValue()));
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS.getValue()));
         }
         System.out.println(setSimpleGrantedAuthority);
         return setSimpleGrantedAuthority;

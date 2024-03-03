@@ -25,11 +25,6 @@ public class Role implements EntityWithId {
     @Column(unique = true)
     private String description;
 
- /*
-   @OneToMany(fetch = FetchType.EAGER, mappedBy = "role")
-    private List<RoleAssignment> roleAssignments;
-*/
-
     public Role(RoleTypeEnum type, String description) {
         this.type = type;
         this.description = description;

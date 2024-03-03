@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.BlockMembership;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.BlockMembershipRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
@@ -31,4 +32,9 @@ public class BlockMembershipService extends AbstractDeleteService<BlockMembershi
             return blockMembershipRepository.findByMemberId(memberId);
         }
     }
+
+    public boolean isBlockByMembership(Member e) {
+        return blockMembershipRepository.isBlock(e);
+    }
+
 }

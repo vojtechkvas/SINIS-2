@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.ChangePasswordPatchDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberPostDto;
+import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberPutDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
@@ -105,7 +106,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     }
 
     @PutMapping("/members/{memberId}")
-    public ResponseEntity<?> update(@Validated @RequestBody MemberPostDto updateMemberDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> update(@Validated @RequestBody MemberPutDto updateMemberDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
         if (updateMemberDto.getIdentityCheck() && !loginMember.hasRole(RoleTypeEnum.ROLE_GOD_ADMIN)) {
             throw new AccessDeniedException("You do not have rights to change attributes of identity check user.");
@@ -117,14 +118,27 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
             throw new AttributeOfEntityTakenException("Email is already taken!");
         }
 
-
+        System.out.println(  "member"  );
+        System.out.println(  member  );
+        System.out.println(  member.getPassword()  );
+        System.out.println(  member.getIdMember()  );
+        System.out.println(  memberId  );
         Member newMember = convertToEntityUpdate(member, updateMemberDto);
+        System.out.println(  member.getPassword()  );;
+        System.out.println(  member.getPassword()  );;
+        System.out.println(  member.getPassword()  );;
+        System.out.println(  member.getPassword()  );;
+        System.out.println(  member.getPassword()  );;
+        System.out.println(  member.getPassword()  );
 
         if (updateMemberDto.getIdentityCheck()) {
 
             if (loginMember != null) {
 
                 if (loginMember.hasRole(RoleTypeEnum.ROLE_REGISTRAR) || loginMember.hasRole(RoleTypeEnum.ROLE_NET_ADMIN)) {
+
+                    System.out.println( " member.getPassword() " );
+                    System.out.println(  member.getPassword()  );
                     newMember = convertToEntityUpdate(member, updateMemberDto, loginMember);
                 } else {
                     throw new AccessDeniedException("You do not have rights for identityCheck.");
@@ -160,23 +174,27 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
         return member;
     }
 
-    private Member convertToEntityUpdate(Member member, MemberPostDto memberPostDto, Member identityCheckBy) {
-
-        Member newMember = convertToEntityUpdate(member, memberPostDto);
+    private Member convertToEntityUpdate(Member member, MemberPutDto memberPutDto, Member identityCheckBy) {
+        System.out.println(   "convertToEntityUp date "    );
+        System.out.println(   identityCheckBy.getPassword()    );
+        System.out.println(   member.getPassword()    );
+        Member newMember = convertToEntityUpdate(member, memberPutDto);
         newMember.setIdentityCheckBy(identityCheckBy);
         newMember.setIdentityCheck(true);
         newMember.setIdentityCheckAt(LocalDateTime.now());
         return newMember;
     }
 
-    private Member convertToEntityUpdate(Member member, MemberPostDto memberPostDto) {
-        Country country = this.countryService.getByCountryShort(memberPostDto.getCountryShort());
+    private Member convertToEntityUpdate(Member member, MemberPutDto memberPutDto) {
+        System.out.println(   "convertToEntityUpdate 2"    );
+        Country country = this.countryService.getByCountryShort(memberPutDto.getCountryShort());
 
-        modelMapper.map(memberPostDto, member);
+        System.out.println(   member.getPassword()   );
+        modelMapper.map(memberPutDto, member);
+        System.out.println(   member.getPassword()   );
+        System.out.println( "  member.getPassword() "  );
 
-        if (memberPostDto.getPassword() != null) {
-            member.setPassword(passwordEncoder.encode(memberPostDto.getPassword()));
-        }
+
 
         member.setCountry(country);
         return member;

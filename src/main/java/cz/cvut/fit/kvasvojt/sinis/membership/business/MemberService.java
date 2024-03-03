@@ -58,6 +58,7 @@ public class MemberService extends AbstractService<Member> {
 
         LocalDateTime currentDate = LocalDate.now().atStartOfDay();
         LocalDateTime willBeDeleteAt = currentDate.plusYears(1).withMonth(10).withDayOfMonth(1);
+        //      LocalDateTime willBeDeleteAt = LocalDate.now().atStartOfDay();
 
 
         member.deleteRequest(login, comment, willBeDeleteAt);
@@ -78,5 +79,10 @@ public class MemberService extends AbstractService<Member> {
         updateMember.setPassword(newPassword);
         return updateMember;
     }
+
+    public List<Member> getMembersToDelete() {
+        return memberRepository.findMembersToDelete();
+    }
+
 }
 

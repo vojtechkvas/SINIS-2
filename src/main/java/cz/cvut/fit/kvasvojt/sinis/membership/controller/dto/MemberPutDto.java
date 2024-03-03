@@ -22,8 +22,6 @@ public class MemberPutDto {
     @NotNull(message = "Identity check cannot be blank")
     private Boolean identityCheck;
 
-    private String password;
-
     @NotBlank(message = "Active email cannot be blank")
     @Email(message = "Invalid email")
     private String activeEmail;

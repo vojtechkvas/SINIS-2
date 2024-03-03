@@ -3,6 +3,8 @@ package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Data
 @Entity
@@ -19,7 +21,7 @@ public class Address extends CreatedDeleted {
     private Country country;
 
     @ManyToOne
-    @JoinColumn(name = "id_member")
+    @JoinColumn(name = "id_member", nullable = false)
     private Member member;
 
 

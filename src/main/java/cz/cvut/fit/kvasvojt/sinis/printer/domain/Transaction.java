@@ -20,7 +20,7 @@ public class Transaction extends CreatedDeleted {
     private Long idTransaction;
 
     @ManyToOne
-    @JoinColumn(name = "id_member", nullable = false)
+    @JoinColumn(name = "id_member")
     private Member member;
 
     @OneToOne

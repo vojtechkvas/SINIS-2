@@ -16,7 +16,7 @@ public class FitnessCard extends CreatedDeleted {
     private Long idFitnessCard;
 
     @ManyToOne
-    @JoinColumn(name = "id_member", nullable = false)
+    @JoinColumn(name = "id_member")
     private Member member;
 
     @Column(name = "card_print", nullable = false)

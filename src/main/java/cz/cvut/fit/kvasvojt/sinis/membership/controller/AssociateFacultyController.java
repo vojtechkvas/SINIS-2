@@ -49,7 +49,7 @@ public class AssociateFacultyController extends AbstractDeleteController<Associa
     @PostMapping("/members/{memberId}/faculties/{facultyId}/associate-faculties")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     public ResponseEntity<?> create(@Validated @RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long facultyId, @AuthenticationPrincipal Member loginMember) {
-
+System.out.println(    "create create"      );
         AssociateFaculty newAssociateFaculty = convertToEntity(createdPostDto, loginMember, memberId, facultyId);
         newAssociateFaculty = this.associateFacultyService.create(newAssociateFaculty);
 

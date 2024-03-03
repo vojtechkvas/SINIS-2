@@ -18,7 +18,7 @@ public class Membership implements EntityWithId {
     private Long idMembership;
 
     @ManyToOne
-    @JoinColumn(name = "id_member", nullable = false)
+    @JoinColumn(name = "id_member")
     private Member member;
 
     @OneToOne(mappedBy = "membership")

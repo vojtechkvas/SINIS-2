@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 @Data
 public class MemberGetDto {
 
+    private Long idMember;
 
     private String firstName;
 

@@ -5,6 +5,8 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.ToString;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Data
 @Entity
@@ -16,15 +18,17 @@ public class RoleAssignment extends CreatedDeleted {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idRoleAssignment;
 
-    @JsonIgnore
-    @ToString.Exclude
     @ManyToOne
-    @JoinColumn(name = "id_member")
+    @JoinColumn(name = "id_member", nullable = false)
     private Member member;
 
     @ManyToOne
     @JoinColumn(name = "id_role")
     private Role role;
+
+    @Version
+    @Column(name = "version")
+    private Integer version;
 
 
     public RoleAssignment(

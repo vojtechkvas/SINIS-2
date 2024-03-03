@@ -11,17 +11,19 @@ import java.util.List;
 @Component
 @EnableScheduling
 public class MemberCleanupScheduler {
+    private final MemberService memberService;
     private final MemberRepository memberRepository;
 
-    public MemberCleanupScheduler(MemberRepository memberRepository) {
+    public MemberCleanupScheduler(MemberService memberService, MemberRepository memberRepository) {
+        this.memberService = memberService;
         this.memberRepository = memberRepository;
     }
 
-    @Scheduled(cron = "0 0 0 * * ?")
+    @Scheduled(cron = "0 0 0 * * *")
     public void processDeleteRequests() {
-        List<Member> membersToDelete = memberRepository.findMembersToDelete();
+        System.out.println("processDeleteRequests");
+        List<Member> membersToDelete = memberService.getMembersToDelete();
 
-      memberRepository.deleteAll(membersToDelete);
-
+        memberRepository.deleteAll(membersToDelete);
     }
 }
