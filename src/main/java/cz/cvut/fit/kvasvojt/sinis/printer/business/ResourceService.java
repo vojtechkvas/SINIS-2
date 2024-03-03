@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
@@ -67,7 +68,9 @@ public class ResourceService extends AbstractDeleteService<Resource> {
         return true;
     }
 
-    public Optional<Resource> getCurrentType(PrinterResourceEnum type) {
-        return resourceRepository.findCurrentType(type);
+    public Resource getCurrentType(PrinterResourceEnum type) {
+        return resourceRepository.findCurrentType(type).orElseThrow(
+                () -> new MyEntityNotFoundException("Current printer resources " + type.getValue()  + " does not have price.")
+        );
     }
 }

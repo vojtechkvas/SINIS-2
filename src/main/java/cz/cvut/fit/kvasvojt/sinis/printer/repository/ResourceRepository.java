@@ -32,10 +32,11 @@ public interface ResourceRepository extends MyInterfaceDeleteJpaRepository<Resou
     )
     List<Resource> findNotDeletedAndByType(PrinterResourceEnum type);
 
-    @Query("SELECT e FROM Resource e WHERE " +
+    @Query(" SELECT e FROM Resource e WHERE " +
             " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
             " AND e.deletedComment IS NULL " +
             " AND e.type = :type " +
+            " AND e.priceBegin < CURRENT_TIMESTAMP AND CURRENT_TIMESTAMP < e.priceEnd " +
             " ORDER BY e.createdAt DESC " +
             " LIMIT 1 "
     )

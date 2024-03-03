@@ -123,28 +123,26 @@ public class PrintService extends AbstractService<Print> {
 
     public HashMap<PrinterResourceEnum, Resource> getResources(PrintPostDto printPostDto) {
 
-        Optional<Resource> cyan = resourceService.getCurrentType(PrinterResourceEnum.CYAN);
-        Optional<Resource> black = resourceService.getCurrentType(PrinterResourceEnum.BLACK);
-        Optional<Resource> magenta = resourceService.getCurrentType(PrinterResourceEnum.MAGENTA);
-        Optional<Resource> yellow = resourceService.getCurrentType(PrinterResourceEnum.YELLOW);
-        Optional<Resource> a3 = resourceService.getCurrentType(PrinterResourceEnum.A3);
-        Optional<Resource> a4 = resourceService.getCurrentType(PrinterResourceEnum.A4);
+        Resource cyan = resourceService.getCurrentType(PrinterResourceEnum.CYAN);
+        Resource black = resourceService.getCurrentType(PrinterResourceEnum.BLACK);
+        Resource magenta = resourceService.getCurrentType(PrinterResourceEnum.MAGENTA);
+        Resource yellow = resourceService.getCurrentType(PrinterResourceEnum.YELLOW);
+        Resource a3 = resourceService.getCurrentType(PrinterResourceEnum.A3);
+        Resource a4 = resourceService.getCurrentType(PrinterResourceEnum.A4);
 
-        if (cyan.isEmpty() || black.isEmpty() || magenta.isEmpty() || yellow.isEmpty() || a3.isEmpty() || a4.isEmpty()) {
-            throw new PriceForPrinterResourceHasGapException("Current printer resources does not have price.");
-        }
+
 
         HashMap<PrinterResourceEnum, Resource> hashMap = new HashMap<>();
 
-        hashMap.put(PrinterResourceEnum.CYAN, cyan.get());
-        hashMap.put(PrinterResourceEnum.BLACK, black.get());
-        hashMap.put(PrinterResourceEnum.MAGENTA, magenta.get());
-        hashMap.put(PrinterResourceEnum.YELLOW, yellow.get());
+        hashMap.put(PrinterResourceEnum.CYAN, cyan);
+        hashMap.put(PrinterResourceEnum.BLACK, black);
+        hashMap.put(PrinterResourceEnum.MAGENTA, magenta);
+        hashMap.put(PrinterResourceEnum.YELLOW, yellow);
 
         if (printPostDto.getPaperResource() == PrinterResourceEnum.A3) {
-            hashMap.put(PrinterResourceEnum.A3, a3.get());
+            hashMap.put(PrinterResourceEnum.A3, a3);
         } else {
-            hashMap.put(PrinterResourceEnum.A4, a4.get());
+            hashMap.put(PrinterResourceEnum.A4, a4);
         }
 
         return hashMap;
