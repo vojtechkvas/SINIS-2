@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.stuff.business;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.enums.StuffTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffRepository;
@@ -23,7 +24,7 @@ public class StuffService extends AbstractService<Stuff> {
 
     public Stuff getByType(StuffTypeEnum type) {
         return stuffRepository.findByType(type).orElseThrow(
-                () -> new EntityNotFoundException(type + " does not exist in the database.")
+                () -> new MyEntityNotFoundException(type + " does not exist in the database.")
         );
     }
 }
