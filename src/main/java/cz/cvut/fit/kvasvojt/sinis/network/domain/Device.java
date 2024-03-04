@@ -5,9 +5,11 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.ToString;
 
 import java.net.InetAddress;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Entity
@@ -50,6 +52,10 @@ public class Device extends CreatedDeleted {
     @JoinColumn(name = "id_ip_address")
     private IpAddress ipAddress;
 
+
+    @ToString.Exclude
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "device")
+    private List<BlockDevice> blockDevices;
 
     public Device() {
         super();

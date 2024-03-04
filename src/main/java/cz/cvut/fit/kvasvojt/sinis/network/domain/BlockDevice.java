@@ -3,10 +3,13 @@ package cz.cvut.fit.kvasvojt.sinis.network.domain;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
+import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.ToString;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Entity
@@ -30,6 +33,13 @@ public class BlockDevice extends CreatedDeleted implements EntityWithId {
     @Column(name = "message_for_block_member", nullable = false, length = 100)
     private String messageForBlockMember;
 
+
+
+    /*
+    @ToString.Exclude
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
+    private List<Session> sessions;
+    */
     public BlockDevice() {
         super();
     }
