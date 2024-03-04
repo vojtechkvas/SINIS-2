@@ -61,7 +61,7 @@ public class Membership implements EntityWithId {
         return this.idMembership;
     }
 
-
+/*
     @PrePersist
     public void enforceCreationConstraint() {
         if (!((paymentMapping == null && paymentMembershipForgiveness != null) ||
@@ -69,4 +69,6 @@ public class Membership implements EntityWithId {
             throw new IllegalStateException("Membership has to be link to paymentMapping or paymentMembershipForgiveness but not both at the same time.");
         }
     }
+    */
+
 }

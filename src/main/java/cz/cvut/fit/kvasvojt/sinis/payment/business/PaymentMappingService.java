@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.payment.business;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.PaymentMappingException;
 import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentMappingPostDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
@@ -37,6 +38,10 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
     }
 
     public PaymentMapping create(Member createdBy, PaymentMappingPostDto paymentMappingPostDto, Member member, PaymentAbstract payment, Semester semester) {
+
+        if (payment.isDeleted()) {
+            throw new PaymentMappingException("Unable to map deleted payment");
+        }
 
         Optional<PaymentMapping> paymentMappingOptional = paymentMappingRepository.findActiveMapping(payment);
 

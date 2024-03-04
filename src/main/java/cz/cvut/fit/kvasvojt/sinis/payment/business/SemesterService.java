@@ -46,7 +46,7 @@ public class SemesterService extends AbstractService<Semester> {
         if (hasTimeConflict(e)) {
             throw new TimeConflictException("Time conflict detected in mapping payment. Cannot update semester.");
         }
-        return super.create(e);
+        return super.update(e);
     }
 
 }
