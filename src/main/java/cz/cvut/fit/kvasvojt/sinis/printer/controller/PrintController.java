@@ -41,6 +41,7 @@ public class PrintController extends MyModelMapper<Print, PrintGetDto, PrintPost
 
         Print newPrint = this.printService.create(loginMember, printPostDto, member);
 
+        newPrint = printService.getEntityById(newPrint.getId());
         return new ResponseEntity<>(convertToDto(newPrint), HttpStatus.CREATED);
     }
 
