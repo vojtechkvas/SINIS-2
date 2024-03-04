@@ -47,15 +47,14 @@ public class ResourceService extends AbstractDeleteService<Resource> {
         return super.delete(login, comment, entity);
     }
 
-    public boolean isPossibleToDelete(Resource entity) {
+    public boolean isPossibleToDelete(Resource resourceInput) {
 
-        List<Resource> resourceList = resourceRepository.findNotDeletedAndByType(entity.getType());
-
+        List<Resource> resourceList = resourceRepository.findPossibleDeleteByTypeAndResource(resourceInput.getType(), resourceInput);
         LocalDateTime furthestCovered = LocalDateTime.now();
+
         for (Resource resource : resourceList) {
-            //  isBefore <=> <
-            if (resource.getPriceBegin().isBefore(furthestCovered)) {
-                furthestCovered = furthestCovered.isAfter(resource.getPriceEnd()) ? furthestCovered : resource.getPriceEnd();
+            if (furthestCovered.isAfter(resource.getPriceBegin())) {
+                furthestCovered = furthestCovered.isBefore(resource.getPriceEnd()) ? resource.getPriceEnd() : furthestCovered;
             } else {
                 return false;
             }
@@ -70,7 +69,7 @@ public class ResourceService extends AbstractDeleteService<Resource> {
 
     public Resource getCurrentType(PrinterResourceEnum type) {
         return resourceRepository.findCurrentType(type).orElseThrow(
-                () -> new MyEntityNotFoundException("Current printer resources " + type.getValue()  + " does not have price.")
+                () -> new MyEntityNotFoundException("Current printer resources " + type.getValue() + " does not have price.")
         );
     }
 }

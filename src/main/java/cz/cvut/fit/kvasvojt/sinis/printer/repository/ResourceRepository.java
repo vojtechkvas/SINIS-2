@@ -28,9 +28,10 @@ public interface ResourceRepository extends MyInterfaceDeleteJpaRepository<Resou
     @Query("SELECT e FROM Resource e WHERE " +
             " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
             "AND e.deletedComment IS NULL " +
-            "AND e.type = :type "
+            "AND e.type = :type " +
+            "AND e != :resource "
     )
-    List<Resource> findNotDeletedAndByType(PrinterResourceEnum type);
+    List<Resource> findPossibleDeleteByTypeAndResource(PrinterResourceEnum type, Resource resource);
 
     @Query(" SELECT e FROM Resource e WHERE " +
             " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
