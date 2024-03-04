@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 @Data
 public class SemesterGetDto{
 
+    private Long idSemester;
     private Integer year;
     private Boolean isWinter;
     private LocalDateTime startOfSemester;

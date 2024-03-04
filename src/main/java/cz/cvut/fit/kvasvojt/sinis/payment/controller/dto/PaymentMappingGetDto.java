@@ -8,6 +8,7 @@ import java.util.List;
 @Data
 public class PaymentMappingGetDto extends CreatedDeletedGetDto {
 
+    private Long idPaymentMapping;
     private PaymentGetDto payment;
     private Boolean automatic;
     private List<MembershipGetDto> memberships;
