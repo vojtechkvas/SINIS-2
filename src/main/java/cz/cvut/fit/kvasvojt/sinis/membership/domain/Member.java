@@ -56,6 +56,10 @@ public class Member implements EntityWithId, UserDetails {
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
+    private List<AssociateFaculty> associateFaculties;
+
+    @ToString.Exclude
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
     private List<Device> devices;
 
     @ToString.Exclude
