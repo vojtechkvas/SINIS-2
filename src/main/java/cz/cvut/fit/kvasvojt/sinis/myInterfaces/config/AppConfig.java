@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.config;
+package cz.cvut.fit.kvasvojt.sinis.myInterfaces.config;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
