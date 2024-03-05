@@ -14,8 +14,8 @@ public class EmailSinisAlias extends CreatedDeleted {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_transaction")
-    private Long idTransaction;
+    @Column(name = "id_email_sinis_alias")
+    private Long idEmailSinisAlias;
 
     @ManyToOne
     @JoinColumn(name = "id_member", nullable = false)
@@ -30,7 +30,7 @@ public class EmailSinisAlias extends CreatedDeleted {
 
     @Override
     public Long getId() {
-        return idTransaction;
+        return idEmailSinisAlias;
     }
 
 

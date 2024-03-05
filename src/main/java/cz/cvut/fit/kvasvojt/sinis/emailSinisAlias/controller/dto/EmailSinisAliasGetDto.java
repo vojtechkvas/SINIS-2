@@ -9,7 +9,8 @@ import lombok.EqualsAndHashCode;
 @Data
 public class EmailSinisAliasGetDto extends CreatedDeletedGetDto {
 
+    private Long idEmailSinisAlias;
     private String email;
-   private MemberGetDto member;
+    private MemberGetDto member;
 
 }
