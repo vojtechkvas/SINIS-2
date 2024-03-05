@@ -2,15 +2,13 @@ package cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.enums.FitnessReaderEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
-import jakarta.persistence.Column;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class GymAccessLogPostDto extends CreatedPostDto {
 
