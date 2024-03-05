@@ -1,8 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller.dto;
 
 import jakarta.validation.constraints.AssertTrue;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 
 import java.net.Inet4Address;

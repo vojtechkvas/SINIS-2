@@ -4,10 +4,9 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-import java.util.ArrayList;
-import java.util.List;
-
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "socket")

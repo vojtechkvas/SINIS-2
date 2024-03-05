@@ -2,7 +2,6 @@ package cz.cvut.fit.kvasvojt.sinis.network.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -24,10 +23,10 @@ public interface SwitchRepository extends MyInterfaceDeleteJpaRepository<Switch,
     )
     List<Switch> findNotDeleted();
 
-    @Query("SELECT e FROM Switch e WHERE  " +
+    @Query("SELECT COUNT(e) > 0 FROM Switch e WHERE  " +
             " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
-            "AND e.deletedComment IS  NULL   "+
-            "AND e.name = :name   "
+            "AND e.deletedComment IS  NULL " +
+            "AND e.name = :name "
     )
     boolean existActiveSwitch(String name);
 }

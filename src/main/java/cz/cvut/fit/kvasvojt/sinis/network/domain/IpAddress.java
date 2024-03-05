@@ -1,6 +1,5 @@
 package cz.cvut.fit.kvasvojt.sinis.network.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;

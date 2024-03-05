@@ -1,14 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
-import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-import java.time.LocalDateTime;
-
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class PortPostDto extends CreatedPostDto {
     @NotBlank(message = "Name cannot be blank.")

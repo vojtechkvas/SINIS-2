@@ -1,14 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedDeletedGetDto;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class BlockDeviceGetDto extends CreatedDeletedGetDto {
+
+    private Long idBlockDevice;
     private String messageForBlockMember;
     private LocalDateTime blockedEnd;
 }

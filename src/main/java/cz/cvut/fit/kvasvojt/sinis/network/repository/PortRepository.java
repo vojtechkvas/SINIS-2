@@ -4,7 +4,6 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRe
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -52,16 +51,16 @@ public interface PortRepository extends MyInterfaceDeleteJpaRepository<Port, Lon
 
 
     @Query("SELECT p FROM Port p   " +
-       //     "JOIN FETCH p.switchEntity sw " +
+            //     "JOIN FETCH p.switchEntity sw " +
 
             "WHERE p.deletedAt IS NULL AND p.deletedBy IS NULL " +
             "AND p.deletedComment IS  NULL   " +
 
-       //     " AND sw.deletedAt IS NULL AND sw.deletedBy IS NULL " +
-       //     " AND sw.deletedComment IS  NULL   " +
+            //     " AND sw.deletedAt IS NULL AND sw.deletedBy IS NULL " +
+            //     " AND sw.deletedComment IS  NULL   " +
 
-            "AND p.name = :portName   "+
+            "AND p.name = :portName   " +
             "AND  p.switchEntity.name = :switchName   "
     )
-   Port   findPortByNameAndSwitch(String portName, String switchName);
+    Port findPortByNameAndSwitch(String portName, String switchName);
 }
