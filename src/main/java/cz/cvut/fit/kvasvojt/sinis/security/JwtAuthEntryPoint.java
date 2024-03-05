@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.security;
+package cz.cvut.fit.kvasvojt.sinis.security;
 
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.AuthenticationException;

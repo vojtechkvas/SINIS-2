@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.membership.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.AuthResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.LoginDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.security.JWTGenerator;
+import cz.cvut.fit.kvasvojt.sinis.security.JWTGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

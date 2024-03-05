@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.security;
+package cz.cvut.fit.kvasvojt.sinis.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;

@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.membership.security;
+package cz.cvut.fit.kvasvojt.sinis.security;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
 import org.springframework.security.core.userdetails.UserDetails;
