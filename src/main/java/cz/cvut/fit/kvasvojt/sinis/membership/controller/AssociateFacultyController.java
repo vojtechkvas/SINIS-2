@@ -57,10 +57,10 @@ System.out.println(    "create create"      );
     }
 
     @Override
-    @PatchMapping("/associate-faculties/{associateFacultyId}")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long addressId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, addressId, loginMember);
+    @PatchMapping("/associate-faculties/{idAssociateFaculty}")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long idAssociateFaculty, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedPostDto, idAssociateFaculty, loginMember);
     }
 
 

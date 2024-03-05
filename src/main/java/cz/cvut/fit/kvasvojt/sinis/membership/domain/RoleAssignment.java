@@ -1,13 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import jakarta.persistence.*;
 import lombok.Data;
-import lombok.ToString;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
+import lombok.EqualsAndHashCode;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "role_assignment")

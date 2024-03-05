@@ -5,9 +5,11 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "block_membership")

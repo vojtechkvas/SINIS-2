@@ -5,17 +5,19 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "room_accommodation")
 public class RoomAccommodation extends CreatedDeleted implements EntityWithId {
 
     @Id
-    @Column(name = "id_accommodation")
+    @Column(name = "id_room_accommodation")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idAccommodation;
+    private Long idRoomAccommodation;
 
     @JsonIgnore
     @ToString.Exclude
@@ -44,6 +46,6 @@ public class RoomAccommodation extends CreatedDeleted implements EntityWithId {
 
     @Override
     public Long getId() {
-        return this.idAccommodation;
+        return this.idRoomAccommodation;
     }
 }

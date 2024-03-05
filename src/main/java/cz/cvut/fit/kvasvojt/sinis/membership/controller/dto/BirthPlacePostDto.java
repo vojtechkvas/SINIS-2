@@ -6,10 +6,7 @@ import lombok.Data;
 @Data
 public class BirthPlacePostDto {
 
-
     private String nationalityShort;
-
-
     private String nationalityLong;
 
 }
