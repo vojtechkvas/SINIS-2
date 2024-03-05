@@ -6,6 +6,7 @@ import java.util.List;
 @Data
 public class PrintGetDto {
 
+    private Long idPrint;
     private boolean isBothSides;
     private List<ResourceUseGetDto> resourceUses;
 
