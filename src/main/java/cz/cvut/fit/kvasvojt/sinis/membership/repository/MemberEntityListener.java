@@ -1,15 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
-import cz.cvut.fit.kvasvojt.sinis.fitness.repository.FitnessCardRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
-import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.Created;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
-import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionRepository;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
-import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffAssignmentRepository;
 import jakarta.persistence.PreRemove;
 import org.springframework.stereotype.Component;
 
@@ -17,7 +14,7 @@ import java.util.List;
 
 @Component
 public class MemberEntityListener {
-    public MemberEntityListener( ) {
+    public MemberEntityListener() {
 
     }
 
@@ -38,21 +35,108 @@ public class MemberEntityListener {
 
         List<StuffAssignment> stuffAssignments = member.getStuffAssignments();
 
-        stuffAssignments.forEach(stuffAssignment -> {
-            stuffAssignment.setMember(null);
-        });
+        stuffAssignments.forEach(stuffAssignment -> stuffAssignment.setMember(null));
 
         List<Transaction> transactions = member.getTransactions();
 
-        transactions.forEach(transaction -> {
-            transaction.setMember(null);
-
-        });
+        transactions.forEach(transaction -> transaction.setMember(null));
 
         List<Membership> memberships = member.getMemberships();
 
-        memberships.forEach(transaction -> {
-            transaction.setMember(null);
-        });
+        memberships.forEach(transaction -> transaction.setMember(null));
+
+
+        //////////////////////////////////
+
+
+        /////////////////////////////////////////////////////
+
+
+        setCreatedByToNull(member.getElectionsCreatedBy());
+
+        setCreatedByToNull(member.getCommissarsCreated());
+
+        setCreatedByToNull(member.getOfflineVotesCreated());
+
+        setCreatedByToNull(member.getCandidatesCreated());
+
+        setCreatedByToNull(member.getBlockDevicesCreated());
+
+        setCreatedByToNull(member.getSwitchesCreated());
+
+        setCreatedByToNull(member.getPortsCreated());
+
+        setCreatedByToNull(member.getSocketsCreated());
+
+        setCreatedByToNull(member.getDeviceCreated());
+
+        setCreatedByToNull(member.getResourceCreated());
+
+        setCreatedByToNull(member.getTransactionsCreated());
+
+        setCreatedByToNull(member.getPaymentAbstractsCreated());
+
+        setCreatedByToNull(member.getPaymentMappingsCreated());
+
+        setCreatedByToNull(member.getPaymentMembershipForgivenessesCreated());
+
+        setCreatedByToNull(member.getRoleAssignmentsCreated());
+
+        setCreatedByToNull(member.getRoomAccommodationsCreated());
+
+        setCreatedByToNull(member.getAddressesCreated());
+
+        setCreatedByToNull(member.getBlockMembershipsCreated());
+
+        setCreatedByToNull(member.getAssociateFacultiesCreated());
+
+        setCreatedByToNull(member.getEmailSinisAliasesCreated());
+
+        setCreatedByToNull(member.getFitnessCardsCreated());
+
+        setCreatedByToNull(member.getStuffAssignmentsCreated());
+
+        ///////////////////////////////////////////////////////////
+
+        setDeletedByToNull(member.getElectionsDeletedBy());
+        setDeletedByToNull(member.getCommissarsDeletedBy());
+        setDeletedByToNull(member.getOfflineVotesDeletedBy());
+        setDeletedByToNull(member.getCandidatesDeletedBy());
+        setDeletedByToNull(member.getBlockDevicesDeletedBy());
+        setDeletedByToNull(member.getSwitchesDeletedBy());
+        setDeletedByToNull(member.getPortsDeletedBy());
+        setDeletedByToNull(member.getSocketsDeletedBy());
+        setDeletedByToNull(member.getDeviceDeletedBy());
+        setDeletedByToNull(member.getResourceDeletedBy());
+        setDeletedByToNull(member.getTransactionsDeletedBy());
+        setDeletedByToNull(member.getPaymentAbstractsDeletedBy());
+        setDeletedByToNull(member.getPaymentMappingsDeletedBy());
+        setDeletedByToNull(member.getPaymentMembershipForgivenessesDeletedBy());
+        setDeletedByToNull(member.getRoleAssignmentsDeletedBy());
+        setDeletedByToNull(member.getRoomAccommodationsDeletedBy());
+        setDeletedByToNull(member.getAddressesDeletedBy());
+        setDeletedByToNull(member.getBlockMembershipsDeletedBy());
+        setDeletedByToNull(member.getAssociateFacultiesDeletedBy());
+        setDeletedByToNull(member.getEmailSinisAliasDeletedBy());
+        setDeletedByToNull(member.getFitnessCardsDeletedBy());
+        setDeletedByToNull(member.getStuffAssignmentsDeletedBy());
+        ////////////////////////
+
+
+        setCreatedByToNull(member.getVoteOnlyCreatedBy());
+        setCreatedByToNull(member.getSessionOnlyCreatedBy());
+        setCreatedByToNull(member.getGymAccessLogOnlyCreatedBy());
+
+        member.getMembersIdentityCheck().forEach(m -> m.setIdentityCheckBy(null));
+        member.getMembersDeletionRequest().forEach(m -> m.setDeletionRequestBy(null));
+        member.getMembersUpdatedBy().forEach(s -> s.setUpdatedBy(null));
+    }
+
+    private void setCreatedByToNull(List<? extends Created> list) {
+        list.forEach(created -> created.setCreatedBy(null));
+    }
+
+    private void setDeletedByToNull(List<? extends CreatedDeleted> list) {
+        list.forEach(deleted -> deleted.setDeletedBy(null));
     }
 }

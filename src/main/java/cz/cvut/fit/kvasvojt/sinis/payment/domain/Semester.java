@@ -40,7 +40,7 @@ public class Semester implements EntityWithId {
     private LocalDateTime updatedAt;
 
     @ManyToOne
-    @JoinColumn(name = "updated_by", referencedColumnName = "id_member", nullable = false)
+    @JoinColumn(name = "updated_by", referencedColumnName = "id_member")
     private Member updatedBy;
 
     @Override

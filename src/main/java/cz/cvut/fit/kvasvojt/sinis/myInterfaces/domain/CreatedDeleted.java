@@ -1,28 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @MappedSuperclass
-public abstract class CreatedDeleted implements EntityWithId {
-
-    @Temporal(TemporalType.TIMESTAMP)
-    @Column(name = "created_at", nullable = false)
-    private LocalDateTime createdAt;
-
-    @ManyToOne
-    @JsonIgnore
-    @JoinColumn(name = "created_by", referencedColumnName = "id_member", nullable = false)
-    private Member createdBy;
-
-    @Column(name = "created_comment", nullable = false, length = 256)
-    private String createdComment;
-
+public abstract class CreatedDeleted extends Created {
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "deleted_at")
@@ -35,20 +23,16 @@ public abstract class CreatedDeleted implements EntityWithId {
     @Column(name = "deleted_comment", length = 256)
     private String deletedComment;
 
-
     public CreatedDeleted(
             Member createdBy,
             String createdComment
     ) {
-        this.createdAt = LocalDateTime.now();
-        this.createdBy = createdBy;
-        this.createdComment = createdComment;
+        super(createdBy, createdComment);
     }
 
     public CreatedDeleted() {
-        this.createdAt = LocalDateTime.now();
-        this.createdBy = null;
-        this.createdComment = "";
+        super();
+
 
     }
 
@@ -60,13 +44,14 @@ public abstract class CreatedDeleted implements EntityWithId {
     }
 
     public boolean isDeleted() {
-        return this.deletedAt != null && this.deletedBy != null && this.deletedComment != null;
+        return this.deletedAt != null && this.deletedComment != null;
     }
 
     @PrePersist
     public void enforceDeleteConstraint() {
         if (!((deletedAt == null && deletedBy == null && deletedComment == null) ||
-                (deletedAt != null && deletedBy != null && deletedComment != null))) {
+                (deletedAt != null && deletedBy != null && deletedComment != null) ||
+                (deletedAt != null && deletedBy == null && deletedComment != null))) {
             throw new IllegalStateException("Invalid delete state: Either all delete fields should be null or all should have values.");
         }
     }

@@ -66,10 +66,7 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
 
     @Override
     @PatchMapping("/role-assignments/{roleAssignmentsId}")
-
-    @PreAuthorize("(hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-
-
+    @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long roleAssignmentsId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedPostDto, roleAssignmentsId, loginMember);
     }

@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 @Data
 @MappedSuperclass
-public class Created implements EntityWithId {
+public abstract class Created implements EntityWithId {
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_at", nullable = false)
@@ -17,7 +17,7 @@ public class Created implements EntityWithId {
 
     @ManyToOne
     @JsonIgnore
-    @JoinColumn(name = "created_by", referencedColumnName = "id_member", nullable = false)
+    @JoinColumn(name = "created_by", referencedColumnName = "id_member")
     private Member createdBy;
 
     @Column(name = "created_comment", nullable = false, length = 256)
@@ -37,11 +37,5 @@ public class Created implements EntityWithId {
         this.createdAt = LocalDateTime.now();
         this.createdBy = null;
         this.createdComment = "";
-
-    }
-
-    @Override
-    public Long getId() {
-        return null;
     }
 }

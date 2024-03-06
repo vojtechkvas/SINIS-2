@@ -19,7 +19,8 @@ public class MemberCleanupScheduler {
         this.memberRepository = memberRepository;
     }
 
-    @Scheduled(cron = "0 0 0 * * *")
+ //   @Scheduled(cron = "0 0 0 * * *")
+    @Scheduled(cron = "0 * * * * *")
     public void processDeleteRequests() {
         System.out.println("processDeleteRequests");
         List<Member> membersToDelete = memberService.getMembersToDelete();

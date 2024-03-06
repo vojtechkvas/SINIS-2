@@ -1,23 +1,23 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
+import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.PreferredLangEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberEntityListener;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
-import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
+import cz.cvut.fit.kvasvojt.sinis.network.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.*;
+import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
+import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.ToString;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.annotations.Where;
-import org.hibernate.annotations.WhereJoinTable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -52,7 +52,7 @@ public class Member implements EntityWithId, UserDetails {
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private List<EmailSinisAlias> emailSinisAlias;
+    private List<EmailSinisAlias> emailSinisAliases;
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
@@ -66,7 +66,6 @@ public class Member implements EntityWithId, UserDetails {
     @OneToMany(mappedBy = "member")
     private List<Transaction> transactions;
 
-//    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
 
     @ToString.Exclude
     @OneToMany(mappedBy = "member")
@@ -79,7 +78,6 @@ public class Member implements EntityWithId, UserDetails {
     @ToString.Exclude
     @OneToMany(mappedBy = "member")
     private List<Membership> memberships;
-
 
 
     @ManyToOne
@@ -99,7 +97,7 @@ public class Member implements EntityWithId, UserDetails {
     private Boolean identityCheck;
 
     @ManyToOne
-    @JoinColumn(name = "identity_check_by")
+    @JoinColumn(name = "identity_check_by", referencedColumnName = "id_member")
     private Member identityCheckBy;
 
     @Column(name = "identity_check_at")
@@ -147,6 +145,225 @@ public class Member implements EntityWithId, UserDetails {
             inverseJoinColumns = @JoinColumn(name = "id_role"))
     @Where(clause = "r1_0.deleted_at IS NULL AND r1_0.deleted_by IS NULL AND r1_0.deleted_comment IS NULL")
     private Set<Role> roles = new HashSet<>();
+
+
+    /////////////////////////////////////////////////////
+
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Election> electionsCreatedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Commissar> commissarsCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<OfflineVotes> offlineVotesCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Candidate> candidatesCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<BlockDevice> blockDevicesCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Switch> switchesCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Port> portsCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Socket> socketsCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Device> deviceCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Resource> resourceCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Transaction> transactionsCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<PaymentAbstract> paymentAbstractsCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<PaymentMapping> paymentMappingsCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<PaymentMembershipForgiveness> paymentMembershipForgivenessesCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<RoleAssignment> roleAssignmentsCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<RoomAccommodation> roomAccommodationsCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Address> addressesCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<BlockMembership> blockMembershipsCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<AssociateFaculty> associateFacultiesCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<EmailSinisAlias> emailSinisAliasesCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<FitnessCard> fitnessCardsCreated;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<StuffAssignment> stuffAssignmentsCreated;
+
+    ///////////////////////////////////////////////////////////
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<Election> electionsDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<Commissar> commissarsDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<OfflineVotes> offlineVotesDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<Candidate> candidatesDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<BlockDevice> blockDevicesDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<Switch> switchesDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<Port> portsDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<Socket> socketsDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<Device> deviceDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<Resource> resourceDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<Transaction> transactionsDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<PaymentAbstract> paymentAbstractsDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<PaymentMapping> paymentMappingsDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<PaymentMembershipForgiveness> paymentMembershipForgivenessesDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<RoleAssignment> roleAssignmentsDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<RoomAccommodation> roomAccommodationsDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<Address> addressesDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<BlockMembership> blockMembershipsDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<AssociateFaculty> associateFacultiesDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<EmailSinisAlias> emailSinisAliasDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<FitnessCard> fitnessCardsDeletedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<StuffAssignment> StuffAssignmentsDeletedBy;
+
+    ////////////////////////
+
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Vote> voteOnlyCreatedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<Session> sessionOnlyCreatedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<GymAccessLog> gymAccessLogOnlyCreatedBy;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "identityCheckBy")
+    private List<Member> membersIdentityCheck;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletionRequestBy")
+    private List<Member> membersDeletionRequest;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "updatedBy")
+    private List<Semester> membersUpdatedBy;
+
+/*
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "createdBy")
+    private List<? extends Created> createdByList;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "deletedBy")
+    private List<? extends CreatedDeleted> createdByList;
+*/
 
 
     public Member() {
@@ -260,11 +477,13 @@ public class Member implements EntityWithId, UserDetails {
     @PrePersist
     public void enforceDeleteConstraint() {
         if (!((deletionRequestAt == null && deletionRequestBy == null && deletionRequestComment == null && willBeDeleteAt == null) ||
-                (deletionRequestAt != null && deletionRequestBy != null && deletionRequestComment != null && willBeDeleteAt == null))) {
+                (deletionRequestAt != null && deletionRequestBy != null && deletionRequestComment != null && willBeDeleteAt == null) ||
+                (deletionRequestAt != null && deletionRequestBy == null && deletionRequestComment != null && willBeDeleteAt == null))) {
             throw new IllegalStateException("Invalid delete state: Either all delete fields should be null or all should have values.");
         }
         if (!((identityCheck == false && identityCheckBy == null && identityCheckAt == null) ||
-                (identityCheck == true && identityCheckBy != null && identityCheckAt != null))) {
+                (identityCheck == true && identityCheckBy != null && identityCheckAt != null) ||
+                (identityCheck == true && identityCheckBy == null && identityCheckAt != null))) {
             throw new IllegalStateException("Invalid identity check state: Either all identityCheck fields should be null or all should have values.");
         }
     }

@@ -25,6 +25,7 @@ public class Device extends CreatedDeleted {
 
 
     @Column(name = "mac_address", columnDefinition = "macaddr", nullable = false)
+    //@Column(name = "mac_address",  length = 30,  nullable = false)
     private String macAddress;
 
     @Column(name = "type", nullable = false)
