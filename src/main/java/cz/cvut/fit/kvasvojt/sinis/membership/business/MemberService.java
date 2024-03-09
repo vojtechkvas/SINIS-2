@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -84,5 +85,16 @@ public class MemberService extends AbstractService<Member> {
         return memberRepository.findMembersToDelete();
     }
 
+    public Member getValidEntityById(Long memberId) {
+        return memberRepository.findByIdAndDeletionRequestAtIsNull(memberId)
+                .orElseThrow(() -> new MyEntityNotFoundException("Member with id = " + memberId + " not found, because does not exist or was deleted."));
+
+    }
+
+    public Member getValidAndCheckMemberById(Long memberId) {
+        return memberRepository.findValidAndCheckMemberById(memberId)
+                .orElseThrow(() -> new MyEntityNotFoundException("Member with id = " + memberId + " not found, because does not exist or was deleted or does not have identity check."));
+
+    }
 }
 

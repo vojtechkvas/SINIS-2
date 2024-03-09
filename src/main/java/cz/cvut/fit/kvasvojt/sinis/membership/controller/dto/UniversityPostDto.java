@@ -4,7 +4,8 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
-public class UniversityDto {
+public class UniversityPostDto {
+
     @NotBlank(message = "University cannot be blank")
     private String university;
 

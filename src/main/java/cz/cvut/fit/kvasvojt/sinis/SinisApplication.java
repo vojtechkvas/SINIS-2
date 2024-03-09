@@ -1,5 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis;
 
+import cz.cvut.fit.kvasvojt.sinis.election.domain.ElectionType;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.ElectionTypeRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.DormitoryEnum;
@@ -55,9 +58,10 @@ public class SinisApplication {
     private final SwitchRepository switchRepository;
     private final SocketRepository socketRepository;
     private final PortRepository portRepository;
+    private final ElectionTypeRepository electionTypeRepository;
 
 
-    public SinisApplication(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, MemberService memberService, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository, StuffRepository stuffRepository, IpAddressRepository ipAddressRepository, SwitchRepository switchRepository, SocketRepository socketRepository, PortRepository portRepository) {
+    public SinisApplication(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, MemberService memberService, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository, StuffRepository stuffRepository, IpAddressRepository ipAddressRepository, SwitchRepository switchRepository, SocketRepository socketRepository, PortRepository portRepository, ElectionTypeRepository electionTypeRepository) {
         this.semesterRepository = semesterRepository;
         this.countryRepository = countryRepository;
         this.roomRepository = roomRepository;
@@ -74,6 +78,7 @@ public class SinisApplication {
         this.switchRepository = switchRepository;
         this.socketRepository = socketRepository;
         this.portRepository = portRepository;
+        this.electionTypeRepository = electionTypeRepository;
     }
 
 
@@ -93,6 +98,7 @@ public class SinisApplication {
         stuff(sysMember);
 
         ipAddress(sysMember);
+        electionType(sysMember);
     }
 
     public Member members(CountryRepository countryRepository) {
@@ -748,6 +754,23 @@ public class SinisApplication {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
+    }
+
+
+    public void electionType(Member sysMember) {
+        List<ElectionType> electionTypeList = new ArrayList<>();
+
+        electionTypeList.add(new ElectionType(ElectionTypeEnum.DEJVICKA_REPRESENTATIVE, "Election of dejvicka representative", 5.0));
+        electionTypeList.add(new ElectionType(ElectionTypeEnum.SINKULEHO_REPRESENTATIVE, "Election of sinkuleho representative", 5.0));
+        electionTypeList.add(new ElectionType(ElectionTypeEnum.SINCOOLKA_COUNCIL, "Election of sincoolka council", 5.0));
+
+
+        try {
+            electionTypeRepository.saveAll(electionTypeList);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
     }
 
     public void ipAddress(Member sysMember) {

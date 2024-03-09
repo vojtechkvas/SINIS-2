@@ -1,6 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.election.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -29,5 +31,13 @@ public interface CommissarRepository extends MyInterfaceDeleteJpaRepository<Comm
 
     Iterable<Commissar> findByElectionId(Long electionsId);
 
-    boolean existsByMemberIdAndElectionId(Long idMember, Long idElection);
+  //  boolean existsByMemberIdAndElectionIdAndCreatedAtIsNull(Long idMember, Long idElection);
+
+
+    @Query("SELECT COUNT(c) > 0 FROM Commissar c WHERE  " +
+            " c.member = :member " +
+            " AND c.election = :election " +
+            " AND c.deletedAt IS NULL "
+    )
+    boolean existsValid(Election election, Member member);
 }

@@ -1,11 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.election.business;
 
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepository;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepository;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -14,9 +17,11 @@ import java.time.LocalDateTime;
 public class CandidateService extends AbstractDeleteService<Candidate> {
 
     private final CandidateRepository candidateRepository;
+    private final CommissarRepository commissarRepository;
 
-    public CandidateService(CandidateRepository candidateRepository) {
+    public CandidateService(CandidateRepository candidateRepository, CommissarRepository commissarRepository) {
         this.candidateRepository = candidateRepository;
+        this.commissarRepository = commissarRepository;
     }
 
     @Override
@@ -27,7 +32,6 @@ public class CandidateService extends AbstractDeleteService<Candidate> {
     public Iterable<Candidate> getByMemberId(Long memberId) {
         return candidateRepository.findByMemberId(memberId);
     }
-
 
 
     public void addVoteTo(Long candidateId) {
@@ -45,8 +49,12 @@ public class CandidateService extends AbstractDeleteService<Candidate> {
             throw new TimeConflictException("Time conflict candidate can be created between: " + e.getElection().getCandidateStart() + " " + e.getElection().getCandidateStop());
         }
 
-        if (candidateRepository.existsByMemberIdAndElectionId(e.getMember().getIdMember(), e.getElection().getIdElection())) {
+        if (existsValid(e.getElection(), e.getMember())) {
             throw new EntityAlreadyAssignedException("Member is already candidate in this election.");
+        }
+
+        if (commissarRepository.existsValid(e.getElection(), e.getMember())) {
+            throw new EntityAlreadyAssignedException("Member is already commissar in this election.");
         }
 
         return super.create(e);
@@ -58,5 +66,9 @@ public class CandidateService extends AbstractDeleteService<Candidate> {
         } else {
             return candidateRepository.findByElectionId(electionId);
         }
+    }
+
+    public boolean existsValid(Election election, Member member) {
+        return candidateRepository.existsValid(election, member);
     }
 }

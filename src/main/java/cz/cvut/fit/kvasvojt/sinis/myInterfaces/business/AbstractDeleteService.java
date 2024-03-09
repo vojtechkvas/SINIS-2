@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.myInterfaces.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 
@@ -26,6 +27,12 @@ public abstract class AbstractDeleteService<T extends CreatedDeleted> extends Ab
             return getRepository().findAll();
         }
     }
+
+    public T getNotDeletedEntityById(Long id) {
+        return getRepository().findByIdAndDeletedAtIsNull(id)
+                .orElseThrow(() -> new MyEntityNotFoundException("Entity with id = " + id + " not found, because does not exist or was deleted."));
+    }
+
 
     @Override
     protected abstract MyInterfaceDeleteJpaRepository<T, Long> getRepository();

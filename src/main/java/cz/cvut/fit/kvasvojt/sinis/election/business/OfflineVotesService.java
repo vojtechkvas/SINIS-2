@@ -45,7 +45,7 @@ public class OfflineVotesService extends AbstractDeleteService<OfflineVotes> {
     @Override
     public OfflineVotes create(OfflineVotes ov) {
 
-        if (offlineVotesRepository.existsByCandidateId(ov.getCandidate().getIdCandidate())) {
+        if (offlineVotesRepository.existsByCandidateIdAndDeletedAtIsNull(ov.getCandidate().getIdCandidate())) {
             throw new EntityAlreadyAssignedException("Candidate already has offline votes, maybe try to delete them.");
         }
 

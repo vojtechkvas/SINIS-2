@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
@@ -17,6 +18,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
 
 @RestController
 public class CandidateController extends AbstractDeleteController<Candidate, CandidateGetDto, CandidatePostDto> {
@@ -45,7 +48,13 @@ public class CandidateController extends AbstractDeleteController<Candidate, Can
     @PostMapping("/elections/{electionId}/member/{memberId}/candidates")
     public ResponseEntity<?> create(@RequestBody CandidatePostDto candidatePostDto, @PathVariable Long memberId, @PathVariable Long electionId, @AuthenticationPrincipal Member loginMember) {
 
-        Candidate newCandidate = convertToEntity(candidatePostDto, loginMember, memberId, electionId);
+        Election election = this.electionService.getNotDeletedEntityById(electionId);
+
+        if (LocalDateTime.now().isBefore(election.getCandidatePublish())) {
+            throw new TimeConflictException("Results can be access only after publish date: " + election.getCandidatePublish());
+        }
+
+        Candidate newCandidate = convertToEntity(candidatePostDto, loginMember, electionId, memberId);
 
         newCandidate = candidateService.create(newCandidate);
 
@@ -60,17 +69,25 @@ public class CandidateController extends AbstractDeleteController<Candidate, Can
     }
 
 
-    protected Candidate convertToEntity(CandidatePostDto candidatePostDto, Member loginMember, Long memberId, Long electionId) {
+    protected Candidate convertToEntity(CandidatePostDto candidatePostDto, Member loginMember, Long electionId, Long memberId) {
 
-        Member member = this.memberService.getEntityById(memberId);
-        Election election = this.electionService.getEntityById(electionId);
+        Member member = this.memberService.getValidEntityById(memberId);
+        Election election = this.electionService.getNotDeletedEntityById(electionId);
 
-        Candidate newCandidate = convertToEntity(candidatePostDto, loginMember);
+
+        Candidate newCandidate = new Candidate();
+        newCandidate.setCreatedBy(loginMember);
+        newCandidate.setCreatedComment(candidatePostDto.getCreatedComment());
+
+        newCandidate.setFile(candidatePostDto.getFile());
+
         newCandidate.setMember(member);
         newCandidate.setElection(election);
 
+
         return newCandidate;
     }
+
 
     @Override
     protected AbstractDeleteService<Candidate> getService() {

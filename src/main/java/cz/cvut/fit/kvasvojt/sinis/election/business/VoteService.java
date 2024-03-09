@@ -1,7 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.election.business;
 
+import cz.cvut.fit.kvasvojt.sinis.election.business.exception.MemberCannotVoteException;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.VoteRepository;
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.DormitoryEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,7 +15,7 @@ import java.time.LocalDateTime;
 
 @Service
 public class VoteService extends AbstractService<Vote> {
-    private VoteRepository voteRepository;
+    private final VoteRepository voteRepository;
 
     public VoteService(VoteRepository voteRepository) {
         this.voteRepository = voteRepository;
@@ -26,7 +29,7 @@ public class VoteService extends AbstractService<Vote> {
 
     public Iterable<Vote> getByElectionId(Long electionsId) {
 
-            return voteRepository.findByElectionId(electionsId);
+        return voteRepository.findByElectionId(electionsId);
 
     }
 
@@ -37,6 +40,29 @@ public class VoteService extends AbstractService<Vote> {
             throw new TimeConflictException("Time conflict vote can be created between: " + e.getElection().getCandidateStart() + " " + e.getElection().getCandidateStop());
         }
 
+        if (voteRepository.memberAlreadyVoted(e.getElection(), e.getMember())) {
+            throw new MemberCannotVoteException("Member id = " + e.getMember().getIdMember() + " already voted.");
+        }
+
+        if (!this.canMemberVote(e)) {
+            throw new MemberCannotVoteException("Member id = " + e.getMember().getIdMember() + " cannot vote in this election.");
+        }
+
         return super.create(e);
+    }
+
+
+    private boolean canMemberVote(Vote e) {
+
+        if (e.getElection().isDeleted()) {
+            return false;
+        }
+
+        if (e.getElection().getElectionType().getType() == ElectionTypeEnum.DEJVICKA_REPRESENTATIVE) {
+            return voteRepository.canMemberVote(e.getMember(), DormitoryEnum.DEJVICKA);
+        } else if (e.getElection().getElectionType().getType() == ElectionTypeEnum.SINKULEHO_REPRESENTATIVE) {
+            return voteRepository.canMemberVote(e.getMember(), DormitoryEnum.SINKULE);
+        }
+        return voteRepository.isValidVoter(e.getMember());
     }
 }

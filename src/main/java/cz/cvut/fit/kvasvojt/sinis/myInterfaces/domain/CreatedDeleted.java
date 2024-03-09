@@ -32,8 +32,6 @@ public abstract class CreatedDeleted extends Created {
 
     public CreatedDeleted() {
         super();
-
-
     }
 
     public void delete(Member deletedBy, String deletedComment) {

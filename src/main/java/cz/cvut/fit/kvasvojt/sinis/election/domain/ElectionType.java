@@ -1,22 +1,22 @@
 package cz.cvut.fit.kvasvojt.sinis.election.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ValidVotersTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "valid_voters")
-public class ValidVoters implements EntityWithId {
+@Table(name = "election_type")
+public class ElectionType implements EntityWithId {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_valid_voters")
-    private Long idValidVoters;
+    @Column(name = "id_election_type")
+    private Long idElectionType;
 
     @Column(name = "name", length = 256, nullable = false, unique = true)
-    private ValidVotersTypeEnum name;
+    private ElectionTypeEnum type;
 
     @Column(name = "description", length = 256, nullable = false)
     private String description;
@@ -24,11 +24,17 @@ public class ValidVoters implements EntityWithId {
     @Column(name = "min_percentage", nullable = false)
     private Double minPercentage;
 
-    public ValidVoters() {
-        super();
+    public ElectionType(ElectionTypeEnum type, String description, Double minPercentage) {
+        this.type = type;
+        this.description = description;
+        this.minPercentage = minPercentage;
+    }
+
+    public ElectionType() {
+
     }
 
     public Long getId() {
-        return idValidVoters;
+        return idElectionType;
     }
 }

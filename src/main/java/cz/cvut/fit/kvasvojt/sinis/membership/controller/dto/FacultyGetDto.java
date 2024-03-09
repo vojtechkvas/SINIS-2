@@ -7,6 +7,6 @@ public class FacultyGetDto {
 
     private String faculty;
     private String facultyEn;
-    private UniversityDto university;
+    private UniversityPostDto university;
 
 }

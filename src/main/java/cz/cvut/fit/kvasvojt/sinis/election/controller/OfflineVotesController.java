@@ -54,29 +54,28 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     }
 
 
-    protected OfflineVotes convertToEntity(OfflineVotesPostDto dto, Member member, Long candidateId) {
+    protected OfflineVotes convertToEntity(OfflineVotesPostDto dto, Member loginMember, Long candidateId) {
 
-        Candidate candidate = candidateService.getEntityById(candidateId);
+        Candidate candidate = candidateService.getNotDeletedEntityById(candidateId);
 
-        OfflineVotes entity = convertToEntity(dto);
-        entity.setCreatedBy(member);
-        entity.setCandidate(candidate);
+        OfflineVotes offlineVotes = convertToEntity(dto, loginMember);
+        offlineVotes.setCandidate(candidate);
 
-        return modelMapper.map(dto, getEntityClass());
+        return offlineVotes;
     }
 
     @Override
     protected Class<OfflineVotes> getEntityClass() {
-        return null;
+        return OfflineVotes.class;
     }
 
     @Override
     protected Class<OfflineVotesGetDto> getDtoClass() {
-        return null;
+        return OfflineVotesGetDto.class;
     }
 
     @Override
     protected AbstractDeleteService<OfflineVotes> getService() {
-        return null;
+        return offlineVotesService;
     }
 }

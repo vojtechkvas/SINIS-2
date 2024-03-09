@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.myInterfaces.exceptionHandler;
 
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
+import cz.cvut.fit.kvasvojt.sinis.election.business.exception.MemberCannotVoteException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.*;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.PaymentMappingException;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
@@ -56,7 +57,7 @@ public class GlobalExceptionHandler {
     }
 
 
-    @ExceptionHandler({EntityAlreadyAssignedException.class, EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class, PriceForPrinterResourceHasGapException.class, PrinterTransactionBalanceException.class, FailToSaveOrInsertInDatabaseException.class, NumberOfStuffAssigmentExceededMaximumException.class, EntityAlreadyCreatedException.class, IllegalArgumentException.class, PaymentMappingException.class})
+    @ExceptionHandler({MemberCannotVoteException.class, EntityAlreadyAssignedException.class, EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class, PriceForPrinterResourceHasGapException.class, PrinterTransactionBalanceException.class, FailToSaveOrInsertInDatabaseException.class, NumberOfStuffAssigmentExceededMaximumException.class, EntityAlreadyCreatedException.class, IllegalArgumentException.class, PaymentMappingException.class})
     @ResponseStatus(HttpStatus.CONFLICT)
     @ResponseBody
     public Map<String, Object> handleEntityAlreadyDeletedException(Exception ex) {

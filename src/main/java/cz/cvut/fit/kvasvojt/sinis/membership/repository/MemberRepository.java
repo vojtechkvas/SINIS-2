@@ -38,4 +38,17 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
             "AND e.deletionRequestComment IS  NULL AND e.willBeDeleteAt IS NULL "
     )
     List<Member> findAllMembersIdentityCheckAndNotDeleted(boolean isIdentityCheck);
+
+    Optional<Member> findByIdAndDeletionRequestAtIsNull(Long memberId);
+
+
+
+    @Query("SELECT e FROM Member e WHERE  " +
+            "e.idMember = :memberId " +
+            "AND e.identityCheck = true " +
+            "AND e.deletionRequestAt IS NULL  " +
+            "AND e.deletionRequestComment IS NULL " +
+            "AND e.willBeDeleteAt IS NULL "
+    )
+    Optional<Member> findValidAndCheckMemberById(Long memberId);
 }

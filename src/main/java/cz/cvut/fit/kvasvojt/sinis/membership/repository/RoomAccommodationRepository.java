@@ -2,7 +2,6 @@ package cz.cvut.fit.kvasvojt.sinis.membership.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoomAccommodation;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -13,4 +12,6 @@ public interface RoomAccommodationRepository extends MyInterfaceDeleteJpaReposit
     List<RoomAccommodation> findByMemberId(Long memberId);
 
     Iterable<RoomAccommodation> findByMemberIdAndDeletedAtIsNull(Long memberId);
+
+    boolean existsByMemberIdAndDeletedAtIsNull(Long idMember);
 }

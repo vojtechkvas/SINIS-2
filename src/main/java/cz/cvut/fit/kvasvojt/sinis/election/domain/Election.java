@@ -44,8 +44,8 @@ public class Election extends CreatedDeleted {
     private Integer votersCount;
 
     @ManyToOne
-    @JoinColumn(name = "id_valid_voters", referencedColumnName = "id_valid_voters")
-    private ValidVoters validVoters;
+    @JoinColumn(name = "id_election_type", referencedColumnName = "id_election_type")
+    private ElectionType electionType;
 
     public Election(
             Member createdBy,

@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.election.domain.enums;
 import lombok.Getter;
 
 @Getter
-public enum ValidVotersTypeEnum {
+public enum ElectionTypeEnum {
 
 
     SINCOOLKA_COUNCIL("SINCOOLKA_COUNCIL"),
@@ -13,7 +13,7 @@ public enum ValidVotersTypeEnum {
 
     private final String value;
 
-    ValidVotersTypeEnum(String value) {
+    ElectionTypeEnum(String value) {
         this.value = value;
     }
 

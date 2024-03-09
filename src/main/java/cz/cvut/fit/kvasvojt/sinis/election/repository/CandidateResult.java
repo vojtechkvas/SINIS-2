@@ -1,8 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.election.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import lombok.Data;
 
 @Data
@@ -42,6 +40,12 @@ public class CandidateResult  {
         this.member = member;
         this.file = file;
         this.onlineVoteCounter = onlineVoteCounter;
+
+    }
+
+    public CandidateResult(Member member
+    ) {
+        this.member = member;
 
     }
 

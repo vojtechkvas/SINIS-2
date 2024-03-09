@@ -1,15 +1,17 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller.dto;
 
 
-import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ValidVotersTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class ElectionPostDto  extends CreatedPostDto {
 
@@ -35,9 +37,10 @@ public class ElectionPostDto  extends CreatedPostDto {
     @NotNull(message = "resultPublish cannot be blank")
     private LocalDateTime resultPublish;
 
+    @NotNull(message = "votersCount cannot be blank")
     @Positive(message = "votersCount cannot be negative")
     private Integer votersCount;
 
-    @Positive(message = "validVoters cannot be negative")
-    private ValidVotersTypeEnum validVoters;
+    @NotNull(message = "validVoters cannot be blank")
+    private ElectionTypeEnum validVoters;
 }
