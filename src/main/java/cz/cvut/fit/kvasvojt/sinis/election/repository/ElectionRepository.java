@@ -13,8 +13,8 @@ public interface ElectionRepository extends MyInterfaceDeleteJpaRepository<Elect
             "c.file, " +
             "c.onlineVoteCounter, " +
             "ov.voteCounter,  " +
-            "CASE WHEN (c.onlineVoteCounter + ov.voteCounter) > (e.votersCount * et.minPercentage) THEN true ELSE false END, " +
-            "((c.onlineVoteCounter + ov.voteCounter) / e.votersCount * 100.0), " +
+            "CASE WHEN (c.onlineVoteCounter + ov.voteCounter) >= (e.votersCount * et.minPercentage/100.0) THEN true ELSE false END, " +
+            " ((COALESCE(c.onlineVoteCounter, 0) + COALESCE(ov.voteCounter, 0) )  / (e.votersCount / 100.0)), " +
             "ov.priorityForResultOrder" +
             ") " +
             "FROM Election e " +
