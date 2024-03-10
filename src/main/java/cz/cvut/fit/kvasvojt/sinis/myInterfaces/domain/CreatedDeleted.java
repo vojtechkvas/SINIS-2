@@ -52,5 +52,8 @@ public abstract class CreatedDeleted extends Created {
                 (deletedAt != null && deletedBy == null && deletedComment != null))) {
             throw new IllegalStateException("Invalid delete state: Either all delete fields should be null or all should have values.");
         }
+        myPersist();
+    }
+    protected void myPersist() {
     }
 }

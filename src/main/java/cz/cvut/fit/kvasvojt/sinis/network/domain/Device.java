@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -24,8 +25,8 @@ public class Device extends CreatedDeleted {
     private Long idDevice;
 
 
-    @Column(name = "mac_address", columnDefinition = "macaddr", nullable = false)
-    //@Column(name = "mac_address",  length = 30,  nullable = false)
+    @Column(name = "mac_address", nullable = false, length = 17)
+    @Pattern(regexp = "^([0-9A-F]{2}[-]){5}([0-9A-F]{2})$", message = "Invalid MAC address format")
     private String macAddress;
 
     @Column(name = "type", nullable = false)
@@ -68,4 +69,19 @@ public class Device extends CreatedDeleted {
         return idDevice;
     }
 
+
+    @Override
+    protected void myPersist() {
+
+        String macRegex = "^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$";
+        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(macRegex);
+
+        if (!pattern.matcher(macAddress).matches()){
+            throw new IllegalArgumentException("Invalid MAC address format: " + macAddress);
+        }
+
+
+        this.macAddress = macAddress.toUpperCase();
+        this.macAddress = macAddress.replace(":", "-");
+    }
 }

@@ -28,7 +28,8 @@ public class Session extends Created {
     @Column(name = "session_stop", nullable = false)
     private LocalDateTime sessionStop;
 
-    @Column(name = "mac_address", columnDefinition = "macaddr", nullable = false, length = 256)
+    @Column(name = "mac_address", nullable = false, length = 17)
+    @jakarta.validation.constraints.Pattern(regexp = "^([0-9A-F]{2}[-]){5}([0-9A-F]{2})$", message = "Invalid MAC address format")
     private String macAddress;
 
     @Column(name = "radius", nullable = false)
@@ -41,10 +42,10 @@ public class Session extends Created {
     @Column(name = "ipv6", columnDefinition = "inet", length = 256)
     private InetAddress ipv6;
 
-    @Column(name = "switch_name", columnDefinition = "inet", length = 256)
+    @Column(name = "switch_name", length = 256)
     private String switchName;
 
-    @Column(name = "post_name", columnDefinition = "inet", length = 256)
+    @Column(name = "post_name", length = 256)
     private String postName;
 
     @ManyToOne
@@ -62,5 +63,20 @@ public class Session extends Created {
 
     public Long getId() {
         return idSession;
+    }
+
+
+    @PrePersist
+    public void enforceMacAddress() {
+
+        String macRegex = "^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$";
+        java.util.regex.Pattern pattern  = java.util.regex.Pattern.compile(macRegex);
+
+        if (!pattern.matcher(macAddress).matches()) {
+            throw new IllegalArgumentException("Invalid MAC address format: " + macAddress);
+        }
+
+        this.macAddress = macAddress.toUpperCase();
+        this.macAddress = macAddress.replace(":", "-");
     }
 }

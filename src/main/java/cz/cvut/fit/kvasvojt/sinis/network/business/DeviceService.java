@@ -1,10 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.network.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.FailToSaveOrInsertInDatabaseException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
@@ -68,42 +65,9 @@ public class DeviceService extends AbstractDeleteService<Device> {
         if (device.getIpAddress() != null && deviceRepository.existsByIpv4(device.getIpAddress().getIpv4())) {
             throw new AttributeOfEntityTakenException("IPv4 " + device.getIpAddress().getIpv4().getHostAddress() + " is already taken.");
         }
-
-        return deviceRepository.insertDevice(
-                device.getCreatedAt(),
-                device.getCreatedBy().getId(),
-                device.getCreatedComment(),
-                device.getDescription(),
-                device.getDns(),
-                device.isEnableIp6(),
-                device.getLastActivity(),
-                device.getMacAddress(),
-                device.getMember().getId(),
-                device.getType(),
-                device.getIpv6(),
-                device.getIpAddress().getId()
-        ).orElseThrow(() -> new FailToSaveOrInsertInDatabaseException("Device can not be saved."));
+       return super.create(device);
     }
 
-
-    @Override
-
-    public Device delete(Member login, String comment, Device entity) {
-
-        if (entity.isDeleted()) {
-            throw new EntityAlreadyDeletedException();
-        }
-
-        entity.delete(login, comment);
-
-        entity = deviceRepository.delete(
-                entity.getIdDevice(),
-                entity.getDeletedAt(),
-                entity.getDeletedBy().getId(),
-                entity.getDeletedComment()
-        );
-        return entity;
-    }
 
     public Device getByMacAddressAndIpv6AndIpv4(String macAddress, InetAddress ipv4, InetAddress ipv6) {
 
@@ -114,7 +78,5 @@ public class DeviceService extends AbstractDeleteService<Device> {
         }
 
         return getEntityById(deviceId);
-
-
     }
 }

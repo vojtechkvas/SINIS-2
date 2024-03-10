@@ -2,16 +2,13 @@ package cz.cvut.fit.kvasvojt.sinis.network.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
-import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.net.InetAddress;
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Repository
 public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device, Long> {
@@ -19,7 +16,7 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
 
     @Query("SELECT e FROM Device e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            "AND e.deletedAt IS NOT NULL  " +
             "AND e.deletedComment IS NOT NULL   "
 
     )
@@ -27,7 +24,7 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
 
     @Query("SELECT e FROM Device e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     List<Device> findByMemberIdNotDeleted(Long memberId);
@@ -53,7 +50,7 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
             "NOT( " +
             " bms.membershipType.membershipType = :membershipType " +
             "AND   CURRENT_TIMESTAMP < bms.blockedEnd " +
-            "AND bms.deletedAt IS NULL AND bms.deletedBy IS NULL " +
+            "AND bms.deletedAt IS NULL " +
             "AND bms.deletedComment IS NULL  " +
             ")" +
 
@@ -78,48 +75,19 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
 
 
             "AND  NOT ( CURRENT_TIMESTAMP < bd.blockedEnd " +
-            "AND bd.deletedAt IS NULL AND bd.deletedBy IS NULL " +
+            "AND bd.deletedAt IS NULL  " +
             "AND bd.deletedComment IS NULL ) " +
 
-            "AND d.deletedAt IS NULL AND d.deletedBy IS NULL " +
+            "AND d.deletedAt IS NULL  " +
             "AND d.deletedComment IS NULL "
     )
     List<Device> findValid(@Param("membershipType") MembershipTypeEnum membershipType);
 
 
-    @Query(value = "INSERT INTO device (created_at, created_by, created_comment, description, dns, enable_ip6, last_activity, mac_address, id_member, type, ipv6, id_ip_address) " +
-            "VALUES (:createdAt, :createdBy, :createdComment, :description, :dns, :enableIp6, :lastActivity, CAST(:macAddress AS macaddr), :idMember, :type, CAST(:ipv6 AS inet), :id_ip_address ) " +
-            "RETURNING *", nativeQuery = true)
-    Optional<Device> insertDevice(@Param("createdAt") LocalDateTime createdAt,
-                                  @Param("createdBy") Long createdBy,
-                                  @Param("createdComment") String createdComment,
-                                  @Param("description") String description,
-                                  @Param("dns") InetAddress dns,
-                                  @Param("enableIp6") boolean enableIp6,
-                                  @Param("lastActivity") LocalDateTime lastActivity,
-                                  @Param("macAddress") String macAddress,
-                                  @Param("idMember") Long idMember,
-                                  @Param("type") DeviceTypeEnum type,
-                                  @Param("ipv6") InetAddress ipv6,
-                                  @Param("id_ip_address") Long id_ip_address
-    );
-
-
-    @Query(value = "UPDATE device SET " +
-            "deleted_at =  :deletedAt, " +
-            "deleted_by = :deletedBy, " +
-            "deleted_comment = :deletedComment " +
-            "WHERE device.id_device = :idDevice " +
-            "RETURNING *", nativeQuery = true)
-    Device delete(@Param("idDevice") Long idDevice,
-                  @Param("deletedAt") LocalDateTime deletedAt,
-                  @Param("deletedBy") Long deletedBy,
-                  @Param("deletedComment") String deletedComment
-    );
 
     @Query(value = "SELECT COUNT(d.id_device) > 0 " +
             "FROM device d " +
-            "WHERE d.mac_address = CAST(? AS macaddr) " +
+            "WHERE d.mac_address = ?   " +
             "AND d.deleted_at IS  NULL AND d.deleted_by IS  NULL " +
             "AND d.deleted_comment IS  NULL "
             , nativeQuery = true)
@@ -132,7 +100,7 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
             " JOIN ip_address ip ON d.id_ip_address = ip.id_ip_address " +
 
 
-            "WHERE d.mac_address = CAST(?1 AS macaddr) " +
+            "WHERE d.mac_address = ?1 " +
 
             "AND ip.ipv4 = ?2  " +
             "AND d.ipv6 = ?3  " +
@@ -141,13 +109,12 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
             "AND d.deleted_comment IS NULL ", nativeQuery = true)
     Long findDeviceByMacAndIpv4AndIpv6(@Param("macAddress") String macAddress, @Param("ipv4") InetAddress ipv4, @Param("ipv6") InetAddress ipv6);
 
-
     Iterable<Device> findByMemberIdAndDeletedAtIsNull(Long memberId);
 
     @Query(value = "SELECT COUNT(d.idDevice) > 0 " +
             "FROM Device d " +
             "WHERE d.ipv6 = :ipv6 " +
-            "AND d.deletedAt IS  NULL AND d.deletedBy IS  NULL " +
+            "AND d.deletedAt IS  NULL " +
             "AND d.deletedComment IS  NULL "
     )
     boolean existsByIpv6(InetAddress ipv6);
@@ -156,7 +123,7 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
             "FROM Device d " +
             "JOIN IpAddress ip ON d.ipAddress = ip " +
             "WHERE ip.ipv4 = :ipv4 " +
-            "AND d.deletedAt IS  NULL AND d.deletedBy IS  NULL " +
+            "AND d.deletedAt IS  NULL  " +
             "AND d.deletedComment IS  NULL "
     )
     boolean existsByIpv4(InetAddress ipv4);

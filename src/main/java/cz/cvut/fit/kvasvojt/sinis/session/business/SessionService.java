@@ -1,7 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.session.business;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.FailToSaveOrInsertInDatabaseException;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.network.business.PortService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
@@ -43,21 +42,7 @@ public class SessionService extends AbstractService<Session> {
 
     @Override
     public Session create(Session session) {
-
-        return sessionRepository.insertSession(
-                session.getCreatedAt(),
-                session.getCreatedBy().getId() == null ? null : session.getCreatedBy().getId(),
-                session.getCreatedComment(),
-                session.getSessionStart(),
-                session.getSessionStop(),
-                session.getMacAddress(),
-                session.getRadius(),
-                session.getIpv4(),
-                session.getIpv6(),
-                session.getDevice() == null ? null : session.getDevice().getIdDevice(),
-                session.getPort() == null ? null : session.getPort().getIdPort()
-
-        ).orElseThrow(() -> new FailToSaveOrInsertInDatabaseException("Failed to insert session"));
+        return super.create(session);
     }
 
     public Iterable<Session> findFiltered(
