@@ -13,7 +13,7 @@ import lombok.EqualsAndHashCode;
 public class EmailSinisAlias extends CreatedDeleted {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_email_sinis_alias")
     private Long idEmailSinisAlias;
 

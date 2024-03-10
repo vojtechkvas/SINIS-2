@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 public class BlockDevice extends CreatedDeleted implements EntityWithId {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_block_device")
     private Long idBlockDevice;
 

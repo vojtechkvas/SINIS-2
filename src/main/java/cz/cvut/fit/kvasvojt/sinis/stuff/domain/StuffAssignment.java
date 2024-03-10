@@ -16,7 +16,7 @@ public class StuffAssignment extends CreatedDeleted {
 
     @Id
     @Column(name = "id_stuff_assignment")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idStuffAssignment;
 
     @ManyToOne

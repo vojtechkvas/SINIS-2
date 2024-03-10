@@ -12,7 +12,7 @@ import lombok.EqualsAndHashCode;
 public class Address extends CreatedDeleted {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_address")
     private Long idAddress;
 

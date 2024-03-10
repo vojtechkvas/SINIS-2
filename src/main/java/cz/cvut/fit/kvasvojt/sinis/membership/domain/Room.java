@@ -14,7 +14,7 @@ public class Room implements EntityWithId {
 
     @Id
     @Column(name = "id_room")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idRoom;
 
     @Column(name = "dormitory", nullable = false, length = 256)

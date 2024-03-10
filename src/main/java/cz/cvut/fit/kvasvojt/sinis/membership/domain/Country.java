@@ -14,7 +14,7 @@ import lombok.Data;
 public class Country implements EntityWithId {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_country")
     private Long idCountry;
 

@@ -12,7 +12,7 @@ public class MembershipType implements EntityWithId {
 
     @Id
     @Column(name = "id_membership_type")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idMembershipType;
 
     @Column(name = "type", unique = true, nullable = false, length = 256)

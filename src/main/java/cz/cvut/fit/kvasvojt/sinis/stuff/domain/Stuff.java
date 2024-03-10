@@ -15,7 +15,7 @@ public class Stuff implements EntityWithId {
 
     @Id
     @Column(name = "id_stuff")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idStuff;
 
     @Column(name = "type", nullable = false, length = 256, unique = true)

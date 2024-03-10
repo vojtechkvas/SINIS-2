@@ -15,7 +15,7 @@ import lombok.EqualsAndHashCode;
 public class Transaction extends CreatedDeleted {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_transaction")
     private Long idTransaction;
 

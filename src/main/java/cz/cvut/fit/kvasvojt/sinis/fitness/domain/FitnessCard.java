@@ -13,7 +13,7 @@ import lombok.EqualsAndHashCode;
 public class FitnessCard extends CreatedDeleted {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_fitness_card")
     private Long idFitnessCard;
 

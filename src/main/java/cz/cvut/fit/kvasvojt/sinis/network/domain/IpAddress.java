@@ -12,7 +12,7 @@ import java.net.InetAddress;
 public class IpAddress implements EntityWithId {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_ip_address")
     private Long idIpAddress;
 

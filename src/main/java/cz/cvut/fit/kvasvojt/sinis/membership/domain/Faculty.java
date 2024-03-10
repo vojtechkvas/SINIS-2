@@ -13,7 +13,7 @@ import lombok.Data;
 public class Faculty  implements EntityWithId {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_faculty")
     private Long idFaculty;
 

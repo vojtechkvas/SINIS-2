@@ -16,7 +16,7 @@ public class Election extends CreatedDeleted {
 
     @Id
     @Column(name = "id_election")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idElection;
 
     @Column(name = "description", length = 256, nullable = false)

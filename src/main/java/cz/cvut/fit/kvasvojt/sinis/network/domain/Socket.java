@@ -14,7 +14,7 @@ public class Socket extends CreatedDeleted {
 
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_socket")
     private Long idSocket;
 

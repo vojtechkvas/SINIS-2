@@ -20,7 +20,7 @@ import java.util.List;
 public class Device extends CreatedDeleted {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_device")
     private Long idDevice;
 

@@ -12,7 +12,7 @@ import lombok.Data;
 public class OfflineVotes extends CreatedDeleted {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_offline_votes")
     private Long idOfflineVotes;
 

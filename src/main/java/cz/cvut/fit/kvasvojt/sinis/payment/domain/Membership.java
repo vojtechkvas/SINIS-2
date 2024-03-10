@@ -14,7 +14,7 @@ public class Membership implements EntityWithId {
 
     @Id
     @Column(name = "id_membership")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idMembership;
 
     @ManyToOne

@@ -12,7 +12,7 @@ public class Candidate extends CreatedDeleted {
 
     @Id
     @Column(name = "id_candidate")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idCandidate;
 
     @Column(name = "file", length = 256, nullable = false, unique = true)

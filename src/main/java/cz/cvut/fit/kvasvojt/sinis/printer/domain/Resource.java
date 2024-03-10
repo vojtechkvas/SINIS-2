@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 public class Resource extends CreatedDeleted {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_resource")
     private Long idResource;
 

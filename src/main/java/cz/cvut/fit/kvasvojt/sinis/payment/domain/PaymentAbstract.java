@@ -13,7 +13,7 @@ import lombok.EqualsAndHashCode;
 public abstract class PaymentAbstract extends CreatedDeleted {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_payment")
     private Long idPayment;
 

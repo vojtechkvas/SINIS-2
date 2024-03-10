@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 public class GymAccessLog extends Created {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_gym_access_log")
     private Long idGymAccessLog;
 

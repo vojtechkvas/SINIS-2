@@ -21,7 +21,7 @@ import lombok.EqualsAndHashCode;
 public class Port extends CreatedDeleted {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_port")
     private Long idPort;
 

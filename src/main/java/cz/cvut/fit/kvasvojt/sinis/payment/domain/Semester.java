@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 public class Semester implements EntityWithId {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_semester")
     private Long idSemester;
 

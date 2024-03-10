@@ -13,7 +13,7 @@ import lombok.EqualsAndHashCode;
 public class AssociateFaculty extends CreatedDeleted {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_associate_faculty")
     private Long idAssociateFaculty;
 

@@ -12,7 +12,7 @@ import java.util.List;
 public class Print implements EntityWithId {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_print")
     private Long idPrint;
 

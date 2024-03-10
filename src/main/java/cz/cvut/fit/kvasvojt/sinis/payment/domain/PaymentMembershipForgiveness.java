@@ -14,7 +14,7 @@ import lombok.EqualsAndHashCode;
 public class PaymentMembershipForgiveness extends CreatedDeleted implements EntityWithId {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_payment_membership_forgiveness")
     private Long idPaymentMembershipForgiveness;
 

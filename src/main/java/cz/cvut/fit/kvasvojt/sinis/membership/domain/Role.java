@@ -15,7 +15,7 @@ public class Role implements EntityWithId {
 
     @Id
     @Column(name = "id_role")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idRole;
 
     @Column(name = "type", nullable = false, length = 256)

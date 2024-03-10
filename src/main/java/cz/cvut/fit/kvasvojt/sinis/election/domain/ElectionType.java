@@ -11,7 +11,7 @@ import lombok.Data;
 public class ElectionType implements EntityWithId {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_election_type")
     private Long idElectionType;
 

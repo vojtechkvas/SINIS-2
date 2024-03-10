@@ -18,7 +18,7 @@ public class Session extends Created {
 
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_session")
     private Long idSession;
 

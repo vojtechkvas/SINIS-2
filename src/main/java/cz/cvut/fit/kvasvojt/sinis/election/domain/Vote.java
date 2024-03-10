@@ -12,7 +12,7 @@ public class Vote extends Created {
 
     @Id
     @Column(name = "id_vote")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idVote;
 
     @ManyToOne
