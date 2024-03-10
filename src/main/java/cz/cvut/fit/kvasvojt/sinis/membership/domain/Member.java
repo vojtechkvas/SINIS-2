@@ -17,7 +17,6 @@ import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.ToString;
-import org.hibernate.annotations.Where;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -63,6 +62,10 @@ public class Member implements EntityWithId, UserDetails {
     private List<Device> devices;
 
     @ToString.Exclude
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
+    private List<RoleAssignment> roleAssignments;
+
+    @ToString.Exclude
     @OneToMany(mappedBy = "member")
     private List<Transaction> transactions;
 
@@ -70,6 +73,19 @@ public class Member implements EntityWithId, UserDetails {
     @ToString.Exclude
     @OneToMany(mappedBy = "member")
     private List<FitnessCard> fitnessCards;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "member")
+    private List<Vote> votes;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "member")
+    private List<Candidate> candidates;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "member")
+    private List<Commissar> commissars;
+
 
     @ToString.Exclude
     @OneToMany(mappedBy = "member")
@@ -138,12 +154,14 @@ public class Member implements EntityWithId, UserDetails {
     @Column(name = "will_be_delete_at")
     private LocalDateTime willBeDeleteAt;
 
+
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "role_assignment",
             joinColumns = @JoinColumn(name = "id_member"),
             inverseJoinColumns = @JoinColumn(name = "id_role"))
-    @Where(clause = "r1_0.deleted_at IS NULL AND r1_0.deleted_by IS NULL AND r1_0.deleted_comment IS NULL")
+ /*   @Where(clause = "r1_0.deleted_at IS NULL")
+    */
     private Set<Role> roles = new HashSet<>();
 
 

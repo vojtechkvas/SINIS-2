@@ -1,9 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -13,11 +15,13 @@ public class RoleAssignment extends CreatedDeleted {
 
     @Id
     @Column(name = "id_role_assignment")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idRoleAssignment;
 
+    @JsonIgnore
+    @ToString.Exclude
     @ManyToOne
-    @JoinColumn(name = "id_member", nullable = false)
+    @JoinColumn(name = "id_member")
     private Member member;
 
     @ManyToOne
@@ -26,20 +30,9 @@ public class RoleAssignment extends CreatedDeleted {
 
     @Version
     @Column(name = "version")
-    private Integer version;
+    private Long version;
 
 
-    public RoleAssignment(
-                          Member createdBy,
-                          String createdComment,
-                          Role role,
-                          Member member
-    ) {
-        super(createdBy, createdComment);
-
-        this.member = member;
-        this.role = role;
-    }
 
     public RoleAssignment() {
         super();

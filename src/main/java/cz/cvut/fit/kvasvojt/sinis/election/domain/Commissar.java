@@ -16,7 +16,7 @@ public class Commissar extends CreatedDeleted {
     private Long idCommissar;
 
     @ManyToOne
-    @JoinColumn(name = "id_member", nullable = false)
+    @JoinColumn(name = "id_member")
     private Member member;
 
     @ManyToOne

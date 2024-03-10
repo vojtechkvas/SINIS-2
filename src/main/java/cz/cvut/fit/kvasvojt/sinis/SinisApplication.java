@@ -131,7 +131,15 @@ public class SinisApplication {
         System.out.println("sysMember");
 
         try {
-            roleAssignmentRepository.save(new RoleAssignment(sysMember, "ff", roleRepository.findByType(RoleTypeEnum.ROLE_GOD_ADMIN).get(), sysMember));
+
+
+            RoleAssignment roleAssignment1 = new RoleAssignment();
+            roleAssignment1.setCreatedComment("sysMember");
+            roleAssignment1.setCreatedBy(sysMember);
+            roleAssignment1.setRole(roleRepository.findByType(RoleTypeEnum.ROLE_GOD_ADMIN).get());
+            roleAssignment1.setMember(sysMember);
+            roleAssignmentRepository.save(roleAssignment1);
+
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -177,7 +185,15 @@ public class SinisApplication {
         }
 
         try {
-            roleAssignmentRepository.save(new RoleAssignment(createdBy, "ff", roleRepository.findByType(role).get(), member));
+
+            RoleAssignment roleAssignment1 = new RoleAssignment();
+            roleAssignment1.setCreatedComment("sysMember");
+            roleAssignment1.setCreatedBy(createdBy);
+            roleAssignment1.setRole(roleRepository.findByType(role).get());
+            roleAssignment1.setMember(member);
+            roleAssignmentRepository.save(roleAssignment1);
+
+
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

@@ -12,13 +12,13 @@ import java.util.Optional;
 @Repository
 public interface MemberRepository extends JpaRepository<Member, Long> {
     @Query("SELECT e FROM Member e WHERE e.activeEmail = :email " +
-            "AND e.deletionRequestAt IS NULL AND e.deletionRequestBy IS NULL " +
+            "AND e.deletionRequestAt IS NULL " +
             "AND e.deletionRequestComment IS NULL AND e.willBeDeleteAt IS NULL ")
     Optional<Member> findValidMemberByActiveEmail(String email);
 
 
     @Query("SELECT e FROM Member e WHERE  " +
-            " e.deletionRequestAt IS NOT NULL AND e.deletionRequestBy IS NOT NULL " +
+            " e.deletionRequestAt IS NOT NULL  " +
             "AND e.deletionRequestComment IS NOT NULL AND e.willBeDeleteAt IS NOT NULL " +
             "AND e.willBeDeleteAt < CURRENT_TIMESTAMP")
     List<Member> findMembersToDelete();
@@ -27,14 +27,14 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
 
     @Query("SELECT e FROM Member e WHERE  " +
             " e.identityCheck = :isIdentityCheck " +
-            "AND e.deletionRequestAt IS NOT NULL AND e.deletionRequestBy IS NOT NULL " +
+            "AND e.deletionRequestAt IS NOT NULL  " +
             "AND e.deletionRequestComment IS NOT NULL AND e.willBeDeleteAt IS NOT NULL "
     )
     List<Member> findAllMembersIdentityCheckAndDeleted(boolean isIdentityCheck);
 
     @Query("SELECT e FROM Member e WHERE  " +
             " e.identityCheck = :isIdentityCheck " +
-            "AND e.deletionRequestAt IS  NULL AND e.deletionRequestBy IS NULL " +
+            "AND e.deletionRequestAt IS  NULL  " +
             "AND e.deletionRequestComment IS  NULL AND e.willBeDeleteAt IS NULL "
     )
     List<Member> findAllMembersIdentityCheckAndNotDeleted(boolean isIdentityCheck);

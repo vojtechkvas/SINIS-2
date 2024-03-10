@@ -22,7 +22,7 @@ public class Candidate extends CreatedDeleted {
     private Integer onlineVoteCounter = 0;
 
     @ManyToOne
-    @JoinColumn(name = "id_member", nullable = false)
+    @JoinColumn(name = "id_member")
     private Member member;
 
     @ManyToOne

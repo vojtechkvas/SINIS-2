@@ -24,6 +24,7 @@ public class MemberCleanupScheduler {
     public void processDeleteRequests() {
         System.out.println("processDeleteRequests");
         List<Member> membersToDelete = memberService.getMembersToDelete();
+        System.out.println("processDeleteRequests");
 
         memberRepository.deleteAll(membersToDelete);
     }

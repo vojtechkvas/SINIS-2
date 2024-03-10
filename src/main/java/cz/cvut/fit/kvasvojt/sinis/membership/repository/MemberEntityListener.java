@@ -1,5 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.repository;
 
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.Created;
@@ -7,6 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
+import jakarta.persistence.EntityManager;
 import jakarta.persistence.PreRemove;
 import org.springframework.stereotype.Component;
 
@@ -14,12 +18,23 @@ import java.util.List;
 
 @Component
 public class MemberEntityListener {
-    public MemberEntityListener() {
 
-    }
+
+    private EntityManager entityManager;
 
     @PreRemove
     public void preRemove(Member member) {
+
+        //////////////////////////////
+
+    /*    Member existingMember = new Member();
+        existingMember.setActiveEmail("anonimizer");
+
+        System.out.println(existingMember);
+*/
+
+        ////////////////////////////////
+
 
         List<FitnessCard> fitnessCards = member.getFitnessCards();
 
@@ -45,55 +60,45 @@ public class MemberEntityListener {
 
         memberships.forEach(transaction -> transaction.setMember(null));
 
+        List<Vote> votes = member.getVotes();
+        votes.forEach(vote -> vote.setMember(null));
 
-        //////////////////////////////////
+        List<Candidate> candidates = member.getCandidates();
+        candidates.forEach(candidate -> candidate.setMember(null));
+
+        List<Commissar> commissars = member.getCommissars();
+        commissars.forEach(candidate -> candidate.setMember(null));
+
+    /*
+        List<RoleAssignment> roleAssignments = member.getRoleAssignments();
+        roleAssignments.forEach(roleAssignment -> roleAssignment.setMember(null));
+*/
 
 
-        /////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////
 
 
         setCreatedByToNull(member.getElectionsCreatedBy());
-
         setCreatedByToNull(member.getCommissarsCreated());
-
         setCreatedByToNull(member.getOfflineVotesCreated());
-
         setCreatedByToNull(member.getCandidatesCreated());
-
         setCreatedByToNull(member.getBlockDevicesCreated());
-
         setCreatedByToNull(member.getSwitchesCreated());
-
         setCreatedByToNull(member.getPortsCreated());
-
         setCreatedByToNull(member.getSocketsCreated());
-
         setCreatedByToNull(member.getDeviceCreated());
-
         setCreatedByToNull(member.getResourceCreated());
-
         setCreatedByToNull(member.getTransactionsCreated());
-
         setCreatedByToNull(member.getPaymentAbstractsCreated());
-
         setCreatedByToNull(member.getPaymentMappingsCreated());
-
         setCreatedByToNull(member.getPaymentMembershipForgivenessesCreated());
-
         setCreatedByToNull(member.getRoleAssignmentsCreated());
-
         setCreatedByToNull(member.getRoomAccommodationsCreated());
-
         setCreatedByToNull(member.getAddressesCreated());
-
         setCreatedByToNull(member.getBlockMembershipsCreated());
-
         setCreatedByToNull(member.getAssociateFacultiesCreated());
-
         setCreatedByToNull(member.getEmailSinisAliasesCreated());
-
         setCreatedByToNull(member.getFitnessCardsCreated());
-
         setCreatedByToNull(member.getStuffAssignmentsCreated());
 
         ///////////////////////////////////////////////////////////
@@ -120,7 +125,8 @@ public class MemberEntityListener {
         setDeletedByToNull(member.getEmailSinisAliasDeletedBy());
         setDeletedByToNull(member.getFitnessCardsDeletedBy());
         setDeletedByToNull(member.getStuffAssignmentsDeletedBy());
-        ////////////////////////
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////
 
 
         setCreatedByToNull(member.getVoteOnlyCreatedBy());

@@ -2,7 +2,6 @@ package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -12,11 +11,11 @@ import lombok.ToString;
 @Data
 @Entity
 @Table(name = "room_accommodation")
-public class RoomAccommodation extends CreatedDeleted implements EntityWithId {
+public class RoomAccommodation extends CreatedDeleted {
 
     @Id
     @Column(name = "id_room_accommodation")
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idRoomAccommodation;
 
     @JsonIgnore
