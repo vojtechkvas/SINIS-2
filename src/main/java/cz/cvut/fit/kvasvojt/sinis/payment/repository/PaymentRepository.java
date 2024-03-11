@@ -11,14 +11,14 @@ import java.util.List;
 public interface PaymentRepository extends MyInterfaceDeleteJpaRepository<PaymentAbstract, Long> {
 
     @Query("SELECT e FROM PaymentAbstract e WHERE  " +
-            " e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            " e.deletedAt IS NOT NULL  " +
             "AND e.deletedComment IS NOT NULL   "
 
     )
     List<PaymentAbstract> findDeleted();
 
     @Query("SELECT e FROM PaymentAbstract e WHERE  " +
-            " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            " e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     List<PaymentAbstract> findNotDeleted();

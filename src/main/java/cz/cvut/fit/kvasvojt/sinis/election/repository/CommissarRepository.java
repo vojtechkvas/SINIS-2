@@ -14,7 +14,7 @@ public interface CommissarRepository extends MyInterfaceDeleteJpaRepository<Comm
 
     @Query("SELECT e FROM Commissar e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            "AND e.deletedAt IS NOT NULL  " +
             "AND e.deletedComment IS NOT NULL   "
 
     )
@@ -22,7 +22,7 @@ public interface CommissarRepository extends MyInterfaceDeleteJpaRepository<Comm
 
     @Query("SELECT e FROM Commissar e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     List<Commissar> findByMemberIdNotDeleted(Long memberId);

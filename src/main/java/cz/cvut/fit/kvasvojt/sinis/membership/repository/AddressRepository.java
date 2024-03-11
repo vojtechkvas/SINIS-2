@@ -13,7 +13,7 @@ public interface AddressRepository extends MyInterfaceDeleteJpaRepository<Addres
 
     @Query("SELECT e FROM Address e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            "AND e.deletedAt IS NOT NULL  " +
             "AND e.deletedComment IS NOT NULL   "
 
     )
@@ -21,7 +21,7 @@ public interface AddressRepository extends MyInterfaceDeleteJpaRepository<Addres
 
     @Query("SELECT e FROM Address e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     List<Address> findByMemberIdNotDeleted(Long memberId);

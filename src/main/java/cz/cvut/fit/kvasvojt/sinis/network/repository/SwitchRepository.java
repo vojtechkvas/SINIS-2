@@ -11,20 +11,20 @@ import java.util.List;
 public interface SwitchRepository extends MyInterfaceDeleteJpaRepository<Switch, Long> {
 
     @Query("SELECT e FROM Switch e WHERE  " +
-            " e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            " e.deletedAt IS NOT NULL  " +
             "AND e.deletedComment IS NOT NULL   "
 
     )
     List<Switch> findDeleted();
 
     @Query("SELECT e FROM Switch e WHERE  " +
-            " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            " e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     List<Switch> findNotDeleted();
 
     @Query("SELECT COUNT(e) > 0 FROM Switch e WHERE  " +
-            " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            " e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL " +
             "AND e.name = :name "
     )

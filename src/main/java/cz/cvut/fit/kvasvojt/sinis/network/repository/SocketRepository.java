@@ -12,19 +12,19 @@ import java.util.List;
 public interface SocketRepository extends MyInterfaceDeleteJpaRepository<Socket, Long> {
 
     @Query("SELECT e FROM Socket e WHERE  " +
-            " e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            " e.deletedAt IS NOT NULL  " +
             "AND e.deletedComment IS NOT NULL   "
     )
     List<Socket> findDeleted();
 
     @Query("SELECT e FROM Socket e WHERE  " +
-            " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            " e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     List<Socket> findNotDeleted();
 
     @Query("SELECT COUNT(e) > 0 FROM Socket e WHERE  " +
-            " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            " e.deletedAt IS  NULL  " +
             "AND e.room = :room " +
             "AND e.name = :name "
     )

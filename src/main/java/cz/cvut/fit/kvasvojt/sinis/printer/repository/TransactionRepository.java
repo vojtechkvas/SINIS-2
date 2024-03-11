@@ -12,14 +12,14 @@ import java.util.List;
 @Repository
 public interface TransactionRepository extends MyInterfaceDeleteJpaRepository<Transaction, Long> {
     @Query("SELECT e FROM Transaction e WHERE  " +
-            " e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            " e.deletedAt IS NOT NULL  " +
             "AND e.deletedComment IS NOT NULL   "
 
     )
     List<Transaction> findDeleted();
 
     @Query("SELECT e FROM Transaction e WHERE  " +
-            " e.deletedAt IS NULL AND e.deletedBy IS NULL " +
+            " e.deletedAt IS NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     List<Transaction> findNotDeleted();
@@ -28,7 +28,7 @@ public interface TransactionRepository extends MyInterfaceDeleteJpaRepository<Tr
 
     @Query("SELECT e FROM Transaction e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            "AND e.deletedAt IS NOT NULL  " +
             "AND e.deletedComment IS NOT NULL   "
 
     )
@@ -36,7 +36,7 @@ public interface TransactionRepository extends MyInterfaceDeleteJpaRepository<Tr
 
     @Query("SELECT e FROM Transaction e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     List<Transaction> findByMemberIdNotDeleted(Long memberId);
@@ -44,14 +44,14 @@ public interface TransactionRepository extends MyInterfaceDeleteJpaRepository<Tr
     @Query("SELECT new cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionSums(SUM(e.credit), SUM(e.bonusCredit)) " +
             "FROM Transaction e WHERE  " +
             " e.member = :member " +
-            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     TransactionSums findBalanceOfMember(Member member);
 
     @Query("SELECT e FROM Transaction e WHERE  " +
             " e.paymentMapping = :paymentMapping " +
-            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     List<Transaction> findByPaymentMappingNotDeleted(PaymentMapping paymentMapping);

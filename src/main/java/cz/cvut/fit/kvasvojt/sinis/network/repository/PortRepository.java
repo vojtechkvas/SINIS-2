@@ -15,27 +15,27 @@ import java.util.Optional;
 public interface PortRepository extends MyInterfaceDeleteJpaRepository<Port, Long> {
 
     @Query("SELECT e FROM Port e WHERE  " +
-            " e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            " e.deletedAt IS NOT NULL  " +
             "AND e.deletedComment IS NOT NULL   "
 
     )
     List<Port> findDeleted();
 
     @Query("SELECT e FROM Port e WHERE  " +
-            " e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            " e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     List<Port> findNotDeleted();
 
     @Query("SELECT COUNT(e) > 0 FROM Port e WHERE " +
-            "e.deletedAt IS NULL AND e.deletedBy IS NULL " +
+            "e.deletedAt IS NULL  " +
             "AND e.deletedComment IS NULL " +
             "AND e.switchEntity = :sw " +
             "AND e.name = :name")
     boolean existActivePortBySwitch(@Param("sw") Switch sw, @Param("name") String name);
 
     @Query("SELECT (e) FROM Port e WHERE " +
-            "e.deletedAt IS NULL AND e.deletedBy IS NULL " +
+            "e.deletedAt IS NULL  " +
             "AND e.deletedComment IS NULL " +
             "AND e.switchEntity = :sw " +
             "AND e.name = :name")
@@ -43,7 +43,7 @@ public interface PortRepository extends MyInterfaceDeleteJpaRepository<Port, Lon
 
 
     @Query("SELECT e FROM Port e WHERE  " +
-            " e.deletedAt IS NULL AND e.deletedBy IS NULL " +
+            " e.deletedAt IS NULL  " +
             "AND e.deletedComment IS  NULL   " +
             "AND e.socket = :socket   "
     )
@@ -53,10 +53,10 @@ public interface PortRepository extends MyInterfaceDeleteJpaRepository<Port, Lon
     @Query("SELECT p FROM Port p   " +
             //     "JOIN FETCH p.switchEntity sw " +
 
-            "WHERE p.deletedAt IS NULL AND p.deletedBy IS NULL " +
+            "WHERE p.deletedAt IS NULL  " +
             "AND p.deletedComment IS  NULL   " +
 
-            //     " AND sw.deletedAt IS NULL AND sw.deletedBy IS NULL " +
+            //     " AND sw.deletedAt IS NULL  " +
             //     " AND sw.deletedComment IS  NULL   " +
 
             "AND p.name = :portName   " +

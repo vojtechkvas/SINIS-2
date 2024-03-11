@@ -22,7 +22,7 @@ public interface BlockMembershipRepository extends MyInterfaceDeleteJpaRepositor
     @Query("SELECT COUNT(bm) > 0 FROM BlockMembership bm " +
             "WHERE bm.member = :member " +
             "AND CURRENT_TIMESTAMP < bm.blockedEnd " +
-            "AND bm.deletedAt IS NULL AND bm.deletedBy IS NULL " +
+            "AND bm.deletedAt IS NULL  " +
             "AND bm.deletedComment IS NULL "
 
     )

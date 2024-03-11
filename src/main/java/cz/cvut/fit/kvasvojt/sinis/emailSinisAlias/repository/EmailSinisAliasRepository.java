@@ -10,14 +10,14 @@ import java.util.List;
 @Repository
 public interface EmailSinisAliasRepository extends MyInterfaceDeleteJpaRepository<EmailSinisAlias, Long> {
     @Query("SELECT e FROM EmailSinisAlias e WHERE  " +
-            " e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            " e.deletedAt IS NOT NULL  " +
             "AND e.deletedComment IS NOT NULL "
 
     )
     List<EmailSinisAlias> findDeleted();
 
     @Query("SELECT e FROM EmailSinisAlias e WHERE  " +
-            " e.deletedAt IS NULL AND e.deletedBy IS NULL " +
+            " e.deletedAt IS NULL  " +
             "AND e.deletedComment IS NULL "
     )
     List<EmailSinisAlias> findNotDeleted();
@@ -26,7 +26,7 @@ public interface EmailSinisAliasRepository extends MyInterfaceDeleteJpaRepositor
 
     @Query("SELECT e FROM EmailSinisAlias e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS NOT NULL AND e.deletedBy IS NOT NULL " +
+            "AND e.deletedAt IS NOT NULL  " +
             "AND e.deletedComment IS NOT NULL   "
 
     )
@@ -34,14 +34,14 @@ public interface EmailSinisAliasRepository extends MyInterfaceDeleteJpaRepositor
 
     @Query("SELECT e FROM EmailSinisAlias e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
     List<EmailSinisAlias> findByMemberIdNotDeleted(Long memberId);
 
     @Query("SELECT COUNT(e) > 0 FROM EmailSinisAlias e WHERE  " +
             " e.email = :email " +
-            "AND e.deletedAt IS  NULL AND e.deletedBy IS NULL " +
+            "AND e.deletedAt IS  NULL  " +
             "AND e.deletedComment IS  NULL   "
     )
   boolean  existsByEmail(String email);

@@ -47,13 +47,12 @@ public abstract class CreatedDeleted extends Created {
 
     @PrePersist
     public void enforceDeleteConstraint() {
-        if (!((deletedAt == null && deletedBy == null && deletedComment == null) ||
-                (deletedAt != null && deletedBy != null && deletedComment != null) ||
-                (deletedAt != null && deletedBy == null && deletedComment != null))) {
+        if (!((deletedAt == null && deletedBy == null && deletedComment == null) || (deletedAt != null && deletedComment != null))) {
             throw new IllegalStateException("Invalid delete state: Either all delete fields should be null or all should have values.");
         }
         myPersist();
     }
+
     protected void myPersist() {
     }
 }
