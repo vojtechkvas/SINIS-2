@@ -400,7 +400,7 @@ public class Member implements EntityWithId, UserDetails {
     }
 
     public boolean isDeleted() {
-        return !(this.deletionRequestAt == null && this.deletionRequestBy == null && this.deletionRequestComment == null && this.willBeDeleteAt == null);
+        return this.deletionRequestAt != null || this.willBeDeleteAt != null;
     }
 
 

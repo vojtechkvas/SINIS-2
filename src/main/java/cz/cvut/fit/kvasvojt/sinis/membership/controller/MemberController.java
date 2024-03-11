@@ -87,11 +87,10 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
     public ResponseEntity<?> deletionRequest(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        Member updateMember = this.memberService.getEntityById(memberId);
+        Member deleteMember = this.memberService.getEntityById(memberId);
+        deleteMember = this.memberService.deleteRequest(loginMember, deletedPostDto.getDeletedComment(), deleteMember);
 
-        updateMember = this.memberService.deleteRequest(loginMember, deletedPostDto.getDeletedComment(), updateMember);
-
-        return new ResponseEntity<>(convertToDto(updateMember), HttpStatus.OK);
+        return new ResponseEntity<>(convertToDto(deleteMember), HttpStatus.OK);
     }
 
     @PatchMapping("/members/{memberId}/passwords")

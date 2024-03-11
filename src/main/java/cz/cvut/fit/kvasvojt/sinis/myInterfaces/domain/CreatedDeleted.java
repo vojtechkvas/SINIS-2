@@ -42,7 +42,7 @@ public abstract class CreatedDeleted extends Created {
     }
 
     public boolean isDeleted() {
-        return this.deletedAt != null && this.deletedComment != null;
+        return this.deletedAt != null;
     }
 
     @PrePersist
