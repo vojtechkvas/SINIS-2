@@ -39,11 +39,9 @@ public class TransactionController extends AbstractDeleteController<Transaction,
     @PostMapping("/members/{memberId}/transactions")
     public ResponseEntity<?> create(@Validated @RequestBody TransactionPostDto transactionPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-
         Transaction newTransaction = convertToEntity(loginMember, transactionPostDto, memberId);
 
         newTransaction = this.transactionService.create(newTransaction);
-System.out.println( newTransaction );
 
         return new ResponseEntity<>(convertToDto(newTransaction), HttpStatus.CREATED);
     }

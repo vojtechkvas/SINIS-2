@@ -24,7 +24,6 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
     private final TransactionService transactionService;
     private final SemesterService semesterService;
     private final MembershipTypeService membershipTypeService;
-
     private final Logger logger;
 
     public PaymentMappingService(PaymentMappingRepository paymentMappingRepository, MembershipService membershipService, TransactionService transactionService, SemesterService semesterService, MembershipTypeService membershipTypeService, Logger logger) {
@@ -78,9 +77,7 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         Optional<Semester> semesterOptional = semesterService.getCurrentSemesterForMapping();
 
         if (semesterOptional.isEmpty()) {
-
-            logger.info("MyService: Doing something...");
-            System.out.println("Semester not found.");
+            logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because semester for mapping not found.");
             return;
         }
 
@@ -94,19 +91,18 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
 
         paymentMapping = this.create(paymentMapping);
 
-        System.out.println("  ");
 
         if (newPayment.isMappedToMembership()) {
-            System.out.println(" isMappedToMembership ");
             List<Membership> membershipList = membershipService.createsFromPaymentMapping(payer, paymentMapping, newPayment.getSum(), semesterOptional.get());
             if (membershipList.isEmpty()) {
                 this.delete(paymentMapping);
             }
 
         } else if (newPayment.isMappedToPrinter()) {
-            System.out.println(" isMappedToPrinter ");
             transactionService.createFromPaymentMapping(newPayment, payer, paymentMapping);
         } else {
+            logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because unable to make decision if map to printer or membership.");
+
             this.delete(paymentMapping);
         }
     }

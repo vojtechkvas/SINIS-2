@@ -118,27 +118,15 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
             throw new AttributeOfEntityTakenException("Email is already taken!");
         }
 
-        System.out.println(  "member"  );
-        System.out.println(  member  );
-        System.out.println(  member.getPassword()  );
-        System.out.println(  member.getIdMember()  );
-        System.out.println(  memberId  );
+
         Member newMember = convertToEntityUpdate(member, updateMemberDto);
-        System.out.println(  member.getPassword()  );;
-        System.out.println(  member.getPassword()  );;
-        System.out.println(  member.getPassword()  );;
-        System.out.println(  member.getPassword()  );;
-        System.out.println(  member.getPassword()  );;
-        System.out.println(  member.getPassword()  );
+
 
         if (updateMemberDto.getIdentityCheck()) {
 
             if (loginMember != null) {
 
                 if (loginMember.hasRole(RoleTypeEnum.ROLE_REGISTRAR) || loginMember.hasRole(RoleTypeEnum.ROLE_NET_ADMIN)) {
-
-                    System.out.println( " member.getPassword() " );
-                    System.out.println(  member.getPassword()  );
                     newMember = convertToEntityUpdate(member, updateMemberDto, loginMember);
                 } else {
                     throw new AccessDeniedException("You do not have rights for identityCheck.");
@@ -175,9 +163,6 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     }
 
     private Member convertToEntityUpdate(Member member, MemberPutDto memberPutDto, Member identityCheckBy) {
-        System.out.println(   "convertToEntityUp date "    );
-        System.out.println(   identityCheckBy.getPassword()    );
-        System.out.println(   member.getPassword()    );
         Member newMember = convertToEntityUpdate(member, memberPutDto);
         newMember.setIdentityCheckBy(identityCheckBy);
         newMember.setIdentityCheck(true);
@@ -186,15 +171,9 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     }
 
     private Member convertToEntityUpdate(Member member, MemberPutDto memberPutDto) {
-        System.out.println(   "convertToEntityUpdate 2"    );
         Country country = this.countryService.getByCountryShort(memberPutDto.getCountryShort());
 
-        System.out.println(   member.getPassword()   );
         modelMapper.map(memberPutDto, member);
-        System.out.println(   member.getPassword()   );
-        System.out.println( "  member.getPassword() "  );
-
-
 
         member.setCountry(country);
         return member;

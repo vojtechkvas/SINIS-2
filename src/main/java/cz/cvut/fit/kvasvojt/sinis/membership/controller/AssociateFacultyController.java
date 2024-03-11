@@ -25,15 +25,11 @@ import java.util.List;
 public class AssociateFacultyController extends AbstractDeleteController<AssociateFaculty, AssociateFacultyGetDto, CreatedPostDto> {
 
     private final AssociateFacultyService associateFacultyService;
-
     private final FacultyService facultyService;
-
-
     private final MemberService memberService;
 
     public AssociateFacultyController(AssociateFacultyService associateFacultyService, FacultyService facultyService, MemberService memberService, ModelMapper modelMapper) {
         super(modelMapper);
-
         this.associateFacultyService = associateFacultyService;
         this.facultyService = facultyService;
         this.memberService = memberService;
@@ -49,7 +45,7 @@ public class AssociateFacultyController extends AbstractDeleteController<Associa
     @PostMapping("/members/{memberId}/faculties/{facultyId}/associate-faculties")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     public ResponseEntity<?> create(@Validated @RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long facultyId, @AuthenticationPrincipal Member loginMember) {
-System.out.println(    "create create"      );
+
         AssociateFaculty newAssociateFaculty = convertToEntity(createdPostDto, loginMember, memberId, facultyId);
         newAssociateFaculty = this.associateFacultyService.create(newAssociateFaculty);
 

@@ -22,7 +22,6 @@ public class PaymentMappingPostDto extends CreatedPostDto {
     @AssertTrue(message = "If type is equal to MEMBERSHIP than membershipType cannot be empty.")
     public boolean isValidMembershipTypeList() {
 
-        System.out.println(type);
         if (type == PaymentMappingTypeEnum.MEMBERSHIP) {
             return membershipTypeList != null && !membershipTypeList.isEmpty();
         }
