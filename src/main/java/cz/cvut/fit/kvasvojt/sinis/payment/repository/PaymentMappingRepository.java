@@ -17,14 +17,14 @@ import java.util.Optional;
 public interface PaymentMappingRepository extends MyInterfaceDeleteJpaRepository<PaymentMapping, Long> {
     @Query("SELECT e FROM PaymentMapping e WHERE  " +
             " e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL   "
+            "   "
 
     )
     List<PaymentMapping> findDeleted();
 
     @Query("SELECT e FROM PaymentMapping e WHERE  " +
             " e.deletedAt IS NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     List<PaymentMapping> findNotDeleted();
 
@@ -32,7 +32,7 @@ public interface PaymentMappingRepository extends MyInterfaceDeleteJpaRepository
             " e.payment = :payment " +
 
             "AND e.deletedAt IS NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     List<PaymentMapping> findByPaymentNotDeleted(PaymentAbstract payment);
 
@@ -56,14 +56,14 @@ public interface PaymentMappingRepository extends MyInterfaceDeleteJpaRepository
 
             "WHERE m.idMember = :memberId " +
             "AND pm.deletedAt IS NULL  " +
-            "AND pm.deletedComment IS  NULL "
+            " "
     )
     Iterable<PaymentMapping> findByMemberIdAndDeletedAtIsNull(Long memberId);
 
     @Query("SELECT pm FROM PaymentMapping pm   " +
             "WHERE pm.payment = :payment " +
             "AND pm.deletedAt IS NULL  " +
-            "AND pm.deletedComment IS  NULL "
+            " "
     )
     Optional<PaymentMapping> findActiveMapping(PaymentAbstract payment);
 }

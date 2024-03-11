@@ -13,14 +13,14 @@ import java.util.List;
 public interface TransactionRepository extends MyInterfaceDeleteJpaRepository<Transaction, Long> {
     @Query("SELECT e FROM Transaction e WHERE  " +
             " e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL   "
+            "   "
 
     )
     List<Transaction> findDeleted();
 
     @Query("SELECT e FROM Transaction e WHERE  " +
             " e.deletedAt IS NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     List<Transaction> findNotDeleted();
 
@@ -29,7 +29,7 @@ public interface TransactionRepository extends MyInterfaceDeleteJpaRepository<Tr
     @Query("SELECT e FROM Transaction e WHERE  " +
             " e.member.idMember = :memberId " +
             "AND e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL   "
+            "   "
 
     )
     List<Transaction> findByMemberIdDeleted(Long memberId);
@@ -37,7 +37,7 @@ public interface TransactionRepository extends MyInterfaceDeleteJpaRepository<Tr
     @Query("SELECT e FROM Transaction e WHERE  " +
             " e.member.idMember = :memberId " +
             "AND e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     List<Transaction> findByMemberIdNotDeleted(Long memberId);
 
@@ -45,14 +45,14 @@ public interface TransactionRepository extends MyInterfaceDeleteJpaRepository<Tr
             "FROM Transaction e WHERE  " +
             " e.member = :member " +
             "AND e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     TransactionSums findBalanceOfMember(Member member);
 
     @Query("SELECT e FROM Transaction e WHERE  " +
             " e.paymentMapping = :paymentMapping " +
             "AND e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     List<Transaction> findByPaymentMappingNotDeleted(PaymentMapping paymentMapping);
 

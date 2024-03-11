@@ -10,20 +10,16 @@ import java.util.List;
 
 @Repository
 public interface CommissarRepository extends MyInterfaceDeleteJpaRepository<Commissar, Long> {
-    List<Commissar> findByMemberId(Long memberId);
 
     @Query("SELECT e FROM Commissar e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL   "
-
+            "AND e.deletedAt IS NOT NULL  "
     )
     List<Commissar> findByMemberIdDeleted(Long memberId);
 
     @Query("SELECT e FROM Commissar e WHERE  " +
             " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "AND e.deletedAt IS  NULL  "
     )
     List<Commissar> findByMemberIdNotDeleted(Long memberId);
 

@@ -12,20 +12,20 @@ public interface SwitchRepository extends MyInterfaceDeleteJpaRepository<Switch,
 
     @Query("SELECT e FROM Switch e WHERE  " +
             " e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL   "
+            "   "
 
     )
     List<Switch> findDeleted();
 
     @Query("SELECT e FROM Switch e WHERE  " +
             " e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     List<Switch> findNotDeleted();
 
     @Query("SELECT COUNT(e) > 0 FROM Switch e WHERE  " +
             " e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL " +
+            " " +
             "AND e.name = :name "
     )
     boolean existActiveSwitch(String name);

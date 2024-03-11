@@ -16,27 +16,27 @@ public interface PortRepository extends MyInterfaceDeleteJpaRepository<Port, Lon
 
     @Query("SELECT e FROM Port e WHERE  " +
             " e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL   "
+            "   "
 
     )
     List<Port> findDeleted();
 
     @Query("SELECT e FROM Port e WHERE  " +
             " e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     List<Port> findNotDeleted();
 
     @Query("SELECT COUNT(e) > 0 FROM Port e WHERE " +
             "e.deletedAt IS NULL  " +
-            "AND e.deletedComment IS NULL " +
+            " " +
             "AND e.switchEntity = :sw " +
             "AND e.name = :name")
     boolean existActivePortBySwitch(@Param("sw") Switch sw, @Param("name") String name);
 
     @Query("SELECT (e) FROM Port e WHERE " +
             "e.deletedAt IS NULL  " +
-            "AND e.deletedComment IS NULL " +
+            " " +
             "AND e.switchEntity = :sw " +
             "AND e.name = :name")
     Optional<Port> findExistsPort(@Param("sw") Switch sw, @Param("name") String name);
@@ -44,7 +44,7 @@ public interface PortRepository extends MyInterfaceDeleteJpaRepository<Port, Lon
 
     @Query("SELECT e FROM Port e WHERE  " +
             " e.deletedAt IS NULL  " +
-            "AND e.deletedComment IS  NULL   " +
+            "   " +
             "AND e.socket = :socket   "
     )
     Optional<Port> findByActiveSocket(Socket socket);
@@ -54,10 +54,10 @@ public interface PortRepository extends MyInterfaceDeleteJpaRepository<Port, Lon
             //     "JOIN FETCH p.switchEntity sw " +
 
             "WHERE p.deletedAt IS NULL  " +
-            "AND p.deletedComment IS  NULL   " +
+            "   " +
 
             //     " AND sw.deletedAt IS NULL  " +
-            //     " AND sw.deletedComment IS  NULL   " +
+            //     "    " +
 
             "AND p.name = :portName   " +
             "AND  p.switchEntity.name = :switchName   "

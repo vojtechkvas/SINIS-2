@@ -24,14 +24,6 @@ public class EmailSinisAliasService extends AbstractDeleteService<EmailSinisAlia
         return this.emailSinisAliasRepository;
     }
 
-    public Iterable<EmailSinisAlias> getAll(Boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return emailSinisAliasRepository.findDeleted();
-        } else {
-            return emailSinisAliasRepository.findNotDeleted();
-        }
-    }
-
     public Iterable<EmailSinisAlias> getByMemberId(Long memberId, Boolean isNotDeleted) {
         if (isNotDeleted) {
             return emailSinisAliasRepository.findByMemberIdAndDeletedAtIsNull(memberId);
@@ -43,12 +35,9 @@ public class EmailSinisAliasService extends AbstractDeleteService<EmailSinisAlia
 
     public EmailSinisAlias create(EmailSinisAlias e) {
 
-
         if (emailSinisAliasRepository.existsByEmail(e.getEmail())) {
             throw new AttributeOfEntityTakenException("Email is already taken.");
         }
-
-
         return super.create(e);
     }
 }

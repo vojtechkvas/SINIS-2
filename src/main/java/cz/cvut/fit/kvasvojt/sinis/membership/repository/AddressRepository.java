@@ -9,22 +9,7 @@ import java.util.List;
 
 @Repository
 public interface AddressRepository extends MyInterfaceDeleteJpaRepository<Address, Long> {
-    List<Address> findByMemberId(Long memberId);
-
-    @Query("SELECT e FROM Address e WHERE  " +
-            " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL   "
-
-    )
-    List<Address> findByMemberIdDeleted(Long memberId);
-
-    @Query("SELECT e FROM Address e WHERE  " +
-            " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
-    )
-    List<Address> findByMemberIdNotDeleted(Long memberId);
+    Iterable<Address> findByMemberId(Long memberId);
 
     Iterable<Address> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }

@@ -13,13 +13,13 @@ public interface SocketRepository extends MyInterfaceDeleteJpaRepository<Socket,
 
     @Query("SELECT e FROM Socket e WHERE  " +
             " e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL   "
+            "   "
     )
     List<Socket> findDeleted();
 
     @Query("SELECT e FROM Socket e WHERE  " +
             " e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     List<Socket> findNotDeleted();
 

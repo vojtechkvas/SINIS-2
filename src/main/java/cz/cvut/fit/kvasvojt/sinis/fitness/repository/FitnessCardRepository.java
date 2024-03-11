@@ -15,7 +15,7 @@ import java.util.Optional;
 public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<FitnessCard, Long> {
     @Query("SELECT e FROM FitnessCard e WHERE  " +
             " e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL "
+            " "
 
     )
     List<FitnessCard> findDeleted();
@@ -45,7 +45,7 @@ public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<Fi
             " bms.membershipType.membershipType = :membershipType " +
             "AND   CURRENT_TIMESTAMP < bms.blockedEnd " +
             "AND bms.deletedAt IS NULL  " +
-            "AND bms.deletedComment IS NULL  " +
+            "  " +
             ")" +
 
             "AND  " +
@@ -63,7 +63,7 @@ public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<Fi
 
 
             "AND card.deletedAt IS NULL  " +
-            "AND card.deletedComment IS NULL " +
+            " " +
 
             "AND mt.membershipType = :membershipType "
     )
@@ -72,7 +72,7 @@ public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<Fi
 
     @Query("SELECT e FROM FitnessCard e WHERE  " +
             " e.deletedAt IS NULL  " +
-            "AND e.deletedComment IS NULL "
+            " "
     )
     List<FitnessCard> findNotDeleted();
 
@@ -81,7 +81,7 @@ public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<Fi
     @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +
             " e.cardPrint = :cardPrint " +
             "AND e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     boolean existsByCardPrint(String cardPrint);
 
@@ -90,7 +90,7 @@ public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<Fi
             " e.member = :member " +
             " AND e.member IS NOT NULL " +
             "AND e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     Optional<FitnessCard> findActiveCardByMember(Member member);
 
@@ -99,7 +99,7 @@ public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<Fi
     @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +
             " e.member = :member " +
             "AND e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     boolean existsActiveCardByMember(Member member);
 

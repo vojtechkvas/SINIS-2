@@ -17,7 +17,7 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
     @Query("SELECT e FROM Device e WHERE  " +
             " e.member.idMember = :memberId " +
             "AND e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL   "
+            "   "
 
     )
     List<Device> findByMemberIdDeleted(Long memberId);
@@ -25,7 +25,7 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
     @Query("SELECT e FROM Device e WHERE  " +
             " e.member.idMember = :memberId " +
             "AND e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     List<Device> findByMemberIdNotDeleted(Long memberId);
 
@@ -51,7 +51,7 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
             " bms.membershipType.membershipType = :membershipType " +
             "AND   CURRENT_TIMESTAMP < bms.blockedEnd " +
             "AND bms.deletedAt IS NULL " +
-            "AND bms.deletedComment IS NULL  " +
+            "  " +
             ")" +
 
 
@@ -76,10 +76,10 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
 
             "AND  NOT ( CURRENT_TIMESTAMP < bd.blockedEnd " +
             "AND bd.deletedAt IS NULL  " +
-            "AND bd.deletedComment IS NULL ) " +
+            " ) " +
 
             "AND d.deletedAt IS NULL  " +
-            "AND d.deletedComment IS NULL "
+            " "
     )
     List<Device> findValid(@Param("membershipType") MembershipTypeEnum membershipType);
 
@@ -115,7 +115,7 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
             "FROM Device d " +
             "WHERE d.ipv6 = :ipv6 " +
             "AND d.deletedAt IS  NULL " +
-            "AND d.deletedComment IS  NULL "
+            " "
     )
     boolean existsByIpv6(InetAddress ipv6);
 
@@ -124,7 +124,7 @@ public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device,
             "JOIN IpAddress ip ON d.ipAddress = ip " +
             "WHERE ip.ipv4 = :ipv4 " +
             "AND d.deletedAt IS  NULL  " +
-            "AND d.deletedComment IS  NULL "
+            " "
     )
     boolean existsByIpv4(InetAddress ipv4);
 }

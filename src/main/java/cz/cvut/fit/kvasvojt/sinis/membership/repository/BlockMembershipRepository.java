@@ -23,7 +23,7 @@ public interface BlockMembershipRepository extends MyInterfaceDeleteJpaRepositor
             "WHERE bm.member = :member " +
             "AND CURRENT_TIMESTAMP < bm.blockedEnd " +
             "AND bm.deletedAt IS NULL  " +
-            "AND bm.deletedComment IS NULL "
+            " "
 
     )
     boolean isBlock(Member member);

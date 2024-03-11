@@ -14,20 +14,20 @@ public interface ResourceRepository extends MyInterfaceDeleteJpaRepository<Resou
 
     @Query("SELECT e FROM Resource e WHERE  " +
             " e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL   "
+            "   "
 
     )
     List<Resource> findDeleted();
 
     @Query("SELECT e FROM Resource e WHERE  " +
             " e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     List<Resource> findNotDeleted();
 
     @Query("SELECT e FROM Resource e WHERE " +
             " e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS NULL " +
+            " " +
             "AND e.type = :type " +
             "AND e != :resource "
     )
@@ -35,7 +35,7 @@ public interface ResourceRepository extends MyInterfaceDeleteJpaRepository<Resou
 
     @Query(" SELECT e FROM Resource e WHERE " +
             " e.deletedAt IS  NULL  " +
-            " AND e.deletedComment IS NULL " +
+            "  " +
             " AND e.type = :type " +
             " AND e.priceBegin < CURRENT_TIMESTAMP AND CURRENT_TIMESTAMP < e.priceEnd " +
             " ORDER BY e.createdAt DESC " +

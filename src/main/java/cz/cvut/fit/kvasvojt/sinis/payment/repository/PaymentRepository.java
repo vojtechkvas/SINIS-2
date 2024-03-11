@@ -12,14 +12,14 @@ public interface PaymentRepository extends MyInterfaceDeleteJpaRepository<Paymen
 
     @Query("SELECT e FROM PaymentAbstract e WHERE  " +
             " e.deletedAt IS NOT NULL  " +
-            "AND e.deletedComment IS NOT NULL   "
+            "   "
 
     )
     List<PaymentAbstract> findDeleted();
 
     @Query("SELECT e FROM PaymentAbstract e WHERE  " +
             " e.deletedAt IS  NULL  " +
-            "AND e.deletedComment IS  NULL   "
+            "   "
     )
     List<PaymentAbstract> findNotDeleted();
 }

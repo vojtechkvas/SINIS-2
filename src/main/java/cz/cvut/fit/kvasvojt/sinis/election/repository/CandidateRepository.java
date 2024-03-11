@@ -15,8 +15,6 @@ public interface CandidateRepository extends MyInterfaceDeleteJpaRepository<Cand
     List<Candidate> findByMemberId(Long memberId);
 
 
-    boolean existsByMemberIdAndElectionIdAndCreatedAtIsNull(Long idMember, Long idElection);
-
     Iterable<Candidate> findByElectionIdAndDeletedAtIsNull(Long electionId);
 
     Iterable<Candidate> findByElectionId(Long electionId);

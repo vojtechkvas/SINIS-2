@@ -21,7 +21,7 @@ public interface StuffAssignmentRepository extends MyInterfaceDeleteJpaRepositor
             "AND sa.stuff = :stuff " +
             "AND sa.deletedAt IS NULL " +
             " " +
-            "AND sa.deletedComment IS NULL")
+            "")
     long countStuffAssignment(
             @Param("member") Member member,
             @Param("stuff") Stuff stuff
