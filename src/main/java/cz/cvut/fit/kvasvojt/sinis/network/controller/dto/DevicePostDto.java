@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedAndMemberPostDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
@@ -15,7 +15,7 @@ import java.net.InetAddress;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class DevicePostDto extends CreatedPostDto {
+public class DevicePostDto extends CreatedAndMemberPostDto {
 
 
     @NotBlank(message = "MAC address cannot be blank.")

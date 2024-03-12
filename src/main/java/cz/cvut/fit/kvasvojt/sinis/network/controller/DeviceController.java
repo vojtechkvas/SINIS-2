@@ -2,8 +2,8 @@ package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.DeviceGetDto;
@@ -16,10 +16,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-public class DeviceController extends AbstractDeleteController<Device, DeviceGetDto, DevicePostDto> {
+public class DeviceController extends AbstractDeleteAndMemberController<Device, DeviceGetDto, DevicePostDto> {
 
 
     private final DeviceService deviceService;
@@ -33,13 +31,14 @@ public class DeviceController extends AbstractDeleteController<Device, DeviceGet
 
 
     @GetMapping("/devices")
-    Iterable<DeviceGetDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
+    public Iterable<DeviceGetDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
         return convertManyToDTO(deviceService.getValid(isValid));
     }
 
+    @Override
     @GetMapping("/members/{memberId}/devices")
-    Iterable<DeviceGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(deviceService.getByMemberId(memberId, isNotDeleted));
+    public Iterable<DeviceGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(memberId, isNotDeleted);
     }
 
 
@@ -62,7 +61,7 @@ public class DeviceController extends AbstractDeleteController<Device, DeviceGet
     }
 
     @Override
-    protected AbstractDeletedService<Device> getService() {
+    protected AbstractDeletedAndMemberService<Device> getService() {
         return deviceService;
     }
 

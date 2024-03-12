@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.Query;
@@ -8,26 +8,9 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.net.InetAddress;
-import java.util.List;
 
 @Repository
-public interface DeviceRepository extends CreatedDeletedJpaRepository<Device, Long> {
-    Iterable<Device> findByMemberId(Long memberId);
-
-    @Query("SELECT e FROM Device e WHERE  " +
-            " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS NOT NULL  " +
-            "   "
-
-    )
-    Iterable<Device> findByMemberIdDeleted(Long memberId);
-
-    @Query("SELECT e FROM Device e WHERE  " +
-            " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS  NULL  " +
-            "   "
-    )
-    Iterable<Device> findByMemberIdNotDeleted(Long memberId);
+public interface DeviceRepository extends CreatedDeletedAndMemberJpaRepository<Device, Long> {
 
     @Query("SELECT d FROM Device d " +
 

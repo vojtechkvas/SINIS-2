@@ -1,7 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeletedAndMember;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Pattern;
@@ -17,13 +16,12 @@ import java.util.List;
 @Data
 @Entity
 @Table(name = "device")
-public class Device extends CreatedDeleted {
+public class Device extends CreatedDeletedAndMember {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_device")
     private Long idDevice;
-
 
     @Column(name = "mac_address", nullable = false, length = 17)
     @Pattern(regexp = "^([0-9A-F]{2}[-]){5}([0-9A-F]{2})$", message = "Invalid MAC address format")
@@ -46,11 +44,6 @@ public class Device extends CreatedDeleted {
 
     @Column(name = "enable_ip6", nullable = false)
     private boolean isEnableIp6;
-
-
-    @ManyToOne
-    @JoinColumn(name = "id_member")
-    private Member member;
 
     @ManyToOne
     @JoinColumn(name = "id_ip_address")

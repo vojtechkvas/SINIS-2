@@ -17,8 +17,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 public class BlockDeviceController extends AbstractDeleteController<BlockDevice, BlockDeviceGetDto, BlockDevicePostDto> {
 
@@ -33,13 +31,14 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     }
 
 
+    @Override
     @GetMapping("/block-devices")
     public Iterable<BlockDeviceGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(blockDeviceService.getAll(isNotDeleted));
+        return super.getAll(isNotDeleted);
     }
 
     @GetMapping("/devices/{netDeviceId}/block-devices")
-    Iterable<BlockDeviceGetDto> getAllByMemberId(@PathVariable Long netDeviceId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<BlockDeviceGetDto> getAllByMemberId(@PathVariable Long netDeviceId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(blockDeviceService.getByDeviceId(netDeviceId, isNotDeleted));
     }
 
