@@ -6,8 +6,8 @@ import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.controller.dto.EmailSinisAlias
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-public class EmailSinisAliasController extends AbstractDeleteController<EmailSinisAlias, EmailSinisAliasGetDto, EmailSinisAliasPostDto> {
+public class EmailSinisAliasController extends AbstractDeleteAndMemberController<EmailSinisAlias, EmailSinisAliasGetDto, EmailSinisAliasPostDto> {
 
     private final EmailSinisAliasService emailSinisAliasService;
     private final MemberService memberService;
@@ -30,9 +30,10 @@ public class EmailSinisAliasController extends AbstractDeleteController<EmailSin
         this.memberService = memberService;
     }
 
+    @Override
     @GetMapping("/members/{memberId}/email-aliases")
-    List<EmailSinisAliasGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(emailSinisAliasService.getByMemberId(memberId, isNotDeleted));
+    public List<EmailSinisAliasGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(memberId, isNotDeleted);
     }
 
 
@@ -63,7 +64,7 @@ public class EmailSinisAliasController extends AbstractDeleteController<EmailSin
     }
 
     @Override
-    protected AbstractDeletedService<EmailSinisAlias> getService() {
+    protected AbstractDeletedAndMemberService<EmailSinisAlias> getService() {
         return emailSinisAliasService;
     }
 
