@@ -1,14 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.stuff.business;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffAssignmentRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class StuffAssignmentService extends AbstractDeletedService<StuffAssignment> {
+public class StuffAssignmentService extends AbstractDeletedAndMemberService<StuffAssignment> {
     private final StuffAssignmentRepository stuffAssignmentRepository;
 
 
@@ -17,20 +17,8 @@ public class StuffAssignmentService extends AbstractDeletedService<StuffAssignme
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<StuffAssignment, Long> getRepository() {
+    protected CreatedDeletedAndMemberJpaRepository<StuffAssignment, Long> getRepository() {
         return this.stuffAssignmentRepository;
-    }
-
-    public Iterable<StuffAssignment> getByMemberId(Long memberId) {
-        return stuffAssignmentRepository.findByMemberId(memberId);
-    }
-
-    public Iterable<StuffAssignment> getByMemberId(Long memberId, Boolean isNotDeleted) {
-        if (isNotDeleted) {
-            return stuffAssignmentRepository.findByMemberIdAndDeletedAtIsNull(memberId);
-        } else {
-            return stuffAssignmentRepository.findByMemberId(memberId);
-        }
     }
 
     @Override
