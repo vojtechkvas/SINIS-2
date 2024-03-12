@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import org.springframework.data.jpa.repository.Query;
@@ -10,36 +10,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface TransactionRepository extends CreatedDeletedJpaRepository<Transaction, Long> {
-    @Query("SELECT e FROM Transaction e WHERE  " +
-            " e.deletedAt IS NOT NULL  " +
-            "   "
-
-    )
-    List<Transaction> findDeleted();
-
-    @Query("SELECT e FROM Transaction e WHERE  " +
-            " e.deletedAt IS NULL  " +
-            "   "
-    )
-    List<Transaction> findNotDeleted();
-
-    List<Transaction> findByMemberId(Long memberId);
-
-    @Query("SELECT e FROM Transaction e WHERE  " +
-            " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS NOT NULL  " +
-            "   "
-
-    )
-    List<Transaction> findByMemberIdDeleted(Long memberId);
-
-    @Query("SELECT e FROM Transaction e WHERE  " +
-            " e.member.idMember = :memberId " +
-            "AND e.deletedAt IS  NULL  " +
-            "   "
-    )
-    List<Transaction> findByMemberIdNotDeleted(Long memberId);
+public interface TransactionRepository extends CreatedDeletedAndMemberJpaRepository<Transaction, Long> {
 
     @Query("SELECT new cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionSums(SUM(e.credit), SUM(e.bonusCredit)) " +
             "FROM Transaction e WHERE  " +
@@ -55,6 +26,4 @@ public interface TransactionRepository extends CreatedDeletedJpaRepository<Trans
             "   "
     )
     List<Transaction> findByPaymentMappingNotDeleted(PaymentMapping paymentMapping);
-
-    Iterable<Transaction> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }

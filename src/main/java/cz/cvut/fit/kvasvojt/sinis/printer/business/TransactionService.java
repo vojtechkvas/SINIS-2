@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class TransactionService extends AbstractDeletedService<Transaction> {
+public class TransactionService extends AbstractDeletedAndMemberService<Transaction> {
 
     private final TransactionRepository transactionRepository;
 
@@ -30,25 +30,10 @@ public class TransactionService extends AbstractDeletedService<Transaction> {
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<Transaction, Long> getRepository() {
+    protected CreatedDeletedAndMemberJpaRepository<Transaction, Long> getRepository() {
         return this.transactionRepository;
     }
 
-    public Iterable<Transaction> getAll(Boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return transactionRepository.findDeleted();
-        } else {
-            return transactionRepository.findNotDeleted();
-        }
-    }
-
-    public Iterable<Transaction> getByMemberId(Long memberId, Boolean isNotDeleted) {
-        if (isNotDeleted) {
-            return transactionRepository.findByMemberIdAndDeletedAtIsNull(memberId);
-        } else {
-            return transactionRepository.findByMemberId(memberId);
-        }
-    }
 
     @Override
     public Transaction create(Transaction e) {

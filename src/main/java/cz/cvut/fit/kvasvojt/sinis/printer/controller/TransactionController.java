@@ -2,8 +2,8 @@ package cz.cvut.fit.kvasvojt.sinis.printer.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.TransactionGetDto;
@@ -17,7 +17,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class TransactionController extends AbstractDeleteController<Transaction, TransactionGetDto, TransactionPostDto> {
+public class TransactionController extends AbstractDeleteAndMemberController<Transaction, TransactionGetDto, TransactionPostDto> {
 
     private final TransactionService transactionService;
     private final MemberService memberService;
@@ -28,9 +28,10 @@ public class TransactionController extends AbstractDeleteController<Transaction,
         this.memberService = memberService;
     }
 
+    @Override
     @GetMapping("/members/{memberId}/transactions")
-    Iterable<TransactionGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(transactionService.getByMemberId(memberId, isNotDeleted));
+    public Iterable<TransactionGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(memberId, isNotDeleted);
     }
 
 
@@ -48,7 +49,7 @@ public class TransactionController extends AbstractDeleteController<Transaction,
 
         Member member = this.memberService.getEntityById(memberId);
 
-        Transaction newTransaction = convertToEntity(dto, createdBy) ;
+        Transaction newTransaction = convertToEntity(dto, createdBy);
         newTransaction.setMember(member);
         return newTransaction;
     }
@@ -61,7 +62,7 @@ public class TransactionController extends AbstractDeleteController<Transaction,
     }
 
     @Override
-    protected AbstractDeletedService<Transaction> getService() {
+    protected AbstractDeletedAndMemberService<Transaction> getService() {
         return transactionService;
     }
 

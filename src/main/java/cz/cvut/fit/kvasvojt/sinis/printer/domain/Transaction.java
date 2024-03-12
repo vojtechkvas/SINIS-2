@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeletedAndMember;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -12,16 +12,12 @@ import lombok.EqualsAndHashCode;
 @Entity
 @Data
 @Table(name = "transaction")
-public class Transaction extends CreatedDeleted {
+public class Transaction extends CreatedDeletedAndMember {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_transaction")
     private Long idTransaction;
-
-    @ManyToOne
-    @JoinColumn(name = "id_member")
-    private Member member;
 
     @OneToOne
     @JoinColumn(name = "payment_mapping_id", unique = true)
@@ -47,9 +43,8 @@ public class Transaction extends CreatedDeleted {
             int credit,
             int bonusCredit
     ) {
-        super(createdBy, createdComment);
+        super(createdBy, createdComment, member);
 
-        this.member = member;
         this.credit = credit;
         this.bonusCredit = bonusCredit;
     }
