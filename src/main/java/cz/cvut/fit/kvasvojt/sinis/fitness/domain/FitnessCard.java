@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeletedAndMember;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -10,16 +10,13 @@ import lombok.EqualsAndHashCode;
 @Data
 @Entity
 @Table(name = "fitness_card")
-public class FitnessCard extends CreatedDeleted {
+public class FitnessCard extends CreatedDeletedAndMember {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id_fitness_card")
     private Long idFitnessCard;
 
-    @ManyToOne
-    @JoinColumn(name = "id_member")
-    private Member member;
 
     @Column(name = "card_print", nullable = false)
     private String cardPrint;
@@ -33,9 +30,7 @@ public class FitnessCard extends CreatedDeleted {
             Member member,
             String cardPrint
     ) {
-        super(createdBy, createdComment);
-
-        this.member = member;
+        super(createdBy, createdComment, member);
         this.cardPrint = cardPrint;
     }
 

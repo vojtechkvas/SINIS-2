@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.membership.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeletedAndMember;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @Entity
 @Table(name = "address")
-public class Address extends CreatedDeleted {
+public class Address extends CreatedDeletedAndMember {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -19,11 +19,6 @@ public class Address extends CreatedDeleted {
     @ManyToOne
     @JoinColumn(name = "id_country", referencedColumnName = "id_country", nullable = false)
     private Country country;
-
-    @ManyToOne
-    @JoinColumn(name = "id_member", nullable = false)
-    private Member member;
-
 
     @Column(name = "city", nullable = false, length = 100)
     private String city;

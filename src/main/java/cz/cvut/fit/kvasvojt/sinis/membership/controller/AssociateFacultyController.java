@@ -7,8 +7,8 @@ import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.AssociateFacultyGetD
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.AssociateFaculty;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Faculty;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
@@ -19,10 +19,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-public class AssociateFacultyController extends AbstractDeleteController<AssociateFaculty, AssociateFacultyGetDto, CreatedPostDto> {
+public class AssociateFacultyController extends AbstractDeleteAndMemberController<AssociateFaculty, AssociateFacultyGetDto, CreatedPostDto> {
 
     private final AssociateFacultyService associateFacultyService;
     private final FacultyService facultyService;
@@ -36,11 +34,13 @@ public class AssociateFacultyController extends AbstractDeleteController<Associa
     }
 
 
+    @Override
     @GetMapping("/members/{memberId}/associate-faculties")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    Iterable<AssociateFacultyGetDto> getAllMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(associateFacultyService.getByMemberId(memberId, isNotDeleted));
+    public Iterable<AssociateFacultyGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(memberId, isNotDeleted);
     }
+
 
     @PostMapping("/members/{memberId}/faculties/{facultyId}/associate-faculties")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
@@ -84,7 +84,7 @@ public class AssociateFacultyController extends AbstractDeleteController<Associa
     }
 
     @Override
-    protected AbstractDeletedService<AssociateFaculty> getService() {
+    protected AbstractDeletedAndMemberService<AssociateFaculty> getService() {
         return associateFacultyService;
     }
 }

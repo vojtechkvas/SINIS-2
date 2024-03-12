@@ -2,24 +2,16 @@ package cz.cvut.fit.kvasvojt.sinis.fitness.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface FitnessCardRepository extends CreatedDeletedJpaRepository<FitnessCard, Long> {
-    @Query("SELECT e FROM FitnessCard e WHERE  " +
-            " e.deletedAt IS NOT NULL  " +
-            " "
-
-    )
-    Iterable<FitnessCard> findDeleted();
-
+public interface FitnessCardRepository extends CreatedDeletedAndMemberJpaRepository<FitnessCard, Long> {
 
     @Query("SELECT card FROM FitnessCard card " +
             "JOIN  Member m ON    card.member = m " +
@@ -70,14 +62,6 @@ public interface FitnessCardRepository extends CreatedDeletedJpaRepository<Fitne
     Iterable<FitnessCard> findValidCard(@Param("membershipType") MembershipTypeEnum membershipType);
 
 
-    @Query("SELECT e FROM FitnessCard e WHERE  " +
-            " e.deletedAt IS NULL  " +
-            " "
-    )
-    Iterable<FitnessCard> findNotDeleted();
-
-    Iterable<FitnessCard> findByMemberId(Long memberId);
-
     @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +
             " e.cardPrint = :cardPrint " +
             "AND e.deletedAt IS  NULL  " +
@@ -103,5 +87,4 @@ public interface FitnessCardRepository extends CreatedDeletedJpaRepository<Fitne
     )
     boolean existsActiveCardByMember(Member member);
 
-    Iterable<FitnessCard> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }

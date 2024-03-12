@@ -1,11 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
-public class CreatedAndMemberPostDto {
+public class CreatedAndMemberPostDto extends CreatedPostDto {
+/*
+    @NotNull(message = "Member cannot be blank.")
+    private Long member;
 
-    @NotBlank(message = "Create comment cannot be blank.")
-    private String createdComment;
+ */
 }

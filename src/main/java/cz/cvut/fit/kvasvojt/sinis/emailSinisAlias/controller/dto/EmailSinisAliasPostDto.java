@@ -1,13 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.controller.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
-import jakarta.validation.constraints.*;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedAndMemberPostDto;
+import jakarta.validation.constraints.AssertTrue;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class EmailSinisAliasPostDto extends CreatedPostDto {
+public class EmailSinisAliasPostDto extends CreatedAndMemberPostDto {
 
     @NotBlank(message = "Email cannot be blank.")
     @Email(message = "Email has to have a valid format.")

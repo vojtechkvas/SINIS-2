@@ -7,8 +7,8 @@ import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoomAccommodationGet
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoomAccommodation;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
@@ -19,10 +19,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-public class RoomAccommodationController extends AbstractDeleteController<RoomAccommodation, RoomAccommodationGetDto, CreatedPostDto> {
+public class RoomAccommodationController extends AbstractDeleteAndMemberController<RoomAccommodation, RoomAccommodationGetDto, CreatedPostDto> {
 
 
     private final RoomAccommodationService roomAccommodationService;
@@ -38,10 +36,11 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
     }
 
 
+    @Override
     @GetMapping("/members/{memberId}/room-accommodations")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    Iterable<RoomAccommodationGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(roomAccommodationService.getByMemberId(memberId, isNotDeleted));
+    public Iterable<RoomAccommodationGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(memberId, isNotDeleted);
     }
 
 
@@ -79,7 +78,7 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
 
 
     @Override
-    protected AbstractDeletedService<RoomAccommodation> getService() {
+    protected AbstractDeletedAndMemberService<RoomAccommodation> getService() {
         return roomAccommodationService;
     }
 

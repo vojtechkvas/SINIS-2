@@ -9,8 +9,8 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,10 +20,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-public class RoleAssignmentController extends AbstractDeleteController<RoleAssignment, RoleAssignmentGetDto, RoleAssignmentPostDto> {
+public class RoleAssignmentController extends AbstractDeleteAndMemberController<RoleAssignment, RoleAssignmentGetDto, RoleAssignmentPostDto> {
 
     private final RoleAssignmentService roleAssignmentService;
     private final MemberService memberService;
@@ -36,11 +34,11 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
         this.roleService = roleService;
     }
 
-
+    @Override
     @GetMapping("/members/{memberId}/role-assignments")
     @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or hasRole('ROLE_HEAD_OF_NET_ADMINS') or (hasRole('ROLE_HEAD_OF_GYM_ADMINS') and #memberId == authentication.principal.getIdMember())")
-    Iterable<RoleAssignmentGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(roleAssignmentService.getByMemberId(memberId, isNotDeleted));
+    public Iterable<RoleAssignmentGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(memberId, isNotDeleted);
     }
 
 
@@ -52,7 +50,7 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
     @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or hasRole('ROLE_HEAD_OF_NET_ADMINS') or hasRole('ROLE_HEAD_OF_GYM_ADMINS')")
     public ResponseEntity<?> create(@RequestBody @Validated RoleAssignmentPostDto roleAssignmentPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        if ( roleAssignmentPostDto.getRole() == RoleTypeEnum.ROLE_GYM_ADMIN &&  (loginMember.hasRole(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS )) ){
+        if (roleAssignmentPostDto.getRole() == RoleTypeEnum.ROLE_GYM_ADMIN && (loginMember.hasRole(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS))) {
 
         }
 
@@ -86,7 +84,7 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
     }
 
     @Override
-    protected AbstractDeletedService<RoleAssignment> getService() {
+    protected AbstractDeletedAndMemberService<RoleAssignment> getService() {
         return roleAssignmentService;
     }
 

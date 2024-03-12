@@ -1,12 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedDeletedAndMemberGetDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedAndMemberPostDto;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class CandidateGetDto extends CreatedDeletedAndMemberGetDto {
+public class CandidateGetDto extends CreatedAndMemberPostDto {
 
     private Long idCandidate;
     private String file;

@@ -8,8 +8,8 @@ import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -19,13 +19,12 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @RestController
-public class FitnessCardController extends AbstractDeleteController<FitnessCard, FitnessCardGetDto, FitnessCardPostDto> {
+public class FitnessCardController extends AbstractDeleteAndMemberController<FitnessCard, FitnessCardGetDto, FitnessCardPostDto> {
 
     private final FitnessCardService fitnessCardService;
     private final MemberService memberService;
@@ -46,9 +45,10 @@ public class FitnessCardController extends AbstractDeleteController<FitnessCard,
 
     }
 
+    @Override
     @GetMapping("/members/{memberId}/fitness-cards")
-    Iterable<FitnessCardGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(fitnessCardService.getByMemberId(memberId, isNotDeleted));
+    public Iterable<FitnessCardGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(memberId, isNotDeleted);
     }
 
 
@@ -79,7 +79,7 @@ public class FitnessCardController extends AbstractDeleteController<FitnessCard,
     }
 
     @Override
-    protected AbstractDeletedService<FitnessCard> getService() {
+    protected AbstractDeletedAndMemberService<FitnessCard> getService() {
         return fitnessCardService;
     }
 

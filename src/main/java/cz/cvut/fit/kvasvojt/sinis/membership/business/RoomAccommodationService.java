@@ -2,13 +2,13 @@ package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoomAccommodation;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoomAccommodationRepository;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class RoomAccommodationService extends AbstractDeletedService<RoomAccommodation> {
+public class RoomAccommodationService extends AbstractDeletedAndMemberService<RoomAccommodation> {
 
     private final RoomAccommodationRepository roomAccommodationRepository;
 
@@ -17,19 +17,8 @@ public class RoomAccommodationService extends AbstractDeletedService<RoomAccommo
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<RoomAccommodation, Long> getRepository() {
+    protected CreatedDeletedAndMemberJpaRepository<RoomAccommodation, Long> getRepository() {
         return this.roomAccommodationRepository;
-    }
-
-    public Iterable<RoomAccommodation> getByMemberId(Long memberId) {
-        return roomAccommodationRepository.findByMemberId(memberId);
-    }
-    public Iterable<RoomAccommodation> getByMemberId(Long memberId, Boolean isNotDeleted) {
-        if (isNotDeleted) {
-            return roomAccommodationRepository.findByMemberIdAndDeletedAtIsNull(memberId);
-        } else {
-            return roomAccommodationRepository.findByMemberId(memberId);
-        }
     }
 
     @Override

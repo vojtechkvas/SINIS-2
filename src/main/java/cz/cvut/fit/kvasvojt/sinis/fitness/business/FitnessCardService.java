@@ -3,16 +3,16 @@ package cz.cvut.fit.kvasvojt.sinis.fitness.business;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.fitness.repository.FitnessCardRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.stereotype.Service;
 
 @Service
-public class FitnessCardService extends AbstractDeletedService<FitnessCard> {
+public class FitnessCardService extends AbstractDeletedAndMemberService<FitnessCard> {
 
     private final FitnessCardRepository fitnessCardRepository;
 
@@ -24,7 +24,7 @@ public class FitnessCardService extends AbstractDeletedService<FitnessCard> {
 
 
     @Override
-    protected CreatedDeletedJpaRepository<FitnessCard, Long> getRepository() {
+    protected CreatedDeletedAndMemberJpaRepository<FitnessCard, Long> getRepository() {
         return this.fitnessCardRepository;
     }
 

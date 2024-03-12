@@ -6,8 +6,8 @@ import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.BlockMembershipGetDt
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.BlockMembershipPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.BlockMembership;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
@@ -19,10 +19,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-public class BlockMembershipController extends AbstractDeleteController<BlockMembership, BlockMembershipGetDto, BlockMembershipPostDto> {
+public class BlockMembershipController extends AbstractDeleteAndMemberController<BlockMembership, BlockMembershipGetDto, BlockMembershipPostDto> {
 
     private final BlockMembershipService blockMembershipService;
     private final MemberService memberService;
@@ -36,10 +34,11 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
     }
 
 
+    @Override
     @GetMapping("/members/{memberId}/block-memberships")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    Iterable<BlockMembershipGetDto> getAll(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(blockMembershipService.getByMemberId(memberId, isNotDeleted));
+    public Iterable<BlockMembershipGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(memberId, isNotDeleted);
     }
 
 
@@ -67,7 +66,7 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
     }
 
     @Override
-    protected AbstractDeletedService<BlockMembership> getService() {
+    protected AbstractDeletedAndMemberService<BlockMembership> getService() {
         return blockMembershipService;
     }
 

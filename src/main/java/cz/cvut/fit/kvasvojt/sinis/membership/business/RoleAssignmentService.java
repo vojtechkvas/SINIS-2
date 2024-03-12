@@ -2,13 +2,13 @@ package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoleAssignmentRepository;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class RoleAssignmentService extends AbstractDeletedService<RoleAssignment> {
+public class RoleAssignmentService extends AbstractDeletedAndMemberService<RoleAssignment> {
     private final RoleAssignmentRepository roleAssignmentRepository;
 
     public RoleAssignmentService(RoleAssignmentRepository roleAssignmentRepository) {
@@ -17,14 +17,9 @@ public class RoleAssignmentService extends AbstractDeletedService<RoleAssignment
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<RoleAssignment, Long> getRepository() {
+    protected CreatedDeletedAndMemberJpaRepository<RoleAssignment, Long> getRepository() {
         return this.roleAssignmentRepository;
     }
-
-    public Iterable<RoleAssignment> getByMemberId(Long memberId) {
-        return roleAssignmentRepository.findByMemberId(memberId);
-    }
-
 
     @Override
     public RoleAssignment create(RoleAssignment e) {
@@ -34,13 +29,5 @@ public class RoleAssignmentService extends AbstractDeletedService<RoleAssignment
         }
 
         return super.create(e);
-    }
-
-    public Iterable<RoleAssignment> getByMemberId(Long memberId, Boolean isNotDeleted) {
-        if (isNotDeleted) {
-            return roleAssignmentRepository.findByMemberIdAndDeletedAtIsNull(memberId);
-        } else {
-            return roleAssignmentRepository.findByMemberId(memberId);
-        }
     }
 }
