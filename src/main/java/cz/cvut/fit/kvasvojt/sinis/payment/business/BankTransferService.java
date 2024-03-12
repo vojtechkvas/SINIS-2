@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.BankTransfer;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.BankTransferRepository;
 import org.slf4j.Logger;
@@ -21,7 +21,7 @@ public class BankTransferService extends PaymentAbstractService<BankTransfer> {
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<BankTransfer, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<BankTransfer, Long> getRepository() {
         return this.bankTransferRepository;
     }
 

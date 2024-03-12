@@ -8,7 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
@@ -21,7 +21,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -80,7 +79,7 @@ public class FitnessCardController extends AbstractDeleteController<FitnessCard,
     }
 
     @Override
-    protected AbstractDeleteService<FitnessCard> getService() {
+    protected AbstractDeletedService<FitnessCard> getService() {
         return fitnessCardService;
     }
 

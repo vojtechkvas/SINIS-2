@@ -9,7 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.RoleTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
@@ -86,7 +86,7 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
     }
 
     @Override
-    protected AbstractDeleteService<RoleAssignment> getService() {
+    protected AbstractDeletedService<RoleAssignment> getService() {
         return roleAssignmentService;
     }
 

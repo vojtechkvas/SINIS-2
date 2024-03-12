@@ -3,12 +3,12 @@ package cz.cvut.fit.kvasvojt.sinis.election.business;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.ElectionRepository;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ElectionService extends AbstractDeleteService<Election> {
+public class ElectionService extends AbstractDeletedService<Election> {
     private final ElectionRepository electionRepository;
 
     public ElectionService(ElectionRepository electionRepository) {
@@ -16,7 +16,7 @@ public class ElectionService extends AbstractDeleteService<Election> {
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<Election, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<Election, Long> getRepository() {
         return this.electionRepository;
     }
 

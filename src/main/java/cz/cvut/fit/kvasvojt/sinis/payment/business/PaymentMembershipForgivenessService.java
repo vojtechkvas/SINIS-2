@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMembershipForgiveness;
@@ -11,7 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentMembershipForgivenes
 import org.springframework.stereotype.Service;
 
 @Service
-public class PaymentMembershipForgivenessService extends AbstractDeleteService<PaymentMembershipForgiveness> {
+public class PaymentMembershipForgivenessService extends AbstractDeletedService<PaymentMembershipForgiveness> {
     private final PaymentMembershipForgivenessRepository paymentMembershipForgivenessRepository;
     private final MembershipService membershipService;
 
@@ -21,7 +21,7 @@ public class PaymentMembershipForgivenessService extends AbstractDeleteService<P
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<PaymentMembershipForgiveness, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<PaymentMembershipForgiveness, Long> getRepository() {
         return this.paymentMembershipForgivenessRepository;
     }
 

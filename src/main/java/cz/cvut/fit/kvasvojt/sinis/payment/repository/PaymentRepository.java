@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface PaymentRepository extends MyInterfaceDeleteJpaRepository<PaymentAbstract, Long> {
+public interface PaymentRepository extends CreatedDeletedJpaRepository<PaymentAbstract, Long> {
 
     @Query("SELECT e FROM PaymentAbstract e WHERE  " +
             " e.deletedAt IS NOT NULL  " +

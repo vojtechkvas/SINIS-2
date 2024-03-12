@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.network.business;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import java.net.InetAddress;
 
 @Service
-public class DeviceService extends AbstractDeleteService<Device> {
+public class DeviceService extends AbstractDeletedService<Device> {
     private final DeviceRepository deviceRepository;
     private final IpAddressService ipAddressService;
 
@@ -22,7 +22,7 @@ public class DeviceService extends AbstractDeleteService<Device> {
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<Device, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<Device, Long> getRepository() {
         return this.deviceRepository;
     }
 

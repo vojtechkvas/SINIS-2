@@ -8,7 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
@@ -90,7 +90,7 @@ public class CandidateController extends AbstractDeleteController<Candidate, Can
 
 
     @Override
-    protected AbstractDeleteService<Candidate> getService() {
+    protected AbstractDeletedService<Candidate> getService() {
         return candidateService;
     }
 

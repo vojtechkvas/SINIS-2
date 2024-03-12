@@ -4,9 +4,9 @@ import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 
-public abstract class AbstractDeleteService<T extends CreatedDeleted> extends AbstractService<T> {
+public abstract class AbstractDeletedService<T extends CreatedDeleted> extends AbstractService<T> {
 
 
     public T delete(Member login, String comment, T entity) {
@@ -34,6 +34,13 @@ public abstract class AbstractDeleteService<T extends CreatedDeleted> extends Ab
     }
 
 
+    public Iterable<T> getByDeletedAtIsNotNull() {
+        return getRepository().findByDeletedAtIsNotNull();
+    }
+
+
     @Override
-    protected abstract MyInterfaceDeleteJpaRepository<T, Long> getRepository();
+    protected abstract CreatedDeletedJpaRepository<T, Long> getRepository();
+
+
 }

@@ -7,7 +7,7 @@ import java.io.Serializable;
 import java.util.Optional;
 
 @NoRepositoryBean
-public interface MyInterfaceDeleteJpaRepository<T, ID extends Serializable> extends JpaRepository<T, ID> {
+public interface CreatedDeletedJpaRepository<T, ID extends Serializable> extends JpaRepository<T, ID> {
 
     Iterable<T> findByDeletedAtIsNotNull();
     Iterable<T> findByDeletedAtIsNull();

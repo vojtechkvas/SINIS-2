@@ -1,12 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.election.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface ElectionRepository extends MyInterfaceDeleteJpaRepository<Election, Long> {
+public interface ElectionRepository extends CreatedDeletedJpaRepository<Election, Long> {
 
     @Query("SELECT new  cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult( " +
             "c.member, " +

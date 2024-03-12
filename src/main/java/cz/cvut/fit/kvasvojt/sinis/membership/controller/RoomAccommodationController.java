@@ -7,7 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.RoomAccommodationGet
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoomAccommodation;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
@@ -79,7 +79,7 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
 
 
     @Override
-    protected AbstractDeleteService<RoomAccommodation> getService() {
+    protected AbstractDeletedService<RoomAccommodation> getService() {
         return roomAccommodationService;
     }
 

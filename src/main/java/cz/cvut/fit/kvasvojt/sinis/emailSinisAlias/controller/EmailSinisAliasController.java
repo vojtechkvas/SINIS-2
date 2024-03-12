@@ -6,7 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.controller.dto.EmailSinisAlias
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
@@ -63,7 +63,7 @@ public class EmailSinisAliasController extends AbstractDeleteController<EmailSin
     }
 
     @Override
-    protected AbstractDeleteService<EmailSinisAlias> getService() {
+    protected AbstractDeletedService<EmailSinisAlias> getService() {
         return emailSinisAliasService;
     }
 

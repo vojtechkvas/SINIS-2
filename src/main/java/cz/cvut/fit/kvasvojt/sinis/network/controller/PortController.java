@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.PortService;
@@ -34,7 +34,7 @@ public class PortController extends AbstractDeleteController<Port, PortGetDto, P
     }
 
     @GetMapping("/ports")
-    List<PortGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public List<PortGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(portService.getAll(isNotDeleted));
     }
 
@@ -69,7 +69,7 @@ public class PortController extends AbstractDeleteController<Port, PortGetDto, P
     }
 
     @Override
-    protected AbstractDeleteService<Port> getService() {
+    protected AbstractDeletedService<Port> getService() {
         return portService;
     }
 

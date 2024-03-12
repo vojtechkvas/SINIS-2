@@ -2,13 +2,13 @@ package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.RoomAccommodation;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.RoomAccommodationRepository;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class RoomAccommodationService extends AbstractDeleteService<RoomAccommodation> {
+public class RoomAccommodationService extends AbstractDeletedService<RoomAccommodation> {
 
     private final RoomAccommodationRepository roomAccommodationRepository;
 
@@ -17,7 +17,7 @@ public class RoomAccommodationService extends AbstractDeleteService<RoomAccommod
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<RoomAccommodation, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<RoomAccommodation, Long> getRepository() {
         return this.roomAccommodationRepository;
     }
 

@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.SwitchService;
@@ -60,7 +60,7 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchGet
     }
 
     @Override
-    protected AbstractDeleteService<Switch> getService() {
+    protected AbstractDeletedService<Switch> getService() {
         return switchService;
     }
 }

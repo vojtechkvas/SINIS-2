@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.PaymentMappingException;
 import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentMappingPostDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.*;
@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class PaymentMappingService extends AbstractDeleteService<PaymentMapping> {
+public class PaymentMappingService extends AbstractDeletedService<PaymentMapping> {
     private final PaymentMappingRepository paymentMappingRepository;
     private final MembershipService membershipService;
     private final TransactionService transactionService;
@@ -36,7 +36,7 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<PaymentMapping, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<PaymentMapping, Long> getRepository() {
         return this.paymentMappingRepository;
     }
 

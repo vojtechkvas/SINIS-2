@@ -5,7 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidateResultGetDto;
 import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ElectionResultGetDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import org.modelmapper.ModelMapper;
@@ -55,7 +55,7 @@ public class ElectionResultController extends AbstractDeleteController<Election,
 
 
     @Override
-    protected AbstractDeleteService<Election> getService() {
+    protected AbstractDeletedService<Election> getService() {
         return electionService;
     }
 

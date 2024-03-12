@@ -1,13 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.network.business;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.BlockDevice;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.BlockDeviceRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class BlockDeviceService extends AbstractDeleteService<BlockDevice> {
+public class BlockDeviceService extends AbstractDeletedService<BlockDevice> {
     private final BlockDeviceRepository blockMembershipRepository;
 
     public BlockDeviceService(BlockDeviceRepository blockMembershipRepository) {
@@ -15,7 +15,7 @@ public class BlockDeviceService extends AbstractDeleteService<BlockDevice> {
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<BlockDevice, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<BlockDevice, Long> getRepository() {
         return this.blockMembershipRepository;
     }
 

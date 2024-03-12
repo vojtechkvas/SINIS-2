@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.stuff.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import org.springframework.data.jpa.repository.Query;
@@ -12,7 +12,7 @@ import java.util.List;
 
 
 @Repository
-public interface StuffAssignmentRepository extends MyInterfaceDeleteJpaRepository<StuffAssignment, Long> {
+public interface StuffAssignmentRepository extends CreatedDeletedJpaRepository<StuffAssignment, Long> {
     List<StuffAssignment> findByMemberId(Long memberId);
 
     @Query("SELECT COUNT(sa) " +

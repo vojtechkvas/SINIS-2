@@ -5,13 +5,13 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepository;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class CommissarService extends AbstractDeleteService<Commissar> {
+public class CommissarService extends AbstractDeletedService<Commissar> {
     private final CommissarRepository commissarRepository;
     private final CandidateRepository candidateRepository;
 
@@ -21,7 +21,7 @@ public class CommissarService extends AbstractDeleteService<Commissar> {
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<Commissar, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<Commissar, Long> getRepository() {
         return this.commissarRepository;
     }
 

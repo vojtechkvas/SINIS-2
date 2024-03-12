@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.ResourceService;
@@ -50,7 +50,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     }
 
     @Override
-    protected AbstractDeleteService<Resource> getService() {
+    protected AbstractDeletedService<Resource> getService() {
         return resourceService;
     }
 

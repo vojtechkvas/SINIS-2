@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class TransactionService extends AbstractDeleteService<Transaction> {
+public class TransactionService extends AbstractDeletedService<Transaction> {
 
     private final TransactionRepository transactionRepository;
 
@@ -30,7 +30,7 @@ public class TransactionService extends AbstractDeleteService<Transaction> {
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<Transaction, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<Transaction, Long> getRepository() {
         return this.transactionRepository;
     }
 

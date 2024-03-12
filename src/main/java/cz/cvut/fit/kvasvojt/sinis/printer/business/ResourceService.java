@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFoundException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
@@ -12,10 +12,9 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
-public class ResourceService extends AbstractDeleteService<Resource> {
+public class ResourceService extends AbstractDeletedService<Resource> {
 
     private final ResourceRepository resourceRepository;
 
@@ -25,7 +24,7 @@ public class ResourceService extends AbstractDeleteService<Resource> {
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<Resource, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<Resource, Long> getRepository() {
         return this.resourceRepository;
     }
 

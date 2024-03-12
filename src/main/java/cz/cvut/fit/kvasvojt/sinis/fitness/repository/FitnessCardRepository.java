@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.fitness.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface FitnessCardRepository extends MyInterfaceDeleteJpaRepository<FitnessCard, Long> {
+public interface FitnessCardRepository extends CreatedDeletedJpaRepository<FitnessCard, Long> {
     @Query("SELECT e FROM FitnessCard e WHERE  " +
             " e.deletedAt IS NOT NULL  " +
             " "

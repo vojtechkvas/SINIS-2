@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentRepository;
 import org.slf4j.Logger;
@@ -17,7 +17,7 @@ public class PaymentService extends PaymentAbstractService<PaymentAbstract> {
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<PaymentAbstract, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<PaymentAbstract, Long> getRepository() {
         return this.paymentRepository;
     }
 

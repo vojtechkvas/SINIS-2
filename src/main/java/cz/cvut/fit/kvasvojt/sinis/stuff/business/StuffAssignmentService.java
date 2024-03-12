@@ -1,14 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.stuff.business;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffAssignmentRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class StuffAssignmentService extends AbstractDeleteService<StuffAssignment> {
+public class StuffAssignmentService extends AbstractDeletedService<StuffAssignment> {
     private final StuffAssignmentRepository stuffAssignmentRepository;
 
 
@@ -17,7 +17,7 @@ public class StuffAssignmentService extends AbstractDeleteService<StuffAssignmen
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<StuffAssignment, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<StuffAssignment, Long> getRepository() {
         return this.stuffAssignmentRepository;
     }
 

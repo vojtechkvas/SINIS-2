@@ -2,9 +2,9 @@ package cz.cvut.fit.kvasvojt.sinis.election.business;
 
 import cz.cvut.fit.kvasvojt.sinis.election.domain.OfflineVotes;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.OfflineVotesRepository;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 
 @Service
-public class OfflineVotesService extends AbstractDeleteService<OfflineVotes> {
+public class OfflineVotesService extends AbstractDeletedService<OfflineVotes> {
     private final OfflineVotesRepository offlineVotesRepository;
 
     @Autowired
@@ -21,7 +21,7 @@ public class OfflineVotesService extends AbstractDeleteService<OfflineVotes> {
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<OfflineVotes, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<OfflineVotes, Long> getRepository() {
         return this.offlineVotesRepository;
     }
 

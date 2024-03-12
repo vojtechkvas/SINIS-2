@@ -3,13 +3,13 @@ package cz.cvut.fit.kvasvojt.sinis.election.repository;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface CommissarRepository extends MyInterfaceDeleteJpaRepository<Commissar, Long> {
+public interface CommissarRepository extends CreatedDeletedJpaRepository<Commissar, Long> {
 
     @Query("SELECT e FROM Commissar e WHERE  " +
             " e.member.idMember = :memberId " +

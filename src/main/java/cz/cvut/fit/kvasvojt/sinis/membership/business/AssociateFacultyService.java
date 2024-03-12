@@ -2,13 +2,13 @@ package cz.cvut.fit.kvasvojt.sinis.membership.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.AssociateFaculty;
 import cz.cvut.fit.kvasvojt.sinis.membership.repository.AssociateFacultyRepository;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
-public class AssociateFacultyService extends AbstractDeleteService<AssociateFaculty> {
+public class AssociateFacultyService extends AbstractDeletedService<AssociateFaculty> {
     private final AssociateFacultyRepository associateFacultyRepository;
 
     @Autowired
@@ -17,7 +17,7 @@ public class AssociateFacultyService extends AbstractDeleteService<AssociateFacu
     }
 
     @Override
-    protected MyInterfaceDeleteJpaRepository<AssociateFaculty, Long> getRepository() {
+    protected CreatedDeletedJpaRepository<AssociateFaculty, Long> getRepository() {
         return this.associateFacultyRepository;
     }
 

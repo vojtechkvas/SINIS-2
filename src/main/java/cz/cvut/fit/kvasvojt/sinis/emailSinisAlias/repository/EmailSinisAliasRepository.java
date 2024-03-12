@@ -1,14 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 @Repository
-public interface EmailSinisAliasRepository extends MyInterfaceDeleteJpaRepository<EmailSinisAlias, Long> {
+public interface EmailSinisAliasRepository extends CreatedDeletedJpaRepository<EmailSinisAlias, Long> {
 
     List<EmailSinisAlias> findByMemberId(Long memberId);
 

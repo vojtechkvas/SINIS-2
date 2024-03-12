@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.BlockDeviceService;
@@ -34,7 +34,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
 
 
     @GetMapping("/block-devices")
-    List<BlockDeviceGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public List<BlockDeviceGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(blockDeviceService.getAll(isNotDeleted));
     }
 
@@ -63,7 +63,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     }
 
     @Override
-    protected AbstractDeleteService<BlockDevice> getService() {
+    protected AbstractDeletedService<BlockDevice> getService() {
         return blockDeviceService;
     }
 

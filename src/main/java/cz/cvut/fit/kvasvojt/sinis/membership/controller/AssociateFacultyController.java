@@ -7,7 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.AssociateFacultyGetD
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.AssociateFaculty;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Faculty;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
@@ -84,7 +84,7 @@ public class AssociateFacultyController extends AbstractDeleteController<Associa
     }
 
     @Override
-    protected AbstractDeleteService<AssociateFaculty> getService() {
+    protected AbstractDeletedService<AssociateFaculty> getService() {
         return associateFacultyService;
     }
 }

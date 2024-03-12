@@ -7,7 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.OfflineVotesPostDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.OfflineVotes;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
@@ -75,7 +75,7 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     }
 
     @Override
-    protected AbstractDeleteService<OfflineVotes> getService() {
+    protected AbstractDeletedService<OfflineVotes> getService() {
         return offlineVotesService;
     }
 }

@@ -1,20 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface PaymentMappingRepository extends MyInterfaceDeleteJpaRepository<PaymentMapping, Long> {
+public interface PaymentMappingRepository extends CreatedDeletedJpaRepository<PaymentMapping, Long> {
     @Query("SELECT e FROM PaymentMapping e WHERE  " +
             " e.deletedAt IS NOT NULL  " +
             "   "

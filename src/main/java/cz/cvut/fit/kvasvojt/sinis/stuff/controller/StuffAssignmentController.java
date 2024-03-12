@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.stuff.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffAssignmentService;
@@ -74,7 +74,7 @@ public class StuffAssignmentController extends AbstractDeleteController<StuffAss
 
 
     @Override
-    protected AbstractDeleteService<StuffAssignment> getService() {
+    protected AbstractDeletedService<StuffAssignment> getService() {
         return stuffAssignmentService;
     }
 

@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
@@ -62,7 +62,7 @@ public class DeviceController extends AbstractDeleteController<Device, DeviceGet
     }
 
     @Override
-    protected AbstractDeleteService<Device> getService() {
+    protected AbstractDeletedService<Device> getService() {
         return deviceService;
     }
 

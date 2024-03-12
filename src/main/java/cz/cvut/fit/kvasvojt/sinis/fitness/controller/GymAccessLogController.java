@@ -15,8 +15,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Optional;
 
 @RestController
 public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAccessLogGetDto, GymAccessLogPostDto> {
@@ -31,7 +29,7 @@ public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAcces
     }
 
     @GetMapping("/gym-access-logs")
-    List<GymAccessLogGetDto> getAllByMemberId() {
+    List<GymAccessLogGetDto> getAll() {
         return convertManyToDTO(gymAccessLogService.getAll());
     }
 

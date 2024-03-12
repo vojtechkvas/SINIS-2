@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.printer.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
@@ -63,7 +63,7 @@ public class TransactionController extends AbstractDeleteController<Transaction,
     }
 
     @Override
-    protected AbstractDeleteService<Transaction> getService() {
+    protected AbstractDeletedService<Transaction> getService() {
         return transactionService;
     }
 

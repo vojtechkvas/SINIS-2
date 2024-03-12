@@ -5,7 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.AddressGetDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.AddressPostDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -58,7 +58,7 @@ public class AddressController extends AbstractDeleteController<Address, Address
     }
 
     @Override
-    protected AbstractDeleteService<Address> getService() {
+    protected AbstractDeletedService<Address> getService() {
         return addressService;
     }
 

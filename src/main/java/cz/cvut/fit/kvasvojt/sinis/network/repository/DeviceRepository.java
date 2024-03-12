@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.Query;
@@ -11,7 +11,7 @@ import java.net.InetAddress;
 import java.util.List;
 
 @Repository
-public interface DeviceRepository extends MyInterfaceDeleteJpaRepository<Device, Long> {
+public interface DeviceRepository extends CreatedDeletedJpaRepository<Device, Long> {
     List<Device> findByMemberId(Long memberId);
 
     @Query("SELECT e FROM Device e WHERE  " +

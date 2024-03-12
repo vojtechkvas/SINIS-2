@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentService;
@@ -38,7 +38,7 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
     }
 
     @Override
-    protected AbstractDeleteService<PaymentAbstract> getService() {
+    protected AbstractDeletedService<PaymentAbstract> getService() {
         return paymentService;
     }
 

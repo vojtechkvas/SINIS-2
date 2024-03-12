@@ -9,8 +9,6 @@ import java.time.LocalDateTime;
 public class CreatedGetDto {
 
     private LocalDateTime createdAt;
-
     private MemberGetDto createdBy;
-
     private String createdComment;
 }

@@ -2,8 +2,8 @@ package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.MyInterfaceDeleteJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import jakarta.persistence.EntityNotFoundException;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public abstract class PaymentAbstractService<T extends PaymentAbstract> extends AbstractDeleteService<T> {
+public abstract class PaymentAbstractService<T extends PaymentAbstract> extends AbstractDeletedService<T> {
 
     protected final PaymentMappingService paymentMappingService;
     protected final MemberService memberService;
@@ -26,7 +26,7 @@ public abstract class PaymentAbstractService<T extends PaymentAbstract> extends 
     }
 
     @Override
-    protected abstract MyInterfaceDeleteJpaRepository<T, Long> getRepository();
+    protected abstract CreatedDeletedJpaRepository<T, Long> getRepository();
 
 
     @Transactional

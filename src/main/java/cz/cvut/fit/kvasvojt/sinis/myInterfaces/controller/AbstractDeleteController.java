@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import org.modelmapper.ModelMapper;
@@ -11,6 +11,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 public abstract class AbstractDeleteController<Entity extends CreatedDeleted, GetDto, PostDTO> extends MyModelMapper<Entity, GetDto, PostDTO> {
 
@@ -26,6 +27,16 @@ public abstract class AbstractDeleteController<Entity extends CreatedDeleted, Ge
         return new ResponseEntity<>(convertToDto(updateEntity), HttpStatus.OK);
     }
 
+
+    protected Iterable<?> getAllIsDeleted(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return getService().getByDeletedAtIsNotNull();
+        } else {
+            return getService().getAll();
+        }
+    }
+
+
     protected Entity convertToEntity(PostDTO dto, Member member) {
         Entity entity = convertToEntity(dto);
         entity.setCreatedBy(member);
@@ -34,5 +45,5 @@ public abstract class AbstractDeleteController<Entity extends CreatedDeleted, Ge
     }
 
 
-    protected abstract AbstractDeleteService<Entity> getService();
+    protected abstract AbstractDeletedService<Entity> getService();
 }

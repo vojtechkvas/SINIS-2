@@ -6,7 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.BlockMembershipGetDt
 import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.BlockMembershipPostDto;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.BlockMembership;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
@@ -67,7 +67,7 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
     }
 
     @Override
-    protected AbstractDeleteService<BlockMembership> getService() {
+    protected AbstractDeletedService<BlockMembership> getService() {
         return blockMembershipService;
     }
 
