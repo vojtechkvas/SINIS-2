@@ -28,7 +28,6 @@ public class VoteService extends AbstractService<Vote> {
 
 
     public Iterable<Vote> getByElectionId(Long electionsId) {
-
         return voteRepository.findByElectionId(electionsId);
 
     }

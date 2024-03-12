@@ -8,7 +8,6 @@ import org.springframework.stereotype.Repository;
 public interface OfflineVotesRepository extends CreatedDeletedJpaRepository<OfflineVotes, Long> {
 
     Iterable<OfflineVotes> findByCandidateIdAndDeletedAtIsNull(Long candidateId);
-
     Iterable<OfflineVotes> findByCandidateId(Long candidateId);
 
     boolean existsByCandidateIdAndDeletedAtIsNull(Long idCandidate);

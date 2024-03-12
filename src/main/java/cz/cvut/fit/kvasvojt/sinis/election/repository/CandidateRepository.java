@@ -3,17 +3,12 @@ package cz.cvut.fit.kvasvojt.sinis.election.repository;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
 @Repository
-public interface CandidateRepository extends CreatedDeletedJpaRepository<Candidate, Long> {
-
-    List<Candidate> findByMemberId(Long memberId);
-
+public interface CandidateRepository extends CreatedDeletedAndMemberJpaRepository<Candidate, Long> {
 
     Iterable<Candidate> findByElectionIdAndDeletedAtIsNull(Long electionId);
 

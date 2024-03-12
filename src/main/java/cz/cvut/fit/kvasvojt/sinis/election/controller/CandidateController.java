@@ -8,9 +8,9 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 
 @RestController
-public class CandidateController extends AbstractDeleteController<Candidate, CandidateGetDto, CandidatePostDto> {
+public class CandidateController extends AbstractDeleteAndMemberController<Candidate, CandidateGetDto, CandidatePostDto> {
 
 
     private final CandidateService candidateService;
@@ -90,7 +90,7 @@ public class CandidateController extends AbstractDeleteController<Candidate, Can
 
 
     @Override
-    protected AbstractDeletedService<Candidate> getService() {
+    protected AbstractDeletedAndMemberService<Candidate> getService() {
         return candidateService;
     }
 

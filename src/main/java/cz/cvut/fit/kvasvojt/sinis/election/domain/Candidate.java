@@ -1,14 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.election.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeletedAndMember;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
 @Table(name = "candidate")
-public class Candidate extends CreatedDeleted {
+public class Candidate extends CreatedDeletedAndMember {
 
     @Id
     @Column(name = "id_candidate")
@@ -21,9 +23,6 @@ public class Candidate extends CreatedDeleted {
     @Column(name = "online_vote_counter", nullable = false)
     private Integer onlineVoteCounter = 0;
 
-    @ManyToOne
-    @JoinColumn(name = "id_member")
-    private Member member;
 
     @ManyToOne
     @JoinColumn(name = "id_election", referencedColumnName = "id_election", nullable = false)
@@ -33,8 +32,7 @@ public class Candidate extends CreatedDeleted {
                      String createdComment,
                      Member member
     ) {
-        super(createdBy, createdComment);
-        this.member = member;
+        super(createdBy, createdComment, member);
     }
 
     public Candidate() {

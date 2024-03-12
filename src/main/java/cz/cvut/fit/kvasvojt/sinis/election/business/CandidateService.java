@@ -5,16 +5,16 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepository;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
 @Service
-public class CandidateService extends AbstractDeletedService<Candidate> {
+public class CandidateService extends AbstractDeletedAndMemberService<Candidate> {
 
     private final CandidateRepository candidateRepository;
     private final CommissarRepository commissarRepository;
@@ -25,7 +25,7 @@ public class CandidateService extends AbstractDeletedService<Candidate> {
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<Candidate, Long> getRepository() {
+    protected CreatedDeletedAndMemberJpaRepository<Candidate, Long> getRepository() {
         return this.candidateRepository;
     }
 

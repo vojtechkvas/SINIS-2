@@ -5,13 +5,13 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepository;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class CommissarService extends AbstractDeletedService<Commissar> {
+public class CommissarService extends AbstractDeletedAndMemberService<Commissar> {
     private final CommissarRepository commissarRepository;
     private final CandidateRepository candidateRepository;
 
@@ -21,17 +21,8 @@ public class CommissarService extends AbstractDeletedService<Commissar> {
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<Commissar, Long> getRepository() {
+    protected CreatedDeletedAndMemberJpaRepository<Commissar, Long> getRepository() {
         return this.commissarRepository;
-    }
-
-
-    public Iterable<Commissar> getByMemberId(Long memberId, Boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return commissarRepository.findByMemberIdDeleted(memberId);
-        } else {
-            return commissarRepository.findByMemberIdNotDeleted(memberId);
-        }
     }
 
     public Iterable<Commissar> getByElectionsId(Long electionsId, boolean isNotDeleted) {

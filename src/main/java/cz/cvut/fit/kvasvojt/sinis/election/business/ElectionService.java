@@ -21,14 +21,6 @@ public class ElectionService extends AbstractDeletedService<Election> {
     }
 
 
-    public Iterable<Election> getDeleted(boolean isNotDeleted) {
-        if (isNotDeleted) {
-            return electionRepository.findByDeletedAtIsNotNull();
-        } else {
-            return getAll();
-        }
-    }
-
     public Iterable<CandidateResult> getCandidateResult(Long electionId) {
         return electionRepository.findCandidateResultByElectionId(electionId);
     }
