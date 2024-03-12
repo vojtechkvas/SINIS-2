@@ -36,7 +36,7 @@ public class FitnessCardController extends AbstractDeleteAndMemberController<Fit
     }
 
     @GetMapping("/fitness-cards")
-    Object getAll(@RequestParam(required = false, defaultValue = "true") boolean isCardForCardReader) {
+    Object getAllFormatted(@RequestParam(required = false, defaultValue = "true") boolean isCardForCardReader) {
         Iterable<FitnessCard> fitnessCardList = fitnessCardService.getAll(isCardForCardReader);
         if (isCardForCardReader) {
             return generateCardReaderResponse(fitnessCardList);

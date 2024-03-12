@@ -25,9 +25,10 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
         this.bankTransferService = bankTransferService;
     }
 
+    @Override
     @GetMapping("/bank-transfers")
-    Iterable<BankTransferGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(bankTransferService.getAll(isNotDeleted));
+    public Iterable<BankTransferGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAll(isNotDeleted);
     }
 
     @PostMapping("/bank-transfers")

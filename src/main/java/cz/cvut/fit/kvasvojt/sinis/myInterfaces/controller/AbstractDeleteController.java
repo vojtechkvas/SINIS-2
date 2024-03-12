@@ -28,7 +28,7 @@ public abstract class AbstractDeleteController<Entity extends CreatedDeleted, Ge
     }
 
 
-    protected Iterable<GetDto> getAllIsDeleted(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    protected Iterable<GetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         if (isNotDeleted) {
             return convertManyToDTO(getService().getByDeletedAtIsNotNull()) ;
         } else {

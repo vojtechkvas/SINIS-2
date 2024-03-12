@@ -16,8 +16,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 public class SocketController extends AbstractDeleteController<Socket, SocketGetDto, SocketPostDto> {
 
@@ -30,11 +28,11 @@ public class SocketController extends AbstractDeleteController<Socket, SocketGet
         this.roomService = roomService;
     }
 
+    @Override
     @GetMapping("/sockets")
-    Iterable<SocketGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(socketService.getAllByDeletion(isNotDeleted));
+    public Iterable<SocketGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAll(isNotDeleted);
     }
-
 
     @PostMapping("rooms/{roomId}/sockets")
     public ResponseEntity<?> create(@Validated @RequestBody SocketPostDto socketPostDto, @PathVariable Long roomId, @AuthenticationPrincipal Member loginMember) {

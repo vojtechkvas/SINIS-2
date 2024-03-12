@@ -38,10 +38,10 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
         this.paymentService = paymentService;
     }
 
-
+    @Override
     @GetMapping("/payment-mappings")
-    Iterable<PaymentMappingGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(paymentMappingService.getAll(isNotDeleted));
+    public Iterable<PaymentMappingGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAll(isNotDeleted);
     }
 
     @GetMapping("/members/{memberId}/payment-mappings")

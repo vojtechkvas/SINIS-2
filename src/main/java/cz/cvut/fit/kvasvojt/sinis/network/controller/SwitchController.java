@@ -15,8 +15,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 public class SwitchController extends AbstractDeleteController<Switch, SwitchGetDto, SwitchPostDto> {
 
@@ -27,9 +25,10 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchGet
         this.switchService = switchService;
     }
 
+    @Override
     @GetMapping("/switches")
-    Iterable<SwitchGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(switchService.getAll(isNotDeleted));
+    public Iterable<SwitchGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAll(isNotDeleted);
     }
 
 
