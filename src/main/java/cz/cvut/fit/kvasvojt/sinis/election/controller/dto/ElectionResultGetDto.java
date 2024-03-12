@@ -9,5 +9,5 @@ import java.util.List;
 public class ElectionResultGetDto  {
 
     private boolean electionFraud;
-    private List<CandidateResultGetDto> candidates;
+    private Iterable<CandidateResultGetDto> candidates;
 }

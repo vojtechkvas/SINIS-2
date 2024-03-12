@@ -38,7 +38,7 @@ public class BlockMembershipController extends AbstractDeleteController<BlockMem
 
     @GetMapping("/members/{memberId}/block-memberships")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    List<BlockMembershipGetDto> getAll(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<BlockMembershipGetDto> getAll(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(blockMembershipService.getByMemberId(memberId, isNotDeleted));
     }
 

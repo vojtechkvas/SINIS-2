@@ -28,7 +28,7 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchGet
     }
 
     @GetMapping("/switches")
-    List<SwitchGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<SwitchGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(switchService.getAll(isNotDeleted));
     }
 

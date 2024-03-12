@@ -15,8 +15,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 public class BankTransferController extends AbstractDeleteController<BankTransfer, BankTransferGetDto, BankTransferPostDto> {
 
@@ -28,7 +26,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
     }
 
     @GetMapping("/bank-transfers")
-    List<BankTransferGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<BankTransferGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(bankTransferService.getAll(isNotDeleted));
     }
 

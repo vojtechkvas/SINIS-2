@@ -20,8 +20,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 public class PaymentMappingController extends AbstractDeleteController<PaymentMapping, PaymentMappingGetDto, PaymentMappingGetDto> {
 
@@ -42,12 +40,12 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
 
     @GetMapping("/payment-mappings")
-    List<PaymentMappingGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<PaymentMappingGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(paymentMappingService.getAll(isNotDeleted));
     }
 
     @GetMapping("/members/{memberId}/payment-mappings")
-    List<PaymentMappingGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
+    Iterable<PaymentMappingGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
         return convertManyToDTO(paymentMappingService.getByMemberId(memberId, isDeletionRequested));
     }
 

@@ -12,7 +12,7 @@ import java.util.List;
 
 @Repository
 public interface DeviceRepository extends CreatedDeletedJpaRepository<Device, Long> {
-    List<Device> findByMemberId(Long memberId);
+    Iterable<Device> findByMemberId(Long memberId);
 
     @Query("SELECT e FROM Device e WHERE  " +
             " e.member.idMember = :memberId " +
@@ -20,14 +20,14 @@ public interface DeviceRepository extends CreatedDeletedJpaRepository<Device, Lo
             "   "
 
     )
-    List<Device> findByMemberIdDeleted(Long memberId);
+    Iterable<Device> findByMemberIdDeleted(Long memberId);
 
     @Query("SELECT e FROM Device e WHERE  " +
             " e.member.idMember = :memberId " +
             "AND e.deletedAt IS  NULL  " +
             "   "
     )
-    List<Device> findByMemberIdNotDeleted(Long memberId);
+    Iterable<Device> findByMemberIdNotDeleted(Long memberId);
 
     @Query("SELECT d FROM Device d " +
 
@@ -81,7 +81,7 @@ public interface DeviceRepository extends CreatedDeletedJpaRepository<Device, Lo
             "AND d.deletedAt IS NULL  " +
             " "
     )
-    List<Device> findValid(@Param("membershipType") MembershipTypeEnum membershipType);
+    Iterable<Device> findValid(@Param("membershipType") MembershipTypeEnum membershipType);
 
 
 

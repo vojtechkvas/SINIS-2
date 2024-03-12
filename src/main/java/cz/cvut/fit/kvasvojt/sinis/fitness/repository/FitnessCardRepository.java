@@ -18,7 +18,7 @@ public interface FitnessCardRepository extends CreatedDeletedJpaRepository<Fitne
             " "
 
     )
-    List<FitnessCard> findDeleted();
+    Iterable<FitnessCard> findDeleted();
 
 
     @Query("SELECT card FROM FitnessCard card " +
@@ -67,16 +67,16 @@ public interface FitnessCardRepository extends CreatedDeletedJpaRepository<Fitne
 
             "AND mt.membershipType = :membershipType "
     )
-    List<FitnessCard> findValidCard(@Param("membershipType") MembershipTypeEnum membershipType);
+    Iterable<FitnessCard> findValidCard(@Param("membershipType") MembershipTypeEnum membershipType);
 
 
     @Query("SELECT e FROM FitnessCard e WHERE  " +
             " e.deletedAt IS NULL  " +
             " "
     )
-    List<FitnessCard> findNotDeleted();
+    Iterable<FitnessCard> findNotDeleted();
 
-    List<FitnessCard> findByMemberId(Long memberId);
+    Iterable<FitnessCard> findByMemberId(Long memberId);
 
     @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +
             " e.cardPrint = :cardPrint " +

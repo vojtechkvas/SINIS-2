@@ -34,7 +34,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
     @GetMapping("/elections")
         //  @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    List<ElectionGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<ElectionGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(electionService.getAll(isNotDeleted));
     }
 

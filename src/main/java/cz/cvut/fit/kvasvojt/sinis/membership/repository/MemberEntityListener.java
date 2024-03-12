@@ -36,7 +36,7 @@ public class MemberEntityListener {
         ////////////////////////////////
 
 
-        List<FitnessCard> fitnessCards = member.getFitnessCards();
+        Iterable<FitnessCard> fitnessCards = member.getFitnessCards();
 
         fitnessCards.forEach(fitnessCard -> {
             fitnessCard.setMember(null);
@@ -48,29 +48,29 @@ public class MemberEntityListener {
         });
 
 
-        List<StuffAssignment> stuffAssignments = member.getStuffAssignments();
+        Iterable<StuffAssignment> stuffAssignments = member.getStuffAssignments();
 
         stuffAssignments.forEach(stuffAssignment -> stuffAssignment.setMember(null));
 
-        List<Transaction> transactions = member.getTransactions();
+        Iterable<Transaction> transactions = member.getTransactions();
 
         transactions.forEach(transaction -> transaction.setMember(null));
 
-        List<Membership> memberships = member.getMemberships();
+        Iterable<Membership> memberships = member.getMemberships();
 
         memberships.forEach(transaction -> transaction.setMember(null));
 
-        List<Vote> votes = member.getVotes();
+        Iterable<Vote> votes = member.getVotes();
         votes.forEach(vote -> vote.setMember(null));
 
-        List<Candidate> candidates = member.getCandidates();
+        Iterable<Candidate> candidates = member.getCandidates();
         candidates.forEach(candidate -> candidate.setMember(null));
 
-        List<Commissar> commissars = member.getCommissars();
+        Iterable<Commissar> commissars = member.getCommissars();
         commissars.forEach(candidate -> candidate.setMember(null));
 
     /*
-        List<RoleAssignment> roleAssignments = member.getRoleAssignments();
+        Iterable<RoleAssignment> roleAssignments = member.getRoleAssignments();
         roleAssignments.forEach(roleAssignment -> roleAssignment.setMember(null));
 */
 
@@ -138,11 +138,11 @@ public class MemberEntityListener {
         member.getMembersUpdatedBy().forEach(s -> s.setUpdatedBy(null));
     }
 
-    private void setCreatedByToNull(List<? extends Created> list) {
+    private void setCreatedByToNull(Iterable<? extends Created> list) {
         list.forEach(created -> created.setCreatedBy(null));
     }
 
-    private void setDeletedByToNull(List<? extends CreatedDeleted> list) {
+    private void setDeletedByToNull(Iterable<? extends CreatedDeleted> list) {
         list.forEach(deleted -> deleted.setDeletedBy(null));
     }
 }

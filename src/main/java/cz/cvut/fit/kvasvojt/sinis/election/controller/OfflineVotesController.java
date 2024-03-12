@@ -33,7 +33,7 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
 
 
     @GetMapping("/candidates/{candidateId}/offline-votes")
-    List<OfflineVotesGetDto> getAllByMemberId(@PathVariable Long candidateId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<OfflineVotesGetDto> getAllByMemberId(@PathVariable Long candidateId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(offlineVotesService.getByCandidateId(candidateId, isNotDeleted));
     }
 

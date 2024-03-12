@@ -39,7 +39,7 @@ public class RoleAssignmentController extends AbstractDeleteController<RoleAssig
 
     @GetMapping("/members/{memberId}/role-assignments")
     @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or hasRole('ROLE_HEAD_OF_NET_ADMINS') or (hasRole('ROLE_HEAD_OF_GYM_ADMINS') and #memberId == authentication.principal.getIdMember())")
-    List<RoleAssignmentGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<RoleAssignmentGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(roleAssignmentService.getByMemberId(memberId, isNotDeleted));
     }
 

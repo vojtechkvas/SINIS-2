@@ -15,13 +15,13 @@ public interface SocketRepository extends CreatedDeletedJpaRepository<Socket, Lo
             " e.deletedAt IS NOT NULL  " +
             "   "
     )
-    List<Socket> findDeleted();
+    Iterable<Socket> findDeleted();
 
     @Query("SELECT e FROM Socket e WHERE  " +
             " e.deletedAt IS  NULL  " +
             "   "
     )
-    List<Socket> findNotDeleted();
+    Iterable<Socket> findNotDeleted();
 
     @Query("SELECT COUNT(e) > 0 FROM Socket e WHERE  " +
             " e.deletedAt IS  NULL  " +

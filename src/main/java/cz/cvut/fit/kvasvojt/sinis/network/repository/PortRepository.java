@@ -19,13 +19,13 @@ public interface PortRepository extends CreatedDeletedJpaRepository<Port, Long> 
             "   "
 
     )
-    List<Port> findDeleted();
+    Iterable<Port> findDeleted();
 
     @Query("SELECT e FROM Port e WHERE  " +
             " e.deletedAt IS  NULL  " +
             "   "
     )
-    List<Port> findNotDeleted();
+    Iterable<Port> findNotDeleted();
 
     @Query("SELECT COUNT(e) > 0 FROM Port e WHERE " +
             "e.deletedAt IS NULL  " +

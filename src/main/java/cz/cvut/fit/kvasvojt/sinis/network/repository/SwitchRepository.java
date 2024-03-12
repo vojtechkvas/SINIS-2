@@ -15,13 +15,13 @@ public interface SwitchRepository extends CreatedDeletedJpaRepository<Switch, Lo
             "   "
 
     )
-    List<Switch> findDeleted();
+    Iterable<Switch> findDeleted();
 
     @Query("SELECT e FROM Switch e WHERE  " +
             " e.deletedAt IS  NULL  " +
             "   "
     )
-    List<Switch> findNotDeleted();
+    Iterable<Switch> findNotDeleted();
 
     @Query("SELECT COUNT(e) > 0 FROM Switch e WHERE  " +
             " e.deletedAt IS  NULL  " +

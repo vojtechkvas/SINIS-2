@@ -34,7 +34,7 @@ public class PortController extends AbstractDeleteController<Port, PortGetDto, P
     }
 
     @GetMapping("/ports")
-    public List<PortGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<PortGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(portService.getAll(isNotDeleted));
     }
 

@@ -30,7 +30,7 @@ public class FacultyController extends MyModelMapper<Faculty, FacultyGetDto, Fac
 
 
     @GetMapping("/faculties")
-    List<FacultyGetDto> getAll() {
+    Iterable<FacultyGetDto> getAll() {
         return convertManyToDTO(facultyService.getAll());
     }
 
@@ -56,7 +56,7 @@ public class FacultyController extends MyModelMapper<Faculty, FacultyGetDto, Fac
             return modelMapper.map(faculty, FacultyGetDto.class);
         }
 
-        private List<FacultyGetDto> convertManyToDTO(Iterable<Faculty> faculties) {
+        private Iterable<FacultyGetDto> convertManyToDTO(Iterable<Faculty> faculties) {
             return StreamSupport.stream(faculties.spliterator(), false).toList()
                     .stream()
                     .map(this::convertToDto)

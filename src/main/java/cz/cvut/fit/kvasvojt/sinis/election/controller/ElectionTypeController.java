@@ -21,7 +21,7 @@ public class ElectionTypeController extends MyModelMapper<ElectionType, Election
     }
 
     @GetMapping("/election-types")
-    List<ElectionTypeGetDto> getAll() {
+    Iterable<ElectionTypeGetDto> getAll() {
         return convertManyToDTO(electionTypeService.getAll());
     }
 

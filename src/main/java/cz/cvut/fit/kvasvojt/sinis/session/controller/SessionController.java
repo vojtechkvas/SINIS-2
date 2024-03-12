@@ -34,7 +34,7 @@ public class SessionController extends MyModelMapper<Session, SessionGetDto, Ses
 
 
     @GetMapping("/sessions")
-    List<SessionGetDto> getAll(
+    Iterable<SessionGetDto> getAll(
             @RequestParam(required = false) Long memberId,
             @RequestParam(required = false) Long deviceId,
             @RequestParam(defaultValue = "2000-01-01T00:00:00") LocalDateTime sessionStart,

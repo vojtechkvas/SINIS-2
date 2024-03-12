@@ -15,8 +15,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 public class CreditCardController extends AbstractDeleteController<CreditCard, CreditCardGetDto, CreditCardPostDto> {
 
@@ -28,7 +26,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     }
 
     @GetMapping("/credit-card-payments")
-    List<CreditCardGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<CreditCardGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(creditCardService.getAll(isNotDeleted));
     }
 

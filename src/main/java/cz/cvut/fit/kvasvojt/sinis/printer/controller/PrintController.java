@@ -14,8 +14,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 public class PrintController extends MyModelMapper<Print, PrintGetDto, PrintPostDto> {
 
@@ -29,7 +27,7 @@ public class PrintController extends MyModelMapper<Print, PrintGetDto, PrintPost
     }
 
     @GetMapping("/members/{memberId}/prints")
-    List<PrintGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<PrintGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(printService.getByMemberId(memberId, isNotDeleted));
     }
 

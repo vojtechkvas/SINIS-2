@@ -1,19 +1,17 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.SemesterService;
 import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.SemesterGetDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.SemesterPostDto;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, SemesterPostDto> {
@@ -28,7 +26,7 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
 
 
     @GetMapping("/semesters")
-    List<SemesterGetDto> getAll() {
+    Iterable<SemesterGetDto> getAll() {
         return convertManyToDTO(semesterService.getAll());
     }
 

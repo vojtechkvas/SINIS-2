@@ -45,7 +45,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
 
     @GetMapping("/members")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
-    List<MemberGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
+    Iterable<MemberGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
                               @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested
     ) {
         return convertManyToDTO(memberService.getAllMembersIdentityCheckAndDeletionCheck(isIdentityCheck, isDeletionRequested));

@@ -21,7 +21,7 @@ public class RoleController extends MyModelMapper<Role, RoleDto, RoleDto> {
     }
 
     @GetMapping("/roles")
-    List<RoleDto> getAll() {
+    Iterable<RoleDto> getAll() {
         return convertManyToDTO(roleService.getAll());
     }
 

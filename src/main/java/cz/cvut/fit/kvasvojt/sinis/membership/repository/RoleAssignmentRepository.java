@@ -9,7 +9,7 @@ import java.util.List;
 
 @Repository
 public interface RoleAssignmentRepository extends CreatedDeletedJpaRepository<RoleAssignment, Long> {
-    List<RoleAssignment> findByMemberId(Long memberId);
+    Iterable<RoleAssignment> findByMemberId(Long memberId);
 
     boolean existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNullAndDeletedCommentIsNull(Long memberId, Long roleId);
 

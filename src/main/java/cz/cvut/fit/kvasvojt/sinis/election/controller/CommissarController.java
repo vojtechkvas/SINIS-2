@@ -36,7 +36,7 @@ public class CommissarController extends AbstractDeleteAndMemberController<Commi
     }
 
     @GetMapping("/elections/{electionsId}/commissars")
-    List<CommissarGetDto> getAllByElectionsId (@PathVariable Long electionsId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<CommissarGetDto> getAllByElectionsId (@PathVariable Long electionsId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(commissarService.getByElectionsId(electionsId, isNotDeleted));
     }
 

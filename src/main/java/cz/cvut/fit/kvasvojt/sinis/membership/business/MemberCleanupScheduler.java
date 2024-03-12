@@ -23,7 +23,7 @@ public class MemberCleanupScheduler {
     @Scheduled(cron = "0 * * * * *")
     public void processDeleteRequests() {
         System.out.println("processDeleteRequests");
-        List<Member> membersToDelete = memberService.getMembersToDelete();
+        Iterable<Member> membersToDelete = memberService.getMembersToDelete();
         System.out.println("processDeleteRequests");
 
         memberRepository.deleteAll(membersToDelete);

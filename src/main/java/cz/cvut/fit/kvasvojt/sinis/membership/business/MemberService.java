@@ -41,7 +41,7 @@ public class MemberService extends AbstractService<Member> {
     }
 
 
-    public List<Member> getAllMembersIdentityCheckAndDeletionCheck(boolean isIdentityCheck, boolean isDeletionRequested) {
+    public Iterable<Member> getAllMembersIdentityCheckAndDeletionCheck(boolean isIdentityCheck, boolean isDeletionRequested) {
         if (isDeletionRequested) {
             return memberRepository.findAllMembersIdentityCheckAndDeleted(isIdentityCheck);
         } else {
@@ -81,7 +81,7 @@ public class MemberService extends AbstractService<Member> {
         return updateMember;
     }
 
-    public List<Member> getMembersToDelete() {
+    public Iterable<Member> getMembersToDelete() {
         return memberRepository.findMembersToDelete();
     }
 

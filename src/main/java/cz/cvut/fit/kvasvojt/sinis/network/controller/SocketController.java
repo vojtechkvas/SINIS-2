@@ -31,7 +31,7 @@ public class SocketController extends AbstractDeleteController<Socket, SocketGet
     }
 
     @GetMapping("/sockets")
-    List<SocketGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<SocketGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(socketService.getAllByDeletion(isNotDeleted));
     }
 

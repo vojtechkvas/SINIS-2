@@ -38,7 +38,7 @@ public class AssociateFacultyController extends AbstractDeleteController<Associa
 
     @GetMapping("/members/{memberId}/associate-faculties")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    List<AssociateFacultyGetDto> getAllMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<AssociateFacultyGetDto> getAllMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(associateFacultyService.getByMemberId(memberId, isNotDeleted));
     }
 

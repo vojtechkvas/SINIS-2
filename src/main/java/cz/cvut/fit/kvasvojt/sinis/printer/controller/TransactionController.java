@@ -16,8 +16,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 public class TransactionController extends AbstractDeleteController<Transaction, TransactionGetDto, TransactionPostDto> {
 
@@ -31,7 +29,7 @@ public class TransactionController extends AbstractDeleteController<Transaction,
     }
 
     @GetMapping("/members/{memberId}/transactions")
-    List<TransactionGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<TransactionGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(transactionService.getByMemberId(memberId, isNotDeleted));
     }
 

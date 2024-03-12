@@ -21,7 +21,7 @@ public class StuffController extends MyModelMapper<Stuff, StuffDto, StuffDto> {
     }
 
     @GetMapping("/stuff")
-    List<StuffDto> getAll() {
+    Iterable<StuffDto> getAll() {
         return convertManyToDTO(stuffService.getAll());
     }
 

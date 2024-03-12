@@ -68,14 +68,14 @@ public class OfflineVotesService extends AbstractDeletedService<OfflineVotes> {
     @Override
     public Iterable<OfflineVotes> getAll() {
 
-        Iterable<OfflineVotes> offlineVotesIterable = super.getAll();
+        Iterable<OfflineVotes> offlineVotesList = super.getAll();
 
-        for (OfflineVotes offlineVote : offlineVotesIterable) {
+        for (OfflineVotes offlineVote : offlineVotesList) {
             if (!isTimeOfPublish(offlineVote)) {
                 throw new TimeConflictException("Time conflict some offlineVotes can be publish after: " + offlineVote.getCandidate().getElection().getResultPublish());
             }
         }
 
-        return offlineVotesIterable;
+        return offlineVotesList;
     }
 }

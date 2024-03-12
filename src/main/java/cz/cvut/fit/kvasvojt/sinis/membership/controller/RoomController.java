@@ -21,7 +21,7 @@ public class RoomController extends MyModelMapper<Room, RoomDto, RoomDto> {
     }
 
     @GetMapping("/rooms")
-    List<RoomDto> getAll() {
+    Iterable<RoomDto> getAll() {
         return convertManyToDTO(roomService.getAll());
     }
 

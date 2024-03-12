@@ -32,7 +32,7 @@ public class EmailSinisAliasController extends AbstractDeleteAndMemberController
 
     @Override
     @GetMapping("/members/{memberId}/email-aliases")
-    public List<EmailSinisAliasGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<EmailSinisAliasGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(memberId, isNotDeleted);
     }
 

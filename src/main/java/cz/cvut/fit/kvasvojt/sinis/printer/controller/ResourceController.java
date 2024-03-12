@@ -15,8 +15,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 public class ResourceController extends AbstractDeleteController<Resource, ResourceGetDto, ResourcePostDto> {
 
@@ -28,7 +26,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     }
 
     @GetMapping("/printer-resources")
-    List<ResourceGetDto> getAll( @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<ResourceGetDto> getAll( @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(resourceService.getAll(isNotDeleted));
     }
 

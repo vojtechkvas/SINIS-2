@@ -34,12 +34,12 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
 
 
     @GetMapping("/block-devices")
-    public List<BlockDeviceGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<BlockDeviceGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(blockDeviceService.getAll(isNotDeleted));
     }
 
     @GetMapping("/devices/{netDeviceId}/block-devices")
-    List<BlockDeviceGetDto> getAllByMemberId(@PathVariable Long netDeviceId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<BlockDeviceGetDto> getAllByMemberId(@PathVariable Long netDeviceId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(blockDeviceService.getByDeviceId(netDeviceId, isNotDeleted));
     }
 

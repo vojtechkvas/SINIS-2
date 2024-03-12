@@ -40,7 +40,7 @@ public class RoomAccommodationController extends AbstractDeleteController<RoomAc
 
     @GetMapping("/members/{memberId}/room-accommodations")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    List<RoomAccommodationGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<RoomAccommodationGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(roomAccommodationService.getByMemberId(memberId, isNotDeleted));
     }
 

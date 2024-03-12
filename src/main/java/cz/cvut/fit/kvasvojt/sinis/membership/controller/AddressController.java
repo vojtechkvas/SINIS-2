@@ -34,7 +34,7 @@ public class AddressController extends AbstractDeleteController<Address, Address
 
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
     @GetMapping("/members/{memberId}/addresses")
-    List<AddressGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<AddressGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(addressService.getByMemberId(memberId, isNotDeleted));
     }
 

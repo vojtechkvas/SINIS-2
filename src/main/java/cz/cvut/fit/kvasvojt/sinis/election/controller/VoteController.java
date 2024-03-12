@@ -38,7 +38,7 @@ public class VoteController extends MyModelMapper<Vote, VoteGetDto, VoteGetDto> 
     }
 
     @GetMapping("/elections/{electionId}/votes")
-    List<VoteGetDto> getAllElectionId(@PathVariable Long electionId) {
+    Iterable<VoteGetDto> getAllElectionId(@PathVariable Long electionId) {
         return convertManyToDTO(voteService.getByElectionId(electionId));
     }
 

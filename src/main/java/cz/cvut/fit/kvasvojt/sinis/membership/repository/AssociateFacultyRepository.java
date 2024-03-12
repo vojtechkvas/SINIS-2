@@ -8,7 +8,7 @@ import java.util.List;
 
 @Repository
 public interface AssociateFacultyRepository extends CreatedDeletedJpaRepository<AssociateFaculty, Long> {
-    List<AssociateFaculty> findByMemberId(Long memberId);
+    Iterable<AssociateFaculty> findByMemberId(Long memberId);
 
     Iterable<AssociateFaculty> findByMemberIdAndDeletedAtIsNull(Long memberId);
 }

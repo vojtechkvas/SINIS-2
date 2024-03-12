@@ -10,7 +10,7 @@ import java.util.List;
 
 @Repository
 public interface BlockMembershipRepository extends CreatedDeletedJpaRepository<BlockMembership, Long> {
-    List<BlockMembership> findByMemberId(Long memberId);
+    Iterable<BlockMembership> findByMemberId(Long memberId);
 
     Iterable<BlockMembership> findByMemberIdAndDeletedAtIsNull(Long memberId);
 

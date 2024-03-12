@@ -31,7 +31,7 @@ public class IpAddressController extends MyModelMapper<IpAddress, IPAddressGetDt
 
 
     @GetMapping("/ip-addresses")
-    List<IPAddressGetDto> getAll() {
+    Iterable<IPAddressGetDto> getAll() {
         return convertManyToDTO(ipAddressService.getAll());
     }
 

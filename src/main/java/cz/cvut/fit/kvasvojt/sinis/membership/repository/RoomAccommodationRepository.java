@@ -9,7 +9,7 @@ import java.util.List;
 @Repository
 public interface RoomAccommodationRepository extends CreatedDeletedJpaRepository<RoomAccommodation, Long> {
 
-    List<RoomAccommodation> findByMemberId(Long memberId);
+    Iterable<RoomAccommodation> findByMemberId(Long memberId);
 
     Iterable<RoomAccommodation> findByMemberIdAndDeletedAtIsNull(Long memberId);
 

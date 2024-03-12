@@ -13,7 +13,7 @@ import java.util.List;
 
 @Repository
 public interface StuffAssignmentRepository extends CreatedDeletedJpaRepository<StuffAssignment, Long> {
-    List<StuffAssignment> findByMemberId(Long memberId);
+    Iterable<StuffAssignment> findByMemberId(Long memberId);
 
     @Query("SELECT COUNT(sa) " +
             "FROM StuffAssignment sa " +

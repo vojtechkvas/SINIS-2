@@ -33,12 +33,12 @@ public class DeviceController extends AbstractDeleteController<Device, DeviceGet
 
 
     @GetMapping("/devices")
-    List<DeviceGetDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
+    Iterable<DeviceGetDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
         return convertManyToDTO(deviceService.getValid(isValid));
     }
 
     @GetMapping("/members/{memberId}/devices")
-    List<DeviceGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<DeviceGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(deviceService.getByMemberId(memberId, isNotDeleted));
     }
 

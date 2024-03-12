@@ -21,8 +21,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @Validated
 public class PaymentMembershipForgivenessController extends AbstractDeleteController<PaymentMembershipForgiveness, PaymentMembershipForgivenessGetDto, PaymentMembershipForgivenessPostDto> {
@@ -42,7 +40,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     }
 
     @GetMapping("/members/{memberId}/payment-membership-forgivenesses")
-    List<PaymentMembershipForgivenessGetDto> getAll(@PathVariable Long memberId) {
+    Iterable<PaymentMembershipForgivenessGetDto> getAll(@PathVariable Long memberId) {
         return convertManyToDTO(paymentMembershipForgivenessService.getByMembership_Member_Id(memberId));
     }
 
