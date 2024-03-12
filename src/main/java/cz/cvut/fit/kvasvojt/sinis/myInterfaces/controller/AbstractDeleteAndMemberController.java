@@ -14,7 +14,7 @@ public abstract class AbstractDeleteAndMemberController<Entity extends CreatedDe
         super(modelMapper);
     }
 
-    public List<GetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<GetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(getService().getByMemberId(memberId, isNotDeleted));
     }
 

@@ -22,7 +22,7 @@ public abstract class MyModelMapper<Entity extends EntityWithId, GetDto, PostDTO
         return modelMapper.map(entity, getDtoClass());
     }
 
-    protected List<GetDto> convertManyToDTO(Iterable<Entity> entities) {
+    protected Iterable<GetDto> convertManyToDTO(Iterable<Entity> entities) {
         return StreamSupport.stream(entities.spliterator(), false)
                 .map(this::convertToDto)
                 .collect(Collectors.toList());

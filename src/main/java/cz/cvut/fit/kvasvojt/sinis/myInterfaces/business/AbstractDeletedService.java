@@ -20,13 +20,6 @@ public abstract class AbstractDeletedService<T extends CreatedDeleted> extends A
         return entity;
     }
 
-    public Iterable<T> getAll(boolean isNotDeleted) {
-        if (isNotDeleted) {
-            return getRepository().findByDeletedAtIsNull();
-        } else {
-            return getRepository().findAll();
-        }
-    }
 
     public T getNotDeletedEntityById(Long id) {
         return getRepository().findByIdAndDeletedAtIsNull(id)
@@ -36,6 +29,14 @@ public abstract class AbstractDeletedService<T extends CreatedDeleted> extends A
 
     public Iterable<T> getByDeletedAtIsNotNull() {
         return getRepository().findByDeletedAtIsNotNull();
+    }
+
+    public Iterable<T> getAll( Boolean isNotDeleted) {
+        if (isNotDeleted) {
+            return getRepository().findByDeletedAtIsNull();
+        } else {
+            return getRepository().findAll();
+        }
     }
 
 
