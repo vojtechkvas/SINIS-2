@@ -4,11 +4,13 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedAndMemberPo
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.io.File;
+
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class CandidateGetDto extends CreatedAndMemberPostDto {
 
     private Long idCandidate;
-    private String file;
+    private File file;
     private Integer onlineVoteCounter;
 }

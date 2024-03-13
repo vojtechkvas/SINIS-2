@@ -15,6 +15,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -35,6 +36,18 @@ public class GlobalExceptionHandler {
             errors.put(fieldName, errorMessage);
         });
         return errors;
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseBody
+    public Map<String, String> handleValidationExceptions(MissingServletRequestParameterException ex) {
+
+        Map<String, String> response = new HashMap<>();
+        String paramName = ex.getParameterName().substring(0, 1).toUpperCase() + ex.getParameterName().substring(1);
+        response.put(ex.getParameterName(), paramName + " cannot be blank");
+
+        return response;
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
@@ -102,7 +115,7 @@ public class GlobalExceptionHandler {
         return response;
     }
 
-    @ExceptionHandler({org.springframework.security.access.AccessDeniedException.class, UsernameNotFoundException.class })
+    @ExceptionHandler({org.springframework.security.access.AccessDeniedException.class, UsernameNotFoundException.class})
     @ResponseStatus(HttpStatus.FORBIDDEN)
     @ResponseBody
     public Map<String, Object> handleAccessDeniedException(org.springframework.security.access.AccessDeniedException ex) {

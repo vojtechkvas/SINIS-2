@@ -6,6 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.repository.ElectionTypeRepository;
 import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.DormitoryEnum;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.config.FileStorageProperties;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
@@ -31,6 +32,7 @@ import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffRepository;
 import jakarta.annotation.PostConstruct;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -40,6 +42,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 @SpringBootApplication
+@EnableConfigurationProperties({
+        FileStorageProperties.class
+})
 public class SinisApplication {
 
     private final SemesterRepository semesterRepository;
