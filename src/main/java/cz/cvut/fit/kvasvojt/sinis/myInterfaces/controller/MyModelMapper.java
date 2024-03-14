@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
-public abstract class MyModelMapper<Entity extends EntityWithId, GetDto, PostDTO> {
+public abstract class MyModelMapper<Entity extends EntityWithId, ResponseDto, PostDTO> {
 
     protected final ModelMapper modelMapper;
 
@@ -18,17 +18,17 @@ public abstract class MyModelMapper<Entity extends EntityWithId, GetDto, PostDTO
         return modelMapper.map(dto, getEntityClass());
     }
 
-    protected GetDto convertToDto(Entity entity) {
+    protected ResponseDto convertToDto(Entity entity) {
         return modelMapper.map(entity, getDtoClass());
     }
 
-    protected Iterable<GetDto> convertManyToDTO(Iterable<Entity> entities) {
+    protected Iterable<ResponseDto> convertManyToDTO(Iterable<Entity> entities) {
         return StreamSupport.stream(entities.spliterator(), false)
                 .map(this::convertToDto)
                 .collect(Collectors.toList());
     }
 
     protected abstract Class<Entity> getEntityClass();
-    protected abstract Class<GetDto> getDtoClass();
+    protected abstract Class<ResponseDto> getDtoClass();
 
 }

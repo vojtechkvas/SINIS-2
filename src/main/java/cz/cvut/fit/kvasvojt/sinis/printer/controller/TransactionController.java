@@ -4,10 +4,10 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
-import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.TransactionGetDto;
-import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.TransactionPostDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.TransactionResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.TransactionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -17,7 +17,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class TransactionController extends AbstractDeleteAndMemberController<Transaction, TransactionGetDto, TransactionPostDto> {
+public class TransactionController extends AbstractDeleteAndMemberController<Transaction, TransactionResponseDto, TransactionCreateDto> {
 
     private final TransactionService transactionService;
     private final MemberService memberService;
@@ -30,22 +30,22 @@ public class TransactionController extends AbstractDeleteAndMemberController<Tra
 
     @Override
     @GetMapping("/members/{memberId}/transactions")
-    public Iterable<TransactionGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<TransactionResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(memberId, isNotDeleted);
     }
 
 
     @PostMapping("/members/{memberId}/transactions")
-    public ResponseEntity<?> create(@Validated @RequestBody TransactionPostDto transactionPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        Transaction newTransaction = convertToEntity(loginMember, transactionPostDto, memberId);
+        Transaction newTransaction = convertToEntity(loginMember, transactionCreateDto, memberId);
 
         newTransaction = this.transactionService.create(newTransaction);
 
         return new ResponseEntity<>(convertToDto(newTransaction), HttpStatus.CREATED);
     }
 
-    protected Transaction convertToEntity(Member createdBy, TransactionPostDto dto, Long memberId) {
+    protected Transaction convertToEntity(Member createdBy, TransactionCreateDto dto, Long memberId) {
 
         Member member = this.memberService.getEntityById(memberId);
 
@@ -57,8 +57,8 @@ public class TransactionController extends AbstractDeleteAndMemberController<Tra
 
     @Override
     @PatchMapping("/transactions/{transactionId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long transactionId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, transactionId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long transactionId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, transactionId, loginMember);
     }
 
     @Override
@@ -73,7 +73,7 @@ public class TransactionController extends AbstractDeleteAndMemberController<Tra
     }
 
     @Override
-    protected Class<TransactionGetDto> getDtoClass() {
-        return TransactionGetDto.class;
+    protected Class<TransactionResponseDto> getDtoClass() {
+        return TransactionResponseDto.class;
     }
 }

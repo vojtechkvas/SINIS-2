@@ -3,10 +3,10 @@ package cz.cvut.fit.kvasvojt.sinis.network.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.SwitchService;
-import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.SwitchGetDto;
-import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.SwitchPostDto;
+import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.SwitchResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.SwitchCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -16,7 +16,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class SwitchController extends AbstractDeleteController<Switch, SwitchGetDto, SwitchPostDto> {
+public class SwitchController extends AbstractDeleteController<Switch, SwitchResponseDto, SwitchCreateDto> {
 
     private final SwitchService switchService;
 
@@ -27,15 +27,15 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchGet
 
     @Override
     @GetMapping("/switches")
-    public Iterable<SwitchGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<SwitchResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
 
     @PostMapping("/switches")
-    public ResponseEntity<?> create(@Validated @RequestBody SwitchPostDto switchPostDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody SwitchCreateDto switchCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        Switch newSwitch = convertToEntity(switchPostDto, loginMember);
+        Switch newSwitch = convertToEntity(switchCreateDto, loginMember);
         newSwitch = this.switchService.create(newSwitch);
 
         return new ResponseEntity<>(convertToDto(newSwitch), HttpStatus.CREATED);
@@ -44,8 +44,8 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchGet
 
     @Override
     @PatchMapping("/switches/{switchId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long switchId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, switchId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long switchId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, switchId, loginMember);
     }
 
     @Override
@@ -54,8 +54,8 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchGet
     }
 
     @Override
-    protected Class<SwitchGetDto> getDtoClass() {
-        return SwitchGetDto.class;
+    protected Class<SwitchResponseDto> getDtoClass() {
+        return SwitchResponseDto.class;
     }
 
     @Override

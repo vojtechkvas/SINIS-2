@@ -3,10 +3,10 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.BankTransferService;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.BankTransferGetDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.BankTransferPostDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.BankTransferResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.BankTransferCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.BankTransfer;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -16,7 +16,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class BankTransferController extends AbstractDeleteController<BankTransfer, BankTransferGetDto, BankTransferPostDto> {
+public class BankTransferController extends AbstractDeleteController<BankTransfer, BankTransferResponseDto, BankTransferCreateDto> {
 
     private final BankTransferService bankTransferService;
 
@@ -27,13 +27,13 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
 
     @Override
     @GetMapping("/bank-transfers")
-    public Iterable<BankTransferGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<BankTransferResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @PostMapping("/bank-transfers")
-    public ResponseEntity<?> create(@Validated @RequestBody BankTransferPostDto bankTransferPostDto, @AuthenticationPrincipal Member loginMember) {
-        BankTransfer newBankTransfer = convertToEntity(bankTransferPostDto);
+    public ResponseEntity<?> create(@Validated @RequestBody BankTransferCreateDto bankTransferCreateDto, @AuthenticationPrincipal Member loginMember) {
+        BankTransfer newBankTransfer = convertToEntity(bankTransferCreateDto);
 
         newBankTransfer = this.bankTransferService.createWithMapping(newBankTransfer, loginMember);
 
@@ -43,8 +43,8 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
 
     @Override
     @PatchMapping("/bank-transfers/{bankTransferId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long bankTransferId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, bankTransferId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long bankTransferId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, bankTransferId, loginMember);
     }
 
     @Override
@@ -58,7 +58,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
     }
 
     @Override
-    protected Class<BankTransferGetDto> getDtoClass() {
-        return BankTransferGetDto.class;
+    protected Class<BankTransferResponseDto> getDtoClass() {
+        return BankTransferResponseDto.class;
     }
 }

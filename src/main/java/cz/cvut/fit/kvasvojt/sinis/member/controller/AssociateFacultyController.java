@@ -3,14 +3,14 @@ package cz.cvut.fit.kvasvojt.sinis.member.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.business.AssociateFacultyService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.FacultyService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
-import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.AssociateFacultyGetDto;
+import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.AssociateFacultyResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.AssociateFaculty;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Faculty;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class AssociateFacultyController extends AbstractDeleteAndMemberController<AssociateFaculty, AssociateFacultyGetDto, CreatedPostDto> {
+public class AssociateFacultyController extends AbstractDeleteAndMemberController<AssociateFaculty, AssociateFacultyResponseDto, CreatedCreateDto> {
 
     private final AssociateFacultyService associateFacultyService;
     private final FacultyService facultyService;
@@ -37,16 +37,16 @@ public class AssociateFacultyController extends AbstractDeleteAndMemberControlle
     @Override
     @GetMapping("/members/{memberId}/associate-faculties")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    public Iterable<AssociateFacultyGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<AssociateFacultyResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(memberId, isNotDeleted);
     }
 
 
     @PostMapping("/members/{memberId}/faculties/{facultyId}/associate-faculties")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    public ResponseEntity<?> create(@Validated @RequestBody CreatedPostDto createdPostDto, @PathVariable Long memberId, @PathVariable Long facultyId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody CreatedCreateDto createdCreateDto, @PathVariable Long memberId, @PathVariable Long facultyId, @AuthenticationPrincipal Member loginMember) {
 
-        AssociateFaculty newAssociateFaculty = convertToEntity(createdPostDto, loginMember, memberId, facultyId);
+        AssociateFaculty newAssociateFaculty = convertToEntity(createdCreateDto, loginMember, memberId, facultyId);
         newAssociateFaculty = this.associateFacultyService.create(newAssociateFaculty);
 
         return new ResponseEntity<>(convertToDto(newAssociateFaculty), HttpStatus.CREATED);
@@ -55,17 +55,17 @@ public class AssociateFacultyController extends AbstractDeleteAndMemberControlle
     @Override
     @PatchMapping("/associate-faculties/{idAssociateFaculty}")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long idAssociateFaculty, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, idAssociateFaculty, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idAssociateFaculty, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idAssociateFaculty, loginMember);
     }
 
 
-    protected AssociateFaculty convertToEntity(CreatedPostDto createdPostDto, Member loginMember, Long memberId, Long facultyId) {
+    protected AssociateFaculty convertToEntity(CreatedCreateDto createdCreateDto, Member loginMember, Long memberId, Long facultyId) {
 
         Member member = this.memberService.getEntityById(memberId);
         Faculty faculty = this.facultyService.getEntityById(facultyId);
 
-        AssociateFaculty newAssociateFaculty = convertToEntity(createdPostDto);
+        AssociateFaculty newAssociateFaculty = convertToEntity(createdCreateDto);
         newAssociateFaculty.setCreatedBy(loginMember);
         newAssociateFaculty.setFaculty(faculty);
         newAssociateFaculty.setMember(member);
@@ -79,8 +79,8 @@ public class AssociateFacultyController extends AbstractDeleteAndMemberControlle
     }
 
     @Override
-    protected Class<AssociateFacultyGetDto> getDtoClass() {
-        return AssociateFacultyGetDto.class;
+    protected Class<AssociateFacultyResponseDto> getDtoClass() {
+        return AssociateFacultyResponseDto.class;
     }
 
     @Override

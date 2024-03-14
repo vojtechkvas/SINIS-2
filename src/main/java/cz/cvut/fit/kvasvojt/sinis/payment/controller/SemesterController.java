@@ -3,8 +3,8 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.SemesterService;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.SemesterGetDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.SemesterPostDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.SemesterResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.SemesterCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -14,7 +14,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, SemesterPostDto> {
+public class SemesterController extends MyModelMapper<Semester, SemesterResponseDto, SemesterCreateDto> {
 
 
     private final SemesterService semesterService;
@@ -26,15 +26,15 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
 
 
     @GetMapping("/semesters")
-    Iterable<SemesterGetDto> getAll() {
+    Iterable<SemesterResponseDto> getAll() {
         return convertManyToDTO(semesterService.getAll());
     }
 
 
     @PostMapping("/semesters")
-    public ResponseEntity<?> create(@Validated @RequestBody SemesterPostDto semesterPostDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        Semester newSemester = convertToEntity(semesterPostDto, loginMember);
+        Semester newSemester = convertToEntity(semesterCreateDto, loginMember);
 
         newSemester = this.semesterService.create(newSemester);
 
@@ -44,11 +44,11 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
 
     @PutMapping("/semesters/{semestersId}")
 
-    public ResponseEntity<?> create(@Validated @RequestBody SemesterPostDto semesterPostDto, @PathVariable Long semestersId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @PathVariable Long semestersId, @AuthenticationPrincipal Member loginMember) {
 
         Semester existingSemester = this.semesterService.getEntityById(semestersId);
 
-        Semester updateSemester = updateEntity(semesterPostDto, existingSemester, loginMember);
+        Semester updateSemester = updateEntity(semesterCreateDto, existingSemester, loginMember);
 
         updateSemester = semesterService.update(updateSemester);
 
@@ -56,8 +56,8 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
     }
 
 
-    private Semester updateEntity(SemesterPostDto semesterPostDto, Semester semester, Member updatedBy) {
-        modelMapper.map(semesterPostDto, semester);
+    private Semester updateEntity(SemesterCreateDto semesterCreateDto, Semester semester, Member updatedBy) {
+        modelMapper.map(semesterCreateDto, semester);
 
         semester.setUpdatedBy(updatedBy);
         return semester;
@@ -66,8 +66,8 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
 
 
 
-    protected Semester convertToEntity(SemesterPostDto semesterPostDto, Member updatedBy) {
-        Semester newSemester = convertToEntity(semesterPostDto);
+    protected Semester convertToEntity(SemesterCreateDto semesterCreateDto, Member updatedBy) {
+        Semester newSemester = convertToEntity(semesterCreateDto);
         newSemester.setUpdatedBy(updatedBy);
         return newSemester;
     }
@@ -78,7 +78,7 @@ public class SemesterController extends MyModelMapper<Semester, SemesterGetDto, 
     }
 
     @Override
-    protected Class<SemesterGetDto> getDtoClass() {
-        return SemesterGetDto.class;
+    protected Class<SemesterResponseDto> getDtoClass() {
+        return SemesterResponseDto.class;
     }
 }

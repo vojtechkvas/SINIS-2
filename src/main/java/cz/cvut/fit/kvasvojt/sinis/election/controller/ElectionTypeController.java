@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionTypeService;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ElectionTypeGetDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ElectionTypeResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.ElectionType;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-public class ElectionTypeController extends MyModelMapper<ElectionType, ElectionTypeGetDto, ElectionTypeGetDto> {
+public class ElectionTypeController extends MyModelMapper<ElectionType, ElectionTypeResponseDto, ElectionTypeResponseDto> {
 
     private final ElectionTypeService electionTypeService;
 
@@ -21,7 +21,7 @@ public class ElectionTypeController extends MyModelMapper<ElectionType, Election
     }
 
     @GetMapping("/election-types")
-    Iterable<ElectionTypeGetDto> getAll() {
+    Iterable<ElectionTypeResponseDto> getAll() {
         return convertManyToDTO(electionTypeService.getAll());
     }
 
@@ -31,7 +31,7 @@ public class ElectionTypeController extends MyModelMapper<ElectionType, Election
     }
 
     @Override
-    protected Class<ElectionTypeGetDto> getDtoClass() {
-        return ElectionTypeGetDto.class;
+    protected Class<ElectionTypeResponseDto> getDtoClass() {
+        return ElectionTypeResponseDto.class;
     }
 }

@@ -4,10 +4,10 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
-import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.DeviceGetDto;
-import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.DevicePostDto;
+import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.DeviceResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.DeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -17,7 +17,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class DeviceController extends AbstractDeleteAndMemberController<Device, DeviceGetDto, DevicePostDto> {
+public class DeviceController extends AbstractDeleteAndMemberController<Device, DeviceResponseDto, DeviceCreateDto> {
 
 
     private final DeviceService deviceService;
@@ -31,24 +31,24 @@ public class DeviceController extends AbstractDeleteAndMemberController<Device, 
 
 
     @GetMapping("/devices")
-    public Iterable<DeviceGetDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
+    public Iterable<DeviceResponseDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
         return convertManyToDTO(deviceService.getValid(isValid));
     }
 
     @Override
     @GetMapping("/members/{memberId}/devices")
-    public Iterable<DeviceGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<DeviceResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(memberId, isNotDeleted);
     }
 
 
     @PostMapping("/members/{memberId}/devices")
-    public ResponseEntity<?> create(@Validated @RequestBody DevicePostDto devicePostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
         Member member = this.memberService.getEntityById(memberId);
 
-        Device newDevice = convertToEntity(devicePostDto, loginMember, member);
+        Device newDevice = convertToEntity(deviceCreateDto, loginMember, member);
 
-        newDevice = this.deviceService.create(newDevice, devicePostDto.getIpv4());
+        newDevice = this.deviceService.create(newDevice, deviceCreateDto.getIpv4());
 
         return new ResponseEntity<>(convertToDto(newDevice), HttpStatus.CREATED);
     }
@@ -56,8 +56,8 @@ public class DeviceController extends AbstractDeleteAndMemberController<Device, 
 
     @Override
     @PatchMapping("/devices/{deviceId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long deviceId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, deviceId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long deviceId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, deviceId, loginMember);
     }
 
     @Override
@@ -65,8 +65,8 @@ public class DeviceController extends AbstractDeleteAndMemberController<Device, 
         return deviceService;
     }
 
-    protected Device convertToEntity(DevicePostDto devicePostDto, Member createdBy, Member member) {
-        Device newDevice = convertToEntity(devicePostDto);
+    protected Device convertToEntity(DeviceCreateDto deviceCreateDto, Member createdBy, Member member) {
+        Device newDevice = convertToEntity(deviceCreateDto);
         newDevice.setCreatedBy(createdBy);
         newDevice.setMember(member);
 
@@ -79,7 +79,7 @@ public class DeviceController extends AbstractDeleteAndMemberController<Device, 
     }
 
     @Override
-    protected Class<DeviceGetDto> getDtoClass() {
-        return DeviceGetDto.class;
+    protected Class<DeviceResponseDto> getDtoClass() {
+        return DeviceResponseDto.class;
     }
 }

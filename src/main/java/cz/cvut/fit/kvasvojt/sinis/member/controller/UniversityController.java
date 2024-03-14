@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.member.business.UniversityService;
-import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.UniversityGetDto;
-import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.UniversityPostDto;
+import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.UniversityResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.UniversityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.University;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class UniversityController extends MyModelMapper<University, UniversityGetDto, UniversityPostDto> {
+public class UniversityController extends MyModelMapper<University, UniversityResponseDto, UniversityCreateDto> {
 
     private final UniversityService universityService;
 
@@ -27,30 +27,30 @@ public class UniversityController extends MyModelMapper<University, UniversityGe
 
 
     @GetMapping("/universities")
-    Iterable<UniversityGetDto> getAll() {
+    Iterable<UniversityResponseDto> getAll() {
         return convertManyToDTO(universityService.getAll());
     }
 
     @PostMapping("/universities")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR')")
-    public ResponseEntity<?> create(@Validated @RequestBody UniversityPostDto universityPostDto) {
+    public ResponseEntity<?> create(@Validated @RequestBody UniversityCreateDto universityCreateDto) {
 
-        University newUniversity = this.universityService.create(convertToEntity(universityPostDto));
+        University newUniversity = this.universityService.create(convertToEntity(universityCreateDto));
 
         return new ResponseEntity<>(convertToDto(newUniversity), HttpStatus.CREATED);
     }
 
     /*
-        private University convertToEntity(UniversityPostDto universityPostDto) {
-            return modelMapper.map(universityPostDto, University.class);
+        private University convertToEntity(UniversityCreateDto universityCreateDto) {
+            return modelMapper.map(universityCreateDto, University.class);
         }
 
 
-        private UniversityPostDto convertToDto(University university) {
-            return modelMapper.map(university, UniversityPostDto.class);
+        private UniversityCreateDto convertToDto(University university) {
+            return modelMapper.map(university, UniversityCreateDto.class);
         }
 
-        private Iterable<UniversityPostDto> convertManyToDTO(Iterable<University> universities) {
+        private Iterable<UniversityCreateDto> convertManyToDTO(Iterable<University> universities) {
             return StreamSupport.stream(universities.spliterator(), false).toList()
                     .stream()
                     .map(this::convertToDto)
@@ -63,7 +63,7 @@ public class UniversityController extends MyModelMapper<University, UniversityGe
     }
 
     @Override
-    protected Class<UniversityGetDto> getDtoClass() {
-        return UniversityGetDto.class;
+    protected Class<UniversityResponseDto> getDtoClass() {
+        return UniversityResponseDto.class;
     }
 }

@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.printer.business;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
-import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintPostDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Print;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.ResourceUse;
@@ -42,13 +42,13 @@ public class PrintService extends AbstractService<Print> {
 
 
     @Transactional
-    public Print create(Member loginMember, PrintPostDto printPostDto, Member member) {
+    public Print create(Member loginMember, PrintCreateDto printCreateDto, Member member) {
 
         TransactionSums balance = transactionService.getBalanceOfMember(member);
 
-        HashMap<PrinterResourceEnum, Resource> resources = getResources(printPostDto);
+        HashMap<PrinterResourceEnum, Resource> resources = getResources(printCreateDto);
 
-        double price = -calculatePrice(resources, printPostDto);
+        double price = -calculatePrice(resources, printCreateDto);
 
         int priceInt = (int) Math.ceil(price);
 
@@ -70,28 +70,28 @@ public class PrintService extends AbstractService<Print> {
 
         transaction = transactionService.create(transaction);
 
-        Print print = new Print(printPostDto.isBothSides(), transaction);
+        Print print = new Print(printCreateDto.isBothSides(), transaction);
 
         print = this.create(print);
 
-        saveResourceUse(resources, printPostDto, print);
+        saveResourceUse(resources, printCreateDto, print);
 
         return print;
     }
 
-    public void saveResourceUse(HashMap<PrinterResourceEnum, Resource> resources, PrintPostDto printPostDto, Print print) {
+    public void saveResourceUse(HashMap<PrinterResourceEnum, Resource> resources, PrintCreateDto printCreateDto, Print print) {
 
         List<ResourceUse> resourceUseList = new ArrayList<>();
 
-        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.CYAN), printPostDto.getCoverageCyan()));
-        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.BLACK), printPostDto.getCoverageBlack()));
-        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.MAGENTA), printPostDto.getCoverageMagenta()));
-        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.YELLOW), printPostDto.getCoverageYellow()));
+        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.CYAN), printCreateDto.getCoverageCyan()));
+        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.BLACK), printCreateDto.getCoverageBlack()));
+        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.MAGENTA), printCreateDto.getCoverageMagenta()));
+        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.YELLOW), printCreateDto.getCoverageYellow()));
 
         if (resources.containsKey(PrinterResourceEnum.A3)) {
-            resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.A3), printPostDto.getPages()));
+            resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.A3), printCreateDto.getPages()));
         } else {
-            resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.A4), printPostDto.getPages()));
+            resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.A4), printCreateDto.getPages()));
         }
 
         for (ResourceUse resourceUse : resourceUseList) {
@@ -100,26 +100,26 @@ public class PrintService extends AbstractService<Print> {
     }
 
 
-    public double calculatePrice(HashMap<PrinterResourceEnum, Resource> resource, PrintPostDto printPostDto) {
+    public double calculatePrice(HashMap<PrinterResourceEnum, Resource> resource, PrintCreateDto printCreateDto) {
 
         double price = 0;
 
         if (resource.containsKey(PrinterResourceEnum.A3)) {
-            price += resource.get(PrinterResourceEnum.A3).getPrice() * printPostDto.getPages();
+            price += resource.get(PrinterResourceEnum.A3).getPrice() * printCreateDto.getPages();
         } else {
-            price += resource.get(PrinterResourceEnum.A4).getPrice() * printPostDto.getPages();
+            price += resource.get(PrinterResourceEnum.A4).getPrice() * printCreateDto.getPages();
         }
 
-        price += resource.get(PrinterResourceEnum.CYAN).getPrice() * printPostDto.getCoverageCyan();
-        price += resource.get(PrinterResourceEnum.BLACK).getPrice() * printPostDto.getCoverageBlack();
-        price += resource.get(PrinterResourceEnum.MAGENTA).getPrice() * printPostDto.getCoverageMagenta();
-        price += resource.get(PrinterResourceEnum.YELLOW).getPrice() * printPostDto.getCoverageYellow();
+        price += resource.get(PrinterResourceEnum.CYAN).getPrice() * printCreateDto.getCoverageCyan();
+        price += resource.get(PrinterResourceEnum.BLACK).getPrice() * printCreateDto.getCoverageBlack();
+        price += resource.get(PrinterResourceEnum.MAGENTA).getPrice() * printCreateDto.getCoverageMagenta();
+        price += resource.get(PrinterResourceEnum.YELLOW).getPrice() * printCreateDto.getCoverageYellow();
 
         return price;
     }
 
 
-    public HashMap<PrinterResourceEnum, Resource> getResources(PrintPostDto printPostDto) {
+    public HashMap<PrinterResourceEnum, Resource> getResources(PrintCreateDto printCreateDto) {
 
         Resource cyan = resourceService.getCurrentType(PrinterResourceEnum.CYAN);
         Resource black = resourceService.getCurrentType(PrinterResourceEnum.BLACK);
@@ -137,7 +137,7 @@ public class PrintService extends AbstractService<Print> {
         hashMap.put(PrinterResourceEnum.MAGENTA, magenta);
         hashMap.put(PrinterResourceEnum.YELLOW, yellow);
 
-        if (printPostDto.getPaperResource() == PrinterResourceEnum.A3) {
+        if (printCreateDto.getPaperResource() == PrinterResourceEnum.A3) {
             hashMap.put(PrinterResourceEnum.A3, a3);
         } else {
             hashMap.put(PrinterResourceEnum.A4, a4);

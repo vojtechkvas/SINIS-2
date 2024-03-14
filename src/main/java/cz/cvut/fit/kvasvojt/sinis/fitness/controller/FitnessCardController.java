@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.business.FitnessCardService;
-import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.FitnessCardGetDto;
-import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.FitnessCardPostDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.FitnessCardResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.FitnessCardCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -10,7 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @RestController
-public class FitnessCardController extends AbstractDeleteAndMemberController<FitnessCard, FitnessCardGetDto, FitnessCardPostDto> {
+public class FitnessCardController extends AbstractDeleteAndMemberController<FitnessCard, FitnessCardResponseDto, FitnessCardCreateDto> {
 
     private final FitnessCardService fitnessCardService;
     private final MemberService memberService;
@@ -47,24 +47,24 @@ public class FitnessCardController extends AbstractDeleteAndMemberController<Fit
 
     @Override
     @GetMapping("/members/{memberId}/fitness-cards")
-    public Iterable<FitnessCardGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<FitnessCardResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(memberId, isNotDeleted);
     }
 
 
     @PostMapping("/members/{memberId}/fitness-cards")
-    public ResponseEntity<?> create(@Validated @RequestBody FitnessCardPostDto fitnessCardPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody FitnessCardCreateDto fitnessCardCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
         Member member = this.memberService.getEntityById(memberId);
 
-        FitnessCard newFitnessCard = convertToEntity(loginMember, fitnessCardPostDto, member);
+        FitnessCard newFitnessCard = convertToEntity(loginMember, fitnessCardCreateDto, member);
 
         newFitnessCard = this.fitnessCardService.create(newFitnessCard);
 
         return new ResponseEntity<>(convertToDto(newFitnessCard), HttpStatus.CREATED);
     }
 
-    protected FitnessCard convertToEntity(Member createdBy, FitnessCardPostDto dto, Member member) {
+    protected FitnessCard convertToEntity(Member createdBy, FitnessCardCreateDto dto, Member member) {
         FitnessCard newFitnessCard = modelMapper.map(dto, getEntityClass());
         newFitnessCard.setCreatedBy(createdBy);
         newFitnessCard.setMember(member);
@@ -74,8 +74,8 @@ public class FitnessCardController extends AbstractDeleteAndMemberController<Fit
 
     @Override
     @PatchMapping("/fitness-cards/{fitnessCardsId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long fitnessCardsId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, fitnessCardsId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long fitnessCardsId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, fitnessCardsId, loginMember);
     }
 
     @Override
@@ -90,8 +90,8 @@ public class FitnessCardController extends AbstractDeleteAndMemberController<Fit
     }
 
     @Override
-    protected Class<FitnessCardGetDto> getDtoClass() {
-        return FitnessCardGetDto.class;
+    protected Class<FitnessCardResponseDto> getDtoClass() {
+        return FitnessCardResponseDto.class;
     }
 
     public Map<String, Object> generateCardReaderResponse(Iterable<FitnessCard> cards) {

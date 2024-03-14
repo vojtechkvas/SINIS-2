@@ -4,7 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.PaymentMappingException;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentMappingPostDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentMappingCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
@@ -41,7 +41,7 @@ public class PaymentMappingService extends AbstractDeletedService<PaymentMapping
         return this.paymentMappingRepository;
     }
 
-    public PaymentMapping create(Member createdBy, PaymentMappingPostDto paymentMappingPostDto, Member member, PaymentAbstract payment, Semester semester) {
+    public PaymentMapping create(Member createdBy, PaymentMappingCreateDto paymentMappingCreateDto, Member member, PaymentAbstract payment, Semester semester) {
 
         if (payment.isDeleted()) {
             throw new PaymentMappingException("Unable to map deleted payment");
@@ -50,14 +50,14 @@ public class PaymentMappingService extends AbstractDeletedService<PaymentMapping
         Optional<PaymentMapping> paymentMappingOptional = paymentMappingRepository.findActiveMapping(payment);
 
         if (paymentMappingOptional.isPresent()) {
-            delete(createdBy, "Delete because new mapping was created: " + paymentMappingPostDto.getCreatedComment(), paymentMappingOptional.get());
+            delete(createdBy, "Delete because new mapping was created: " + paymentMappingCreateDto.getCreatedComment(), paymentMappingOptional.get());
         }
 
-        PaymentMapping paymentMapping = new PaymentMapping(createdBy, paymentMappingPostDto.getCreatedComment(), payment, false);
+        PaymentMapping paymentMapping = new PaymentMapping(createdBy, paymentMappingCreateDto.getCreatedComment(), payment, false);
         paymentMapping = this.create(paymentMapping);
 
-        if (paymentMappingPostDto.getType() == PaymentMappingTypeEnum.MEMBERSHIP) {
-            for (MembershipTypeEnum membershipTypeEnum : paymentMappingPostDto.getMembershipTypeList()) {
+        if (paymentMappingCreateDto.getType() == PaymentMappingTypeEnum.MEMBERSHIP) {
+            for (MembershipTypeEnum membershipTypeEnum : paymentMappingCreateDto.getMembershipTypeList()) {
                 MembershipType membershipType = membershipTypeService.getByMembershipType(membershipTypeEnum);
                 Membership membership = new Membership(member, membershipType, semester);
 
@@ -65,7 +65,7 @@ public class PaymentMappingService extends AbstractDeletedService<PaymentMapping
 
                 membershipService.create(membership);
             }
-        } else if (paymentMappingPostDto.getType() == PaymentMappingTypeEnum.PRINTER) {
+        } else if (paymentMappingCreateDto.getType() == PaymentMappingTypeEnum.PRINTER) {
             transactionService.createFromPaymentMapping(payment, member, paymentMapping);
         }
 

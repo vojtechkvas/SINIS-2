@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.business;
 
-import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogPostDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.fitness.repository.GymAccessLogRepository;
@@ -33,34 +33,34 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
     }
 
 
-    public GymAccessLog create(Member loginMember, GymAccessLogPostDto gymAccessLogPostDto, Member member) {
+    public GymAccessLog create(Member loginMember, GymAccessLogCreateDto gymAccessLogCreateDto, Member member) {
 
         FitnessCard fitnessCard = this.fitnessCardService.getActiveCardByMember(member);
 
-        if (gymAccessLogPostDto.getCardPrint() != null && !gymAccessLogPostDto.getCardPrint().equals(fitnessCard.getCardPrint())) {
+        if (gymAccessLogCreateDto.getCardPrint() != null && !gymAccessLogCreateDto.getCardPrint().equals(fitnessCard.getCardPrint())) {
             throw new IllegalArgumentException("cardPrint is not equal to card which is own by member.");
         }
-        gymAccessLogPostDto.setCardPrint(fitnessCard.getCardPrint());
+        gymAccessLogCreateDto.setCardPrint(fitnessCard.getCardPrint());
 
-        return create(loginMember, gymAccessLogPostDto);
+        return create(loginMember, gymAccessLogCreateDto);
     }
 
 
-    public GymAccessLog create(Member loginMember, GymAccessLogPostDto gymAccessLogPostDto) {
+    public GymAccessLog create(Member loginMember, GymAccessLogCreateDto gymAccessLogCreateDto) {
 
-        if (gymAccessLogPostDto.getCardPrint() == null) {
+        if (gymAccessLogCreateDto.getCardPrint() == null) {
             throw new IllegalArgumentException("CardPrint cannot be null.");
         }
 
-        FitnessCard fitnessCard = this.fitnessCardService.getByCardPrint(gymAccessLogPostDto.getCardPrint());
+        FitnessCard fitnessCard = this.fitnessCardService.getByCardPrint(gymAccessLogCreateDto.getCardPrint());
 
         GymAccessLog gymAccessLog = new GymAccessLog(
                 loginMember,
-                gymAccessLogPostDto.getCreatedComment(),
+                gymAccessLogCreateDto.getCreatedComment(),
                 fitnessCard,
-                gymAccessLogPostDto.getReader(),
-                gymAccessLogPostDto.getEntryAt(),
-                gymAccessLogPostDto.isEntry()
+                gymAccessLogCreateDto.getReader(),
+                gymAccessLogCreateDto.getEntryAt(),
+                gymAccessLogCreateDto.isEntry()
 
         );
 

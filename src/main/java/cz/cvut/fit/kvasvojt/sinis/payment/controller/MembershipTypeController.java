@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.MembershipTypeGetDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.MembershipTypeResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.MembershipTypePutDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import org.modelmapper.ModelMapper;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @Validated
-public class MembershipTypeController extends MyModelMapper<MembershipType, MembershipTypeGetDto, MembershipTypeGetDto> {
+public class MembershipTypeController extends MyModelMapper<MembershipType, MembershipTypeResponseDto, MembershipTypeResponseDto> {
 
     private final MembershipTypeService membershipTypeService;
 
@@ -27,7 +27,7 @@ public class MembershipTypeController extends MyModelMapper<MembershipType, Memb
     }
 
     @GetMapping("/membership-types")
-    Iterable<MembershipTypeGetDto> getAll() {
+    Iterable<MembershipTypeResponseDto> getAll() {
         return convertManyToDTO(membershipTypeService.getAll());
     }
 
@@ -59,7 +59,7 @@ public class MembershipTypeController extends MyModelMapper<MembershipType, Memb
     }
 
     @Override
-    protected Class<MembershipTypeGetDto> getDtoClass() {
-        return MembershipTypeGetDto.class;
+    protected Class<MembershipTypeResponseDto> getDtoClass() {
+        return MembershipTypeResponseDto.class;
     }
 }

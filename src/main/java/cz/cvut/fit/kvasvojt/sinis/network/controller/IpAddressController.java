@@ -3,8 +3,8 @@ package cz.cvut.fit.kvasvojt.sinis.network.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.network.business.IpAddressService;
-import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.IPAddressGetDto;
-import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.IPAddressPostDto;
+import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.IPAddressResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.IPAddressCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class IpAddressController extends MyModelMapper<IpAddress, IPAddressGetDto, IPAddressPostDto> {
+public class IpAddressController extends MyModelMapper<IpAddress, IPAddressResponseDto, IPAddressCreateDto> {
 
 
     private final IpAddressService ipAddressService;
@@ -29,15 +29,15 @@ public class IpAddressController extends MyModelMapper<IpAddress, IPAddressGetDt
 
 
     @GetMapping("/ip-addresses")
-    Iterable<IPAddressGetDto> getAll() {
+    Iterable<IPAddressResponseDto> getAll() {
         return convertManyToDTO(ipAddressService.getAll());
     }
 
 
     @PostMapping("/ip-addresses")
-    public ResponseEntity<?> create(@Validated @RequestBody IPAddressPostDto iPAddressPostDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody IPAddressCreateDto iPAddressCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        IpAddress newIpAddress = convertToEntity(iPAddressPostDto);
+        IpAddress newIpAddress = convertToEntity(iPAddressCreateDto);
 
         newIpAddress = this.ipAddressService.create(newIpAddress);
 
@@ -52,7 +52,7 @@ public class IpAddressController extends MyModelMapper<IpAddress, IPAddressGetDt
     }
 
     @Override
-    protected Class<IPAddressGetDto> getDtoClass() {
-        return IPAddressGetDto.class;
+    protected Class<IPAddressResponseDto> getDtoClass() {
+        return IPAddressResponseDto.class;
     }
 }

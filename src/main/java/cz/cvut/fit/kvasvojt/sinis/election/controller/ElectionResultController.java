@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidateResultGetDto;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ElectionResultGetDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidateResultResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ElectionResultResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RestController
-public class ElectionResultController extends AbstractDeleteController<Election, ElectionResultGetDto, ElectionResultGetDto> {
+public class ElectionResultController extends AbstractDeleteController<Election, ElectionResultResponseDto, ElectionResultResponseDto> {
 
     private final ElectionService electionService;
 
@@ -28,7 +28,7 @@ public class ElectionResultController extends AbstractDeleteController<Election,
     }
 
     @GetMapping("/elections/{electionId}/results")
-    ElectionResultGetDto getAllElectionId(@PathVariable Long electionId) {
+    ElectionResultResponseDto getAllElectionId(@PathVariable Long electionId) {
 
         Election election = electionService.getNotDeletedEntityById(electionId);
 
@@ -40,17 +40,17 @@ public class ElectionResultController extends AbstractDeleteController<Election,
     }
 
 
-    private ElectionResultGetDto convertCandidateResultManyToDTO(Iterable<CandidateResult> candidateResults, Long electionId) {
-        List<CandidateResultGetDto> candidates = new ArrayList<>();
+    private ElectionResultResponseDto convertCandidateResultManyToDTO(Iterable<CandidateResult> candidateResults, Long electionId) {
+        List<CandidateResultResponseDto> candidates = new ArrayList<>();
 
         for (CandidateResult candidateResult : candidateResults) {
-            CandidateResultGetDto dto = modelMapper.map(candidateResult, CandidateResultGetDto.class);
+            CandidateResultResponseDto dto = modelMapper.map(candidateResult, CandidateResultResponseDto.class);
             candidates.add(dto);
         }
-        ElectionResultGetDto electionResultGetDto = new ElectionResultGetDto();
-        electionResultGetDto.setCandidates(candidates);
-        electionResultGetDto.setElectionFraudPresent(electionService.isElectionFraudPresent(electionId));
-        return electionResultGetDto;
+        ElectionResultResponseDto electionResultResponseDto = new ElectionResultResponseDto();
+        electionResultResponseDto.setCandidates(candidates);
+        electionResultResponseDto.setElectionFraudPresent(electionService.isElectionFraudPresent(electionId));
+        return electionResultResponseDto;
     }
 
 
@@ -65,7 +65,7 @@ public class ElectionResultController extends AbstractDeleteController<Election,
     }
 
     @Override
-    protected Class<ElectionResultGetDto> getDtoClass() {
-        return ElectionResultGetDto.class;
+    protected Class<ElectionResultResponseDto> getDtoClass() {
+        return ElectionResultResponseDto.class;
     }
 }

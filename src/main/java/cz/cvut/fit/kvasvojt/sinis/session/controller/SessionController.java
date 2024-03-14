@@ -3,8 +3,8 @@ package cz.cvut.fit.kvasvojt.sinis.session.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.session.business.SessionService;
-import cz.cvut.fit.kvasvojt.sinis.session.controller.dto.SessionGetDto;
-import cz.cvut.fit.kvasvojt.sinis.session.controller.dto.SessionPostDto;
+import cz.cvut.fit.kvasvojt.sinis.session.controller.dto.SessionResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.session.controller.dto.SessionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
 import jakarta.validation.constraints.Min;
 import org.modelmapper.ModelMapper;
@@ -21,7 +21,7 @@ import java.net.UnknownHostException;
 import java.time.LocalDateTime;
 
 @RestController
-public class SessionController extends MyModelMapper<Session, SessionGetDto, SessionPostDto> {
+public class SessionController extends MyModelMapper<Session, SessionResponseDto, SessionCreateDto> {
 
 
     private final SessionService sessionService;
@@ -33,7 +33,7 @@ public class SessionController extends MyModelMapper<Session, SessionGetDto, Ses
 
 
     @GetMapping("/sessions")
-    Iterable<SessionGetDto> getAll(
+    Iterable<SessionResponseDto> getAll(
             @RequestParam(required = false) Long memberId,
             @RequestParam(required = false) Long deviceId,
             @RequestParam(defaultValue = "2000-01-01T00:00:00") LocalDateTime sessionStart,
@@ -69,9 +69,9 @@ public class SessionController extends MyModelMapper<Session, SessionGetDto, Ses
 
 
     @PostMapping("/sessions")
-    public ResponseEntity<SessionGetDto> create(@Validated @RequestBody SessionPostDto sessionPostDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<SessionResponseDto> create(@Validated @RequestBody SessionCreateDto sessionCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        Session newSession = convertToEntity(sessionPostDto, loginMember);
+        Session newSession = convertToEntity(sessionCreateDto, loginMember);
 
         newSession = this.sessionService.create(newSession);
 
@@ -85,13 +85,13 @@ public class SessionController extends MyModelMapper<Session, SessionGetDto, Ses
     }
 
     @Override
-    protected Class<SessionGetDto> getDtoClass() {
-        return SessionGetDto.class;
+    protected Class<SessionResponseDto> getDtoClass() {
+        return SessionResponseDto.class;
     }
 
 
-    protected Session convertToEntity(SessionPostDto sessionPostDto, Member loginMember) {
-        Session newSession = convertToEntity(sessionPostDto);
+    protected Session convertToEntity(SessionCreateDto sessionCreateDto, Member loginMember) {
+        Session newSession = convertToEntity(sessionCreateDto);
         newSession.setCreatedBy(loginMember);
         newSession.setDevice(sessionService.deviceMapping(newSession));
         newSession.setPort(sessionService.portMapping(newSession));

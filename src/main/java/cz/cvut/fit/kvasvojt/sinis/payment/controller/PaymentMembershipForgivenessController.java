@@ -4,12 +4,12 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentMembershipForgivenessService;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.SemesterService;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentMembershipForgivenessGetDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentMembershipForgivenessPostDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentMembershipForgivenessResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentMembershipForgivenessCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMembershipForgiveness;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @Validated
-public class PaymentMembershipForgivenessController extends AbstractDeleteController<PaymentMembershipForgiveness, PaymentMembershipForgivenessGetDto, PaymentMembershipForgivenessPostDto> {
+public class PaymentMembershipForgivenessController extends AbstractDeleteController<PaymentMembershipForgiveness, PaymentMembershipForgivenessResponseDto, PaymentMembershipForgivenessCreateDto> {
 
 
     private final MembershipTypeService membershipTypeService;
@@ -40,27 +40,27 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     }
 
     @GetMapping("/members/{memberId}/payment-membership-forgivenesses")
-    Iterable<PaymentMembershipForgivenessGetDto> getAll(@PathVariable Long memberId) {
+    Iterable<PaymentMembershipForgivenessResponseDto> getAll(@PathVariable Long memberId) {
         return convertManyToDTO(paymentMembershipForgivenessService.getByMembership_Member_Id(memberId));
     }
 
     @Transactional
     @PostMapping("/members/{memberId}/semesters/{semesterId}/payment-membership-forgivenesses")
-    public ResponseEntity<?> create(@RequestBody PaymentMembershipForgivenessPostDto paymentMembershipWaivedPostDto, @PathVariable Long memberId, @PathVariable Long semesterId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@RequestBody PaymentMembershipForgivenessCreateDto paymentMembershipWaivedCreateDto, @PathVariable Long memberId, @PathVariable Long semesterId, @AuthenticationPrincipal Member loginMember) {
 
         Member member = this.memberService.getEntityById(memberId);
         Semester semester = this.semesterService.getEntityById(semesterId);
-        MembershipType membershipType = this.membershipTypeService.getByMembershipType(paymentMembershipWaivedPostDto.getMembershipType());
+        MembershipType membershipType = this.membershipTypeService.getByMembershipType(paymentMembershipWaivedCreateDto.getMembershipType());
 
-        PaymentMembershipForgiveness paymentMembershipWaived = paymentMembershipForgivenessService.create(loginMember, paymentMembershipWaivedPostDto.getCreatedComment(), member, membershipType, semester);
+        PaymentMembershipForgiveness paymentMembershipWaived = paymentMembershipForgivenessService.create(loginMember, paymentMembershipWaivedCreateDto.getCreatedComment(), member, membershipType, semester);
 
         return new ResponseEntity<>(convertToDto(paymentMembershipWaived), HttpStatus.CREATED);
     }
 
     @Override
     @PatchMapping("/payment-membership-forgivenesses/{paymentMembershipForgivenessId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long paymentMembershipForgivenessId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, paymentMembershipForgivenessId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long paymentMembershipForgivenessId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, paymentMembershipForgivenessId, loginMember);
     }
 
     @Override
@@ -75,7 +75,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     }
 
     @Override
-    protected Class<PaymentMembershipForgivenessGetDto> getDtoClass() {
-        return PaymentMembershipForgivenessGetDto.class;
+    protected Class<PaymentMembershipForgivenessResponseDto> getDtoClass() {
+        return PaymentMembershipForgivenessResponseDto.class;
     }
 }

@@ -3,8 +3,8 @@ package cz.cvut.fit.kvasvojt.sinis.member.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.ChangePasswordPatchDto;
-import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.MemberGetDto;
-import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.MemberPostDto;
+import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.MemberResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.MemberPutDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -12,7 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyAuthenticationException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,7 +27,7 @@ import java.time.LocalDateTime;
 
 @RestController
 @Validated
-public class MemberController extends MyModelMapper<Member, MemberGetDto, MemberPostDto> {
+public class MemberController extends MyModelMapper<Member, MemberResponseDto, MemberCreateDto> {
 
     private final MemberService memberService;
     private final PasswordEncoder passwordEncoder;
@@ -42,7 +42,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
 
     @GetMapping("/members")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
-    Iterable<MemberGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
+    Iterable<MemberResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
                               @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested
     ) {
         return convertManyToDTO(memberService.getAllMembersIdentityCheckAndDeletionCheck(isIdentityCheck, isDeletionRequested));
@@ -50,14 +50,14 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
 
     @GetMapping("/members/{memberId}")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    ResponseEntity<MemberGetDto> getById(@PathVariable Long memberId) {
+    ResponseEntity<MemberResponseDto> getById(@PathVariable Long memberId) {
         Member member = this.memberService.getEntityById(memberId);
 
         return new ResponseEntity<>(convertToDto(member), HttpStatus.OK);
     }
 
     @PostMapping("/members")
-    public ResponseEntity<?> create(@Validated @RequestBody MemberPostDto newMemberDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody MemberCreateDto newMemberDto, @AuthenticationPrincipal Member loginMember) {
 
         Member newMember = convertToEntity(newMemberDto);
 
@@ -82,10 +82,10 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
 
     @PatchMapping("/members/{memberId}")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
-    public ResponseEntity<?> deletionRequest(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> deletionRequest(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
         Member deleteMember = this.memberService.getEntityById(memberId);
-        deleteMember = this.memberService.deleteRequest(loginMember, deletedPostDto.getDeletedComment(), deleteMember);
+        deleteMember = this.memberService.deleteRequest(loginMember, deletedCreateDto.getDeletedComment(), deleteMember);
 
         return new ResponseEntity<>(convertToDto(deleteMember), HttpStatus.OK);
     }
@@ -138,9 +138,9 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     }
 
 
-    private Member convertToEntity(MemberPostDto memberPostDto, Member identityCheckBy) {
+    private Member convertToEntity(MemberCreateDto memberCreateDto, Member identityCheckBy) {
 
-        Member member = convertToEntity(memberPostDto);
+        Member member = convertToEntity(memberCreateDto);
         member.setIdentityCheckBy(identityCheckBy);
         member.setIdentityCheck(true);
         member.setIdentityCheckAt(LocalDateTime.now());
@@ -149,11 +149,11 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     }
 
     @Override
-    public Member convertToEntity(MemberPostDto memberPostDto) {
-        Country country = this.countryService.getByCountryShort(memberPostDto.getCountryShort());
+    public Member convertToEntity(MemberCreateDto memberCreateDto) {
+        Country country = this.countryService.getByCountryShort(memberCreateDto.getCountryShort());
 
-        Member member = modelMapper.map(memberPostDto, Member.class);
-        member.setPassword(passwordEncoder.encode(memberPostDto.getPassword()));
+        Member member = modelMapper.map(memberCreateDto, Member.class);
+        member.setPassword(passwordEncoder.encode(memberCreateDto.getPassword()));
         member.setCountry(country);
         return member;
     }
@@ -182,7 +182,7 @@ public class MemberController extends MyModelMapper<Member, MemberGetDto, Member
     }
 
     @Override
-    protected Class<MemberGetDto> getDtoClass() {
-        return MemberGetDto.class;
+    protected Class<MemberResponseDto> getDtoClass() {
+        return MemberResponseDto.class;
     }
 }

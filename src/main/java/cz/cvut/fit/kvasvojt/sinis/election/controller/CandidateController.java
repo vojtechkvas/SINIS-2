@@ -3,8 +3,8 @@ package cz.cvut.fit.kvasvojt.sinis.election.controller;
 import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.FileStorageService;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidateGetDto;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidatePostDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidateResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidateCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
@@ -12,7 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpHeaders;
@@ -29,7 +29,7 @@ import java.nio.file.Files;
 import java.time.LocalDateTime;
 
 @RestController
-public class CandidateController extends AbstractDeleteAndMemberController<Candidate, CandidateGetDto, CandidatePostDto> {
+public class CandidateController extends AbstractDeleteAndMemberController<Candidate, CandidateResponseDto, CandidateCreateDto> {
 
 
     private final CandidateService candidateService;
@@ -49,7 +49,7 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
 
     @GetMapping("/elections/{electionId}/candidates")
     // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    public Iterable<CandidateGetDto> getAllByElection(@PathVariable Long electionId,
+    public Iterable<CandidateResponseDto> getAllByElection(@PathVariable Long electionId,
                                                       @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
     ) {
         Election election = this.electionService.getNotDeletedEntityById(electionId);
@@ -112,8 +112,8 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
 
     @Override
     @PatchMapping(value = "/candidates/{candidateId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long candidateId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, candidateId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long candidateId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, candidateId, loginMember);
     }
 
 
@@ -143,7 +143,7 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
     }
 
     @Override
-    protected Class<CandidateGetDto> getDtoClass() {
-        return CandidateGetDto.class;
+    protected Class<CandidateResponseDto> getDtoClass() {
+        return CandidateResponseDto.class;
     }
 }

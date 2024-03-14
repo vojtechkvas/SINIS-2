@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.business.GymAccessLogService;
-import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogGetDto;
-import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogPostDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -15,7 +15,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAccessLogGetDto, GymAccessLogPostDto> {
+public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAccessLogResponseDto, GymAccessLogCreateDto> {
 
     private final GymAccessLogService gymAccessLogService;
     private final MemberService memberService;
@@ -27,29 +27,29 @@ public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAcces
     }
 
     @GetMapping("/gym-access-logs")
-    Iterable<GymAccessLogGetDto> getAll() {
+    Iterable<GymAccessLogResponseDto> getAll() {
         return convertManyToDTO(gymAccessLogService.getAll());
     }
 
     @GetMapping("/members/{memberId}/gym-access-logs")
-    Iterable<GymAccessLogGetDto> getAllByMemberId(@PathVariable Long memberId) {
+    Iterable<GymAccessLogResponseDto> getAllByMemberId(@PathVariable Long memberId) {
         return convertManyToDTO(gymAccessLogService.getByMemberId(memberId));
     }
 
 
     @PostMapping("/members/{memberId}/gym-access-logs")
-    public ResponseEntity<?> create(@Validated @RequestBody GymAccessLogPostDto gymAccessLogPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody GymAccessLogCreateDto gymAccessLogCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
         Member member = this.memberService.getEntityById(memberId);
 
-        GymAccessLog newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogPostDto, member);
+        GymAccessLog newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogCreateDto, member);
 
         return new ResponseEntity<>(convertToDto(newGymAccessLog), HttpStatus.CREATED);
     }
 
     @PostMapping("/gym-access-logs")
-    public ResponseEntity<?> create(@Validated @RequestBody GymAccessLogPostDto gymAccessLogPostDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody GymAccessLogCreateDto gymAccessLogCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        GymAccessLog newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogPostDto);
+        GymAccessLog newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogCreateDto);
 
         return new ResponseEntity<>(convertToDto(newGymAccessLog), HttpStatus.CREATED);
     }
@@ -61,15 +61,15 @@ public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAcces
     }
 
     @Override
-    protected Class<GymAccessLogGetDto> getDtoClass() {
-        return GymAccessLogGetDto.class;
+    protected Class<GymAccessLogResponseDto> getDtoClass() {
+        return GymAccessLogResponseDto.class;
     }
 
 /*
     @Override
     @PatchMapping("/gym-access-logs/{fitnessCardsId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long fitnessCardsId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, fitnessCardsId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long fitnessCardsId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, fitnessCardsId, loginMember);
     }
     */
 }

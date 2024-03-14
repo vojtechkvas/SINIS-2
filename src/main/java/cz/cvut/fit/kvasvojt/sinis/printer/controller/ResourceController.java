@@ -3,10 +3,10 @@ package cz.cvut.fit.kvasvojt.sinis.printer.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.ResourceService;
-import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.ResourceGetDto;
-import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.ResourcePostDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.ResourceResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.ResourceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -16,7 +16,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class ResourceController extends AbstractDeleteController<Resource, ResourceGetDto, ResourcePostDto> {
+public class ResourceController extends AbstractDeleteController<Resource, ResourceResponseDto, ResourceCreateDto> {
 
     private final ResourceService resourceService;
 
@@ -27,13 +27,13 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
 
     @Override
     @GetMapping("/printer-resources")
-    public Iterable<ResourceGetDto> getAll( @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<ResourceResponseDto> getAll( @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @PostMapping("/printer-resources")
-    public ResponseEntity<?> create(@Validated @RequestBody ResourcePostDto resourcePostDto, @AuthenticationPrincipal Member loginMember) {
-        Resource newResource = convertToEntity(resourcePostDto, loginMember );
+    public ResponseEntity<?> create(@Validated @RequestBody ResourceCreateDto resourceCreateDto, @AuthenticationPrincipal Member loginMember) {
+        Resource newResource = convertToEntity(resourceCreateDto, loginMember );
 
         newResource = this.resourceService.create(newResource);
 
@@ -44,8 +44,8 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
 
     @Override
     @PatchMapping("/printer-resources/{printerResourceId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long printerResourceId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, printerResourceId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long printerResourceId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, printerResourceId, loginMember);
     }
 
     @Override
@@ -59,7 +59,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     }
 
     @Override
-    protected Class<ResourceGetDto> getDtoClass() {
-        return ResourceGetDto.class;
+    protected Class<ResourceResponseDto> getDtoClass() {
+        return ResourceResponseDto.class;
     }
 }

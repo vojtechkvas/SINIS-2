@@ -2,14 +2,14 @@ package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.OfflineVotesService;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.OfflineVotesGetDto;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.OfflineVotesPostDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.OfflineVotesResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.OfflineVotesCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.OfflineVotes;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +18,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class OfflineVotesController extends AbstractDeleteController<OfflineVotes, OfflineVotesGetDto, OfflineVotesPostDto> {
+public class OfflineVotesController extends AbstractDeleteController<OfflineVotes, OfflineVotesResponseDto, OfflineVotesCreateDto> {
 
     private final OfflineVotesService offlineVotesService;
     private final CandidateService candidateService;
@@ -31,14 +31,14 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
 
 
     @GetMapping("/candidates/{candidateId}/offline-votes")
-    Iterable<OfflineVotesGetDto> getAllByMemberId(@PathVariable Long candidateId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<OfflineVotesResponseDto> getAllByMemberId(@PathVariable Long candidateId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(offlineVotesService.getByCandidateId(candidateId, isNotDeleted));
     }
 
     @PostMapping("/candidates/{candidateId}/offline-votes")
-    public ResponseEntity<?> create(@Validated @RequestBody OfflineVotesPostDto offlineVotesPostDto, @PathVariable Long candidateId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody OfflineVotesCreateDto offlineVotesCreateDto, @PathVariable Long candidateId, @AuthenticationPrincipal Member loginMember) {
 
-        OfflineVotes newOfflineVotes = convertToEntity(offlineVotesPostDto, loginMember, candidateId);
+        OfflineVotes newOfflineVotes = convertToEntity(offlineVotesCreateDto, loginMember, candidateId);
 
         newOfflineVotes = offlineVotesService.create(newOfflineVotes);
 
@@ -47,12 +47,12 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
 
     @Override
     @PatchMapping("/offline-votes/{offlineVotesId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long offlineVotesId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, offlineVotesId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long offlineVotesId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, offlineVotesId, loginMember);
     }
 
 
-    protected OfflineVotes convertToEntity(OfflineVotesPostDto dto, Member loginMember, Long candidateId) {
+    protected OfflineVotes convertToEntity(OfflineVotesCreateDto dto, Member loginMember, Long candidateId) {
 
         Candidate candidate = candidateService.getNotDeletedEntityById(candidateId);
 
@@ -68,8 +68,8 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     }
 
     @Override
-    protected Class<OfflineVotesGetDto> getDtoClass() {
-        return OfflineVotesGetDto.class;
+    protected Class<OfflineVotesResponseDto> getDtoClass() {
+        return OfflineVotesResponseDto.class;
     }
 
     @Override

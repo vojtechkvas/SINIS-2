@@ -2,15 +2,15 @@ package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.CommissarService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CommissarGetDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CommissarResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedPostDto;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +19,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class CommissarController extends AbstractDeleteAndMemberController<Commissar, CommissarGetDto, CreatedPostDto> {
+public class CommissarController extends AbstractDeleteAndMemberController<Commissar, CommissarResponseDto, CreatedCreateDto> {
 
 
     private final CommissarService commissarService;
@@ -34,15 +34,15 @@ public class CommissarController extends AbstractDeleteAndMemberController<Commi
     }
 
     @GetMapping("/elections/{electionsId}/commissars")
-    Iterable<CommissarGetDto> getAllByElectionsId (@PathVariable Long electionsId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<CommissarResponseDto> getAllByElectionsId (@PathVariable Long electionsId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(commissarService.getByElectionsId(electionsId, isNotDeleted));
     }
 
 
     @PostMapping("/elections/{electionId}/member/{memberId}/commissars")
-    public ResponseEntity<?> create(@Validated @RequestBody CreatedPostDto createdPostDto, @PathVariable Long electionId, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody CreatedCreateDto createdCreateDto, @PathVariable Long electionId, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
-        Commissar newCommissar = convertToEntity(createdPostDto, loginMember, electionId, memberId);
+        Commissar newCommissar = convertToEntity(createdCreateDto, loginMember, electionId, memberId);
         newCommissar = this.commissarService.create(newCommissar);
 
         return new ResponseEntity<>(convertToDto(newCommissar), HttpStatus.CREATED);
@@ -51,8 +51,8 @@ public class CommissarController extends AbstractDeleteAndMemberController<Commi
 
     @Override
     @PatchMapping("/commissars/{commissarId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long commissarId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, commissarId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long commissarId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, commissarId, loginMember);
     }
 
     @Override
@@ -60,11 +60,11 @@ public class CommissarController extends AbstractDeleteAndMemberController<Commi
         return commissarService;
     }
 
-    protected Commissar convertToEntity(CreatedPostDto createdPostDto, Member loginMember, Long electionId, Long memberId) {
+    protected Commissar convertToEntity(CreatedCreateDto createdCreateDto, Member loginMember, Long electionId, Long memberId) {
         Election election = this.electionService.getNotDeletedEntityById(electionId);
         Member member = this.memberService.getValidEntityById(memberId);
 
-        Commissar newCommissar = convertToEntity(createdPostDto, loginMember);
+        Commissar newCommissar = convertToEntity(createdCreateDto, loginMember);
         newCommissar.setElection(election);
         newCommissar.setMember(member);
         newCommissar.setCreatedBy(loginMember);
@@ -78,7 +78,7 @@ public class CommissarController extends AbstractDeleteAndMemberController<Commi
     }
 
     @Override
-    protected Class<CommissarGetDto> getDtoClass() {
-        return CommissarGetDto.class;
+    protected Class<CommissarResponseDto> getDtoClass() {
+        return CommissarResponseDto.class;
     }
 }

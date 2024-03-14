@@ -8,13 +8,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-public abstract class AbstractDeleteAndMemberController<Entity extends CreatedDeletedAndMember, GetDto, PostDTO> extends AbstractDeleteController<Entity, GetDto, PostDTO> {
+public abstract class AbstractDeleteAndMemberController<Entity extends CreatedDeletedAndMember, ResponseDto, PostDTO> extends AbstractDeleteController<Entity, ResponseDto, PostDTO> {
 
     public AbstractDeleteAndMemberController(ModelMapper modelMapper) {
         super(modelMapper);
     }
 
-    public Iterable<GetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<ResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(getService().getByMemberId(memberId, isNotDeleted));
     }
 

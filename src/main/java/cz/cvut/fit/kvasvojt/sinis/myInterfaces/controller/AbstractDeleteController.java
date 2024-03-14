@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -13,22 +13,22 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
-public abstract class AbstractDeleteController<Entity extends CreatedDeleted, GetDto, PostDTO> extends MyModelMapper<Entity, GetDto, PostDTO> {
+public abstract class AbstractDeleteController<Entity extends CreatedDeleted, ResponseDto, PostDTO> extends MyModelMapper<Entity, ResponseDto, PostDTO> {
 
     public AbstractDeleteController(ModelMapper modelMapper) {
         super(modelMapper);
     }
 
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long id, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long id, @AuthenticationPrincipal Member loginMember) {
         Entity updateEntity = getService().getEntityById(id);
 
-        updateEntity = getService().delete(loginMember, deletedPostDto.getDeletedComment(), updateEntity);
+        updateEntity = getService().delete(loginMember, deletedCreateDto.getDeletedComment(), updateEntity);
 
         return new ResponseEntity<>(convertToDto(updateEntity), HttpStatus.OK);
     }
 
 
-    protected Iterable<GetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    protected Iterable<ResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         if (isNotDeleted) {
             return convertManyToDTO(getService().getByDeletedAtIsNotNull()) ;
         } else {

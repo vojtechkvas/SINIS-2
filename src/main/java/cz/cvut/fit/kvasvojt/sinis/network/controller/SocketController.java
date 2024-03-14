@@ -4,10 +4,10 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.RoomService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.SocketService;
-import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.SocketGetDto;
-import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.SocketPostDto;
+import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.SocketResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.network.controller.dto.SocketCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -17,7 +17,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class SocketController extends AbstractDeleteController<Socket, SocketGetDto, SocketPostDto> {
+public class SocketController extends AbstractDeleteController<Socket, SocketResponseDto, SocketCreateDto> {
 
     private final SocketService socketService;
     private final RoomService roomService;
@@ -30,14 +30,14 @@ public class SocketController extends AbstractDeleteController<Socket, SocketGet
 
     @Override
     @GetMapping("/sockets")
-    public Iterable<SocketGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<SocketResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @PostMapping("rooms/{roomId}/sockets")
-    public ResponseEntity<?> create(@Validated @RequestBody SocketPostDto socketPostDto, @PathVariable Long roomId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody SocketCreateDto socketCreateDto, @PathVariable Long roomId, @AuthenticationPrincipal Member loginMember) {
 
-        Socket newSocket = convertToEntity(socketPostDto, loginMember, roomId);
+        Socket newSocket = convertToEntity(socketCreateDto, loginMember, roomId);
 
         newSocket = this.socketService.create(newSocket);
 
@@ -47,13 +47,13 @@ public class SocketController extends AbstractDeleteController<Socket, SocketGet
 
     @Override
     @PatchMapping("/sockets/{socketId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long socketId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, socketId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long socketId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, socketId, loginMember);
     }
 
 
-    private Socket convertToEntity(SocketPostDto socketPostDto, Member loginMember, Long roomId) {
-        Socket newSocket = convertToEntity(socketPostDto);
+    private Socket convertToEntity(SocketCreateDto socketCreateDto, Member loginMember, Long roomId) {
+        Socket newSocket = convertToEntity(socketCreateDto);
         newSocket.setCreatedBy(loginMember);
         newSocket.setRoom(roomService.getEntityById(roomId));
 
@@ -66,8 +66,8 @@ public class SocketController extends AbstractDeleteController<Socket, SocketGet
     }
 
     @Override
-    protected Class<SocketGetDto> getDtoClass() {
-        return SocketGetDto.class;
+    protected Class<SocketResponseDto> getDtoClass() {
+        return SocketResponseDto.class;
     }
 
     @Override

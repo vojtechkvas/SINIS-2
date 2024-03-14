@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipService;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.MembershipGetDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.MembershipResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import org.modelmapper.ModelMapper;
 import org.springframework.validation.annotation.Validated;
@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @Validated
-public class MembershipController extends MyModelMapper<Membership, MembershipGetDto, MembershipGetDto> {
+public class MembershipController extends MyModelMapper<Membership, MembershipResponseDto, MembershipResponseDto> {
 
     private final MembershipService membershipService;
 
@@ -23,13 +23,13 @@ public class MembershipController extends MyModelMapper<Membership, MembershipGe
     }
 
     @GetMapping("/memberships")
-    Iterable<MembershipGetDto> getAll() {
+    Iterable<MembershipResponseDto> getAll() {
         return convertManyToDTO(membershipService.getAll());
     }
 
 
     @GetMapping("/members/{memberId}/memberships")
-    Iterable<MembershipGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<MembershipResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(membershipService.getByMemberId(memberId, isNotDeleted));
     }
 
@@ -40,7 +40,7 @@ public class MembershipController extends MyModelMapper<Membership, MembershipGe
     }
 
     @Override
-    protected Class<MembershipGetDto> getDtoClass() {
-        return MembershipGetDto.class;
+    protected Class<MembershipResponseDto> getDtoClass() {
+        return MembershipResponseDto.class;
     }
 }

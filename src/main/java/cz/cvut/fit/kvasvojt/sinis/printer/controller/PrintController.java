@@ -4,8 +4,8 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.PrintService;
-import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintGetDto;
-import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintPostDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Print;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -15,7 +15,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class PrintController extends MyModelMapper<Print, PrintGetDto, PrintPostDto> {
+public class PrintController extends MyModelMapper<Print, PrintResponseDto, PrintCreateDto> {
 
     private final PrintService printService;
     private final MemberService memberService;
@@ -27,17 +27,17 @@ public class PrintController extends MyModelMapper<Print, PrintGetDto, PrintPost
     }
 
     @GetMapping("/members/{memberId}/prints")
-    Iterable<PrintGetDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    Iterable<PrintResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(printService.getByMemberId(memberId, isNotDeleted));
     }
 
 
     @PostMapping("/members/{memberId}/prints")
-    public ResponseEntity<?> create(@Validated @RequestBody PrintPostDto printPostDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody PrintCreateDto printCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
 
         Member member = this.memberService.getEntityById(memberId);
 
-        Print newPrint = this.printService.create(loginMember, printPostDto, member);
+        Print newPrint = this.printService.create(loginMember, printCreateDto, member);
 
         newPrint = printService.getEntityById(newPrint.getId());
         return new ResponseEntity<>(convertToDto(newPrint), HttpStatus.CREATED);
@@ -50,7 +50,7 @@ public class PrintController extends MyModelMapper<Print, PrintGetDto, PrintPost
     }
 
     @Override
-    protected Class<PrintGetDto> getDtoClass() {
-        return PrintGetDto.class;
+    protected Class<PrintResponseDto> getDtoClass() {
+        return PrintResponseDto.class;
     }
 }

@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.election.controller;
 import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.VoteService;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.VoteGetDto;
+import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.VoteResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class VoteController extends MyModelMapper<Vote, VoteGetDto, VoteGetDto> {
+public class VoteController extends MyModelMapper<Vote, VoteResponseDto, VoteResponseDto> {
 
     private final VoteService voteService;
     private final MemberService memberService;
@@ -36,7 +36,7 @@ public class VoteController extends MyModelMapper<Vote, VoteGetDto, VoteGetDto> 
     }
 
     @GetMapping("/elections/{electionId}/votes")
-    Iterable<VoteGetDto> getAllElectionId(@PathVariable Long electionId) {
+    Iterable<VoteResponseDto> getAllElectionId(@PathVariable Long electionId) {
         return convertManyToDTO(voteService.getByElectionId(electionId));
     }
 
@@ -100,7 +100,7 @@ public class VoteController extends MyModelMapper<Vote, VoteGetDto, VoteGetDto> 
     }
 
     @Override
-    protected Class<VoteGetDto> getDtoClass() {
-        return VoteGetDto.class;
+    protected Class<VoteResponseDto> getDtoClass() {
+        return VoteResponseDto.class;
     }
 }

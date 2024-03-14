@@ -3,9 +3,9 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentService;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentGetDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
@@ -14,7 +14,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class PaymentAbstractController extends AbstractDeleteController<PaymentAbstract, PaymentGetDto, PaymentGetDto> {
+public class PaymentAbstractController extends AbstractDeleteController<PaymentAbstract, PaymentResponseDto, PaymentResponseDto> {
 
     private final PaymentService paymentService;
 
@@ -25,14 +25,14 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
 
     @Override
     @GetMapping("/payments")
-    public Iterable<PaymentGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<PaymentResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @Override
     @PatchMapping("/payments/{paymentId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long paymentId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, paymentId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long paymentId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, paymentId, loginMember);
     }
 
     @Override
@@ -47,7 +47,7 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
     }
 
     @Override
-    protected Class<PaymentGetDto> getDtoClass() {
-        return PaymentGetDto.class;
+    protected Class<PaymentResponseDto> getDtoClass() {
+        return PaymentResponseDto.class;
     }
 }

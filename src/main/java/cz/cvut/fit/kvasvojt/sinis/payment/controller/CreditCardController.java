@@ -3,10 +3,10 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedPostDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.CreditCardService;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.CreditCardGetDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.CreditCardPostDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.CreditCardResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.CreditCardCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.CreditCard;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -16,7 +16,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class CreditCardController extends AbstractDeleteController<CreditCard, CreditCardGetDto, CreditCardPostDto> {
+public class CreditCardController extends AbstractDeleteController<CreditCard, CreditCardResponseDto, CreditCardCreateDto> {
 
     private final CreditCardService creditCardService;
 
@@ -27,13 +27,13 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
 
     @Override
     @GetMapping("/credit-card-payments")
-    public Iterable<CreditCardGetDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<CreditCardResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @PostMapping("/credit-card-payments")
-    public ResponseEntity<?> create(@Validated @RequestBody CreditCardPostDto creditCardPostDto, @AuthenticationPrincipal Member loginMember) {
-        CreditCard newCreditCard = convertToEntity(creditCardPostDto);
+    public ResponseEntity<?> create(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto, @AuthenticationPrincipal Member loginMember) {
+        CreditCard newCreditCard = convertToEntity(creditCardCreateDto);
 
         newCreditCard = this.creditCardService.createWithMapping(newCreditCard, loginMember);
 
@@ -43,8 +43,8 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
 
     @Override
     @PatchMapping("/credit-card-payments/{creditCardPaymentId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedPostDto deletedPostDto, @PathVariable Long creditCardPaymentId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedPostDto, creditCardPaymentId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long creditCardPaymentId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, creditCardPaymentId, loginMember);
     }
 
 
@@ -59,7 +59,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     }
 
     @Override
-    protected Class<CreditCardGetDto> getDtoClass() {
-        return CreditCardGetDto.class;
+    protected Class<CreditCardResponseDto> getDtoClass() {
+        return CreditCardResponseDto.class;
     }
 }
