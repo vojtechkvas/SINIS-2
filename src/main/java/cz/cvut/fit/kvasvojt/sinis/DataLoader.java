@@ -122,10 +122,7 @@ public class DataLoader implements CommandLineRunner {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
-        System.out.println("sysMember");
-        System.out.println("sysMember");
-        System.out.println("sysMember");
-        System.out.println("sysMember");
+
 
         try {
 
