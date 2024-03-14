@@ -6,8 +6,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-
 @Component
 @EnableScheduling
 public class MemberCleanupScheduler {
@@ -24,7 +22,6 @@ public class MemberCleanupScheduler {
     public void processDeleteRequests() {
         System.out.println("processDeleteRequests");
         Iterable<Member> membersToDelete = memberService.getMembersToDelete();
-        System.out.println("processDeleteRequests");
 
         memberRepository.deleteAll(membersToDelete);
     }

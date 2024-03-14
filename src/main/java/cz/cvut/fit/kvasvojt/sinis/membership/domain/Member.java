@@ -62,7 +62,7 @@ public class Member implements EntityWithId, UserDetails {
     private List<Device> devices;
 
     @ToString.Exclude
-    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.EAGER)
     private List<RoleAssignment> roleAssignments;
 
     @ToString.Exclude
@@ -153,17 +153,6 @@ public class Member implements EntityWithId, UserDetails {
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "will_be_delete_at")
     private LocalDateTime willBeDeleteAt;
-
-
-    @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(
-            name = "role_assignment",
-            joinColumns = @JoinColumn(name = "id_member"),
-            inverseJoinColumns = @JoinColumn(name = "id_role"))
- /*   @Where(clause = "r1_0.deleted_at IS NULL")
-    */
-    private Set<Role> roles = new HashSet<>();
-
 
     /////////////////////////////////////////////////////
 
@@ -414,6 +403,15 @@ public class Member implements EntityWithId, UserDetails {
     @Override
     public Long getId() {
         return this.idMember;
+    }
+
+
+    public Set<Role> getRoles() {
+
+        return getRoleAssignments().stream()
+                .filter(roleAssignment -> roleAssignment.getDeletedAt() == null)
+                .map(RoleAssignment::getRole)
+                .collect(Collectors.toSet());
     }
 
     @Override
