@@ -5,7 +5,6 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEnt
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.BankTransfer;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.BankTransferRepository;
-import org.slf4j.Logger;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,8 +13,8 @@ public class BankTransferService extends PaymentAbstractService<BankTransfer> {
     private final BankTransferRepository bankTransferRepository;
 
 
-    public BankTransferService(PaymentMappingService paymentMappingService, BankTransferRepository bankTransferRepository, MemberService memberService, Logger logger) {
-        super(paymentMappingService, memberService, logger );
+    public BankTransferService(PaymentMappingService paymentMappingService, BankTransferRepository bankTransferRepository, MemberService memberService) {
+        super(paymentMappingService, memberService);
 
         this.bankTransferRepository = bankTransferRepository;
     }

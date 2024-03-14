@@ -12,6 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentMappingRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,15 +25,15 @@ public class PaymentMappingService extends AbstractDeletedService<PaymentMapping
     private final TransactionService transactionService;
     private final SemesterService semesterService;
     private final MembershipTypeService membershipTypeService;
-    private final Logger logger;
+    private static final Logger logger = LoggerFactory.getLogger(BankTransferService.class);
 
-    public PaymentMappingService(PaymentMappingRepository paymentMappingRepository, MembershipService membershipService, TransactionService transactionService, SemesterService semesterService, MembershipTypeService membershipTypeService, Logger logger) {
+    public PaymentMappingService(PaymentMappingRepository paymentMappingRepository, MembershipService membershipService, TransactionService transactionService, SemesterService semesterService, MembershipTypeService membershipTypeService) {
         this.paymentMappingRepository = paymentMappingRepository;
         this.membershipService = membershipService;
         this.transactionService = transactionService;
         this.semesterService = semesterService;
         this.membershipTypeService = membershipTypeService;
-        this.logger = logger;
+
     }
 
     @Override
@@ -115,7 +116,7 @@ public class PaymentMappingService extends AbstractDeletedService<PaymentMapping
     @Override
     public PaymentMapping delete(Member login, String comment, PaymentMapping paymentMapping) {
 
-        logger.info("delete");
+        logger.info("PaymentMapping with id = " + paymentMapping.getIdPaymentMapping() + " delete.");
         for (Transaction transaction : transactionService.getByPaymentMappingNotDeleted(paymentMapping)) {
             transactionService.delete(login, "Cascade delete from paymentMapping: " + comment, transaction);
         }

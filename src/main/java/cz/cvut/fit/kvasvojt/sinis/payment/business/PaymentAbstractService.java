@@ -8,6 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,13 +17,12 @@ public abstract class PaymentAbstractService<T extends PaymentAbstract> extends 
 
     protected final PaymentMappingService paymentMappingService;
     protected final MemberService memberService;
-    protected final Logger logger;
+    private static final Logger logger = LoggerFactory.getLogger(PaymentAbstractService.class);
 
 
-    public PaymentAbstractService(PaymentMappingService paymentMappingService, MemberService memberService, Logger logger) {
+    public PaymentAbstractService(PaymentMappingService paymentMappingService, MemberService memberService) {
         this.paymentMappingService = paymentMappingService;
         this.memberService = memberService;
-        this.logger = logger;
     }
 
     @Override
@@ -50,11 +50,9 @@ public abstract class PaymentAbstractService<T extends PaymentAbstract> extends 
     @Override
     public T delete(Member login, String comment, T entity) {
 
-
         for (PaymentMapping paymentMapping : paymentMappingService.getByPaymentNotDeleted(entity)) {
             paymentMappingService.delete(login, "Cascade delete from payment: " + comment, paymentMapping);
         }
-
 
         return super.delete(login, comment, entity);
     }
