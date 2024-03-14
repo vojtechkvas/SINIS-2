@@ -1,8 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintPostDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Print;
@@ -19,7 +18,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class PrintService extends AbstractService<Print> {

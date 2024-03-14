@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.security;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.repository.MemberRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.repository.MemberRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

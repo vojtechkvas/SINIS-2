@@ -1,12 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.network.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Room;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
-
-import java.util.List;
 
 @Repository
 public interface SocketRepository extends CreatedDeletedJpaRepository<Socket, Long> {

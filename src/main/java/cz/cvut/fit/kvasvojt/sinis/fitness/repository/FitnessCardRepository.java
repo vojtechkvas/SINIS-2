@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.Query;

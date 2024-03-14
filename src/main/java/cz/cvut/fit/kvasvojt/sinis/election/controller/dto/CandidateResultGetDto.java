@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
+import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.MemberGetDto;
 import lombok.Data;
 
 @Data

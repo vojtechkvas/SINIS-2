@@ -2,8 +2,8 @@ package cz.cvut.fit.kvasvojt.sinis.election.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.enums.DormitoryEnum;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.DormitoryEnum;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

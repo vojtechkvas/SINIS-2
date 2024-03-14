@@ -1,0 +1,38 @@
+package cz.cvut.fit.kvasvojt.sinis.member.domain;
+
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Data
+@Table(name = "university", uniqueConstraints = {
+        @UniqueConstraint(name = "university_university",columnNames = {"university"}),
+        @UniqueConstraint(name = "university_university_en",columnNames = {"university_en"})
+})
+public class University implements EntityWithId {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id_university")
+    private Long idUniversity;
+
+    @Column(name = "university", nullable = false, unique = true, length = 10)
+    private String university;
+
+    @Column(name = "university_en", nullable = false, unique = true, length = 10)
+    private String universityEn;
+
+    public University() {
+    }
+
+    public University(String university, String universityEn) {
+        this.university = university;
+        this.universityEn = universityEn;
+    }
+
+    @Override
+    public Long getId() {
+        return idUniversity;
+    }
+}

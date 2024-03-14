@@ -1,7 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;

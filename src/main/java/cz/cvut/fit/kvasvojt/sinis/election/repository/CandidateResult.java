@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.election.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import lombok.Data;
 
 @Data

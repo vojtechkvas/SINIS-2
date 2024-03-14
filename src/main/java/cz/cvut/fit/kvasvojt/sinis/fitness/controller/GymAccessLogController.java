@@ -4,8 +4,8 @@ import cz.cvut.fit.kvasvojt.sinis.fitness.business.GymAccessLogService;
 import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogGetDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogPostDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
-import cz.cvut.fit.kvasvojt.sinis.membership.business.MemberService;
-import cz.cvut.fit.kvasvojt.sinis.membership.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -13,8 +13,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAccessLogGetDto, GymAccessLogPostDto> {

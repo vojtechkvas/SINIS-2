@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.membership.controller.dto.MemberGetDto;
+import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.MemberGetDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.CreatedDeletedGetDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
 import lombok.Data;
