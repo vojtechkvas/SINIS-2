@@ -7,7 +7,6 @@ import lombok.Data;
 public class CandidateResult  {
 
     private Member member;
-    private String file;
     private Integer onlineVoteCounter;
     private Integer offlineVoteCounter;
     private Boolean isElected;
@@ -16,7 +15,6 @@ public class CandidateResult  {
 
 
     public CandidateResult(Member member,
-                           String file,
                            Integer onlineVoteCounter,
                            Integer offlineVoteCounter,
                            Boolean isElected,
@@ -24,7 +22,6 @@ public class CandidateResult  {
                            Integer priorityForResultOrder
     ) {
         this.member = member;
-        this.file = file;
         this.onlineVoteCounter = onlineVoteCounter;
         this.offlineVoteCounter = offlineVoteCounter;
         this.isElected = isElected;
@@ -34,11 +31,9 @@ public class CandidateResult  {
     }
 
     public CandidateResult(Member member,
-                           String file,
                            Integer onlineVoteCounter
     ) {
         this.member = member;
-        this.file = file;
         this.onlineVoteCounter = onlineVoteCounter;
 
     }
@@ -46,7 +41,6 @@ public class CandidateResult  {
     public CandidateResult(Member member
     ) {
         this.member = member;
-
     }
 
 

@@ -2,28 +2,20 @@ package cz.cvut.fit.kvasvojt.sinis.election.business;
 
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.exception.FileStorageException;
-import cz.cvut.fit.kvasvojt.sinis.election.business.exception.MyFileNotFoundException;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.config.FileStorageProperties;
+import org.apache.pdfbox.pdmodel.PDDocument;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
 import java.io.IOException;
-import java.net.MalformedURLException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
-import java.time.format.DateTimeFormatter;
+import java.nio.file.*;
 
 @Service
 public class FileStorageService {
 
     private final Path fileStorageLocation;
-
 
 
     @Autowired
@@ -38,81 +30,74 @@ public class FileStorageService {
         }
     }
 
-    public String storeFile(MultipartFile file, Long electionId, Long candidateId) {
+    public void storeFilePDF(MultipartFile multipartFile, Candidate candidate) {
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        if (!isValidPDF(multipartFile)) {
+            throw new FileStorageException("File is not PDF.");
+        }
+        if (!isValidNumberOfPages(multipartFile)) {
 
-        String formattedcandidateId = String.format("%03d", candidateId);
-     //   String fileName = "candidate_" + formattedcandidateId +  "_" +  LocalDateTime.now().format(formatter) +".pdf";
-        String fileName = "candidate-" + formattedcandidateId +".pdf";
-        System.out.println( fileName );
-        System.out.println( fileName );
-        System.out.println( fileName );
+            throw new FileStorageException("PDF does not have exactly 1 page.");
+        }
 
+        String formattedCandidateId = String.format("%03d", candidate.getIdCandidate());
+        String fileName = "candidate-" + formattedCandidateId + ".pdf";
+
+        if (fileName.contains("..")) {
+            throw new FileStorageException("Sorry! Filename contains invalid path sequence " + fileName);
+        }
         try {
+            String formattedElectionId = String.format("%03d", candidate.getElection().getIdElection());
 
-            if(fileName.contains("..")) {
-                throw new FileStorageException("Sorry! Filename contains invalid path sequence " + fileName);
-            }
+            Path targetLocation = this.fileStorageLocation.resolve("election-" + formattedElectionId).resolve(fileName);
 
-       /*     Path targetLocation = this.fileStorageLocation.resolve(fileName);
+            Files.createDirectories(targetLocation);
 
-            System.out.println( targetLocation );*/
+            Files.copy(multipartFile.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
 
-            String formattedElectionId = String.format("%03d", electionId);
-            System.out.println( fileStorageLocation );
-            System.out.println( fileStorageLocation );
-            Path targetLocation2 = this.fileStorageLocation.resolve("election-" +formattedElectionId).resolve(fileName);
-
-            System.out.println( "targetLocation2" );
-            System.out.println( targetLocation2 );
-            System.out.println( targetLocation2 );
-
-
-            Path electionDirectory = Paths.get( "election");
-            if (!Files.exists(electionDirectory)) {
-                Files.createDirectories(electionDirectory);
-            }
-
-
-            System.out.println( electionDirectory );
-            System.out.println( electionDirectory );
-            System.out.println( electionDirectory );
-
-            Path targetLocation = electionDirectory.resolve(fileName);
-            Files.createDirectories(targetLocation2);
-            Files.copy(file.getInputStream(), targetLocation2, StandardCopyOption.REPLACE_EXISTING);
-
-            return fileName;
+        } catch (InvalidPathException ex) {
+            throw new FileStorageException("Could not store file " + fileName + ". Bad Path", ex);
         } catch (IOException ex) {
             throw new FileStorageException("Could not store file " + fileName + ". Please try again!", ex);
         }
+
+
     }
 
-    public Resource loadFileAsResource(String fileName) {
+    public Path findFileName(Candidate candidate) {
+        String formattedCandidateId = String.format("%03d", candidate.getIdCandidate());
+        String fileName = "candidate-" + formattedCandidateId + ".pdf"; // +  "_" +  LocalDateTime.now().format(formatter) +".pdf";
+
+        String formattedElectionId = String.format("%03d", candidate.getElection().getIdElection());
+
+        return this.fileStorageLocation.resolve("election-" + formattedElectionId).resolve(fileName);
+    }
+
+    private boolean isValidNumberOfPages(MultipartFile file) {
+
+
         try {
-            Path filePath = this.fileStorageLocation.resolve(fileName).normalize();
-            Resource resource = new UrlResource(filePath.toUri());
-            if(resource.exists()) {
-                return resource;
-            } else {
-                throw new MyFileNotFoundException("File not found " + fileName);
-            }
-        } catch (MalformedURLException ex) {
-            throw new MyFileNotFoundException("File not found " + fileName, ex);
+            PDDocument document = PDDocument.load(file.getInputStream());
+            int pageCount = document.getNumberOfPages();
+            document.close();
+
+            return pageCount == 1;
+        } catch (IOException e) {
+            return false;
         }
     }
 
-    public File findFile(Long electionId, Long candidateId) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private boolean isValidPDF(MultipartFile file) {
 
-        String formattedcandidateId = String.format("%03d", candidateId);
-        String fileName = "candidate-" + formattedcandidateId+".pdf" ; // +  "_" +  LocalDateTime.now().format(formatter) +".pdf";
 
-        String formattedElectionId = String.format("%03d", electionId);
-        Path targetLocation2 = this.fileStorageLocation.resolve("election-" +formattedElectionId).resolve(fileName);
+        try {
+            PDDocument document = PDDocument.load(file.getInputStream());
+            document.close();
 
-System.out.println(  targetLocation2 );
-        return   new File(String.valueOf(targetLocation2));
+        } catch (IOException e) {
+            return false;
+        }
+
+        return true;
     }
 }

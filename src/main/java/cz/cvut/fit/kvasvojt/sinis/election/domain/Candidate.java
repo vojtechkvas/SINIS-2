@@ -17,9 +17,6 @@ public class Candidate extends CreatedDeletedAndMember {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idCandidate;
 
-    @Column(name = "file", length = 256, nullable = false, unique = true)
-    private String file;
-
     @Column(name = "online_vote_counter", nullable = false)
     private Integer onlineVoteCounter = 0;
 
