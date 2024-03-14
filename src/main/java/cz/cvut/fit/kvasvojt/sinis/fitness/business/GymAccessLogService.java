@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.business;
 
-import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.dto.GymAccessLogCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.fitness.repository.GymAccessLogRepository;

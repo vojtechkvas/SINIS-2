@@ -1,14 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionTypeService;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ElectionTypeResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionTypeResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.ElectionType;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
 
 @RestController
 public class ElectionTypeController extends MyModelMapper<ElectionType, ElectionTypeResponseDto, ElectionTypeResponseDto> {

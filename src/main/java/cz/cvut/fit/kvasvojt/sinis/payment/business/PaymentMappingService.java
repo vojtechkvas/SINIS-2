@@ -4,7 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.PaymentMappingException;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.PaymentMappingCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMappingCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;

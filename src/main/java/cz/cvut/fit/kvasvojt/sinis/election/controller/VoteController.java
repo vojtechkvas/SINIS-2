@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.election.controller;
 import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.VoteService;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.VoteResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.VoteResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;

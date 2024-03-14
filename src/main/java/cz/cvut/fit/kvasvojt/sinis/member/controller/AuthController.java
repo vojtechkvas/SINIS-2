@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
 
-import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.AuthResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.LoginDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.AuthResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.LoginDto;
 import cz.cvut.fit.kvasvojt.sinis.security.JWTGenerator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

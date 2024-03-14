@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.business.GymAccessLogService;
-import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.GymAccessLogCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.dto.GymAccessLogResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.dto.GymAccessLogCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;

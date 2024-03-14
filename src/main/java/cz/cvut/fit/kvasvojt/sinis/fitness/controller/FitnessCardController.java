@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.business.FitnessCardService;
-import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.FitnessCardResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.fitness.controller.dto.FitnessCardCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -10,7 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

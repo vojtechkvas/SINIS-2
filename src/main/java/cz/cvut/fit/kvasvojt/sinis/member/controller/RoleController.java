@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.member.business.RoleService;
-import cz.cvut.fit.kvasvojt.sinis.member.controller.dto.RoleDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;

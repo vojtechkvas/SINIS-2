@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.CandidateResultResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.election.controller.dto.ElectionResultResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateResultResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionResultResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;

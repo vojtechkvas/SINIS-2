@@ -2,8 +2,8 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.MembershipTypeResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.controller.dto.MembershipTypePutDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipTypeResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipTypePutDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;

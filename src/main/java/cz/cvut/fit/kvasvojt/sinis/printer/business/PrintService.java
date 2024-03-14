@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.printer.business;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
-import cz.cvut.fit.kvasvojt.sinis.printer.controller.dto.PrintCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.dto.PrintCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Print;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.ResourceUse;
