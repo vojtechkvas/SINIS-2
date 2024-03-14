@@ -6,7 +6,6 @@ import lombok.Data;
 @Data
 public class CandidateResultGetDto {
     private MemberGetDto member;
-    private String file;
     private Integer onlineVoteCounter;
     private Integer offlineVoteCounter;
     private Boolean isElected;

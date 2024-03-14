@@ -49,7 +49,7 @@ public class ElectionResultController extends AbstractDeleteController<Election,
         }
         ElectionResultGetDto electionResultGetDto = new ElectionResultGetDto();
         electionResultGetDto.setCandidates(candidates);
-        electionResultGetDto.setElectionFraud(electionService.isElectionFraudPresent(electionId));
+        electionResultGetDto.setElectionFraudPresent(electionService.isElectionFraudPresent(electionId));
         return electionResultGetDto;
     }
 

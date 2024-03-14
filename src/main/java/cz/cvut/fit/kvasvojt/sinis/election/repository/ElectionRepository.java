@@ -39,9 +39,7 @@ public interface ElectionRepository extends CreatedDeletedJpaRepository<Election
             "WHERE e.idElection = :electionId " +
             "AND e.deletedAt IS NULL " +
             "AND c.deletedAt IS NULL " +
-            "AND ov.deletedAt IS NULL " +
-            "GROUP BY v.idVote"
-
+            "AND ov.deletedAt IS NULL "
     )
     boolean isElectionFraudPresent(Long electionId);
 }
