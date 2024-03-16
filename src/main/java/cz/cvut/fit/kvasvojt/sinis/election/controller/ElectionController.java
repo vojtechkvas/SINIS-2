@@ -2,10 +2,10 @@ package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionTypeService;
-import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.ElectionType;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;

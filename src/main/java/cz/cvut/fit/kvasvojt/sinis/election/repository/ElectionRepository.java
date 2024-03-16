@@ -12,7 +12,7 @@ public interface ElectionRepository extends CreatedDeletedJpaRepository<Election
     @Query("SELECT new  cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult( " +
             "c.member, " +
             "c.onlineVoteCounter, " +
-         //   "ov.voteCounter,  " +
+            //   "ov.voteCounter,  " +
             "COALESCE(ov.voteCounter, 0)   ,  " +
             "CASE WHEN (c.onlineVoteCounter + COALESCE(ov.voteCounter, 0)) >= (e.votersCount * et.minPercentage/100.0) THEN true ELSE false END, " +
             " ((COALESCE(c.onlineVoteCounter, 0) + COALESCE(ov.voteCounter, 0) )  / (e.votersCount / 100.0)), " +

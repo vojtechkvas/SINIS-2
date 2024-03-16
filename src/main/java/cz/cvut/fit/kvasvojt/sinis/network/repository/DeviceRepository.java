@@ -44,7 +44,7 @@ public interface DeviceRepository extends CreatedDeletedAndMemberJpaRepository<D
 
 
             " (   DATEDIFF(day, member.identityCheckAt, CURRENT_DATE()) < 10 )" +
-             " OR " +
+            " OR " +
             "( " +
             "pm IS  NULL " +
             "AND pf IS NOT NULL " +
@@ -65,7 +65,6 @@ public interface DeviceRepository extends CreatedDeletedAndMemberJpaRepository<D
             " "
     )
     Iterable<Device> findValid(@Param("membershipType") MembershipTypeEnum membershipType);
-
 
 
     @Query(value = "SELECT COUNT(d.id_device) > 0 " +

@@ -5,7 +5,6 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyEntityNotFou
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.enums.StuffTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 

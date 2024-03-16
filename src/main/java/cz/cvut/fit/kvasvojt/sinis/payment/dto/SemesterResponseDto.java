@@ -6,7 +6,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Data
-public class SemesterResponseDto{
+public class SemesterResponseDto {
 
     private Long idSemester;
     private Integer year;

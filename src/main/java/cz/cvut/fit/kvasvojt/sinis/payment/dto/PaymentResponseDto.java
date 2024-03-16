@@ -11,5 +11,5 @@ public class PaymentResponseDto extends CreatedDeletedResponseDto {
     private Integer sum;
     private String note;
 
- //   private List<PaymentMappingResponseDto> paymentMappings;
+    //   private List<PaymentMappingResponseDto> paymentMappings;
 }

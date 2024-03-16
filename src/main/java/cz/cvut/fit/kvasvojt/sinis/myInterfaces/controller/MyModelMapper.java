@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import org.modelmapper.ModelMapper;
-import java.util.List;
+
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -29,6 +29,7 @@ public abstract class MyModelMapper<Entity extends EntityWithId, ResponseDto, Po
     }
 
     protected abstract Class<Entity> getEntityClass();
+
     protected abstract Class<ResponseDto> getDtoClass();
 
 }

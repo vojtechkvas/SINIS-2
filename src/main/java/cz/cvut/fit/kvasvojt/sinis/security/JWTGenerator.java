@@ -26,6 +26,7 @@ public class JWTGenerator {
                 .signWith(key, SignatureAlgorithm.HS512)
                 .compact();
     }
+
     public String getUsernameFromJWT(String token) {
         Claims claims = Jwts.parserBuilder()
                 .setSigningKey(key)

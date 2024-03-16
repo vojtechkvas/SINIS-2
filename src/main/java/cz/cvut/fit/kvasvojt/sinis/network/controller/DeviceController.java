@@ -7,10 +7,10 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMembe
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.network.business.IpAddressService;
-import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
-import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
+import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
+import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

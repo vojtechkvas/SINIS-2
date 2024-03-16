@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class ElectionCreateDto  extends CreatedCreateDto {
+public class ElectionCreateDto extends CreatedCreateDto {
 
 
     @NotBlank(message = "description cannot be blank")

@@ -5,9 +5,9 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.ResourceService;
-import cz.cvut.fit.kvasvojt.sinis.printer.dto.ResourceResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.printer.dto.ResourceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
+import cz.cvut.fit.kvasvojt.sinis.printer.dto.ResourceCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.dto.ResourceResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,19 +27,18 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
 
     @Override
     @GetMapping("/printer-resources")
-    public Iterable<ResourceResponseDto> getAll( @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Iterable<ResourceResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @PostMapping("/printer-resources")
     public ResponseEntity<?> create(@Validated @RequestBody ResourceCreateDto resourceCreateDto, @AuthenticationPrincipal Member loginMember) {
-        Resource newResource = convertToEntity(resourceCreateDto, loginMember );
+        Resource newResource = convertToEntity(resourceCreateDto, loginMember);
 
         newResource = this.resourceService.create(newResource);
 
         return new ResponseEntity<>(convertToDto(newResource), HttpStatus.CREATED);
     }
-
 
 
     @Override

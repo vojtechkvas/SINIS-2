@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedDeletedResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

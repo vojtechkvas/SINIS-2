@@ -2,7 +2,6 @@ package cz.cvut.fit.kvasvojt.sinis.network.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
-
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -12,11 +11,11 @@ import lombok.EqualsAndHashCode;
 @Entity
 @Table(
         name = "port"
-    /*    uniqueConstraints = {
-                @UniqueConstraint(name = "switch_already_has_this_port", columnNames = {"id_switch", "name"})
-        }
+        /*    uniqueConstraints = {
+                    @UniqueConstraint(name = "switch_already_has_this_port", columnNames = {"id_switch", "name"})
+            }
 
-     */
+         */
 )
 public class Port extends CreatedDeleted {
 

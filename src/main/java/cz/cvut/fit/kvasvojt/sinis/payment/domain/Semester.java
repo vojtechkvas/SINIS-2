@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -49,7 +49,7 @@ public class Semester implements EntityWithId {
     }
 
     public Semester() {
-        this.updatedAt =  LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
     public Semester(

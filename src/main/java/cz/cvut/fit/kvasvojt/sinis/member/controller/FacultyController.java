@@ -2,10 +2,10 @@ package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.member.business.FacultyService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.UniversityService;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.FacultyResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.FacultyCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Faculty;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.University;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.FacultyCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.FacultyResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;

@@ -2,9 +2,9 @@ package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.exception.CandidateDoesNotHaveOfflineVotesException;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateResultResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionResultResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
@@ -37,8 +37,8 @@ public class ElectionResultController extends AbstractDeleteController<Election,
             throw new TimeConflictException("Results can be access only after publish date: " + election.getResultPublish());
         }
 
-        System.out.println( "electionService.existsCandidateWithoutOfflineVotes(election)" );
-        System.out.println( electionService.existsCandidateWithoutOfflineVotes(election) );
+        System.out.println("electionService.existsCandidateWithoutOfflineVotes(election)");
+        System.out.println(electionService.existsCandidateWithoutOfflineVotes(election));
         if (electionService.existsCandidateWithoutOfflineVotes(election)) {
             throw new CandidateDoesNotHaveOfflineVotesException("Some Candidate does not have offline votes.");
         }

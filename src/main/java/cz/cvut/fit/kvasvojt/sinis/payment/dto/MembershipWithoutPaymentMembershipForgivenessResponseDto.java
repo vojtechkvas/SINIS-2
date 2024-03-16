@@ -4,7 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberResponseDto;
 import lombok.Data;
 
 @Data
-public class MembershipWithoutPaymentMembershipForgivenessResponseDto   {
+public class MembershipWithoutPaymentMembershipForgivenessResponseDto {
 
     private MembershipTypeResponseDto membershipType;
 

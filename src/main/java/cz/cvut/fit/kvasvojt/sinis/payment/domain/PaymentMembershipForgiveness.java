@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

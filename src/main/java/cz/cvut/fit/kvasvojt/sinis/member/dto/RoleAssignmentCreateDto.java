@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class RoleAssignmentCreateDto  extends CreatedAndMemberCreateDto {
+public class RoleAssignmentCreateDto extends CreatedAndMemberCreateDto {
 
     @NotNull(message = "Role cannot be blank")
     private RoleTypeEnum role;

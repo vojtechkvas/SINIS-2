@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.dto;
 
 import lombok.Data;
+
 import java.util.List;
 
 @Data

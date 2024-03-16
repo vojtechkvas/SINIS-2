@@ -10,7 +10,7 @@ import lombok.Data;
         @UniqueConstraint(name = "unique_university_faculty", columnNames = {"id_university", "faculty"}),
         @UniqueConstraint(name = "unique_university_faculty_en", columnNames = {"id_university", "faculty_en"})
 })
-public class Faculty  implements EntityWithId {
+public class Faculty implements EntityWithId {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

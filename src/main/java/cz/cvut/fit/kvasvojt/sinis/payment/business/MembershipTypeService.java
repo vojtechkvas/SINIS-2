@@ -38,7 +38,7 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
 
         int spend = 0;
         Optional<MembershipType> basicMembershipOptional = membershipTypeRepository.findByMembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP);
-        if ( basicMembershipOptional.isEmpty() ){
+        if (basicMembershipOptional.isEmpty()) {
             return membershipTypeList;
         }
 
@@ -58,7 +58,6 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
                 spend += basicMembershipOptional.get().getPrice();
             }
         }
-
 
 
         if (

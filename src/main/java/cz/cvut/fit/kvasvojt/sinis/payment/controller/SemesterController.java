@@ -3,9 +3,9 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.SemesterService;
-import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -62,8 +62,6 @@ public class SemesterController extends MyModelMapper<Semester, SemesterResponse
         semester.setUpdatedBy(updatedBy);
         return semester;
     }
-
-
 
 
     protected Semester convertToEntity(SemesterCreateDto semesterCreateDto, Member updatedBy) {

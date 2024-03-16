@@ -3,7 +3,8 @@ package cz.cvut.fit.kvasvojt.sinis.payment.domain;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentStatusEnum;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

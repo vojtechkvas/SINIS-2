@@ -4,7 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import lombok.Data;
 
 @Data
-public class CandidateResult  {
+public class CandidateResult {
 
     private Member member;
     private Integer onlineVoteCounter;

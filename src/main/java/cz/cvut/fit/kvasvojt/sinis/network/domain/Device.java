@@ -69,7 +69,7 @@ public class Device extends CreatedDeletedAndMember {
         String macRegex = "^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$";
         java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(macRegex);
 
-        if (!pattern.matcher(macAddress).matches()){
+        if (!pattern.matcher(macAddress).matches()) {
             throw new IllegalArgumentException("Invalid MAC address format: " + macAddress);
         }
 

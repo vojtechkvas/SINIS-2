@@ -5,9 +5,9 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.BankTransferService;
-import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.BankTransfer;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +20,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
 
     private final BankTransferService bankTransferService;
 
-  public  BankTransferController(ModelMapper modelMapper, BankTransferService bankTransferService) {
+    public BankTransferController(ModelMapper modelMapper, BankTransferService bankTransferService) {
         super(modelMapper);
         this.bankTransferService = bankTransferService;
     }

@@ -2,13 +2,13 @@ package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.member.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.ChangePasswordPatchDto;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberCreateDto;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberPutDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.ChangePasswordPatchDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberPutDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.MyAuthenticationException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
@@ -43,7 +43,7 @@ public class MemberController extends MyModelMapper<Member, MemberResponseDto, M
     @GetMapping("/members")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
     Iterable<MemberResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
-                              @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested
+                                       @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested
     ) {
         return convertManyToDTO(memberService.getAllMembersIdentityCheckAndDeletionCheck(isIdentityCheck, isDeletionRequested));
     }

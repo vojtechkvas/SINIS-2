@@ -47,5 +47,6 @@ public abstract class PaymentAbstract extends CreatedDeleted {
     public abstract boolean isMappedToMembership();
 
     public abstract boolean isMappedToPrinter();
+
     public abstract Long getPayerId();
 }

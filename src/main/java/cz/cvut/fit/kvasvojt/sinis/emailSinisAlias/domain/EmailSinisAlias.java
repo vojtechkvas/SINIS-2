@@ -18,6 +18,7 @@ public class EmailSinisAlias extends CreatedDeletedAndMember {
 
     @Column(name = "email", nullable = false)
     private String email;
+
     public EmailSinisAlias() {
         super();
     }

@@ -40,8 +40,8 @@ public interface VoteRepository extends JpaRepository<Vote, Long> {
             " AND m = :member "
     )
     boolean canMemberVote(
-                          @Param("member") Member member,
-                          @Param("livesIn") DormitoryEnum livesIn);
+            @Param("member") Member member,
+            @Param("livesIn") DormitoryEnum livesIn);
 
     @Query(value = "SELECT COUNT(m) > 0 FROM Member m " +
 

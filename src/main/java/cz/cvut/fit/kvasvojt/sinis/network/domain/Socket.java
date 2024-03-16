@@ -22,8 +22,8 @@ public class Socket extends CreatedDeleted {
     @Column(name = "name", nullable = false)
     private String name;
 
-  //  @OneToMany(mappedBy = "socket")
-  //  private List<Port> ports = new ArrayList<>();
+    //  @OneToMany(mappedBy = "socket")
+    //  private List<Port> ports = new ArrayList<>();
 
     @ManyToOne
     @JoinColumn(name = "id_room", referencedColumnName = "id_room", nullable = false)

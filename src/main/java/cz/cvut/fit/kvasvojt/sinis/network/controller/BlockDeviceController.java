@@ -6,10 +6,10 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteControll
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.BlockDeviceService;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
-import cz.cvut.fit.kvasvojt.sinis.network.dto.BlockDeviceResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.network.dto.BlockDeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.BlockDevice;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
+import cz.cvut.fit.kvasvojt.sinis.network.dto.BlockDeviceCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.network.dto.BlockDeviceResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

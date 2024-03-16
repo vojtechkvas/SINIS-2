@@ -2,8 +2,8 @@ package cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,9 +30,9 @@ public abstract class AbstractDeleteController<Entity extends CreatedDeleted, Re
 
     protected Iterable<ResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         if (isNotDeleted) {
-            return convertManyToDTO(getService().getByDeletedAtIsNotNull()) ;
+            return convertManyToDTO(getService().getByDeletedAtIsNotNull());
         } else {
-            return convertManyToDTO(getService().getAll()) ;
+            return convertManyToDTO(getService().getAll());
         }
     }
 

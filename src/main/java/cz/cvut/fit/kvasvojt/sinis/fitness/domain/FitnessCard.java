@@ -20,6 +20,7 @@ public class FitnessCard extends CreatedDeletedAndMember {
 
     @Column(name = "card_print", nullable = false)
     private String cardPrint;
+
     public FitnessCard() {
         super();
     }

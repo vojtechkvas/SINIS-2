@@ -5,8 +5,6 @@ import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
 @Repository
 public interface SwitchRepository extends CreatedDeletedJpaRepository<Switch, Long> {
 

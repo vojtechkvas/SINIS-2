@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.business.FitnessCardService;
-import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
+import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Role;

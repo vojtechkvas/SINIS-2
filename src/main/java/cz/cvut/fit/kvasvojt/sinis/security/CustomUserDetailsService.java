@@ -12,7 +12,6 @@ public class CustomUserDetailsService implements UserDetailsService {
     private final MemberRepository userRepository;
 
 
-
     public CustomUserDetailsService(MemberRepository userRepository) {
         this.userRepository = userRepository;
     }

@@ -6,9 +6,9 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMember
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
-import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
+import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,15 +35,15 @@ public class TransactionController extends AbstractDeleteAndMemberController<Tra
 
     @PostMapping("/transactions")
     public ResponseEntity<?> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {
-        System.out.println( "newTransaction" );
+        System.out.println("newTransaction");
         Transaction newTransaction = convertToEntity(transactionCreateDto, loginMember);
 
 
-        System.out.println( "newTransaction2" );
+        System.out.println("newTransaction2");
 
-        System.out.println( newTransaction );
-        System.out.println( newTransaction );
-        System.out.println( newTransaction );
+        System.out.println(newTransaction);
+        System.out.println(newTransaction);
+        System.out.println(newTransaction);
         newTransaction = this.transactionService.create(newTransaction);
 
         return new ResponseEntity<>(convertToDto(newTransaction), HttpStatus.CREATED);

@@ -41,7 +41,6 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     Optional<Member> findByIdAndDeletionRequestAtIsNull(Long idMember);
 
 
-
     @Query("SELECT e FROM Member e WHERE  " +
             "e.idMember = :idMember " +
             "AND e.identityCheck = true " +

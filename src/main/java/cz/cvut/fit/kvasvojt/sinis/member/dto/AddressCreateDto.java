@@ -13,7 +13,7 @@ public class AddressCreateDto extends CreatedAndMemberCreateDto {
 
     @Size(max = 3, message = "CountryShort must be at most 3 characters long")
     @NotBlank(message = "Country cannot be blank.")
-    private String countryShort ;
+    private String countryShort;
 
     @NotBlank(message = "City cannot be blank.")
     private String city;

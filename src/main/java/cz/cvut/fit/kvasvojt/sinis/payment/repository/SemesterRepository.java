@@ -24,8 +24,7 @@ public interface SemesterRepository extends JpaRepository<Semester, Long> {
                             @Param("newSemesterEnd") LocalDateTime newSemesterEnd,
                             @Param("idSemester") Long idSemester
 
-                            );
-
+    );
 
 
     @Query("SELECT s FROM Semester s " +

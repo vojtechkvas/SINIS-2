@@ -31,7 +31,7 @@ public abstract class AbstractDeletedService<T extends CreatedDeleted> extends A
         return getRepository().findByDeletedAtIsNotNull();
     }
 
-    public Iterable<T> getAll( Boolean isNotDeleted) {
+    public Iterable<T> getAll(Boolean isNotDeleted) {
         if (isNotDeleted) {
             return getRepository().findByDeletedAtIsNull();
         } else {

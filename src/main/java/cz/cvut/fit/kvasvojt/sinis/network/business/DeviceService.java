@@ -55,7 +55,7 @@ public class DeviceService extends AbstractDeletedAndMemberService<Device> {
         if (device.getIpAddress() != null && deviceRepository.existsByIpv4(device.getIpAddress().getIpv4())) {
             throw new AttributeOfEntityTakenException("IPv4 " + device.getIpAddress().getIpv4().getHostAddress() + " is already taken.");
         }
-       return super.create(device);
+        return super.create(device);
     }
 
 

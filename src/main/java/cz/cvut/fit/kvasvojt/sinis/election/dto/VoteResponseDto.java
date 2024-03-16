@@ -4,7 +4,7 @@ import lombok.Data;
 
 @Data
 public class VoteResponseDto {
- 
-  private Boolean isOnline;
+
+    private Boolean isOnline;
 
 }

@@ -10,6 +10,7 @@ import java.util.Optional;
 public interface CreatedDeletedJpaRepository<T, ID extends Serializable> extends JpaRepository<T, ID> {
 
     Iterable<T> findByDeletedAtIsNotNull();
+
     Iterable<T> findByDeletedAtIsNull();
 
     Optional<T> findByIdAndDeletedAtIsNull(ID id);

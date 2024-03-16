@@ -38,7 +38,7 @@ public class TransactionService extends AbstractDeletedAndMemberService<Transact
     @Override
     public Transaction create(Transaction e) {
 
-        TransactionSums transactionSums = getBalanceOfMember( e.getMember() );
+        TransactionSums transactionSums = getBalanceOfMember(e.getMember());
 
         if (transactionSums.getCreditSum() + e.getCredit() < 0) {
             throw new PrinterTransactionBalanceException("Not enough credit: " + transactionSums.getCreditSum());
@@ -47,7 +47,6 @@ public class TransactionService extends AbstractDeletedAndMemberService<Transact
         if (transactionSums.getBonusCreditSum() + e.getBonusCredit() < 0) {
             throw new PrinterTransactionBalanceException("Not enough bonus credit: " + transactionSums.getBonusCreditSum());
         }
-
 
 
         return super.create(e);

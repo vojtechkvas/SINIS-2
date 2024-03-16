@@ -52,7 +52,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
     public ResponseEntity<?> create(@Validated @RequestBody PaymentMappingCreateDto paymentMappingCreateDto, @AuthenticationPrincipal Member loginMember) {
 
 
-        PaymentAbstract payment   = this.paymentService.getEntityById(paymentMappingCreateDto.getIdPayment());
+        PaymentAbstract payment = this.paymentService.getEntityById(paymentMappingCreateDto.getIdPayment());
         PaymentMapping newAPaymentMapping = paymentMappingService.create(loginMember, paymentMappingCreateDto, payment);
 
         return new ResponseEntity<>(convertToDto(newAPaymentMapping), HttpStatus.CREATED);

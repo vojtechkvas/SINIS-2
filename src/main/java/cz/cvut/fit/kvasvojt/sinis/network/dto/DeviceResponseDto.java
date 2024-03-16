@@ -22,6 +22,6 @@ public class DeviceResponseDto extends CreatedDeletedResponseDto {
     private String description;
     private boolean isEnableIp6;
     private MemberResponseDto member;
-//    private String ipv4;
+    //    private String ipv4;
     private IPAddressResponseDto ipAddress;
 }

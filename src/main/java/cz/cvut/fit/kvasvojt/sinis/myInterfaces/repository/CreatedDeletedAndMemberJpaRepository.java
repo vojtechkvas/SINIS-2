@@ -8,5 +8,6 @@ import java.io.Serializable;
 public interface CreatedDeletedAndMemberJpaRepository<T, ID extends Serializable> extends CreatedDeletedJpaRepository<T, ID> {
 
     Iterable<T> findByMemberIdAndDeletedAtIsNull(Long idMember);
+
     Iterable<T> findByMemberId(Long idMember);
 }
