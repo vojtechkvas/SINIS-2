@@ -41,7 +41,6 @@ public class IpAddressController extends MyModelMapper<IpAddress, IPAddressRespo
 
         newIpAddress = this.ipAddressService.create(newIpAddress);
 
-
         return new ResponseEntity<>(convertToDto(newIpAddress), HttpStatus.CREATED);
     }
 

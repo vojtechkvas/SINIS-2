@@ -7,6 +7,8 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -46,6 +48,10 @@ public class Election extends CreatedDeleted {
     @ManyToOne
     @JoinColumn(name = "id_election_type", referencedColumnName = "id_election_type")
     private ElectionType electionType;
+
+
+    @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Candidate> candidates = new ArrayList<>();
 
     public Election(
             Member createdBy,

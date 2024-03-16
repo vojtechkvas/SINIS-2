@@ -34,10 +34,10 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
         return super.getAll(isNotDeleted);
     }
 
-    @PostMapping("rooms/{roomId}/sockets")
-    public ResponseEntity<?> create(@Validated @RequestBody SocketCreateDto socketCreateDto, @PathVariable Long roomId, @AuthenticationPrincipal Member loginMember) {
+    @PostMapping("/sockets")
+    public ResponseEntity<?> create(@Validated @RequestBody SocketCreateDto socketCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        Socket newSocket = convertToEntity(socketCreateDto, loginMember, roomId);
+        Socket newSocket = convertToEntity(socketCreateDto, loginMember);
 
         newSocket = this.socketService.create(newSocket);
 
@@ -51,11 +51,11 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
         return super.deletion(deletedCreateDto, socketId, loginMember);
     }
 
+    @Override
+    protected Socket convertToEntity(SocketCreateDto socketCreateDto, Member loginMember) {
+        Socket newSocket = super.convertToEntity(socketCreateDto, loginMember);
 
-    private Socket convertToEntity(SocketCreateDto socketCreateDto, Member loginMember, Long roomId) {
-        Socket newSocket = convertToEntity(socketCreateDto);
-        newSocket.setCreatedBy(loginMember);
-        newSocket.setRoom(roomService.getEntityById(roomId));
+        newSocket.setRoom(roomService.getEntityById(socketCreateDto.getIdRoom()));
 
         return newSocket;
     }

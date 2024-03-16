@@ -24,28 +24,26 @@ public class AddressController extends AbstractDeleteAndMemberController<Address
 
 
     private final AddressService addressService;
-    private final MemberService memberService;
     private final CountryService countryService;
 
     AddressController(AddressService addressService, ModelMapper modelMapper, MemberService memberService, CountryService countryService) {
-        super(modelMapper);
+        super(modelMapper, memberService);
         this.addressService = addressService;
-        this.memberService = memberService;
         this.countryService = countryService;
     }
 
     @Override
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    @GetMapping("/members/{memberId}/addresses")
-    public Iterable<AddressResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return super.getAllByMemberId(memberId, isNotDeleted);
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
+    @GetMapping("/members/{idMember}/addresses")
+    public Iterable<AddressResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    @PostMapping("/members/{memberId}/addresses")
-    public ResponseEntity<?> create(@Validated @RequestBody AddressCreateDto addressCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
+    @PostMapping("/addresses")
+    public ResponseEntity<?> create(@Validated @RequestBody AddressCreateDto addressCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        Address newAddress = convertToEntity(addressCreateDto, loginMember, memberId);
+        Address newAddress = convertToEntity(addressCreateDto, loginMember);
 
         newAddress = this.addressService.create(newAddress);
 
@@ -55,7 +53,7 @@ public class AddressController extends AbstractDeleteAndMemberController<Address
 
     @Override
     @PatchMapping("/addresses/{addressId}")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long addressId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, addressId, loginMember);
     }
@@ -65,15 +63,13 @@ public class AddressController extends AbstractDeleteAndMemberController<Address
         return addressService;
     }
 
-    protected Address convertToEntity(AddressCreateDto addressCreateDto, Member createdBy, Long memberId) {
+    @Override
+    protected Address convertToEntity(AddressCreateDto addressCreateDto, Member createdBy) {
 
-        Member member = this.memberService.getEntityById(memberId);
         Country country = this.countryService.getByCountryShort(addressCreateDto.getCountryShort());
 
-        Address newAddress = convertToEntity(addressCreateDto);
-        newAddress.setCreatedBy(createdBy);
+        Address newAddress = super.convertToEntity(addressCreateDto, createdBy);
         newAddress.setCountry(country);
-        newAddress.setMember(member);
 
         return newAddress;
     }

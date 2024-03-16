@@ -32,15 +32,15 @@ public class MembershipService extends AbstractService<Membership> {
         return this.membershipRepository;
     }
 
-    public Iterable<Membership> getByMemberId(Long memberId) {
-        return membershipRepository.findByMemberId(memberId);
+    public Iterable<Membership> getByMemberId(Long idMember) {
+        return membershipRepository.findByMemberId(idMember);
     }
 
-    public Iterable<Membership> getByMemberId(Long memberId, Boolean isNotDeleted) {
+    public Iterable<Membership> getByMemberId(Long idMember, Boolean isNotDeleted) {
         if (isNotDeleted) {
-            return membershipRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+            return membershipRepository.findByMemberIdAndDeletedAtIsNull(idMember);
         } else {
-            return membershipRepository.findByMemberId(memberId);
+            return membershipRepository.findByMemberId(idMember);
         }
     }
 

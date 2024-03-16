@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
+import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
@@ -25,15 +26,19 @@ public class PaymentMappingService extends AbstractDeletedService<PaymentMapping
     private final TransactionService transactionService;
     private final SemesterService semesterService;
     private final MembershipTypeService membershipTypeService;
-    private static final Logger logger = LoggerFactory.getLogger(BankTransferService.class);
 
-    public PaymentMappingService(PaymentMappingRepository paymentMappingRepository, MembershipService membershipService, TransactionService transactionService, SemesterService semesterService, MembershipTypeService membershipTypeService) {
+    private final MemberService memberService;
+    private static final Logger logger = LoggerFactory.getLogger(PaymentMappingService.class);
+
+
+    public PaymentMappingService(PaymentMappingRepository paymentMappingRepository, MembershipService membershipService, TransactionService transactionService, SemesterService semesterService, MembershipTypeService membershipTypeService, MemberService memberService) {
         this.paymentMappingRepository = paymentMappingRepository;
         this.membershipService = membershipService;
         this.transactionService = transactionService;
         this.semesterService = semesterService;
         this.membershipTypeService = membershipTypeService;
 
+        this.memberService = memberService;
     }
 
     @Override
@@ -41,7 +46,10 @@ public class PaymentMappingService extends AbstractDeletedService<PaymentMapping
         return this.paymentMappingRepository;
     }
 
-    public PaymentMapping create(Member createdBy, PaymentMappingCreateDto paymentMappingCreateDto, Member member, PaymentAbstract payment, Semester semester) {
+    public PaymentMapping create(Member createdBy, PaymentMappingCreateDto paymentMappingCreateDto, PaymentAbstract payment) {
+
+        Member member = this.memberService.getValidEntityById(paymentMappingCreateDto.getIdMember());
+        Semester semester = this.semesterService.getEntityById(paymentMappingCreateDto.getIdSemester());
 
         if (payment.isDeleted()) {
             throw new PaymentMappingException("Unable to map deleted payment");
@@ -124,11 +132,11 @@ public class PaymentMappingService extends AbstractDeletedService<PaymentMapping
     }
 
 
-    public Iterable<PaymentMapping> getByMemberId(Long memberId, Boolean isNotDeleted) {
+    public Iterable<PaymentMapping> getByMemberId(Long idMember, Boolean isNotDeleted) {
         if (isNotDeleted) {
-            return paymentMappingRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+            return paymentMappingRepository.findByMemberIdAndDeletedAtIsNull(idMember);
         } else {
-            return paymentMappingRepository.findByMemberId(memberId);
+            return paymentMappingRepository.findByMemberId(idMember);
         }
     }
 }

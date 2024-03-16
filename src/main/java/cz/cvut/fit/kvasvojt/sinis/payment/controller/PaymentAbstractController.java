@@ -30,9 +30,9 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
     }
 
     @Override
-    @PatchMapping("/payments/{paymentId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long paymentId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, paymentId, loginMember);
+    @PatchMapping("/payments/{idPayment}")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idPayment, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idPayment, loginMember);
     }
 
     @Override

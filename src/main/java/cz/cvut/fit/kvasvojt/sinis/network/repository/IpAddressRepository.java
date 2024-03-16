@@ -14,25 +14,25 @@ public interface IpAddressRepository extends JpaRepository<IpAddress, Long> {
 
     /*
     @Query("SELECT e FROM BlockDevice e WHERE  " +
-            " e.device.member.idMember = :memberId "
+            " e.device.member.idMember = :idMember "
 
     )
-    Iterable<BlockDevice> findByMemberId(Long memberId);
+    Iterable<BlockDevice> findByMemberId(Long idMember);
 
     @Query("SELECT e FROM BlockDevice e WHERE  " +
-            " e.device.member.idMember = :memberId " +
+            " e.device.member.idMember = :idMember " +
             "AND e.deletedAt IS NOT NULL  " +
             "   "
 
     )
-    Iterable<BlockDevice> findByMemberIdDeleted(Long memberId);
+    Iterable<BlockDevice> findByMemberIdDeleted(Long idMember);
 
     @Query("SELECT e FROM BlockDevice e WHERE  " +
-            " e.device.member.idMember = :memberId " +
+            " e.device.member.idMember = :idMember " +
             "AND e.deletedAt IS  NULL  " +
             "   "
     )
-    Iterable<BlockDevice> findByMemberIdNotDeleted(Long memberId);
+    Iterable<BlockDevice> findByMemberIdNotDeleted(Long idMember);
 
      */
 

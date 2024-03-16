@@ -84,15 +84,15 @@ public class MemberService extends AbstractService<Member> {
         return memberRepository.findMembersToDelete();
     }
 
-    public Member getValidEntityById(Long memberId) {
-        return memberRepository.findByIdAndDeletionRequestAtIsNull(memberId)
-                .orElseThrow(() -> new MyEntityNotFoundException("Member with id = " + memberId + " not found, because does not exist or was deleted."));
+    public Member getValidEntityById(Long idMember) {
+        return memberRepository.findByIdAndDeletionRequestAtIsNull(idMember)
+                .orElseThrow(() -> new MyEntityNotFoundException("Member with id = " + idMember + " not found, because does not exist or was deleted."));
 
     }
 
-    public Member getValidAndCheckMemberById(Long memberId) {
-        return memberRepository.findValidAndCheckMemberById(memberId)
-                .orElseThrow(() -> new MyEntityNotFoundException("Member with id = " + memberId + " not found, because does not exist or was deleted or does not have identity check."));
+    public Member getValidAndCheckMemberById(Long idMember) {
+        return memberRepository.findValidAndCheckMemberById(idMember)
+                .orElseThrow(() -> new MyEntityNotFoundException("Member with id = " + idMember + " not found, because does not exist or was deleted or does not have identity check."));
 
     }
 }

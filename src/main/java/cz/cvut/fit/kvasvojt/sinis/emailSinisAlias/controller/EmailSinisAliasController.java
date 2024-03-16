@@ -20,40 +20,28 @@ import org.springframework.web.bind.annotation.*;
 public class EmailSinisAliasController extends AbstractDeleteAndMemberController<EmailSinisAlias, EmailSinisAliasResponseDto, EmailSinisAliasCreateDto> {
 
     private final EmailSinisAliasService emailSinisAliasService;
-    private final MemberService memberService;
 
     EmailSinisAliasController(ModelMapper modelMapper, EmailSinisAliasService emailSinisAliasService, MemberService memberService) {
-        super(modelMapper);
+        super(modelMapper, memberService);
         this.emailSinisAliasService = emailSinisAliasService;
-        this.memberService = memberService;
     }
 
     @Override
-    @GetMapping("/members/{memberId}/email-aliases")
-    public Iterable<EmailSinisAliasResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return super.getAllByMemberId(memberId, isNotDeleted);
+    @GetMapping("/members/{idMember}/email-aliases")
+    public Iterable<EmailSinisAliasResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
-    @PostMapping("/members/{memberId}/email-aliases")
-    public ResponseEntity<?> create(@Validated @RequestBody EmailSinisAliasCreateDto emailSinisAliasCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    @PostMapping("/email-aliases")
+    public ResponseEntity<?> create(@Validated @RequestBody EmailSinisAliasCreateDto emailSinisAliasCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        Member member = this.memberService.getEntityById(memberId);
-
-        EmailSinisAlias newEmailSinisAlias = convertToEntity(loginMember, emailSinisAliasCreateDto, member);
+        EmailSinisAlias newEmailSinisAlias = convertToEntity(emailSinisAliasCreateDto, loginMember);
 
         newEmailSinisAlias = this.emailSinisAliasService.create(newEmailSinisAlias);
 
         return new ResponseEntity<>(convertToDto(newEmailSinisAlias), HttpStatus.CREATED);
     }
-
-    protected EmailSinisAlias convertToEntity(Member createdBy, EmailSinisAliasCreateDto dto, Member member) {
-        EmailSinisAlias newEmailSinisAlias = modelMapper.map(dto, getEntityClass());
-        newEmailSinisAlias.setCreatedBy(createdBy);
-        newEmailSinisAlias.setMember(member);
-        return newEmailSinisAlias;
-    }
-
 
     @Override
     @PatchMapping("/email-aliases/{emailAliasId}")

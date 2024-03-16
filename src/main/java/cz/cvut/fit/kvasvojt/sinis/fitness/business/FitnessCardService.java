@@ -37,11 +37,11 @@ public class FitnessCardService extends AbstractDeletedAndMemberService<FitnessC
         }
     }
 
-    public Iterable<FitnessCard> getByMemberId(Long memberId, Boolean isNotDeleted) {
+    public Iterable<FitnessCard> getByMemberId(Long idMember, Boolean isNotDeleted) {
         if (isNotDeleted) {
-            return fitnessCardRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+            return fitnessCardRepository.findByMemberIdAndDeletedAtIsNull(idMember);
         } else {
-            return fitnessCardRepository.findByMemberId(memberId);
+            return fitnessCardRepository.findByMemberId(idMember);
         }
     }
 
@@ -66,7 +66,7 @@ public class FitnessCardService extends AbstractDeletedAndMemberService<FitnessC
 
     public FitnessCard getByCardPrint(String cardPrint) {
         return fitnessCardRepository.findByCardPrintAndDeletedAtIsNull(cardPrint).orElseThrow(
-                () -> new MyEntityNotFoundException("FitnessCard with cardPrint " + cardPrint + " does not exist.")
+                () -> new MyEntityNotFoundException("FitnessCard with cardPrint: " + cardPrint + " does not exist.")
         );
     }
 }

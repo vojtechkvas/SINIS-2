@@ -92,7 +92,7 @@ public interface DeviceRepository extends CreatedDeletedAndMemberJpaRepository<D
             "AND d.deleted_comment IS NULL ", nativeQuery = true)
     Long findDeviceByMacAndIpv4AndIpv6(@Param("macAddress") String macAddress, @Param("ipv4") InetAddress ipv4, @Param("ipv6") InetAddress ipv6);
 
-    Iterable<Device> findByMemberIdAndDeletedAtIsNull(Long memberId);
+    Iterable<Device> findByMemberIdAndDeletedAtIsNull(Long idMember);
 
     @Query(value = "SELECT COUNT(d.idDevice) > 0 " +
             "FROM Device d " +

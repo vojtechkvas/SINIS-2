@@ -35,10 +35,10 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
         return convertManyToDTO(offlineVotesService.getByCandidateId(candidateId, isNotDeleted));
     }
 
-    @PostMapping("/candidates/{candidateId}/offline-votes")
-    public ResponseEntity<?> create(@Validated @RequestBody OfflineVotesCreateDto offlineVotesCreateDto, @PathVariable Long candidateId, @AuthenticationPrincipal Member loginMember) {
+    @PostMapping("/offline-votes")
+    public ResponseEntity<?> create(@Validated @RequestBody OfflineVotesCreateDto offlineVotesCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        OfflineVotes newOfflineVotes = convertToEntity(offlineVotesCreateDto, loginMember, candidateId);
+        OfflineVotes newOfflineVotes = convertToEntity(offlineVotesCreateDto, loginMember);
 
         newOfflineVotes = offlineVotesService.create(newOfflineVotes);
 
@@ -46,17 +46,17 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     }
 
     @Override
-    @PatchMapping("/offline-votes/{offlineVotesId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long offlineVotesId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, offlineVotesId, loginMember);
+    @PatchMapping("/offline-votes/{idOfflineVotes}")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idOfflineVotes, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idOfflineVotes, loginMember);
     }
 
+    @Override
+    protected OfflineVotes convertToEntity(OfflineVotesCreateDto offlineVotesCreateDto, Member loginMember) {
 
-    protected OfflineVotes convertToEntity(OfflineVotesCreateDto dto, Member loginMember, Long candidateId) {
+        Candidate candidate = candidateService.getNotDeletedEntityById(offlineVotesCreateDto.getIdCandidate());
 
-        Candidate candidate = candidateService.getNotDeletedEntityById(candidateId);
-
-        OfflineVotes offlineVotes = convertToEntity(dto, loginMember);
+        OfflineVotes offlineVotes = super.convertToEntity(offlineVotesCreateDto, loginMember);
         offlineVotes.setCandidate(candidate);
 
         return offlineVotes;

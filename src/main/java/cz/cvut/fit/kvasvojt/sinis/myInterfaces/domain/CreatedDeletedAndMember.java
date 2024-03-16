@@ -10,11 +10,11 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @MappedSuperclass
-public abstract class CreatedDeletedAndMember extends CreatedDeleted {
+public class CreatedDeletedAndMember extends CreatedDeleted {
 
     @ManyToOne
     @JoinColumn(name = "id_member")
-    private Member member;
+    protected Member member;
 
     public CreatedDeletedAndMember(
             Member createdBy,
@@ -27,5 +27,10 @@ public abstract class CreatedDeletedAndMember extends CreatedDeleted {
 
     public CreatedDeletedAndMember() {
         super();
+    }
+
+    @Override
+    public Long getId() {
+        return null;
     }
 }

@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface PaymentMembershipForgivenessRepository extends CreatedDeletedJpaRepository<PaymentMembershipForgiveness, Long> {
-    List<PaymentMembershipForgiveness> findByMembership_Member_Id(Long memberId);
+    List<PaymentMembershipForgiveness> findByMembership_Member_Id(Long idMember);
 }

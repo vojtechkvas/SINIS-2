@@ -23,34 +23,28 @@ import org.springframework.web.bind.annotation.*;
 public class BlockMembershipController extends AbstractDeleteAndMemberController<BlockMembership, BlockMembershipResponseDto, BlockMembershipCreateDto> {
 
     private final BlockMembershipService blockMembershipService;
-    private final MemberService memberService;
     private final MembershipTypeService membershipTypeService;
 
     BlockMembershipController(ModelMapper modelMapper, BlockMembershipService blockMembershipService, MemberService memberService, MembershipTypeService membershipTypeService) {
-        super(modelMapper);
+        super(modelMapper, memberService);
         this.blockMembershipService = blockMembershipService;
-        this.memberService = memberService;
         this.membershipTypeService = membershipTypeService;
     }
 
 
     @Override
-    @GetMapping("/members/{memberId}/block-memberships")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    public Iterable<BlockMembershipResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return super.getAllByMemberId(memberId, isNotDeleted);
+    @GetMapping("/members/{idMember}/block-memberships")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
+    public Iterable<BlockMembershipResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
-    @PostMapping("/members/{memberId}/block-memberships")
+    @PostMapping("/block-memberships")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
-    public ResponseEntity<?> create(@Validated @RequestBody BlockMembershipCreateDto blockMembershipCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody BlockMembershipCreateDto blockMembershipCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        Member member = this.memberService.getEntityById(memberId);
-
-        MembershipType membershipType = this.membershipTypeService.getByMembershipType(blockMembershipCreateDto.getMembershipType());
-
-        BlockMembership newBlockMembership = convertToEntity(blockMembershipCreateDto, loginMember, membershipType, member);
+        BlockMembership newBlockMembership = convertToEntity(blockMembershipCreateDto, loginMember);
 
         newBlockMembership = this.blockMembershipService.create(newBlockMembership);
 
@@ -70,11 +64,12 @@ public class BlockMembershipController extends AbstractDeleteAndMemberController
         return blockMembershipService;
     }
 
-    protected BlockMembership convertToEntity(BlockMembershipCreateDto blockMembershipCreateDto, Member createdBy, MembershipType membershipType, Member member) {
-        BlockMembership newBlockMembership = convertToEntity(blockMembershipCreateDto);
-        newBlockMembership.setCreatedBy(createdBy);
+    @Override
+    protected BlockMembership convertToEntity(BlockMembershipCreateDto blockMembershipCreateDto, Member createdBy) {
+        MembershipType membershipType = this.membershipTypeService.getByMembershipType(blockMembershipCreateDto.getMembershipType());
+
+        BlockMembership newBlockMembership = super.convertToEntity(blockMembershipCreateDto, createdBy);
         newBlockMembership.setMembershipType(membershipType);
-        newBlockMembership.setMember(member);
 
         return newBlockMembership;
     }

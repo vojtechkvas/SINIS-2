@@ -24,21 +24,19 @@ import org.springframework.web.bind.annotation.*;
 public class RoleAssignmentController extends AbstractDeleteAndMemberController<RoleAssignment, RoleAssignmentResponseDto, RoleAssignmentCreateDto> {
 
     private final RoleAssignmentService roleAssignmentService;
-    private final MemberService memberService;
     private final RoleService roleService;
 
     RoleAssignmentController(RoleAssignmentService roleAssignmentService, MemberService memberService, ModelMapper modelMapper, RoleService roleService) {
-        super(modelMapper);
+        super(modelMapper, memberService);
         this.roleAssignmentService = roleAssignmentService;
-        this.memberService = memberService;
         this.roleService = roleService;
     }
 
     @Override
-    @GetMapping("/members/{memberId}/role-assignments")
-    @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or hasRole('ROLE_HEAD_OF_NET_ADMINS') or (hasRole('ROLE_HEAD_OF_GYM_ADMINS') and #memberId == authentication.principal.getIdMember())")
-    public Iterable<RoleAssignmentResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return super.getAllByMemberId(memberId, isNotDeleted);
+    @GetMapping("/members/{idMember}/role-assignments")
+    @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or hasRole('ROLE_HEAD_OF_NET_ADMINS') or (hasRole('ROLE_HEAD_OF_GYM_ADMINS') and #idMember == authentication.principal.getIdMember())")
+    public Iterable<RoleAssignmentResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
@@ -46,15 +44,15 @@ public class RoleAssignmentController extends AbstractDeleteAndMemberController<
 //    @PreAuthorize("hasRole(#role.name())")
     // @PreAuthorize("@yourAuthorizationService.canCreateMember(#newMemberDto, principal)")
     //
-    @PostMapping("/members/{memberId}/role-assignments")
+    @PostMapping("/role-assignments")
     @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or hasRole('ROLE_HEAD_OF_NET_ADMINS') or hasRole('ROLE_HEAD_OF_GYM_ADMINS')")
-    public ResponseEntity<?> create(@RequestBody @Validated RoleAssignmentCreateDto roleAssignmentCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@RequestBody @Validated RoleAssignmentCreateDto roleAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         if (roleAssignmentCreateDto.getRole() == RoleTypeEnum.ROLE_GYM_ADMIN && (loginMember.hasRole(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS))) {
 
         }
 
-        RoleAssignment newRoleAssignment = convertToEntity(roleAssignmentCreateDto, loginMember, memberId);
+        RoleAssignment newRoleAssignment = convertToEntity(roleAssignmentCreateDto, loginMember);
         newRoleAssignment = this.roleAssignmentService.create(newRoleAssignment);
 
         return new ResponseEntity<>(convertToDto(newRoleAssignment), HttpStatus.CREATED);
@@ -64,20 +62,18 @@ public class RoleAssignmentController extends AbstractDeleteAndMemberController<
 
     @Override
     @PatchMapping("/role-assignments/{roleAssignmentsId}")
-    @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
+    @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long roleAssignmentsId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, roleAssignmentsId, loginMember);
     }
 
 
-    protected RoleAssignment convertToEntity(RoleAssignmentCreateDto roleAssignmentCreateDto, Member loginMember, Long memberId) {
+    protected RoleAssignment convertToEntity(RoleAssignmentCreateDto roleAssignmentCreateDto, Member loginMember) {
 
-        Member member = this.memberService.getEntityById(memberId);
         Role role = this.roleService.getByType(roleAssignmentCreateDto.getRole());
 
-        RoleAssignment newRoleAssignment = convertToEntity(roleAssignmentCreateDto);
-        newRoleAssignment.setCreatedBy(loginMember);
-        newRoleAssignment.setMember(member);
+        RoleAssignment newRoleAssignment = super.convertToEntity(roleAssignmentCreateDto, loginMember);
+
         newRoleAssignment.setRole(role);
 
         return newRoleAssignment;

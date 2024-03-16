@@ -8,11 +8,10 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentMappingService;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentService;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.SemesterService;
-import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMappingResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMappingCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMappingCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMappingResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -44,18 +43,17 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
         return super.getAll(isNotDeleted);
     }
 
-    @GetMapping("/members/{memberId}/payment-mappings")
-    Iterable<PaymentMappingResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
-        return convertManyToDTO(paymentMappingService.getByMemberId(memberId, isDeletionRequested));
+    @GetMapping("/members/{idMember}/payment-mappings")
+    Iterable<PaymentMappingResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
+        return convertManyToDTO(paymentMappingService.getByMemberId(idMember, isDeletionRequested));
     }
 
-    @PostMapping("/members/{memberId}/semesters/{semesterId}/payments/{paymentId}/payment-mappings")
-    public ResponseEntity<?> create(@Validated @RequestBody PaymentMappingCreateDto paymentMappingCreateDto, @PathVariable Long memberId, @PathVariable Long semesterId, @PathVariable Long paymentId, @AuthenticationPrincipal Member loginMember) {
-        Member member = this.memberService.getEntityById(memberId);
-        Semester semester = this.semesterService.getEntityById(semesterId);
-        PaymentAbstract payment = this.paymentService.getEntityById(paymentId);
+    @PostMapping("/payment-mappings")
+    public ResponseEntity<?> create(@Validated @RequestBody PaymentMappingCreateDto paymentMappingCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        PaymentMapping newAPaymentMapping = paymentMappingService.create(loginMember, paymentMappingCreateDto, member, payment, semester);
+
+        PaymentAbstract payment   = this.paymentService.getEntityById(paymentMappingCreateDto.getIdPayment());
+        PaymentMapping newAPaymentMapping = paymentMappingService.create(loginMember, paymentMappingCreateDto, payment);
 
         return new ResponseEntity<>(convertToDto(newAPaymentMapping), HttpStatus.CREATED);
     }

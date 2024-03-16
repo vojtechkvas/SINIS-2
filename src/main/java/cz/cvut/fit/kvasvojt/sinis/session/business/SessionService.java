@@ -31,12 +31,12 @@ public class SessionService extends AbstractService<Session> {
     }
 
 
-    public Iterable<Session> getByMemberId(Long memberId) {
-        return sessionRepository.findByMemberId(memberId);
+    public Iterable<Session> getByMemberId(Long idMember) {
+        return sessionRepository.findByMemberId(idMember);
     }
 
-    public Iterable<Session> getByDeviceId(Long memberId) {
-        return sessionRepository.findByDeviceId(memberId);
+    public Iterable<Session> getByDeviceId(Long idMember) {
+        return sessionRepository.findByDeviceId(idMember);
     }
 
 
@@ -46,7 +46,7 @@ public class SessionService extends AbstractService<Session> {
     }
 
     public Iterable<Session> findFiltered(
-            Long memberId,
+            Long idMember,
             Long deviceId,
             LocalDateTime sessionStart,
             LocalDateTime sessionStop,
@@ -58,7 +58,7 @@ public class SessionService extends AbstractService<Session> {
     ) {
 
         return sessionRepository.findFiltered(
-                memberId,
+                idMember,
                 deviceId,
                 sessionStart,
                 sessionStop,

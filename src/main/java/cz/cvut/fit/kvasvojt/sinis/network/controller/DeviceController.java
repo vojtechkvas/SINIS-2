@@ -6,6 +6,8 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMember
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
+import cz.cvut.fit.kvasvojt.sinis.network.business.IpAddressService;
+import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
@@ -20,13 +22,13 @@ import org.springframework.web.bind.annotation.*;
 public class DeviceController extends AbstractDeleteAndMemberController<Device, DeviceResponseDto, DeviceCreateDto> {
 
 
+    private final IpAddressService ipAddressService;
     private final DeviceService deviceService;
-    private final MemberService memberService;
 
-    public DeviceController(DeviceService deviceService, ModelMapper modelMapper, MemberService memberService) {
-        super(modelMapper);
+    public DeviceController(DeviceService deviceService, ModelMapper modelMapper, MemberService memberService, IpAddressService ipAddressService) {
+        super(modelMapper, memberService);
         this.deviceService = deviceService;
-        this.memberService = memberService;
+        this.ipAddressService = ipAddressService;
     }
 
 
@@ -36,19 +38,18 @@ public class DeviceController extends AbstractDeleteAndMemberController<Device, 
     }
 
     @Override
-    @GetMapping("/members/{memberId}/devices")
-    public Iterable<DeviceResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return super.getAllByMemberId(memberId, isNotDeleted);
+    @GetMapping("/members/{idMember}/devices")
+    public Iterable<DeviceResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
-    @PostMapping("/members/{memberId}/devices")
-    public ResponseEntity<?> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
-        Member member = this.memberService.getEntityById(memberId);
+    @PostMapping("/devices")
+    public ResponseEntity<?> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        Device newDevice = convertToEntity(deviceCreateDto, loginMember, member);
+        Device newDevice = convertToEntity(deviceCreateDto, loginMember);
 
-        newDevice = this.deviceService.create(newDevice, deviceCreateDto.getIpv4());
+        newDevice = this.deviceService.create(newDevice);
 
         return new ResponseEntity<>(convertToDto(newDevice), HttpStatus.CREATED);
     }
@@ -65,10 +66,13 @@ public class DeviceController extends AbstractDeleteAndMemberController<Device, 
         return deviceService;
     }
 
-    protected Device convertToEntity(DeviceCreateDto deviceCreateDto, Member createdBy, Member member) {
-        Device newDevice = convertToEntity(deviceCreateDto);
-        newDevice.setCreatedBy(createdBy);
-        newDevice.setMember(member);
+    @Override
+    protected Device convertToEntity(DeviceCreateDto deviceCreateDto, Member createdBy) {
+
+        IpAddress ipAddress = this.ipAddressService.getByIpv4(deviceCreateDto.getIpv4());
+
+        Device newDevice = super.convertToEntity(deviceCreateDto, createdBy);
+        newDevice.setIpAddress(ipAddress);
 
         return newDevice;
     }

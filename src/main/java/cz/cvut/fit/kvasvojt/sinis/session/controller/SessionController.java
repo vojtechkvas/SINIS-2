@@ -34,7 +34,7 @@ public class SessionController extends MyModelMapper<Session, SessionResponseDto
 
     @GetMapping("/sessions")
     Iterable<SessionResponseDto> getAll(
-            @RequestParam(required = false) Long memberId,
+            @RequestParam(required = false) Long idMember,
             @RequestParam(required = false) Long deviceId,
             @RequestParam(defaultValue = "2000-01-01T00:00:00") LocalDateTime sessionStart,
             @RequestParam(defaultValue = "3000-01-01T00:00:00") LocalDateTime sessionStop,
@@ -54,7 +54,7 @@ public class SessionController extends MyModelMapper<Session, SessionResponseDto
 
 
         Iterable<Session> sessionList = sessionService.findFiltered(
-                memberId,
+                idMember,
                 deviceId,
                 sessionStart,
                 sessionStop,

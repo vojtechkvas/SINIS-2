@@ -28,21 +28,8 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
     }
 
 
-    public Iterable<GymAccessLog> getByMemberId(Long memberId) {
-        return gymAccessLogRepository.findByMemberId(memberId);
-    }
-
-
-    public GymAccessLog create(Member loginMember, GymAccessLogCreateDto gymAccessLogCreateDto, Member member) {
-
-        FitnessCard fitnessCard = this.fitnessCardService.getActiveCardByMember(member);
-
-        if (gymAccessLogCreateDto.getCardPrint() != null && !gymAccessLogCreateDto.getCardPrint().equals(fitnessCard.getCardPrint())) {
-            throw new IllegalArgumentException("cardPrint is not equal to card which is own by member.");
-        }
-        gymAccessLogCreateDto.setCardPrint(fitnessCard.getCardPrint());
-
-        return create(loginMember, gymAccessLogCreateDto);
+    public Iterable<GymAccessLog> getByMemberId(Long idMember) {
+        return gymAccessLogRepository.findByMemberId(idMember);
     }
 
 

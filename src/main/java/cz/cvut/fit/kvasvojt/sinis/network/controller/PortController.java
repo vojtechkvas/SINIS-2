@@ -36,25 +36,33 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
         return convertManyToDTO(portService.getAll(isNotDeleted));
     }
 
-    @PostMapping("/switches/{switchId}/ports")
-    public ResponseEntity<?> create(@Validated @RequestBody PortCreateDto portCreateDto, @PathVariable Long switchId, @AuthenticationPrincipal Member loginMember) {
-        Port newPort = convertToEntity(loginMember, portCreateDto, switchId);
+    @PostMapping("/ports")
+    public ResponseEntity<?> create(@Validated @RequestBody PortCreateDto portCreateDto, @AuthenticationPrincipal Member loginMember) {
+
+        Port newPort = convertToEntity(portCreateDto, loginMember);
 
         newPort = this.portService.create(newPort);
 
         return new ResponseEntity<>(convertToDto(newPort), HttpStatus.CREATED);
     }
 
+    @Override
+    protected Port convertToEntity(PortCreateDto portCreateDto, Member createdBy) {
 
-    protected Port convertToEntity(Member createdBy, PortCreateDto portCreateDto, Long switchId) {
+        Port newPort = super.convertToEntity(portCreateDto, createdBy);
 
-        Port newPort = modelMapper.map(portCreateDto, getEntityClass());
-        newPort.setCreatedBy(createdBy);
-
+        /*
         if (portCreateDto.getSocketId() != null) {
             newPort.setSocket(socketService.getEntityById(portCreateDto.getSocketId()));
         }
-        newPort.setSwitchEntity(switchService.getEntityById(switchId));
+
+        if (portCreateDto.getIdSwitch() != null) {
+            newPort.setSwitchEntity(switchService.getEntityById(portCreateDto.getIdSwitch()));
+        }
+        */
+        newPort.setSocket(socketService.getNotDeletedEntityById(portCreateDto.getIdSocket()));
+        newPort.setSwitchEntity(switchService.getNotDeletedEntityById(portCreateDto.getIdSwitch()));
+
 
         return newPort;
     }

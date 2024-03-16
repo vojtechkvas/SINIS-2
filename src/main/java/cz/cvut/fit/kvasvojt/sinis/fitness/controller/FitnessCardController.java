@@ -27,12 +27,10 @@ import java.util.stream.StreamSupport;
 public class FitnessCardController extends AbstractDeleteAndMemberController<FitnessCard, FitnessCardResponseDto, FitnessCardCreateDto> {
 
     private final FitnessCardService fitnessCardService;
-    private final MemberService memberService;
 
     FitnessCardController(ModelMapper modelMapper, FitnessCardService fitnessCardService, MemberService memberService) {
-        super(modelMapper);
+        super(modelMapper, memberService);
         this.fitnessCardService = fitnessCardService;
-        this.memberService = memberService;
     }
 
     @GetMapping("/fitness-cards")
@@ -46,31 +44,33 @@ public class FitnessCardController extends AbstractDeleteAndMemberController<Fit
     }
 
     @Override
-    @GetMapping("/members/{memberId}/fitness-cards")
-    public Iterable<FitnessCardResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return super.getAllByMemberId(memberId, isNotDeleted);
+    @GetMapping("/members/{idMember}/fitness-cards")
+    public Iterable<FitnessCardResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
-    @PostMapping("/members/{memberId}/fitness-cards")
-    public ResponseEntity<?> create(@Validated @RequestBody FitnessCardCreateDto fitnessCardCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    @PostMapping("/fitness-cards")
+    public ResponseEntity<?> create(@Validated @RequestBody FitnessCardCreateDto fitnessCardCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        Member member = this.memberService.getEntityById(memberId);
 
-        FitnessCard newFitnessCard = convertToEntity(loginMember, fitnessCardCreateDto, member);
+        FitnessCard newFitnessCard = convertToEntity(fitnessCardCreateDto, loginMember);
 
         newFitnessCard = this.fitnessCardService.create(newFitnessCard);
 
         return new ResponseEntity<>(convertToDto(newFitnessCard), HttpStatus.CREATED);
     }
 
-    protected FitnessCard convertToEntity(Member createdBy, FitnessCardCreateDto dto, Member member) {
+    /*
+    @Override
+
+    protected FitnessCard convertToEntity(FitnessCardCreateDto dto, Member createdBy) {
         FitnessCard newFitnessCard = modelMapper.map(dto, getEntityClass());
         newFitnessCard.setCreatedBy(createdBy);
         newFitnessCard.setMember(member);
         return newFitnessCard;
     }
-
+*/
 
     @Override
     @PatchMapping("/fitness-cards/{fitnessCardsId}")

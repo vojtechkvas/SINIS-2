@@ -20,40 +20,48 @@ import org.springframework.web.bind.annotation.*;
 public class TransactionController extends AbstractDeleteAndMemberController<Transaction, TransactionResponseDto, TransactionCreateDto> {
 
     private final TransactionService transactionService;
-    private final MemberService memberService;
 
     TransactionController(ModelMapper modelMapper, TransactionService transactionService, MemberService memberService) {
-        super(modelMapper);
+        super(modelMapper, memberService);
         this.transactionService = transactionService;
-        this.memberService = memberService;
     }
 
     @Override
-    @GetMapping("/members/{memberId}/transactions")
-    public Iterable<TransactionResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return super.getAllByMemberId(memberId, isNotDeleted);
+    @GetMapping("/members/{idMember}/transactions")
+    public Iterable<TransactionResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
-    @PostMapping("/members/{memberId}/transactions")
-    public ResponseEntity<?> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    @PostMapping("/transactions")
+    public ResponseEntity<?> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {
+        System.out.println( "newTransaction" );
+        Transaction newTransaction = convertToEntity(transactionCreateDto, loginMember);
 
-        Transaction newTransaction = convertToEntity(loginMember, transactionCreateDto, memberId);
 
+        System.out.println( "newTransaction2" );
+
+        System.out.println( newTransaction );
+        System.out.println( newTransaction );
+        System.out.println( newTransaction );
         newTransaction = this.transactionService.create(newTransaction);
 
         return new ResponseEntity<>(convertToDto(newTransaction), HttpStatus.CREATED);
     }
 
-    protected Transaction convertToEntity(Member createdBy, TransactionCreateDto dto, Long memberId) {
+    /*
+    protected Transaction convertToEntity(Member createdBy, TransactionCreateDto dto, Long idMember) {
 
-        Member member = this.memberService.getEntityById(memberId);
+        Member member = this.memberService.getEntityById(idMember);
 
         Transaction newTransaction = convertToEntity(dto, createdBy);
+
         newTransaction.setMember(member);
+
+
         return newTransaction;
     }
-
+*/
 
     @Override
     @PatchMapping("/transactions/{transactionId}")

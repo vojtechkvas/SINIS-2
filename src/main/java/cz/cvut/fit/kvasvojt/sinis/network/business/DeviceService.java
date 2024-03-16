@@ -4,7 +4,6 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMember
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
-import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.stereotype.Service;
@@ -14,11 +13,9 @@ import java.net.InetAddress;
 @Service
 public class DeviceService extends AbstractDeletedAndMemberService<Device> {
     private final DeviceRepository deviceRepository;
-    private final IpAddressService ipAddressService;
 
-    public DeviceService(DeviceRepository deviceRepository, IpAddressService ipAddressService) {
+    public DeviceService(DeviceRepository deviceRepository) {
         this.deviceRepository = deviceRepository;
-        this.ipAddressService = ipAddressService;
     }
 
     @Override
@@ -35,21 +32,14 @@ public class DeviceService extends AbstractDeletedAndMemberService<Device> {
         }
     }
 
-    public Iterable<Device> getByMemberId(Long memberId, Boolean isNotDeleted) {
+    public Iterable<Device> getByMemberId(Long idMember, Boolean isNotDeleted) {
         if (isNotDeleted) {
-            return deviceRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+            return deviceRepository.findByMemberIdAndDeletedAtIsNull(idMember);
         } else {
-            return deviceRepository.findByMemberId(memberId);
+            return deviceRepository.findByMemberId(idMember);
         }
     }
 
-    public Device create(Device newDevice, InetAddress getIpv4) {
-
-        IpAddress ipAddress = this.ipAddressService.getByIpv4(getIpv4);
-
-        newDevice.setIpAddress(ipAddress);
-        return create(newDevice);
-    }
 
     @Override
     public Device create(Device device) {

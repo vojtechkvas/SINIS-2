@@ -34,23 +34,21 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
 
     private final CandidateService candidateService;
     private final ElectionService electionService;
-    private final MemberService memberService;
     private final FileStorageService fileStorageService;
 
 
     public CandidateController(CandidateService candidateService, MemberService memberService, ModelMapper modelMapper, ElectionService electionService, FileStorageService fileStorageService) {
-        super(modelMapper);
+        super(modelMapper, memberService);
         this.candidateService = candidateService;
-        this.memberService = memberService;
         this.electionService = electionService;
         this.fileStorageService = fileStorageService;
     }
 
 
     @GetMapping("/elections/{electionId}/candidates")
-    // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
+    // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
     public Iterable<CandidateResponseDto> getAllByElection(@PathVariable Long electionId,
-                                                      @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
+                                                           @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
     ) {
         Election election = this.electionService.getNotDeletedEntityById(electionId);
         if (LocalDateTime.now().isBefore(election.getCandidatePublish())) {
@@ -61,7 +59,7 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
     }
 
     @GetMapping("/candidates/{candidateId}/files")
-    // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
+    // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
     public ResponseEntity<byte[]> getCandidateFile(@PathVariable Long candidateId) {
 
         Candidate candidate = candidateService.getNotDeletedEntityById(candidateId);
@@ -84,22 +82,23 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
     }
 
     @Transactional
-    @PostMapping("/elections/{electionId}/member/{memberId}/candidates")
+    @PostMapping("/candidates")
     public ResponseEntity<?> create(
-            @PathVariable Long memberId, @PathVariable Long electionId,
             @AuthenticationPrincipal Member loginMember,
             @RequestParam(name = "file") MultipartFile file,
+            @RequestParam(name = "idElection") Long idElection,
+            @RequestParam(name = "idMember") Long idMember,
             @RequestParam(name = "createdComment") String createdComment
 
     ) {
 
-        Election election = this.electionService.getNotDeletedEntityById(electionId);
+        Election election = this.electionService.getNotDeletedEntityById(idElection);
 
         if (LocalDateTime.now().isBefore(election.getCandidateStart())) {
             throw new TimeConflictException("Candidate can only be created after start date: " + election.getCandidateStart());
         }
 
-        Candidate newCandidate = convertToEntity(createdComment, loginMember, electionId, memberId);
+        Candidate newCandidate = convertToEntity(createdComment, loginMember, idElection, idMember);
 
         newCandidate = candidateService.create(newCandidate);
 
@@ -117,10 +116,10 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
     }
 
 
-    protected Candidate convertToEntity(String createdComment, Member loginMember, Long electionId, Long memberId) {
+    protected Candidate convertToEntity(String createdComment, Member loginMember, Long idElection, Long idMember) {
 
-        Member member = this.memberService.getValidEntityById(memberId);
-        Election election = this.electionService.getNotDeletedEntityById(electionId);
+        Member member = this.memberService.getValidEntityById(idMember);
+        Election election = this.electionService.getNotDeletedEntityById(idElection);
 
         Candidate newCandidate = new Candidate();
         newCandidate.setCreatedBy(loginMember);

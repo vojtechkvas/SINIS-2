@@ -28,9 +28,9 @@ public class MembershipController extends MyModelMapper<Membership, MembershipRe
     }
 
 
-    @GetMapping("/members/{memberId}/memberships")
-    Iterable<MembershipResponseDto> getAllByMemberId(@PathVariable Long memberId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(membershipService.getByMemberId(memberId, isNotDeleted));
+    @GetMapping("/members/{idMember}/memberships")
+    Iterable<MembershipResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(membershipService.getByMemberId(idMember, isNotDeleted));
     }
 
 

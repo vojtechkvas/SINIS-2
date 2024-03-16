@@ -3,10 +3,10 @@ package cz.cvut.fit.kvasvojt.sinis.election.controller;
 import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.VoteService;
-import cz.cvut.fit.kvasvojt.sinis.election.dto.VoteResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
-import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.VoteCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.VoteResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
@@ -14,13 +14,11 @@ import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class VoteController extends MyModelMapper<Vote, VoteResponseDto, VoteResponseDto> {
+public class VoteController extends MyModelMapper<Vote, VoteResponseDto, VoteCreateDto> {
 
     private final VoteService voteService;
     private final MemberService memberService;
@@ -40,56 +38,34 @@ public class VoteController extends MyModelMapper<Vote, VoteResponseDto, VoteRes
         return convertManyToDTO(voteService.getByElectionId(electionId));
     }
 
-    @PostMapping("/members/{memberId}/elections/{electionId}/votes")
-    public ResponseEntity<?> create(@PathVariable Long memberId, @PathVariable Long electionId, @AuthenticationPrincipal Member loginMember) {
+    @PostMapping("/votes")
+    public ResponseEntity<?> create(@Validated @RequestBody VoteCreateDto voteCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        Vote newVote = convertToEntity(loginMember, memberId, electionId, false);
-
-        newVote = voteService.create(newVote);
-
-        return new ResponseEntity<>(convertToDto(newVote), HttpStatus.CREATED);
-    }
-
-
-    @PostMapping("/members/{memberId}/candidates/{candidateId}/votes")
-    public ResponseEntity<?> createWithCandidate(@PathVariable Long memberId, @PathVariable Long candidateId, @AuthenticationPrincipal Member loginMember) {
-
-        Vote newVote = convertToEntityWithCandidate(loginMember, memberId, candidateId, true);
-
-        newVote = voteService.create(newVote);
-        candidateService.addVoteTo(candidateId);
+        Vote newVote = convertToEntity(voteCreateDto, loginMember);
+        voteService.create(newVote);
 
         return new ResponseEntity<>(convertToDto(newVote), HttpStatus.CREATED);
     }
 
+    public Vote convertToEntity(VoteCreateDto voteCreateDto, Member loginMember) {
 
-    protected Vote convertToEntity(/*VoteDto dto,*/ Member loginMember, Long memberId, Long electionId, boolean isOnline) {
+        Member member = memberService.getValidEntityById(voteCreateDto.getIdMember());
 
-        Member member = memberService.getValidAndCheckMemberById(memberId);
-        Election election = electionService.getNotDeletedEntityById(electionId);
-
-        // Vote newVote = convertToEntity(dto);
-        Vote newVote = new Vote();
-        newVote.setCreatedBy(loginMember);
+        Vote newVote = convertToEntity(voteCreateDto);
         newVote.setMember(member);
-        newVote.setElection(election);
-        newVote.setIsOnline(isOnline);
 
-        return newVote;
-    }
+        if (voteCreateDto.getIdCandidate() != null) {
+            Candidate candidate = candidateService.getNotDeletedEntityById(voteCreateDto.getIdCandidate());
+            newVote.setElection(candidate.getElection());
+            newVote.setIsOnline(true);
+            candidate.addVote();
+            candidateService.update(candidate);
+        } else {
+            newVote.setElection(electionService.getNotDeletedEntityById(voteCreateDto.getIdElection()));
+            newVote.setIsOnline(false);
+        }
 
-
-    protected Vote convertToEntityWithCandidate(/*VoteDto dto,*/ Member loginMember, Long memberId, Long candidateId, boolean isOnline) {
-
-        Member member = memberService.getValidAndCheckMemberById(memberId);
-        Candidate candidate = candidateService.getNotDeletedEntityById(candidateId);
-
-        // Vote newVote = convertToEntity(dto);
-        Vote newVote = new Vote();
         newVote.setCreatedBy(loginMember);
-        newVote.setMember(member);
-        newVote.setElection(candidate.getElection());
-        newVote.setIsOnline(isOnline);
 
         return newVote;
     }

@@ -31,19 +31,9 @@ public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAcces
         return convertManyToDTO(gymAccessLogService.getAll());
     }
 
-    @GetMapping("/members/{memberId}/gym-access-logs")
-    Iterable<GymAccessLogResponseDto> getAllByMemberId(@PathVariable Long memberId) {
-        return convertManyToDTO(gymAccessLogService.getByMemberId(memberId));
-    }
-
-
-    @PostMapping("/members/{memberId}/gym-access-logs")
-    public ResponseEntity<?> create(@Validated @RequestBody GymAccessLogCreateDto gymAccessLogCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
-        Member member = this.memberService.getEntityById(memberId);
-
-        GymAccessLog newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogCreateDto, member);
-
-        return new ResponseEntity<>(convertToDto(newGymAccessLog), HttpStatus.CREATED);
+    @GetMapping("/members/{idMember}/gym-access-logs")
+    Iterable<GymAccessLogResponseDto> getAllByMemberId(@PathVariable Long idMember) {
+        return convertManyToDTO(gymAccessLogService.getByMemberId(idMember));
     }
 
     @PostMapping("/gym-access-logs")

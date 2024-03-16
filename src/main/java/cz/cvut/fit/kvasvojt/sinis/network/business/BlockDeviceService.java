@@ -20,15 +20,15 @@ public class BlockDeviceService extends AbstractDeletedService<BlockDevice> {
     }
 
 
-    public Iterable<BlockDevice> getByMemberId(Long memberId) {
-        return blockMembershipRepository.findByMemberId(memberId);
+    public Iterable<BlockDevice> getByMemberId(Long idMember) {
+        return blockMembershipRepository.findByMemberId(idMember);
     }
 
-    public Iterable<BlockDevice> getByDeviceId(Long memberId, Boolean isNotDeleted) {
+    public Iterable<BlockDevice> getByDeviceId(Long idMember, Boolean isNotDeleted) {
         if (isNotDeleted) {
-            return blockMembershipRepository.findByDeviceIdAndDeletedAtIsNull(memberId);
+            return blockMembershipRepository.findByDeviceIdAndDeletedAtIsNull(idMember);
         } else {
-            return blockMembershipRepository.findByDeviceId(memberId);
+            return blockMembershipRepository.findByDeviceId(idMember);
         }
     }
 }

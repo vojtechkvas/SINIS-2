@@ -11,7 +11,6 @@ import lombok.EqualsAndHashCode;
 @Data
 public class StuffAssignmentCreateDto extends CreatedAndMemberCreateDto {
 
-
     @NotNull(message = "Stuff cannot be blank")
     private StuffTypeEnum stuff;
 }

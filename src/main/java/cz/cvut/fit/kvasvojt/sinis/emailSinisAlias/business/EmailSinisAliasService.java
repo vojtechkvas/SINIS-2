@@ -12,9 +12,7 @@ public class EmailSinisAliasService extends AbstractDeletedAndMemberService<Emai
 
     private final EmailSinisAliasRepository emailSinisAliasRepository;
 
-
     public EmailSinisAliasService(EmailSinisAliasRepository emailSinisAliasRepository) {
-
         this.emailSinisAliasRepository = emailSinisAliasRepository;
     }
 
@@ -24,17 +22,16 @@ public class EmailSinisAliasService extends AbstractDeletedAndMemberService<Emai
         return this.emailSinisAliasRepository;
     }
 
-    public Iterable<EmailSinisAlias> getByMemberId(Long memberId, Boolean isNotDeleted) {
+    public Iterable<EmailSinisAlias> getByMemberId(Long idMember, Boolean isNotDeleted) {
         if (isNotDeleted) {
-            return emailSinisAliasRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+            return emailSinisAliasRepository.findByMemberIdAndDeletedAtIsNull(idMember);
         } else {
-            return emailSinisAliasRepository.findByMemberId(memberId);
+            return emailSinisAliasRepository.findByMemberId(idMember);
         }
     }
 
 
     public EmailSinisAlias create(EmailSinisAlias e) {
-
         if (emailSinisAliasRepository.existsByEmail(e.getEmail())) {
             throw new AttributeOfEntityTakenException("Email is already taken.");
         }

@@ -48,10 +48,10 @@ public class MemberController extends MyModelMapper<Member, MemberResponseDto, M
         return convertManyToDTO(memberService.getAllMembersIdentityCheckAndDeletionCheck(isIdentityCheck, isDeletionRequested));
     }
 
-    @GetMapping("/members/{memberId}")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    ResponseEntity<MemberResponseDto> getById(@PathVariable Long memberId) {
-        Member member = this.memberService.getEntityById(memberId);
+    @GetMapping("/members/{idMember}")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
+    ResponseEntity<MemberResponseDto> getById(@PathVariable Long idMember) {
+        Member member = this.memberService.getEntityById(idMember);
 
         return new ResponseEntity<>(convertToDto(member), HttpStatus.OK);
     }
@@ -80,35 +80,35 @@ public class MemberController extends MyModelMapper<Member, MemberResponseDto, M
         return new ResponseEntity<>(convertToDto(newMember), HttpStatus.CREATED);
     }
 
-    @PatchMapping("/members/{memberId}")
+    @PatchMapping("/members/{idMember}")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
-    public ResponseEntity<?> deletionRequest(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> deletionRequest(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
 
-        Member deleteMember = this.memberService.getEntityById(memberId);
+        Member deleteMember = this.memberService.getEntityById(idMember);
         deleteMember = this.memberService.deleteRequest(loginMember, deletedCreateDto.getDeletedComment(), deleteMember);
 
         return new ResponseEntity<>(convertToDto(deleteMember), HttpStatus.OK);
     }
 
-    @PatchMapping("/members/{memberId}/passwords")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #memberId == authentication.principal.getIdMember())")
-    public ResponseEntity<?> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    @PatchMapping("/members/{idMember}/passwords")
+    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
+    public ResponseEntity<?> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
 
-        Member updateMember = this.memberService.getEntityById(memberId);
+        Member updateMember = this.memberService.getEntityById(idMember);
 
         updateMember = this.memberService.changePassword(changePasswordPatchDto.getOldPassword(), changePasswordPatchDto.getNewPassword(), updateMember);
 
         return new ResponseEntity<>(convertToDto(updateMember), HttpStatus.OK);
     }
 
-    @PutMapping("/members/{memberId}")
-    public ResponseEntity<?> update(@Validated @RequestBody MemberPutDto updateMemberDto, @PathVariable Long memberId, @AuthenticationPrincipal Member loginMember) {
+    @PutMapping("/members/{idMember}")
+    public ResponseEntity<?> update(@Validated @RequestBody MemberPutDto updateMemberDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
 
         if (updateMemberDto.getIdentityCheck() && !loginMember.hasRole(RoleTypeEnum.ROLE_GOD_ADMIN)) {
             throw new AccessDeniedException("You do not have rights to change attributes of identity check user.");
         }
 
-        Member member = this.memberService.getEntityById(memberId);
+        Member member = this.memberService.getEntityById(idMember);
 
         if (memberService.existsByActiveEmail(updateMemberDto.getActiveEmail()) && !member.getActiveEmail().equals(updateMemberDto.getActiveEmail())) {
             throw new AttributeOfEntityTakenException("Email is already taken!");

@@ -12,8 +12,8 @@ import java.util.List;
 public interface GymAccessLogRepository extends JpaRepository<GymAccessLog, Long> {
 
     @Query("SELECT e FROM GymAccessLog e WHERE  " +
-            " e.fitnessCard.member.idMember = :memberId "
+            " e.fitnessCard.member.idMember = :idMember "
     )
-    Iterable<GymAccessLog> findByMemberId(Long memberId);
+    Iterable<GymAccessLog> findByMemberId(Long idMember);
 
 }

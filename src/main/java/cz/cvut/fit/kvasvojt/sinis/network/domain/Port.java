@@ -34,7 +34,7 @@ public class Port extends CreatedDeleted {
 
 
     @ManyToOne
-    @JoinColumn(name = "socket_id", referencedColumnName = "id_socket")
+    @JoinColumn(name = "id_socket", referencedColumnName = "id_socket")
     private Socket socket;
 
     public Port() {

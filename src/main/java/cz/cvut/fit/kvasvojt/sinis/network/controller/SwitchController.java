@@ -43,9 +43,9 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
 
 
     @Override
-    @PatchMapping("/switches/{switchId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long switchId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, switchId, loginMember);
+    @PatchMapping("/switches/{idSwitch}")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idSwitch, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idSwitch, loginMember);
     }
 
     @Override

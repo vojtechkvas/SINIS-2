@@ -29,8 +29,8 @@ public class CandidateService extends AbstractDeletedAndMemberService<Candidate>
         return this.candidateRepository;
     }
 
-    public Iterable<Candidate> getByMemberId(Long memberId) {
-        return candidateRepository.findByMemberId(memberId);
+    public Iterable<Candidate> getByMemberId(Long idMember) {
+        return candidateRepository.findByMemberId(idMember);
     }
 
 

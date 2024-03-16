@@ -37,9 +37,9 @@ public abstract class AbstractDeleteController<Entity extends CreatedDeleted, Re
     }
 
 
-    protected Entity convertToEntity(PostDTO dto, Member member) {
+    protected Entity convertToEntity(PostDTO dto, Member createdBy) {
         Entity entity = convertToEntity(dto);
-        entity.setCreatedBy(member);
+        entity.setCreatedBy(createdBy);
 
         return entity;
     }

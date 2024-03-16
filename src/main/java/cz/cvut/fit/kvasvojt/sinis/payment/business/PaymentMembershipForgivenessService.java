@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
+import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
@@ -7,6 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMembershipForgiveness;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMembershipForgivenessCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentMembershipForgivenessRepository;
 import org.springframework.stereotype.Service;
 
@@ -14,10 +16,17 @@ import org.springframework.stereotype.Service;
 public class PaymentMembershipForgivenessService extends AbstractDeletedService<PaymentMembershipForgiveness> {
     private final PaymentMembershipForgivenessRepository paymentMembershipForgivenessRepository;
     private final MembershipService membershipService;
+    private final MembershipTypeService membershipTypeService;
+    private final MemberService memberService;
+    private final SemesterService semesterService;
 
-    public PaymentMembershipForgivenessService(PaymentMembershipForgivenessRepository paymentMembershipForgivenessRepository, MembershipService membershipService) {
+
+    public PaymentMembershipForgivenessService(PaymentMembershipForgivenessRepository paymentMembershipForgivenessRepository, MembershipService membershipService, MembershipTypeService membershipTypeService, MemberService memberService, SemesterService semesterService) {
         this.paymentMembershipForgivenessRepository = paymentMembershipForgivenessRepository;
         this.membershipService = membershipService;
+        this.membershipTypeService = membershipTypeService;
+        this.memberService = memberService;
+        this.semesterService = semesterService;
     }
 
     @Override
@@ -26,16 +35,21 @@ public class PaymentMembershipForgivenessService extends AbstractDeletedService<
     }
 
 
-    public Iterable<PaymentMembershipForgiveness> getByMembership_Member_Id(Long memberId) {
-        return paymentMembershipForgivenessRepository.findByMembership_Member_Id(memberId);
+    public Iterable<PaymentMembershipForgiveness> getByMembership_Member_Id(Long idMember) {
+        return paymentMembershipForgivenessRepository.findByMembership_Member_Id(idMember);
     }
 
-    public PaymentMembershipForgiveness create(Member loginMember, String createdComment, Member member, MembershipType membershipType, Semester semester) {
+    public PaymentMembershipForgiveness create(PaymentMembershipForgivenessCreateDto paymentMembershipForgivenessCreateDto, Member loginMember) {
+
+        Member member = this.memberService.getValidEntityById(paymentMembershipForgivenessCreateDto.getIdMember());
+        Semester semester = this.semesterService.getEntityById(paymentMembershipForgivenessCreateDto.getIdSemester());
+        MembershipType membershipType = this.membershipTypeService.getByMembershipType(paymentMembershipForgivenessCreateDto.getMembershipType());
+
 
         Membership newMembership = new Membership(member, membershipType, semester);
         newMembership = membershipService.create(newMembership);
 
-        PaymentMembershipForgiveness paymentMembershipForgiveness = new PaymentMembershipForgiveness(loginMember, createdComment, newMembership);
+        PaymentMembershipForgiveness paymentMembershipForgiveness = new PaymentMembershipForgiveness(loginMember, paymentMembershipForgivenessCreateDto.getCreatedComment(), newMembership);
         paymentMembershipForgiveness = create(paymentMembershipForgiveness);
 
         return paymentMembershipForgiveness;

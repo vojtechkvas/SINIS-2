@@ -9,6 +9,10 @@ import lombok.Data;
 @Data
 public class PrintCreateDto {
 
+
+    @NotNull(message = "MemberId cannot be blank.")
+    private Long idMember;
+
     @Positive(message = "Pages must be positive.")
     private int pages;
 

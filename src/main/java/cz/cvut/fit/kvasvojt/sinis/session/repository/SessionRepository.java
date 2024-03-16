@@ -13,18 +13,18 @@ import java.util.Collection;
 public interface SessionRepository extends JpaRepository<Session, Long> {
 
     @Query("SELECT e FROM Session e WHERE  " +
-            " e.device.member.idMember = :memberId "
+            " e.device.member.idMember = :idMember "
     )
-    Iterable<Session> findByMemberId(Long memberId);
+    Iterable<Session> findByMemberId(Long idMember);
 
 
-    Iterable<Session> findByDeviceId(Long memberId);
+    Iterable<Session> findByDeviceId(Long idMember);
 
     @Query(value = "SELECT s.* FROM session s " +
             "LEFT JOIN device d ON s.id_device = d.id_device " +
             "LEFT JOIN member m ON d.id_member = m.id_member " +
             "WHERE " +
-            "(:memberId IS NULL OR (m.id_member = :memberId)) " +
+            "(:idMember IS NULL OR (m.id_member = :idMember)) " +
             "AND (:deviceId IS NULL OR d.id_device = :deviceId) " +
             "AND (:sessionStart = '' OR s.session_start >= :sessionStart) " +
             "AND (s.session_stop <= :sessionStop) " +
@@ -36,7 +36,7 @@ public interface SessionRepository extends JpaRepository<Session, Long> {
             , nativeQuery = true
     )
     Collection<Session> findFiltered(
-            @Param("memberId") Long memberId,
+            @Param("idMember") Long idMember,
             @Param("deviceId") Long deviceId,
             @Param("sessionStart") LocalDateTime sessionStart,
             @Param("sessionStop") LocalDateTime sessionStop,

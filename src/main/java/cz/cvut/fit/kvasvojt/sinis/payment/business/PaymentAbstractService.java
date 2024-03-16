@@ -36,7 +36,7 @@ public abstract class PaymentAbstractService<T extends PaymentAbstract> extends 
 
 
         try {
-            Member payer = memberService.getEntityById(newPayment.getPayerId());
+            Member payer = memberService.getValidEntityById(newPayment.getPayerId());
             paymentMappingService.createFromPayment(newPayment, payer);
         } catch (NumberFormatException | EntityNotFoundException e) {
             logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because it cannot be mapped to user.");

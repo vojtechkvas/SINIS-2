@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
+import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
@@ -26,13 +27,15 @@ public class PrintService extends AbstractService<Print> {
     private final TransactionService transactionService;
     private final ResourceService resourceService;
     private final ResourceUseService resourceUseService;
+    private final MemberService memberService;
 
 
-    public PrintService(PrintRepository printRepository, TransactionService transactionService, ResourceService resourceService, ResourceUseService resourceUseService) {
+    public PrintService(PrintRepository printRepository, TransactionService transactionService, ResourceService resourceService, ResourceUseService resourceUseService, MemberService memberService) {
         this.printRepository = printRepository;
         this.transactionService = transactionService;
         this.resourceService = resourceService;
         this.resourceUseService = resourceUseService;
+        this.memberService = memberService;
     }
 
     @Override
@@ -42,7 +45,9 @@ public class PrintService extends AbstractService<Print> {
 
 
     @Transactional
-    public Print create(Member loginMember, PrintCreateDto printCreateDto, Member member) {
+    public Print create(Member loginMember, PrintCreateDto printCreateDto) {
+
+        Member member = memberService.getValidEntityById(printCreateDto.getIdMember());
 
         TransactionSums balance = transactionService.getBalanceOfMember(member);
 
@@ -129,7 +134,6 @@ public class PrintService extends AbstractService<Print> {
         Resource a4 = resourceService.getCurrentType(PrinterResourceEnum.A4);
 
 
-
         HashMap<PrinterResourceEnum, Resource> hashMap = new HashMap<>();
 
         hashMap.put(PrinterResourceEnum.CYAN, cyan);
@@ -146,11 +150,11 @@ public class PrintService extends AbstractService<Print> {
         return hashMap;
     }
 
-    public Iterable<Print> getByMemberId(Long memberId, Boolean isNotDeleted) {
+    public Iterable<Print> getByMemberId(Long idMember, Boolean isNotDeleted) {
         if (isNotDeleted) {
-            return printRepository.findByMemberIdAndDeletedAtIsNull(memberId);
+            return printRepository.findByMemberIdAndDeletedAtIsNull(idMember);
         } else {
-            return printRepository.findByMemberId(memberId);
+            return printRepository.findByMemberId(idMember);
         }
     }
 }

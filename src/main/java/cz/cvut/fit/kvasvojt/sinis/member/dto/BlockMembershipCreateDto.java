@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedAndMemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedCreateDto;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class BlockMembershipCreateDto extends CreatedCreateDto {
+public class BlockMembershipCreateDto extends CreatedAndMemberCreateDto {
 
     @NotNull(message = "Membership type cannot be blank.")
     private MembershipTypeEnum membershipType;

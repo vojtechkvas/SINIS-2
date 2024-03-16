@@ -14,6 +14,16 @@ import java.util.List;
 @Data
 public class PaymentMappingCreateDto extends CreatedCreateDto {
 
+
+    @NotNull(message = "idMember cannot be blank.")
+    private Long idMember;
+
+    @NotNull(message = "idSemester cannot be blank.")
+    private Long idSemester;
+
+    @NotNull(message = "idPayment cannot be blank.")
+    private Long idPayment;
+
     @NotNull(message = "Type cannot be blank.")
     private PaymentMappingTypeEnum type;
 

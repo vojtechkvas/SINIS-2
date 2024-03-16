@@ -13,7 +13,7 @@ import java.util.List;
 
 @Repository
 public interface MembershipRepository extends JpaRepository<Membership, Long> {
-    List<Membership> findByMemberId(Long memberId);
+    List<Membership> findByMemberId(Long idMember);
 
 
     @Query("SELECT ms FROM Membership ms " +
@@ -36,7 +36,7 @@ public interface MembershipRepository extends JpaRepository<Membership, Long> {
             "AND pm.deletedAt IS NULL " +
             "))"
     )
-    Iterable<Membership> findByMemberIdAndDeletedAtIsNull(Long memberId);
+    Iterable<Membership> findByMemberIdAndDeletedAtIsNull(Long idMember);
 
 
     @Query("SELECT COUNT(ms) > 0 FROM Membership ms " +

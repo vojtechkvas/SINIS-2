@@ -38,9 +38,9 @@ public interface PaymentMappingRepository extends CreatedDeletedJpaRepository<Pa
             "LEFT JOIN Transaction t ON t.paymentMapping = pm " +
             "JOIN Member m ON ms.member = m " +
 
-            "WHERE m.idMember = :memberId  "
+            "WHERE m.idMember = :idMember  "
     )
-    Iterable<PaymentMapping> findByMemberId(Long memberId);
+    Iterable<PaymentMapping> findByMemberId(Long idMember);
 
 
     @Query("SELECT pm FROM PaymentMapping pm   " +
@@ -50,11 +50,11 @@ public interface PaymentMappingRepository extends CreatedDeletedJpaRepository<Pa
             "LEFT JOIN Transaction t ON t.paymentMapping = pm " +
             "JOIN Member m ON ms.member = m " +
 
-            "WHERE m.idMember = :memberId " +
+            "WHERE m.idMember = :idMember " +
             "AND pm.deletedAt IS NULL  " +
             " "
     )
-    Iterable<PaymentMapping> findByMemberIdAndDeletedAtIsNull(Long memberId);
+    Iterable<PaymentMapping> findByMemberIdAndDeletedAtIsNull(Long idMember);
 
     @Query("SELECT pm FROM PaymentMapping pm   " +
             "WHERE pm.payment = :payment " +

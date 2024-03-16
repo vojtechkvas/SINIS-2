@@ -1,7 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.election.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedAndMemberCreateDto;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -9,6 +10,8 @@ import lombok.EqualsAndHashCode;
 @Data
 public class CandidateCreateDto extends CreatedAndMemberCreateDto {
 
-    @NotBlank(message = "description cannot be blank")
-    private String file;
+    @Positive(message = "idElection must be a positive integer.")
+    @NotNull(message = "idElection cannot be blank.")
+    private Long idElection;
+
 }

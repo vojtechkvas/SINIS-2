@@ -16,5 +16,6 @@ public class GymAccessLogResponseDto extends CreatedResponseDto {
     private FitnessReaderEnum reader;
     private LocalDateTime entryAt;
     private boolean isEntry;
+    private FitnessCardResponseDto fitnessCard;
 
 }

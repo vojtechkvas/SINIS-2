@@ -5,11 +5,11 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMembe
 
 public abstract class AbstractDeletedAndMemberService<T extends CreatedDeletedAndMember> extends AbstractDeletedService<T> {
 
-    public Iterable<T> getByMemberId(Long memberId, Boolean isNotDeleted) {
+    public Iterable<T> getByMemberId(Long idMember, Boolean isNotDeleted) {
         if (isNotDeleted) {
-            return getRepository().findByMemberIdAndDeletedAtIsNull(memberId);
+            return getRepository().findByMemberIdAndDeletedAtIsNull(idMember);
         } else {
-            return getRepository().findByMemberId(memberId);
+            return getRepository().findByMemberId(idMember);
         }
     }
 

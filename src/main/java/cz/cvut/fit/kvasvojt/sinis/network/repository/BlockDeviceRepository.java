@@ -11,27 +11,27 @@ import java.util.List;
 public interface BlockDeviceRepository extends CreatedDeletedJpaRepository<BlockDevice, Long> {
 
     @Query("SELECT e FROM BlockDevice e WHERE  " +
-            " e.device.member.idMember = :memberId "
+            " e.device.member.idMember = :idMember "
 
     )
-    Iterable<BlockDevice> findByMemberId(Long memberId);
+    Iterable<BlockDevice> findByMemberId(Long idMember);
 
     @Query("SELECT e FROM BlockDevice e WHERE  " +
-            " e.device.member.idMember = :memberId " +
+            " e.device.member.idMember = :idMember " +
             "AND e.deletedAt IS NOT NULL  " +
             "   "
 
     )
-    Iterable<BlockDevice> findByMemberIdDeleted(Long memberId);
+    Iterable<BlockDevice> findByMemberIdDeleted(Long idMember);
 
     @Query("SELECT e FROM BlockDevice e WHERE  " +
-            " e.device.member.idMember = :memberId " +
+            " e.device.member.idMember = :idMember " +
             "AND e.deletedAt IS  NULL  " +
             "   "
     )
-    Iterable<BlockDevice> findByMemberIdNotDeleted(Long memberId);
+    Iterable<BlockDevice> findByMemberIdNotDeleted(Long idMember);
 
     Iterable<BlockDevice> findByDeviceIdAndDeletedAtIsNull(Long deviceId);
 
-    Iterable<BlockDevice> findByDeviceId(Long memberId);
+    Iterable<BlockDevice> findByDeviceId(Long idMember);
 }
