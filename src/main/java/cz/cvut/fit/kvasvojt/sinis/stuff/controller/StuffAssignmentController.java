@@ -41,12 +41,9 @@ public class StuffAssignmentController extends AbstractDeleteAndMemberController
     // @PreAuthorize("hasRole('ROLE_GOD_ADMIN')")
 
     public ResponseEntity<?> create(@RequestBody @Validated StuffAssignmentCreateDto stuffAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
-        System.out.println(" newStuffAssignment newStuffAssignment");
+
         StuffAssignment newStuffAssignment = convertToEntity(stuffAssignmentCreateDto, loginMember);
-        System.out.println("newStuffAssignment");
-        System.out.println(newStuffAssignment.getMember());
-        System.out.println(newStuffAssignment.getStuff());
-        System.out.println(newStuffAssignment);
+
         newStuffAssignment = this.stuffAssignmentService.create(newStuffAssignment);
 
         return new ResponseEntity<>(convertToDto(newStuffAssignment), HttpStatus.CREATED);

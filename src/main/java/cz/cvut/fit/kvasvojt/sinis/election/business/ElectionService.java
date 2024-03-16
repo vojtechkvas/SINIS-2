@@ -26,11 +26,6 @@ public class ElectionService extends AbstractDeletedService<Election> {
     }
 
     public boolean isElectionFraudPresent(Long electionId) {
-/*
-        System.out.println( electionRepository.isElectionFraudPresent2(electionId)  );
-        System.out.println( electionRepository.isElectionFraudPresent22(electionId)  );
-        System.out.println( electionRepository.isElectionFraudPresent3(electionId)  );
-*/
         return electionRepository.isElectionFraudPresent(electionId);
     }
 

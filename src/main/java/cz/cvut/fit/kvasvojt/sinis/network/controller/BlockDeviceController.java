@@ -43,12 +43,11 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     }
 
 
-    @PostMapping("/devices/{netDeviceId}/block-devices")
-    public ResponseEntity<?> create(@Validated @RequestBody BlockDeviceCreateDto blockDeviceCreateDto, @PathVariable Long netDeviceId, @AuthenticationPrincipal Member loginMember) {
-        Device device = this.deviceService.getEntityById(netDeviceId);
+    @PostMapping("/block-devices")
+    public ResponseEntity<?> create(@Validated @RequestBody BlockDeviceCreateDto blockDeviceCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        BlockDevice newBlockDevice = convertToEntity(blockDeviceCreateDto, loginMember, device);
 
+        BlockDevice newBlockDevice = convertToEntity(blockDeviceCreateDto, loginMember);
         newBlockDevice = this.blockDeviceService.create(newBlockDevice);
 
         return new ResponseEntity<>(convertToDto(newBlockDevice), HttpStatus.CREATED);
@@ -76,9 +75,11 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
         return BlockDeviceResponseDto.class;
     }
 
-    protected BlockDevice convertToEntity(BlockDeviceCreateDto deviceCreateDto, Member createdBy, Device device) {
-        BlockDevice newBlockDevice = convertToEntity(deviceCreateDto);
-        newBlockDevice.setCreatedBy(createdBy);
+    protected BlockDevice convertToEntity(BlockDeviceCreateDto deviceCreateDto, Member createdBy) {
+
+        Device device = this.deviceService.getEntityById(deviceCreateDto.getIdDevice());
+
+        BlockDevice newBlockDevice = super.convertToEntity(deviceCreateDto, createdBy);
         newBlockDevice.setDevice(device);
 
         return newBlockDevice;

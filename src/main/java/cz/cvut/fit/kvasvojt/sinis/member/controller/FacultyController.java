@@ -12,7 +12,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class FacultyController extends MyModelMapper<Faculty, FacultyResponseDto, FacultyCreateDto> {
@@ -32,19 +35,21 @@ public class FacultyController extends MyModelMapper<Faculty, FacultyResponseDto
         return convertManyToDTO(facultyService.getAll());
     }
 
-    @PostMapping("/universities/{universityId}/faculties")
+    @PostMapping("/faculties")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR')")
-    public ResponseEntity<?> create(@Validated @RequestBody FacultyCreateDto newFaculty, @PathVariable Long universityId) {
+    public ResponseEntity<?> create(@Validated @RequestBody FacultyCreateDto newFaculty) {
 
-        University university = this.universityService.getEntityById(universityId);
-
-        Faculty newEntityFaculty = this.facultyService.create(convertToEntity(newFaculty, university));
+        Faculty newEntityFaculty = this.facultyService.create(convertToEntity(newFaculty));
 
         return new ResponseEntity<>(convertToDto(newEntityFaculty), HttpStatus.CREATED);
     }
 
-    private Faculty convertToEntity(FacultyCreateDto facultyCreateDto, University university) {
-        Faculty faculty = modelMapper.map(facultyCreateDto, Faculty.class);
+    @Override
+    protected Faculty convertToEntity(FacultyCreateDto facultyCreateDto) {
+
+        University university = this.universityService.getEntityById(facultyCreateDto.getIdUniversity());
+
+        Faculty faculty = super.convertToEntity(facultyCreateDto);
         faculty.setUniversity(university);
         return faculty;
     }

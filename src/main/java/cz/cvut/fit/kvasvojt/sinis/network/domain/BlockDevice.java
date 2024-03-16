@@ -23,7 +23,6 @@ public class BlockDevice extends CreatedDeleted implements EntityWithId {
     @JoinColumn(name = "id_device", nullable = false)
     private Device device;
 
-
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "blocked_end", nullable = false)
     private LocalDateTime blockedEnd;

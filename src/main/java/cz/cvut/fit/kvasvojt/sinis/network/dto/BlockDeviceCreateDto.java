@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedCreateDto;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -12,6 +13,10 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class BlockDeviceCreateDto extends CreatedCreateDto {
+
+    @Positive(message = "idDevice must be a positive integer.")
+    @NotNull(message = "idDevice cannot be blank.")
+    private Long idDevice;
 
     @NotBlank(message = "Message for block member cannot be blank.")
     private String messageForBlockMember;

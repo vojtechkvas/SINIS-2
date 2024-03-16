@@ -35,33 +35,14 @@ public class TransactionController extends AbstractDeleteAndMemberController<Tra
 
     @PostMapping("/transactions")
     public ResponseEntity<?> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {
-        System.out.println("newTransaction");
+
         Transaction newTransaction = convertToEntity(transactionCreateDto, loginMember);
 
-
-        System.out.println("newTransaction2");
-
-        System.out.println(newTransaction);
-        System.out.println(newTransaction);
-        System.out.println(newTransaction);
         newTransaction = this.transactionService.create(newTransaction);
 
         return new ResponseEntity<>(convertToDto(newTransaction), HttpStatus.CREATED);
     }
 
-    /*
-    protected Transaction convertToEntity(Member createdBy, TransactionCreateDto dto, Long idMember) {
-
-        Member member = this.memberService.getEntityById(idMember);
-
-        Transaction newTransaction = convertToEntity(dto, createdBy);
-
-        newTransaction.setMember(member);
-
-
-        return newTransaction;
-    }
-*/
 
     @Override
     @PatchMapping("/transactions/{transactionId}")

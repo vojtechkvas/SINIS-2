@@ -37,8 +37,6 @@ public class ElectionResultController extends AbstractDeleteController<Election,
             throw new TimeConflictException("Results can be access only after publish date: " + election.getResultPublish());
         }
 
-        System.out.println("electionService.existsCandidateWithoutOfflineVotes(election)");
-        System.out.println(electionService.existsCandidateWithoutOfflineVotes(election));
         if (electionService.existsCandidateWithoutOfflineVotes(election)) {
             throw new CandidateDoesNotHaveOfflineVotesException("Some Candidate does not have offline votes.");
         }
