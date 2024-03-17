@@ -36,7 +36,7 @@ public class FacultyController extends MyModelMapper<Faculty, FacultyResponseDto
     }
 
     @PostMapping("/faculties")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR')")
+    @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody FacultyCreateDto newFaculty) {
 
         Faculty newEntityFaculty = this.facultyService.create(convertToEntity(newFaculty));
@@ -54,18 +54,6 @@ public class FacultyController extends MyModelMapper<Faculty, FacultyResponseDto
         return faculty;
     }
 
-    /*
-        private FacultyResponseDto convertToDto(Faculty faculty) {
-            return modelMapper.map(faculty, FacultyResponseDto.class);
-        }
-
-        private Iterable<FacultyResponseDto> convertManyToDTO(Iterable<Faculty> faculties) {
-            return StreamSupport.stream(faculties.spliterator(), false).toList()
-                    .stream()
-                    .map(this::convertToDto)
-                    .collect(toList());
-        }
-    */
     @Override
     protected Class<Faculty> getEntityClass() {
         return Faculty.class;

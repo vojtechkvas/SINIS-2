@@ -1,10 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.PreferredLangEnum;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 
 @Data
@@ -21,6 +18,10 @@ public class MemberPutDto {
 
     @NotNull(message = "Identity check cannot be blank")
     private Boolean identityCheck;
+
+    @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=\\S+$).{8,}$|^$",
+            message = "Password must contain at least one digit, one lowercase letter, one uppercase letter, and be at least 8 characters long, or it can be empty.")
+    private String password;
 
     @NotBlank(message = "Active email cannot be blank")
     @Email(message = "Invalid email")

@@ -120,7 +120,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             sysMember = memberRepository.save(sysMember);
         } catch (Exception e) {
-          //      System.out.println(e.getMessage());
+            //      System.out.println(e.getMessage());
         }
 
 
@@ -135,7 +135,7 @@ public class DataLoader implements CommandLineRunner {
             roleAssignmentRepository.save(roleAssignment1);
 
         } catch (Exception e) {
-          //      System.out.println(e.getMessage());
+            //      System.out.println(e.getMessage());
         }
 
         createUser("netAdmin", RoleTypeEnum.ROLE_NET_ADMIN, sysMember, birthCountry);
@@ -169,7 +169,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             roleRepository.saveAll(roleList);
         } catch (Exception e) {
-          //      System.out.println(e.getMessage());
+            //      System.out.println(e.getMessage());
         }
 
     }
@@ -199,7 +199,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             member = memberRepository.save(member);
         } catch (Exception e) {
-          //      System.out.println(e.getMessage());
+            //      System.out.println(e.getMessage());
         }
 
         try {
@@ -213,7 +213,7 @@ public class DataLoader implements CommandLineRunner {
 
 
         } catch (Exception e) {
-          //      System.out.println(e.getMessage());
+            //      System.out.println(e.getMessage());
         }
 
 
@@ -229,7 +229,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             stuffRepository.saveAll(stuffList);
         } catch (Exception e) {
-          //      System.out.println(e.getMessage());
+            //      System.out.println(e.getMessage());
         }
     }
 
@@ -248,7 +248,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             resourceRepository.saveAll(printerResourceList);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
     }
 
@@ -467,7 +467,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             countryRepository.saveAll(countryList);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
 
     }
@@ -581,13 +581,13 @@ public class DataLoader implements CommandLineRunner {
         try {
             universityRepository.saveAll(universityList);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
 
         try {
             facultyRepository.saveAll(facultyList);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
     }
 
@@ -678,7 +678,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             roomList = roomRepository.saveAll(roomList);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
         switchAndPort(sysMember, roomList);
     }
@@ -698,7 +698,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             switchList = switchRepository.saveAll(switchList);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
 
         List<Socket> socketList = new ArrayList<>();
@@ -719,7 +719,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             socketList = socketRepository.saveAll(socketList);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
 
 
@@ -732,7 +732,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             portRepository.save(port);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
     }
 
@@ -749,7 +749,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             membershipTypeRepository.saveAll(membershipTypeList);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
     }
 
@@ -763,7 +763,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             semesterRepository.saveAll(semesterTypeList);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
     }
 
@@ -779,7 +779,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             electionTypeRepository.saveAll(electionTypeList);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
 
     }
@@ -3600,7 +3600,7 @@ public class DataLoader implements CommandLineRunner {
             ipAddressList.add(new IpAddress(InetAddress.getByName("10.50.108.0")));
 
         } catch (UnknownHostException e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
         /*
             try {
@@ -3615,7 +3615,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             ipAddressRepository.saveAll(ipAddressList);
         } catch (Exception e) {
-          //    System.out.println(e.getMessage());
+            //    System.out.println(e.getMessage());
         }
     }
 }

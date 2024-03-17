@@ -21,14 +21,13 @@ import java.util.Optional;
 
 @Service
 public class PaymentMappingService extends AbstractDeletedService<PaymentMapping> {
+    private static final Logger logger = LoggerFactory.getLogger(PaymentMappingService.class);
     private final PaymentMappingRepository paymentMappingRepository;
     private final MembershipService membershipService;
     private final TransactionService transactionService;
     private final SemesterService semesterService;
     private final MembershipTypeService membershipTypeService;
-
     private final MemberService memberService;
-    private static final Logger logger = LoggerFactory.getLogger(PaymentMappingService.class);
 
 
     public PaymentMappingService(PaymentMappingRepository paymentMappingRepository, MembershipService membershipService, TransactionService transactionService, SemesterService semesterService, MembershipTypeService membershipTypeService, MemberService memberService) {

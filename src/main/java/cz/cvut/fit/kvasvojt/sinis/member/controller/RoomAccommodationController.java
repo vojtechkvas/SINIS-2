@@ -36,13 +36,14 @@ public class RoomAccommodationController extends AbstractDeleteAndMemberControll
 
     @Override
     @GetMapping("/members/{idMember}/room-accommodations")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     public Iterable<RoomAccommodationResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
     @PostMapping("/room-accommodations")
+    @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
     public ResponseEntity<?> create(@RequestBody RoomAccommodationCreateDto roomAccommodationCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         RoomAccommodation newRoomAccommodation = convertToEntity(roomAccommodationCreateDto, loginMember);
@@ -54,10 +55,10 @@ public class RoomAccommodationController extends AbstractDeleteAndMemberControll
 
 
     @Override
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
-    @PatchMapping(value = "/room-accommodations/{roomAccommodationId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long roomAccommodationId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, roomAccommodationId, loginMember);
+    @PatchMapping(value = "/room-accommodations/{idRoomAccommodation}")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idRoomAccommodation).getMember().getIdMember())")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idRoomAccommodation, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idRoomAccommodation, loginMember);
     }
 
     @Override

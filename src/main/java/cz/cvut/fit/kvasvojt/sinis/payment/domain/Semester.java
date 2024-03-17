@@ -43,11 +43,6 @@ public class Semester implements EntityWithId {
     @JoinColumn(name = "updated_by", referencedColumnName = "id_member")
     private Member updatedBy;
 
-    @Override
-    public Long getId() {
-        return idSemester;
-    }
-
     public Semester() {
         this.updatedAt = LocalDateTime.now();
     }
@@ -69,6 +64,11 @@ public class Semester implements EntityWithId {
         this.endOfSemester = endOfSemester;
         this.startOfMappingPayment = startOfMappingPayment;
         this.endOfMappingPayment = endOfMappingPayment;
+    }
+
+    @Override
+    public Long getId() {
+        return idSemester;
     }
 
     public void setUpdatedBy(Member updatedBy) {

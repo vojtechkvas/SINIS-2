@@ -11,9 +11,9 @@ import org.springframework.stereotype.Component;
 @Component
 @EnableScheduling
 public class MemberCleanupScheduler {
+    private static final Logger logger = LoggerFactory.getLogger(MemberCleanupScheduler.class);
     private final MemberService memberService;
     private final MemberRepository memberRepository;
-    private static final Logger logger = LoggerFactory.getLogger(MemberCleanupScheduler.class);
 
     public MemberCleanupScheduler(MemberService memberService, MemberRepository memberRepository) {
         this.memberService = memberService;

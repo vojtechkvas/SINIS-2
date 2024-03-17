@@ -27,11 +27,6 @@ public abstract class PaymentAbstract extends CreatedDeleted {
         super();
     }
 
-    public Long getId() {
-        return idPayment;
-    }
-
-
     public PaymentAbstract(
             Member createdBy,
             String createdComment,
@@ -42,6 +37,10 @@ public abstract class PaymentAbstract extends CreatedDeleted {
 
         this.sum = sum;
         this.note = note;
+    }
+
+    public Long getId() {
+        return idPayment;
     }
 
     public abstract boolean isMappedToMembership();

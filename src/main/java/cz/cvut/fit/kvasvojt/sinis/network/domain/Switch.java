@@ -26,12 +26,12 @@ public class Switch extends CreatedDeleted {
         this.name = name;
     }
 
+    public Switch() {
+        super();
+    }
+
     @Override
     public Long getId() {
         return idSwitch;
-    }
-
-    public Switch() {
-        super();
     }
 }

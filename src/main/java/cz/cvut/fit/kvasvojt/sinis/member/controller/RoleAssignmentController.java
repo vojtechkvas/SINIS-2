@@ -6,7 +6,6 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.RoleService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoleAssignment;
-import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleAssignmentCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleAssignmentResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
@@ -34,23 +33,14 @@ public class RoleAssignmentController extends AbstractDeleteAndMemberController<
 
     @Override
     @GetMapping("/members/{idMember}/role-assignments")
-    @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or hasRole('ROLE_HEAD_OF_NET_ADMINS') or (hasRole('ROLE_HEAD_OF_GYM_ADMINS') and #idMember == authentication.principal.getIdMember())")
+    @PreAuthorize("@memberAuthorization.isRegistrarOfRoleOrOwner(authentication, #idMember)")
     public Iterable<RoleAssignmentResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
-
-    //    @PreAuthorize("hasRole(#role.name())")
-//    @PreAuthorize("hasRole(#role.name())")
-    // @PreAuthorize("@yourAuthorizationService.canCreateMember(#newMemberDto, principal)")
-    //
     @PostMapping("/role-assignments")
-    @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or hasRole('ROLE_HEAD_OF_NET_ADMINS') or hasRole('ROLE_HEAD_OF_GYM_ADMINS')")
+    @PreAuthorize("@memberAuthorization.isRegistrarOfRolePost(authentication, roleAssignmentCreateDto)")
     public ResponseEntity<?> create(@RequestBody @Validated RoleAssignmentCreateDto roleAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
-
-        if (roleAssignmentCreateDto.getRole() == RoleTypeEnum.ROLE_GYM_ADMIN && (loginMember.hasRole(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS))) {
-
-        }
 
         RoleAssignment newRoleAssignment = convertToEntity(roleAssignmentCreateDto, loginMember);
         newRoleAssignment = this.roleAssignmentService.create(newRoleAssignment);
@@ -61,10 +51,10 @@ public class RoleAssignmentController extends AbstractDeleteAndMemberController<
 
 
     @Override
-    @PatchMapping("/role-assignments/{roleAssignmentsId}")
-    @PreAuthorize("hasRole('ROLE_CHAIR_MAN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long roleAssignmentsId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, roleAssignmentsId, loginMember);
+    @PatchMapping("/role-assignments/{idRoleAssignment}")
+    @PreAuthorize("@memberAuthorization.isRegistrarOfRoleOrOwner(authentication, @roleAssignmentService.getEntityById(#idRoleAssignment) )")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idRoleAssignment, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idRoleAssignment, loginMember);
     }
 
 
@@ -73,7 +63,6 @@ public class RoleAssignmentController extends AbstractDeleteAndMemberController<
         Role role = this.roleService.getByType(roleAssignmentCreateDto.getRole());
 
         RoleAssignment newRoleAssignment = super.convertToEntity(roleAssignmentCreateDto, loginMember);
-
         newRoleAssignment.setRole(role);
 
         return newRoleAssignment;

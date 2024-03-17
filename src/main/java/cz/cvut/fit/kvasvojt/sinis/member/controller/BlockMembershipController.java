@@ -34,14 +34,14 @@ public class BlockMembershipController extends AbstractDeleteAndMemberController
 
     @Override
     @GetMapping("/members/{idMember}/block-memberships")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     public Iterable<BlockMembershipResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
     @PostMapping("/block-memberships")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #blockMembershipCreateDto)")
     public ResponseEntity<?> create(@Validated @RequestBody BlockMembershipCreateDto blockMembershipCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         BlockMembership newBlockMembership = convertToEntity(blockMembershipCreateDto, loginMember);
@@ -53,10 +53,10 @@ public class BlockMembershipController extends AbstractDeleteAndMemberController
 
 
     @Override
-    @PatchMapping("/block-memberships/{blockMembershipId}")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long blockMembershipId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, blockMembershipId, loginMember);
+    @PatchMapping("/block-memberships/{idBlockMembership}")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idBlockMembership).getMember().getIdMember() )")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idBlockMembership, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idBlockMembership, loginMember);
     }
 
     @Override

@@ -34,12 +34,12 @@ public class Print implements EntityWithId {
         this.transaction = transaction;
     }
 
+    public Print() {
+        super();
+    }
+
     @Override
     public Long getId() {
         return idPrint;
-    }
-
-    public Print() {
-        super();
     }
 }

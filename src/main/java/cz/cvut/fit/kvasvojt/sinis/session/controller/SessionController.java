@@ -31,6 +31,23 @@ public class SessionController extends MyModelMapper<Session, SessionResponseDto
         this.sessionService = sessionService;
     }
 
+    public static boolean isIPv4(String input) {
+        try {
+            InetAddress inetAddress = InetAddress.getByName(input);
+            return (inetAddress instanceof Inet4Address) && inetAddress.getHostAddress().equals(input);
+        } catch (UnknownHostException ex) {
+            return false;
+        }
+    }
+
+    public static boolean isIPv6(String input) {
+        try {
+            InetAddress inetAddress = InetAddress.getByName(input);
+            return (inetAddress instanceof Inet6Address);
+        } catch (UnknownHostException ex) {
+            return false;
+        }
+    }
 
     @GetMapping("/sessions")
     Iterable<SessionResponseDto> getAll(
@@ -67,7 +84,6 @@ public class SessionController extends MyModelMapper<Session, SessionResponseDto
         return convertManyToDTO(sessionList);
     }
 
-
     @PostMapping("/sessions")
     public ResponseEntity<SessionResponseDto> create(@Validated @RequestBody SessionCreateDto sessionCreateDto, @AuthenticationPrincipal Member loginMember) {
 
@@ -77,7 +93,6 @@ public class SessionController extends MyModelMapper<Session, SessionResponseDto
 
         return new ResponseEntity<>(convertToDto(newSession), HttpStatus.CREATED);
     }
-
 
     @Override
     protected Class<Session> getEntityClass() {
@@ -89,31 +104,11 @@ public class SessionController extends MyModelMapper<Session, SessionResponseDto
         return SessionResponseDto.class;
     }
 
-
     protected Session convertToEntity(SessionCreateDto sessionCreateDto, Member loginMember) {
         Session newSession = convertToEntity(sessionCreateDto);
         newSession.setCreatedBy(loginMember);
         newSession.setDevice(sessionService.deviceMapping(newSession));
         newSession.setPort(sessionService.portMapping(newSession));
         return newSession;
-    }
-
-    public static boolean isIPv4(String input) {
-        try {
-            InetAddress inetAddress = InetAddress.getByName(input);
-            return (inetAddress instanceof Inet4Address) && inetAddress.getHostAddress().equals(input);
-        } catch (UnknownHostException ex) {
-            return false;
-        }
-    }
-
-
-    public static boolean isIPv6(String input) {
-        try {
-            InetAddress inetAddress = InetAddress.getByName(input);
-            return (inetAddress instanceof Inet6Address);
-        } catch (UnknownHostException ex) {
-            return false;
-        }
     }
 }

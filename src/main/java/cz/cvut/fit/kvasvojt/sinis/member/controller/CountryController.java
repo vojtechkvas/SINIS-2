@@ -32,7 +32,7 @@ public class CountryController extends MyModelMapper<Country, CountryDto, Countr
     }
 
     @PostMapping("/countries")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR')")
+    @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody CountryDto newCountry) {
 
         this.countryService.create(convertToEntity(newCountry));

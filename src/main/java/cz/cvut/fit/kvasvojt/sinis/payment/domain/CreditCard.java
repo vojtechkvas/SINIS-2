@@ -16,25 +16,20 @@ import java.time.LocalDateTime;
 public class CreditCard extends PaymentAbstract {
 
 
+    @Column(name = "pays_merchant_id")
+    private String merchantId;
+    @Column(name = "pays_order_id")
+    private String orderId;
+    @Column(name = "pays_status")
+    private PaymentStatusEnum status;
+    @Column(name = "pays_status_description")
+    private String statusDescription;
+    @Column(name = "pays_payment_start")
+    private LocalDateTime paymentStart;
+
     public CreditCard() {
         super();
     }
-
-
-    @Column(name = "pays_merchant_id")
-    private String merchantId;
-
-    @Column(name = "pays_order_id")
-    private String orderId;
-
-    @Column(name = "pays_status")
-    private PaymentStatusEnum status;
-
-    @Column(name = "pays_status_description")
-    private String statusDescription;
-
-    @Column(name = "pays_payment_start")
-    private LocalDateTime paymentStart;
 
 
     public CreditCard(

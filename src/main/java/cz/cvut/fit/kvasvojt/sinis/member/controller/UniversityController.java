@@ -40,23 +40,6 @@ public class UniversityController extends MyModelMapper<University, UniversityRe
         return new ResponseEntity<>(convertToDto(newUniversity), HttpStatus.CREATED);
     }
 
-    /*
-        private University convertToEntity(UniversityCreateDto universityCreateDto) {
-            return modelMapper.map(universityCreateDto, University.class);
-        }
-
-
-        private UniversityCreateDto convertToDto(University university) {
-            return modelMapper.map(university, UniversityCreateDto.class);
-        }
-
-        private Iterable<UniversityCreateDto> convertManyToDTO(Iterable<University> universities) {
-            return StreamSupport.stream(universities.spliterator(), false).toList()
-                    .stream()
-                    .map(this::convertToDto)
-                    .collect(toList());
-        }
-    */
     @Override
     protected Class<University> getEntityClass() {
         return University.class;

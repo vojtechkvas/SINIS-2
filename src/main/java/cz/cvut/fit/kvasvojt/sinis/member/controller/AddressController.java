@@ -33,14 +33,14 @@ public class AddressController extends AbstractDeleteAndMemberController<Address
     }
 
     @Override
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
     @GetMapping("/members/{idMember}/addresses")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     public Iterable<AddressResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
     @PostMapping("/addresses")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #addressCreateDto)")
     public ResponseEntity<?> create(@Validated @RequestBody AddressCreateDto addressCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Address newAddress = convertToEntity(addressCreateDto, loginMember);
@@ -52,10 +52,10 @@ public class AddressController extends AbstractDeleteAndMemberController<Address
 
 
     @Override
-    @PatchMapping("/addresses/{addressId}")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long addressId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, addressId, loginMember);
+    @PatchMapping("/addresses/{idAddress}")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAddress).getMember().getIdMember() )")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idAddress, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idAddress, loginMember);
     }
 
     @Override

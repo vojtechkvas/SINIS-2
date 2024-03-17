@@ -34,14 +34,14 @@ public class AssociateFacultyController extends AbstractDeleteAndMemberControlle
 
     @Override
     @GetMapping("/members/{idMember}/associate-faculties")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     public Iterable<AssociateFacultyResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
     @PostMapping("/associate-faculties")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #associateFacultyCreateDto)")
     public ResponseEntity<?> create(@Validated @RequestBody AssociateFacultyCreateDto associateFacultyCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         AssociateFaculty newAssociateFaculty = convertToEntity(associateFacultyCreateDto, loginMember);
@@ -52,7 +52,7 @@ public class AssociateFacultyController extends AbstractDeleteAndMemberControlle
 
     @Override
     @PatchMapping("/associate-faculties/{idAssociateFaculty}")
-    @PreAuthorize("hasRole('ROLE_NET_ADMIN')")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAssociateFaculty).getMember().getIdMember() )")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idAssociateFaculty, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, idAssociateFaculty, loginMember);
     }

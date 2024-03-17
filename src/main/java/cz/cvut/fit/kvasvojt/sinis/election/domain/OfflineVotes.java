@@ -34,13 +34,13 @@ public class OfflineVotes extends CreatedDeleted {
     }
 
 
-    @Override
-    public Long getId() {
-        return idOfflineVotes;
-    }
-
     public OfflineVotes(Member createdBy, String createdComment) {
         super(createdBy, createdComment);
 
+    }
+
+    @Override
+    public Long getId() {
+        return idOfflineVotes;
     }
 }

@@ -22,10 +22,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDateTime;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Data
@@ -380,6 +377,31 @@ public class Member implements EntityWithId, UserDetails {
         this.createdAt = LocalDateTime.now();
     }
 
+    public Member(String firstName,
+                  String middleName,
+                  String lastName,
+                  Boolean identityCheck,
+                  Member identityCheckBy,
+                  String activeEmail,
+                  String note,
+                  PreferredLangEnum preferredLang,
+                  String birthCity,
+                  Country country
+    ) {
+        this.firstName = firstName;
+        this.middleName = middleName;
+        this.lastName = lastName;
+        this.identityCheck = identityCheck;
+        this.identityCheckBy = identityCheckBy;
+        this.activeEmail = activeEmail;
+        this.note = note;
+        this.preferredLang = preferredLang;
+        this.birthCity = birthCity;
+        this.country = country;
+
+        this.createdAt = LocalDateTime.now();
+    }
+
     public void deleteRequest(
             Member deletionRequestBy,
             String deletionRequestComment,
@@ -395,7 +417,6 @@ public class Member implements EntityWithId, UserDetails {
         return this.deletionRequestAt != null || this.willBeDeleteAt != null;
     }
 
-
     public boolean hasRole(RoleTypeEnum roleTypeEnum) {
 
         return getAuthorities().parallelStream()
@@ -408,7 +429,6 @@ public class Member implements EntityWithId, UserDetails {
         return this.idMember;
     }
 
-
     public Set<Role> getRoles() {
 
         return getRoleAssignments().stream()
@@ -420,7 +440,13 @@ public class Member implements EntityWithId, UserDetails {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
-        Set<SimpleGrantedAuthority> setSimpleGrantedAuthority = getRoles().stream()
+        Set<SimpleGrantedAuthority> setSimpleGrantedAuthority = new HashSet<>();
+
+        if (this.isDeleted()) {
+            return setSimpleGrantedAuthority;
+        }
+
+        setSimpleGrantedAuthority = getRoles().stream()
                 .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
                 .collect(Collectors.toSet());
 
@@ -433,12 +459,17 @@ public class Member implements EntityWithId, UserDetails {
         }
 
         if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS))) {
-            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS.getValue()));
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_NET_ADMIN.getValue()));
         }
 
         if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS))) {
-            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS.getValue()));
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_GYM_ADMIN.getValue()));
         }
+
+        if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_NET_ADMIN))) {
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_REGISTRAR.getValue()));
+        }
+
         System.out.println(setSimpleGrantedAuthority);
         return setSimpleGrantedAuthority;
     }
@@ -466,31 +497,6 @@ public class Member implements EntityWithId, UserDetails {
     @Override
     public boolean isEnabled() {
         return true;
-    }
-
-    public Member(String firstName,
-                  String middleName,
-                  String lastName,
-                  Boolean identityCheck,
-                  Member identityCheckBy,
-                  String activeEmail,
-                  String note,
-                  PreferredLangEnum preferredLang,
-                  String birthCity,
-                  Country country
-    ) {
-        this.firstName = firstName;
-        this.middleName = middleName;
-        this.lastName = lastName;
-        this.identityCheck = identityCheck;
-        this.identityCheckBy = identityCheckBy;
-        this.activeEmail = activeEmail;
-        this.note = note;
-        this.preferredLang = preferredLang;
-        this.birthCity = birthCity;
-        this.country = country;
-
-        this.createdAt = LocalDateTime.now();
     }
 
     @PrePersist

@@ -13,25 +13,20 @@ import lombok.EqualsAndHashCode;
 public class BankTransfer extends PaymentAbstract {
 
 
+    @Column(name = "variable")
+    private String variable = "";
+    @Column(name = "specific")
+    private String specific = "";
+    @Column(name = "constant")
+    private String constant;
+    @Column(name = "bank_transaction_id")
+    private String bankTransactionId;
+    @Column(name = "transaction_info_json")
+    private String transactionInfoJson;
+
     public BankTransfer() {
         super();
     }
-
-
-    @Column(name = "variable")
-    private String variable = "";
-
-    @Column(name = "specific")
-    private String specific = "";
-
-    @Column(name = "constant")
-    private String constant;
-
-    @Column(name = "bank_transaction_id")
-    private String bankTransactionId;
-
-    @Column(name = "transaction_info_json")
-    private String transactionInfoJson;
 
 
     public BankTransfer(

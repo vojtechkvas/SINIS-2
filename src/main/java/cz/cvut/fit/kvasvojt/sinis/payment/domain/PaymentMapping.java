@@ -37,11 +37,6 @@ public class PaymentMapping extends CreatedDeleted {
         super();
     }
 
-    public Long getId() {
-        return idPaymentMapping;
-    }
-
-
     public PaymentMapping(
             Member createdBy,
             String createdComment,
@@ -52,5 +47,9 @@ public class PaymentMapping extends CreatedDeleted {
 
         this.payment = payment;
         this.automatic = automatic;
+    }
+
+    public Long getId() {
+        return idPaymentMapping;
     }
 }

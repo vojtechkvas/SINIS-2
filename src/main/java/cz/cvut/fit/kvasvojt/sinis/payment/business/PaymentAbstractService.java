@@ -15,9 +15,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public abstract class PaymentAbstractService<T extends PaymentAbstract> extends AbstractDeletedService<T> {
 
+    private static final Logger logger = LoggerFactory.getLogger(PaymentAbstractService.class);
     protected final PaymentMappingService paymentMappingService;
     protected final MemberService memberService;
-    private static final Logger logger = LoggerFactory.getLogger(PaymentAbstractService.class);
 
 
     public PaymentAbstractService(PaymentMappingService paymentMappingService, MemberService memberService) {
