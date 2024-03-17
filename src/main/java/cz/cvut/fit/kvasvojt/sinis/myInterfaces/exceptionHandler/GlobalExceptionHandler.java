@@ -72,7 +72,7 @@ public class GlobalExceptionHandler {
     }
 
 
-    @ExceptionHandler({CandidateDoesNotHaveOfflineVotesException.class, FileStorageException.class, MemberCannotVoteException.class, EntityAlreadyAssignedException.class, EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class, PriceForPrinterResourceHasGapException.class, PrinterTransactionBalanceException.class, FailToSaveOrInsertInDatabaseException.class, NumberOfStuffAssigmentExceededMaximumException.class, EntityAlreadyCreatedException.class, IllegalArgumentException.class, PaymentMappingException.class})
+    @ExceptionHandler({CandidateDoesNotHaveOfflineVotesException.class, FileStorageException.class, MemberCannotVoteException.class, EntityAlreadyAssignedException.class, EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class, PriceForPrinterResourceHasGapException.class, PrinterTransactionBalanceException.class, NumberOfStuffAssigmentExceededMaximumException.class, EntityAlreadyCreatedException.class, IllegalArgumentException.class, PaymentMappingException.class})
     @ResponseStatus(HttpStatus.CONFLICT)
     @ResponseBody
     public Map<String, Object> handleEntityAlreadyDeletedException(Exception ex) {

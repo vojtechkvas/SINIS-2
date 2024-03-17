@@ -25,7 +25,7 @@ public class RoomAccommodationService extends AbstractDeletedAndMemberService<Ro
     public RoomAccommodation create(RoomAccommodation roomAccommodation) {
 
         if (roomAccommodationRepository.existsByMemberIdAndDeletedAtIsNull(roomAccommodation.getMember().getIdMember())) {
-            throw new EntityAlreadyAssignedException("Member id = " + roomAccommodation.getMember().getIdMember() + " already has room.");
+            throw new EntityAlreadyAssignedException("Member with id = " + roomAccommodation.getMember().getIdMember() + " already has room.");
         }
 
         return super.create(roomAccommodation);

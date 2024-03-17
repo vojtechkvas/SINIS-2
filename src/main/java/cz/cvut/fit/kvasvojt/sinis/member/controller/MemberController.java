@@ -87,7 +87,7 @@ public class MemberController extends MyModelMapper<Member, MemberResponseDto, M
     }
 
     @PutMapping("/members/{idMember}")
-    @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember)  )")
+    @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember))")
     public ResponseEntity<?> update(@Validated @RequestBody MemberPutDto updateMemberDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
 
         if (updateMemberDto.getIdentityCheck() && !loginMember.hasRole(RoleTypeEnum.ROLE_GOD_ADMIN)) {

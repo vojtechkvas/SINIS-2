@@ -56,7 +56,7 @@ public class RoomAccommodationController extends AbstractDeleteAndMemberControll
 
     @Override
     @PatchMapping(value = "/room-accommodations/{idRoomAccommodation}")
-    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idRoomAccommodation).getMember().getIdMember())")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @roomAccommodationService.getEntityById(#idRoomAccommodation).getMember().getIdMember())")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idRoomAccommodation, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, idRoomAccommodation, loginMember);
     }

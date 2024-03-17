@@ -5,7 +5,6 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberPutDto;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleAssignmentCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedAndMemberCreateDto;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
@@ -93,11 +92,10 @@ public class MemberAuthorization {
     }
 
 
-    public boolean isRegistrarOfRolePost(Authentication authentication, RoleAssignmentCreateDto roleAssignmentCreateDto) {
-        return isRegistrarOfRolePost2( ((Member) authentication.getPrincipal()), roleAssignmentCreateDto.getRole());
-    }
+    public boolean isRegistrarOfRole(Authentication authentication, RoleTypeEnum role) {
 
-    public boolean isRegistrarOfRolePost2(Member loginMember, RoleTypeEnum role) {
+        System.out.println("isRegistrarOfRole ");
+        Member loginMember = ((Member) authentication.getPrincipal());
 
         if (loginMember.hasRole(RoleTypeEnum.ROLE_GOD_ADMIN) && role == RoleTypeEnum.ROLE_GOD_ADMIN) {
             return true;
@@ -112,10 +110,13 @@ public class MemberAuthorization {
                 || role == RoleTypeEnum.ROLE_REGISTRAR)) {
             return true;
         }
+        System.out.println("isRegistrarOfRole end");
 
-        if (loginMember.hasRole(RoleTypeEnum.ROLE_CHAIR_MAN) && (role == RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS
-                || role == RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS
-                || role == RoleTypeEnum.ROLE_ACCOUNTANT)) {
+        if (loginMember.hasRole(RoleTypeEnum.ROLE_CHAIR_MAN) &&
+                (role == RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS
+                        || role == RoleTypeEnum.ROLE_MULTI_MEDIA
+                        || role == RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS
+                        || role == RoleTypeEnum.ROLE_ACCOUNTANT)) {
             return true;
         }
 
@@ -126,12 +127,12 @@ public class MemberAuthorization {
 
     public boolean isRegistrarOfRoleOrOwner(Authentication authentication, RoleAssignment roleAssignment) {
 
-        Member    loginMember = ((Member) authentication.getPrincipal());
+        Member loginMember = ((Member) authentication.getPrincipal());
         if (Objects.equals(roleAssignment.getMember(), loginMember)) {
             return true;
         }
 
-        return isRegistrarOfRolePost2(loginMember, roleAssignment.getRole().getType());
+        return isRegistrarOfRole(authentication, roleAssignment.getRole().getType());
     }
 
 

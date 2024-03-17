@@ -39,7 +39,8 @@ public class RoleAssignmentController extends AbstractDeleteAndMemberController<
     }
 
     @PostMapping("/role-assignments")
-    @PreAuthorize("@memberAuthorization.isRegistrarOfRolePost(authentication, roleAssignmentCreateDto)")
+    @PreAuthorize("@memberAuthorization.isRegistrarOfRole(authentication, #roleAssignmentCreateDto.getRole())")
+    //  @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember))")
     public ResponseEntity<?> create(@RequestBody @Validated RoleAssignmentCreateDto roleAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         RoleAssignment newRoleAssignment = convertToEntity(roleAssignmentCreateDto, loginMember);
@@ -52,7 +53,7 @@ public class RoleAssignmentController extends AbstractDeleteAndMemberController<
 
     @Override
     @PatchMapping("/role-assignments/{idRoleAssignment}")
-    @PreAuthorize("@memberAuthorization.isRegistrarOfRoleOrOwner(authentication, @roleAssignmentService.getEntityById(#idRoleAssignment) )")
+    @PreAuthorize("@memberAuthorization.isRegistrarOfRoleOrOwner(authentication, @roleAssignmentService.getEntityById(#idRoleAssignment).getMember().getIdMember() )")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idRoleAssignment, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, idRoleAssignment, loginMember);
     }
