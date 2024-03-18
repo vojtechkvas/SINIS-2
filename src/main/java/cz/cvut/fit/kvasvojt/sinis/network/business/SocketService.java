@@ -21,12 +21,6 @@ public class SocketService extends AbstractDeletedService<Socket> {
         return this.socketRepository;
     }
 
-    public Iterable<Socket> getAllByDeletion(boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return socketRepository.findDeleted();
-        }
-        return socketRepository.findNotDeleted();
-    }
 
     @Override
     public Socket create(Socket e) {

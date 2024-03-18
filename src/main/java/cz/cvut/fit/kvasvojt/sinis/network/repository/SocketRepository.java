@@ -9,18 +9,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface SocketRepository extends CreatedDeletedJpaRepository<Socket, Long> {
 
-    @Query("SELECT e FROM Socket e WHERE  " +
-            " e.deletedAt IS NOT NULL  " +
-            "   "
-    )
-    Iterable<Socket> findDeleted();
-
-    @Query("SELECT e FROM Socket e WHERE  " +
-            " e.deletedAt IS  NULL  " +
-            "   "
-    )
-    Iterable<Socket> findNotDeleted();
-
     @Query("SELECT COUNT(e) > 0 FROM Socket e WHERE  " +
             " e.deletedAt IS  NULL  " +
             "AND e.room = :room " +

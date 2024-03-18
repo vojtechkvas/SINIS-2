@@ -8,19 +8,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface SwitchRepository extends CreatedDeletedJpaRepository<Switch, Long> {
 
-    @Query("SELECT e FROM Switch e WHERE  " +
-            " e.deletedAt IS NOT NULL  " +
-            "   "
-
-    )
-    Iterable<Switch> findDeleted();
-
-    @Query("SELECT e FROM Switch e WHERE  " +
-            " e.deletedAt IS  NULL  " +
-            "   "
-    )
-    Iterable<Switch> findNotDeleted();
-
     @Query("SELECT COUNT(e) > 0 FROM Switch e WHERE  " +
             " e.deletedAt IS  NULL  " +
             " " +

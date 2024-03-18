@@ -12,42 +12,16 @@ import java.util.Optional;
 @Repository
 public interface IpAddressRepository extends JpaRepository<IpAddress, Long> {
 
-    /*
-    @Query("SELECT e FROM BlockDevice e WHERE  " +
-            " e.device.member.idMember = :idMember "
-
-    )
-    Iterable<BlockDevice> findByMemberId(Long idMember);
-
-    @Query("SELECT e FROM BlockDevice e WHERE  " +
-            " e.device.member.idMember = :idMember " +
-            "AND e.deletedAt IS NOT NULL  " +
-            "   "
-
-    )
-    Iterable<BlockDevice> findByMemberIdDeleted(Long idMember);
-
-    @Query("SELECT e FROM BlockDevice e WHERE  " +
-            " e.device.member.idMember = :idMember " +
-            "AND e.deletedAt IS  NULL  " +
-            "   "
-    )
-    Iterable<BlockDevice> findByMemberIdNotDeleted(Long idMember);
-
-     */
-
-    @Query(value = "INSERT INTO ip_address (ipv4) " +
-            "VALUES ( CAST(:ipv4 AS inet) ) " +
-            "RETURNING *", nativeQuery = true)
-    IpAddress insertIpAddress(@Param("ipv4") InetAddress ipv4);
-
-
-    @Query(value = "SELECT * FROM ip_address " +
-            "WHERE ipv4 = CAST(:ipv4 AS inet)", nativeQuery = true)
-    Optional<IpAddress> findByIPv4CAST(@Param("ipv4") InetAddress ipv4);
 
     @Query(value = "SELECT * FROM ip_address " +
             "WHERE ipv4 = :ipv4", nativeQuery = true)
     Optional<IpAddress> findByIPv4(@Param("ipv4") InetAddress ipv4);
 
+    @Query("SELECT ipAll FROM IpAddress ipAll " +
+            "WHERE ipAll NOT IN " +
+            "(SELECT d.ipAddress FROM Device d WHERE d.deletedAt IS NULL) " +
+            "ORDER BY ipAll.idIpAddress " +
+            "LIMIT 1 "
+    )
+    Optional<IpAddress> findAvailable();
 }

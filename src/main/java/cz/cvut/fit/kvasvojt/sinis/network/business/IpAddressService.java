@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.net.InetAddress;
+import java.util.Optional;
 
 @Service
 public class IpAddressService extends AbstractService<IpAddress> {
@@ -27,5 +28,10 @@ public class IpAddressService extends AbstractService<IpAddress> {
 
         return ipAddressRepository.findByIPv4(ipv4)
                 .orElseThrow(() -> new MyEntityNotFoundException("IPv4 " + ipv4 + " not found."));
+    }
+
+    public IpAddress getAvailable() {
+        return ipAddressRepository.findAvailable()
+                .orElseThrow(() -> new MyEntityNotFoundException("Did not find available IPv4."));
     }
 }

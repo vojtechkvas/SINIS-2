@@ -74,7 +74,12 @@ public class DeviceController extends AbstractDeleteAndMemberController<Device, 
     @Override
     protected Device convertToEntity(DeviceCreateDto deviceCreateDto, Member createdBy) {
 
-        IpAddress ipAddress = this.ipAddressService.getByIpv4(deviceCreateDto.getIpv4());
+        IpAddress ipAddress;
+        if (deviceCreateDto.getIpv4() == null) {
+            ipAddress = this.ipAddressService.getAvailable();
+        } else {
+            ipAddress = this.ipAddressService.getByIpv4(deviceCreateDto.getIpv4());
+        }
 
         Device newDevice = super.convertToEntity(deviceCreateDto, createdBy);
         newDevice.setIpAddress(ipAddress);

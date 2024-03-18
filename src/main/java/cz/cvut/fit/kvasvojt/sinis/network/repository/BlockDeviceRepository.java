@@ -14,20 +14,7 @@ public interface BlockDeviceRepository extends CreatedDeletedJpaRepository<Block
     )
     Iterable<BlockDevice> findByMemberId(Long idMember);
 
-    @Query("SELECT e FROM BlockDevice e WHERE  " +
-            " e.device.member.idMember = :idMember " +
-            "AND e.deletedAt IS NOT NULL  " +
-            "   "
 
-    )
-    Iterable<BlockDevice> findByMemberIdDeleted(Long idMember);
-
-    @Query("SELECT e FROM BlockDevice e WHERE  " +
-            " e.device.member.idMember = :idMember " +
-            "AND e.deletedAt IS  NULL  " +
-            "   "
-    )
-    Iterable<BlockDevice> findByMemberIdNotDeleted(Long idMember);
 
     Iterable<BlockDevice> findByDeviceIdAndDeletedAtIsNull(Long deviceId);
 
