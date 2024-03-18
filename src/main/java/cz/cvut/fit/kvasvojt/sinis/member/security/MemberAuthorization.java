@@ -18,6 +18,8 @@ public class MemberAuthorization {
     public boolean canSeeAllMembers(Authentication authentication) {
         return authentication.getAuthorities().stream()
                 .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_NET_ADMIN.toString())
+                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_NET_ADMIN.toString())
+                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_GYM_ADMIN.toString())
                         || authority.getAuthority().equals(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS.toString())
                         || authority.getAuthority().equals(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS.toString())
                         || authority.getAuthority().equals(RoleTypeEnum.ROLE_CHAIR_MAN.toString())
@@ -94,7 +96,6 @@ public class MemberAuthorization {
 
     public boolean isRegistrarOfRole(Authentication authentication, RoleTypeEnum role) {
 
-        System.out.println("isRegistrarOfRole ");
         Member loginMember = ((Member) authentication.getPrincipal());
 
         if (loginMember.hasRole(RoleTypeEnum.ROLE_GOD_ADMIN) && role == RoleTypeEnum.ROLE_GOD_ADMIN) {
@@ -110,7 +111,6 @@ public class MemberAuthorization {
                 || role == RoleTypeEnum.ROLE_REGISTRAR)) {
             return true;
         }
-        System.out.println("isRegistrarOfRole end");
 
         if (loginMember.hasRole(RoleTypeEnum.ROLE_CHAIR_MAN) &&
                 (role == RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS
