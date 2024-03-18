@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.dto.IPAddressResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,13 +30,15 @@ public class IpAddressController extends MyModelMapper<IpAddress, IPAddressRespo
 
 
     @GetMapping("/ip-addresses")
+    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
     Iterable<IPAddressResponseDto> getAll() {
         return convertManyToDTO(ipAddressService.getAll());
     }
 
 
     @PostMapping("/ip-addresses")
-    public ResponseEntity<?> create(@Validated @RequestBody IPAddressCreateDto iPAddressCreateDto, @AuthenticationPrincipal Member loginMember) {
+    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    public ResponseEntity<?> create(@Validated @RequestBody IPAddressCreateDto iPAddressCreateDto) {
 
         IpAddress newIpAddress = convertToEntity(iPAddressCreateDto);
 

@@ -12,6 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.dto.SocketResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -30,11 +31,13 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
 
     @Override
     @GetMapping("/sockets")
+    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
     public Iterable<SocketResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @PostMapping("/sockets")
+    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody SocketCreateDto socketCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Socket newSocket = convertToEntity(socketCreateDto, loginMember);
@@ -47,6 +50,7 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
 
     @Override
     @PatchMapping("/sockets/{socketId}")
+    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long socketId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, socketId, loginMember);
     }

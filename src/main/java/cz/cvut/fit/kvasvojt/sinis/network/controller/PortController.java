@@ -13,6 +13,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.dto.PortResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -32,11 +33,13 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
     }
 
     @GetMapping("/ports")
+    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
     public Iterable<PortResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(portService.getAll(isNotDeleted));
     }
 
     @PostMapping("/ports")
+    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody PortCreateDto portCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Port newPort = convertToEntity(portCreateDto, loginMember);
@@ -44,6 +47,13 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
         newPort = this.portService.create(newPort);
 
         return new ResponseEntity<>(convertToDto(newPort), HttpStatus.CREATED);
+    }
+
+    @Override
+    @PatchMapping("/ports/{portId}")
+    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long portId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, portId, loginMember);
     }
 
     @Override
@@ -68,11 +78,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
     }
 
 
-    @Override
-    @PatchMapping("/ports/{portId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long portId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, portId, loginMember);
-    }
+
 
     @Override
     protected AbstractDeletedService<Port> getService() {

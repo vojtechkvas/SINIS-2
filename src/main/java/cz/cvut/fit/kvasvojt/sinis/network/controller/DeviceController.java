@@ -14,6 +14,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -33,18 +34,21 @@ public class DeviceController extends AbstractDeleteAndMemberController<Device, 
 
 
     @GetMapping("/devices")
+    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication )")
     public Iterable<DeviceResponseDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
         return convertManyToDTO(deviceService.getValid(isValid));
     }
 
     @Override
     @GetMapping("/members/{idMember}/devices")
+    @PreAuthorize("@networkAuthorization.isNetAdminOrOwner(authentication, #idMember)")
     public Iterable<DeviceResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
     @PostMapping("/devices")
+    @PreAuthorize("@networkAuthorization.isNetAdminOrOwner(authentication, #deviceCreateDto.getIdMember() )")
     public ResponseEntity<?> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Device newDevice = convertToEntity(deviceCreateDto, loginMember);
@@ -57,6 +61,7 @@ public class DeviceController extends AbstractDeleteAndMemberController<Device, 
 
     @Override
     @PatchMapping("/devices/{deviceId}")
+    @PreAuthorize("@networkAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#deviceId).getMember().getIdMember())")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long deviceId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, deviceId, loginMember);
     }
