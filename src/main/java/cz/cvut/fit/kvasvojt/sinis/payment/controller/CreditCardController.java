@@ -11,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.dto.CreditCardResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -27,11 +28,13 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
 
     @Override
     @GetMapping("/credit-card-payments")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
     public Iterable<CreditCardResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @PostMapping("/credit-card-payments")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto, @AuthenticationPrincipal Member loginMember) {
         CreditCard newCreditCard = convertToEntity(creditCardCreateDto);
 
@@ -42,9 +45,10 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
 
 
     @Override
-    @PatchMapping("/credit-card-payments/{creditCardPaymentId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long creditCardPaymentId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, creditCardPaymentId, loginMember);
+    @PatchMapping("/credit-card-payments/{idCreditCardPayment}")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idCreditCardPayment, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idCreditCardPayment, loginMember);
     }
 
 

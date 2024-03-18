@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipResponseDto;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,12 +24,14 @@ public class MembershipController extends MyModelMapper<Membership, MembershipRe
     }
 
     @GetMapping("/memberships")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
     Iterable<MembershipResponseDto> getAll() {
         return convertManyToDTO(membershipService.getAll());
     }
 
 
     @GetMapping("/members/{idMember}/memberships")
+    @PreAuthorize("@paymentAuthorization.isAccountantOrOwner(authentication, #idMember)")
     Iterable<MembershipResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(membershipService.getByMemberId(idMember, isNotDeleted));
     }

@@ -11,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMembershipForgivenessRespon
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -36,6 +37,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
 
     @Transactional
     @PostMapping("/payment-membership-forgivenesses")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> create(@RequestBody PaymentMembershipForgivenessCreateDto paymentMembershipWaivedCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         PaymentMembershipForgiveness paymentMembershipWaived = paymentMembershipForgivenessService.create(paymentMembershipWaivedCreateDto, loginMember);
@@ -44,9 +46,10 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     }
 
     @Override
-    @PatchMapping("/payment-membership-forgivenesses/{paymentMembershipForgivenessId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long paymentMembershipForgivenessId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, paymentMembershipForgivenessId, loginMember);
+    @PatchMapping("/payment-membership-forgivenesses/{idPaymentMembershipForgiveness}")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idPaymentMembershipForgiveness, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idPaymentMembershipForgiveness, loginMember);
     }
 
     @Override

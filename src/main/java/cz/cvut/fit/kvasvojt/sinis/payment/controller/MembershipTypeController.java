@@ -8,6 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipTypeResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -33,6 +34,7 @@ public class MembershipTypeController extends MyModelMapper<MembershipType, Memb
 
 
     @PutMapping("/membership-types")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
     ResponseEntity<?> update(@Validated @RequestBody MembershipTypePutDto membershipTypePutDto) {
 
 

@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -25,12 +26,14 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
 
     @Override
     @GetMapping("/payments")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
     public Iterable<PaymentResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @Override
     @PatchMapping("/payments/{idPayment}")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idPayment, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, idPayment, loginMember);
     }

@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -32,6 +33,7 @@ public class SemesterController extends MyModelMapper<Semester, SemesterResponse
 
 
     @PostMapping("/semesters")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Semester newSemester = convertToEntity(semesterCreateDto, loginMember);
@@ -42,11 +44,11 @@ public class SemesterController extends MyModelMapper<Semester, SemesterResponse
     }
 
 
-    @PutMapping("/semesters/{semestersId}")
+    @PutMapping("/semesters/{idSemester}")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    public ResponseEntity<?> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @PathVariable Long idSemester, @AuthenticationPrincipal Member loginMember) {
 
-    public ResponseEntity<?> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @PathVariable Long semestersId, @AuthenticationPrincipal Member loginMember) {
-
-        Semester existingSemester = this.semesterService.getEntityById(semestersId);
+        Semester existingSemester = this.semesterService.getEntityById(idSemester);
 
         Semester updateSemester = updateEntity(semesterCreateDto, existingSemester, loginMember);
 

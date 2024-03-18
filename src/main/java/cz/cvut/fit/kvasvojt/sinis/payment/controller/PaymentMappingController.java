@@ -15,6 +15,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMappingResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -39,16 +40,19 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
     @Override
     @GetMapping("/payment-mappings")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
     public Iterable<PaymentMappingResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @GetMapping("/members/{idMember}/payment-mappings")
+    @PreAuthorize("@paymentAuthorization.isAccountantOrOwner(authentication, #idMember)")
     Iterable<PaymentMappingResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
         return convertManyToDTO(paymentMappingService.getByMemberId(idMember, isDeletionRequested));
     }
 
     @PostMapping("/payment-mappings")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody PaymentMappingCreateDto paymentMappingCreateDto, @AuthenticationPrincipal Member loginMember) {
 
 
@@ -60,9 +64,10 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
 
     @Override
-    @PatchMapping("/payment-mappings/{paymentMappingId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long paymentMappingId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, paymentMappingId, loginMember);
+    @PatchMapping("/payment-mappings/{idPaymentMapping}")
+    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idPaymentMapping, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idPaymentMapping, loginMember);
     }
 
     @Override
