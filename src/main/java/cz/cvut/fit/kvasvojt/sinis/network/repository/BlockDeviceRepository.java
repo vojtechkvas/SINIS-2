@@ -15,7 +15,6 @@ public interface BlockDeviceRepository extends CreatedDeletedJpaRepository<Block
     Iterable<BlockDevice> findByMemberId(Long idMember);
 
 
-
     Iterable<BlockDevice> findByDeviceIdAndDeletedAtIsNull(Long deviceId);
 
     Iterable<BlockDevice> findByDeviceId(Long idMember);

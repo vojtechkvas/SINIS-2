@@ -5,15 +5,14 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberPutDto;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedAndMemberCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.security.MyAuthorization;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
 @Component
-public class MemberAuthorization {
-
+public class MemberAuthorization extends MyAuthorization {
 
     public boolean canSeeAllMembers(Authentication authentication) {
         return authentication.getAuthorities().stream()
@@ -27,24 +26,6 @@ public class MemberAuthorization {
                 );
     }
 
-    public boolean isRegistrar(Authentication authentication) {
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString()));
-    }
-
-    public boolean isRegistrarOrOwner(Authentication authentication, Long idMember) {
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString())) ||
-                (Objects.equals(idMember, ((Member) authentication.getPrincipal()).getIdMember()));
-    }
-
-
-    public boolean isRegistrarOrOwner(Authentication authentication, CreatedAndMemberCreateDto createdAndMemberCreateDto) {
-
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString())) ||
-                (Objects.equals(createdAndMemberCreateDto.getIdMember(), ((Member) authentication.getPrincipal()).getIdMember()));
-    }
 
     public boolean createMember(Authentication authentication, MemberCreateDto memberCreateDto) {
 

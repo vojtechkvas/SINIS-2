@@ -33,13 +33,13 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
     }
 
     @GetMapping("/ports")
-    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public Iterable<PortResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(portService.getAll(isNotDeleted));
     }
 
     @PostMapping("/ports")
-    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody PortCreateDto portCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Port newPort = convertToEntity(portCreateDto, loginMember);
@@ -51,7 +51,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
 
     @Override
     @PatchMapping("/ports/{portId}")
-    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long portId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, portId, loginMember);
     }
@@ -76,8 +76,6 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
 
         return newPort;
     }
-
-
 
 
     @Override

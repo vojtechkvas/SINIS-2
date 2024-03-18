@@ -34,20 +34,20 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
 
     @Override
     @GetMapping("/block-devices")
-    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public Iterable<BlockDeviceResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @GetMapping("/devices/{idNetDevice}/block-devices")
-    @PreAuthorize("@networkAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#idNetDevice).getMember().getIdMember() )")
+    @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#idNetDevice).getMember().getIdMember() )")
     public Iterable<BlockDeviceResponseDto> getAllByMemberId(@PathVariable Long idNetDevice, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(blockDeviceService.getByDeviceId(idNetDevice, isNotDeleted));
     }
 
 
     @PostMapping("/block-devices")
-    @PreAuthorize("@networkAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#blockDeviceCreateDto.getIdDevice()).getMember().getIdMember() )")
+    @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#blockDeviceCreateDto.getIdDevice()).getMember().getIdMember() )")
     public ResponseEntity<?> create(@Validated @RequestBody BlockDeviceCreateDto blockDeviceCreateDto, @AuthenticationPrincipal Member loginMember) {
 
 
@@ -60,7 +60,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
 
     @Override
     @PatchMapping("/block-devices/{blockDevicesId}")
-    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long blockDevicesId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, blockDevicesId, loginMember);
     }

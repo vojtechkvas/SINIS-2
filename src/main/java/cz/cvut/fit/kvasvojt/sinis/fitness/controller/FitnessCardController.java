@@ -14,6 +14,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -34,6 +35,7 @@ public class FitnessCardController extends AbstractDeleteAndMemberController<Fit
     }
 
     @GetMapping("/fitness-cards")
+    @PreAuthorize("@myAuthorization.isGymAdmin(authentication)")
     Object getAllFormatted(@RequestParam(required = false, defaultValue = "true") boolean isCardForCardReader) {
         Iterable<FitnessCard> fitnessCardList = fitnessCardService.getAll(isCardForCardReader);
         if (isCardForCardReader) {
@@ -45,12 +47,14 @@ public class FitnessCardController extends AbstractDeleteAndMemberController<Fit
 
     @Override
     @GetMapping("/members/{idMember}/fitness-cards")
+    @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #idMember)")
     public Iterable<FitnessCardResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
     @PostMapping("/fitness-cards")
+    @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #fitnessCardCreateDto.getIdMember())")
     public ResponseEntity<?> create(@Validated @RequestBody FitnessCardCreateDto fitnessCardCreateDto, @AuthenticationPrincipal Member loginMember) {
 
 
@@ -61,21 +65,12 @@ public class FitnessCardController extends AbstractDeleteAndMemberController<Fit
         return new ResponseEntity<>(convertToDto(newFitnessCard), HttpStatus.CREATED);
     }
 
-    /*
-    @Override
-
-    protected FitnessCard convertToEntity(FitnessCardCreateDto dto, Member createdBy) {
-        FitnessCard newFitnessCard = modelMapper.map(dto, getEntityClass());
-        newFitnessCard.setCreatedBy(createdBy);
-        newFitnessCard.setMember(member);
-        return newFitnessCard;
-    }
-*/
 
     @Override
-    @PatchMapping("/fitness-cards/{fitnessCardsId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long fitnessCardsId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, fitnessCardsId, loginMember);
+    @PatchMapping("/fitness-cards/{idFitnessCards}")
+    @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, @fitnessCardService.getEntityById(#idFitnessCards).getMember().getIdMember())")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idFitnessCards, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idFitnessCards, loginMember);
     }
 
     @Override

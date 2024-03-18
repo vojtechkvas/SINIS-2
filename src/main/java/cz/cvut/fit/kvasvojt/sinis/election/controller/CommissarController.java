@@ -14,6 +14,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -31,13 +32,15 @@ public class CommissarController extends AbstractDeleteAndMemberController<Commi
         this.electionService = electionService;
     }
 
-    @GetMapping("/elections/{electionsId}/commissars")
-    Iterable<CommissarResponseDto> getAllByElectionsId(@PathVariable Long electionsId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(commissarService.getByElectionsId(electionsId, isNotDeleted));
+    @GetMapping("/elections/{idElection}/commissars")
+    @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#idElection))")
+    Iterable<CommissarResponseDto> getAllByElectionsId(@PathVariable Long idElection, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(commissarService.getByElectionsId(idElection, isNotDeleted));
     }
 
 
     @PostMapping("/commissars")
+    @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#commisarCreateDto.getIdElection()))")
     public ResponseEntity<?> create(@Validated @RequestBody CommisarCreateDto commisarCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Commissar newCommissar = convertToEntity(commisarCreateDto, loginMember);
@@ -48,9 +51,10 @@ public class CommissarController extends AbstractDeleteAndMemberController<Commi
 
 
     @Override
-    @PatchMapping("/commissars/{commissarId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long commissarId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, commissarId, loginMember);
+    @PatchMapping("/commissars/{idCommissar}")
+    @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @commissarService.getNotDeletedEntityById(#idCommissar).getElection())")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idCommissar, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idCommissar, loginMember);
     }
 
     @Override

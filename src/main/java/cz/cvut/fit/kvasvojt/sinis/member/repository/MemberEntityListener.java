@@ -28,7 +28,6 @@ public class MemberEntityListener {
     /*    Member existingMember = new Member();
         existingMember.setActiveEmail("anonimizer");
 
-        System.out.println(existingMember);
 */
 
         ////////////////////////////////

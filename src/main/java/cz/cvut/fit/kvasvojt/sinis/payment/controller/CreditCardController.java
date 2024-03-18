@@ -28,13 +28,13 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
 
     @Override
     @GetMapping("/credit-card-payments")
-    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public Iterable<CreditCardResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @PostMapping("/credit-card-payments")
-    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto, @AuthenticationPrincipal Member loginMember) {
         CreditCard newCreditCard = convertToEntity(creditCardCreateDto);
 
@@ -46,7 +46,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
 
     @Override
     @PatchMapping("/credit-card-payments/{idCreditCardPayment}")
-    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idCreditCardPayment, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, idCreditCardPayment, loginMember);
     }

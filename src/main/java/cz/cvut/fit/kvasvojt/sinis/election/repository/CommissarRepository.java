@@ -20,4 +20,11 @@ public interface CommissarRepository extends CreatedDeletedAndMemberJpaRepositor
             " AND c.deletedAt IS NULL "
     )
     boolean existsValid(Election election, Member member);
+
+    @Query("SELECT COUNT(c) > 0 FROM Commissar c WHERE  " +
+            " c.member = :member " +
+            " AND c.election = :election  " +
+            " AND c.deletedAt IS NULL "
+    )
+    boolean existsCommissar(Election election, Member member);
 }

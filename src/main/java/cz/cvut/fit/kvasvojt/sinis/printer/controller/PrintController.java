@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.printer.dto.PrintResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -24,12 +25,14 @@ public class PrintController extends MyModelMapper<Print, PrintResponseDto, Prin
     }
 
     @GetMapping("/members/{idMember}/prints")
+    @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember )")
     Iterable<PrintResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(printService.getByMemberId(idMember, isNotDeleted));
     }
 
 
     @PostMapping("/prints")
+    @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #printCreateDto.getIdMember())")
     public ResponseEntity<?> create(@Validated @RequestBody PrintCreateDto printCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Print newPrint = this.printService.create(loginMember, printCreateDto);

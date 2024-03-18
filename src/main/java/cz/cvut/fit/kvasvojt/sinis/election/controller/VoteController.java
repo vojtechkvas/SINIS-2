@@ -58,8 +58,7 @@ public class VoteController extends MyModelMapper<Vote, VoteResponseDto, VoteCre
             Candidate candidate = candidateService.getNotDeletedEntityById(voteCreateDto.getIdCandidate());
             newVote.setElection(candidate.getElection());
             newVote.setIsOnline(true);
-            candidate.addVote();
-            candidateService.update(candidate);
+            candidateService.addVoteTo(candidate);
         } else {
             newVote.setElection(electionService.getNotDeletedEntityById(voteCreateDto.getIdElection()));
             newVote.setIsOnline(false);

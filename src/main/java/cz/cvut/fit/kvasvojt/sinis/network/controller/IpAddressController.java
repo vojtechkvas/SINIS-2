@@ -1,6 +1,5 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.network.business.IpAddressService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
@@ -10,7 +9,6 @@ import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -30,14 +28,14 @@ public class IpAddressController extends MyModelMapper<IpAddress, IPAddressRespo
 
 
     @GetMapping("/ip-addresses")
-    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     Iterable<IPAddressResponseDto> getAll() {
         return convertManyToDTO(ipAddressService.getAll());
     }
 
 
     @PostMapping("/ip-addresses")
-    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody IPAddressCreateDto iPAddressCreateDto) {
 
         IpAddress newIpAddress = convertToEntity(iPAddressCreateDto);

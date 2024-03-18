@@ -12,6 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -28,12 +29,14 @@ public class TransactionController extends AbstractDeleteAndMemberController<Tra
 
     @Override
     @GetMapping("/members/{idMember}/transactions")
+    @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public Iterable<TransactionResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
 
     @PostMapping("/transactions")
+    @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Transaction newTransaction = convertToEntity(transactionCreateDto, loginMember);
@@ -45,9 +48,10 @@ public class TransactionController extends AbstractDeleteAndMemberController<Tra
 
 
     @Override
-    @PatchMapping("/transactions/{transactionId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long transactionId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, transactionId, loginMember);
+    @PatchMapping("/transactions/{idTransaction}")
+    @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idTransaction, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idTransaction, loginMember);
     }
 
     @Override

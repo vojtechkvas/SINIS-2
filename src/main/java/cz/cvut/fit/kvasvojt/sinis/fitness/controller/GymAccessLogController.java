@@ -10,6 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -27,16 +28,19 @@ public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAcces
     }
 
     @GetMapping("/gym-access-logs")
+    @PreAuthorize("@myAuthorization.isGymAdmin(authentication)")
     Iterable<GymAccessLogResponseDto> getAll() {
         return convertManyToDTO(gymAccessLogService.getAll());
     }
 
     @GetMapping("/members/{idMember}/gym-access-logs")
+    @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #idMember)")
     Iterable<GymAccessLogResponseDto> getAllByMemberId(@PathVariable Long idMember) {
         return convertManyToDTO(gymAccessLogService.getByMemberId(idMember));
     }
 
     @PostMapping("/gym-access-logs")
+    @PreAuthorize("@myAuthorization.isGymAdmin(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody GymAccessLogCreateDto gymAccessLogCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         GymAccessLog newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogCreateDto);
@@ -54,12 +58,4 @@ public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAcces
     protected Class<GymAccessLogResponseDto> getDtoClass() {
         return GymAccessLogResponseDto.class;
     }
-
-/*
-    @Override
-    @PatchMapping("/gym-access-logs/{fitnessCardsId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long fitnessCardsId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, fitnessCardsId, loginMember);
-    }
-    */
 }

@@ -10,6 +10,7 @@ import jakarta.validation.constraints.Min;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -31,25 +32,9 @@ public class SessionController extends MyModelMapper<Session, SessionResponseDto
         this.sessionService = sessionService;
     }
 
-    public static boolean isIPv4(String input) {
-        try {
-            InetAddress inetAddress = InetAddress.getByName(input);
-            return (inetAddress instanceof Inet4Address) && inetAddress.getHostAddress().equals(input);
-        } catch (UnknownHostException ex) {
-            return false;
-        }
-    }
-
-    public static boolean isIPv6(String input) {
-        try {
-            InetAddress inetAddress = InetAddress.getByName(input);
-            return (inetAddress instanceof Inet6Address);
-        } catch (UnknownHostException ex) {
-            return false;
-        }
-    }
 
     @GetMapping("/sessions")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     Iterable<SessionResponseDto> getAll(
             @RequestParam(required = false) Long idMember,
             @RequestParam(required = false) Long deviceId,
@@ -85,13 +70,32 @@ public class SessionController extends MyModelMapper<Session, SessionResponseDto
     }
 
     @PostMapping("/sessions")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SessionResponseDto> create(@Validated @RequestBody SessionCreateDto sessionCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Session newSession = convertToEntity(sessionCreateDto, loginMember);
-
         newSession = this.sessionService.create(newSession);
 
         return new ResponseEntity<>(convertToDto(newSession), HttpStatus.CREATED);
+    }
+
+
+    public static boolean isIPv4(String input) {
+        try {
+            InetAddress inetAddress = InetAddress.getByName(input);
+            return (inetAddress instanceof Inet4Address) && inetAddress.getHostAddress().equals(input);
+        } catch (UnknownHostException ex) {
+            return false;
+        }
+    }
+
+    public static boolean isIPv6(String input) {
+        try {
+            InetAddress inetAddress = InetAddress.getByName(input);
+            return (inetAddress instanceof Inet6Address);
+        } catch (UnknownHostException ex) {
+            return false;
+        }
     }
 
     @Override

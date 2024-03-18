@@ -34,11 +34,8 @@ public class CandidateService extends AbstractDeletedAndMemberService<Candidate>
     }
 
 
-    public void addVoteTo(Long candidateId) {
-        Candidate candidate = getEntityById(candidateId);
-
+    public void addVoteTo(Candidate candidate) {
         candidate.addVote();
-
         this.update(candidate);
     }
 

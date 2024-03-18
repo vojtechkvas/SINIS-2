@@ -11,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.printer.dto.ResourceResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -27,11 +28,13 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
 
     @Override
     @GetMapping("/printer-resources")
+    @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public Iterable<ResourceResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @PostMapping("/printer-resources")
+    @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody ResourceCreateDto resourceCreateDto, @AuthenticationPrincipal Member loginMember) {
         Resource newResource = convertToEntity(resourceCreateDto, loginMember);
 
@@ -42,9 +45,10 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
 
 
     @Override
-    @PatchMapping("/printer-resources/{printerResourceId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long printerResourceId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, printerResourceId, loginMember);
+    @PatchMapping("/printer-resources/{idPrinterResource}")
+    @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idPrinterResource, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idPrinterResource, loginMember);
     }
 
     @Override

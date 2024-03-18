@@ -33,7 +33,7 @@ public class SemesterController extends MyModelMapper<Semester, SemesterResponse
 
 
     @PostMapping("/semesters")
-    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Semester newSemester = convertToEntity(semesterCreateDto, loginMember);
@@ -45,7 +45,7 @@ public class SemesterController extends MyModelMapper<Semester, SemesterResponse
 
 
     @PutMapping("/semesters/{idSemester}")
-    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @PathVariable Long idSemester, @AuthenticationPrincipal Member loginMember) {
 
         Semester existingSemester = this.semesterService.getEntityById(idSemester);

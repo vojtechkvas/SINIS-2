@@ -26,14 +26,14 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
 
     @Override
     @GetMapping("/payments")
-    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public Iterable<PaymentResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @Override
     @PatchMapping("/payments/{idPayment}")
-    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idPayment, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, idPayment, loginMember);
     }

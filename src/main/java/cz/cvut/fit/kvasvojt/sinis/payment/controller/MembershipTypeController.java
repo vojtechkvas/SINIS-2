@@ -34,7 +34,7 @@ public class MembershipTypeController extends MyModelMapper<MembershipType, Memb
 
 
     @PutMapping("/membership-types")
-    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     ResponseEntity<?> update(@Validated @RequestBody MembershipTypePutDto membershipTypePutDto) {
 
 

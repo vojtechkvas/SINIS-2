@@ -50,4 +50,8 @@ public class CommissarService extends AbstractDeletedAndMemberService<Commissar>
     public boolean existsValid(Election election, Member member) {
         return commissarRepository.existsValid(election, member);
     }
+
+    public boolean isCommissar(Election election, Member Member) {
+        return commissarRepository.existsCommissar(election, Member);
+    }
 }

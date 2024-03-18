@@ -13,6 +13,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -30,12 +31,14 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     }
 
 
-    @GetMapping("/candidates/{candidateId}/offline-votes")
-    Iterable<OfflineVotesResponseDto> getAllByMemberId(@PathVariable Long candidateId, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(offlineVotesService.getByCandidateId(candidateId, isNotDeleted));
+    @GetMapping("/candidates/{idCandidate}/offline-votes")
+    @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
+    Iterable<OfflineVotesResponseDto> getAllByMemberId(@PathVariable Long idCandidate, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+        return convertManyToDTO(offlineVotesService.getByCandidateId(idCandidate, isNotDeleted));
     }
 
     @PostMapping("/offline-votes")
+    @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#offlineVotesCreateDto.getIdCandidate()).getElection())")
     public ResponseEntity<?> create(@Validated @RequestBody OfflineVotesCreateDto offlineVotesCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         OfflineVotes newOfflineVotes = convertToEntity(offlineVotesCreateDto, loginMember);
@@ -47,6 +50,7 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
 
     @Override
     @PatchMapping("/offline-votes/{idOfflineVotes}")
+    @PreAuthorize("@electionAuthorization.isCommissar(authentication, @offlineVotesService.getEntityById(#idOfflineVotes).getCandidate().getElection())")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idOfflineVotes, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, idOfflineVotes, loginMember);
     }

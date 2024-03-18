@@ -13,6 +13,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -32,19 +33,18 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
     @Override
     @GetMapping("/elections")
-    //  @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
     public Iterable<ElectionResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @GetMapping("/elections/{electionsId}")
-        // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
     ElectionResponseDto getValid(@PathVariable Long electionsId) {
         return convertToDto(electionService.getEntityById(electionsId));
     }
 
 
     @PostMapping("/elections")
+    @PreAuthorize("@electionAuthorization.isChairMan(authentication)")
     public ResponseEntity<?> create(@RequestBody @Validated ElectionCreateDto electionCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Election newElection = this.convertToEntity(electionCreateDto, loginMember);
@@ -57,9 +57,10 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
 
     @Override
-    @PatchMapping("/elections/{electionsId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long electionsId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, electionsId, loginMember);
+    @PatchMapping("/elections/{idElection}")
+    @PreAuthorize("@electionAuthorization.isChairMan(authentication)")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idElection, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idElection, loginMember);
     }
 
 

@@ -14,6 +14,7 @@ import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffAssignmentResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -32,14 +33,14 @@ public class StuffAssignmentController extends AbstractDeleteAndMemberController
 
     @Override
     @GetMapping("/members/{idMember}/stuff-assignments")
+    @PreAuthorize("@myAuthorization.isStuffAdminOrOwner(authentication, #idMember)")
     //  @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
     public Iterable<StuffAssignmentResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
     @PostMapping("/stuff-assignments")
-    // @PreAuthorize("hasRole('ROLE_GOD_ADMIN')")
-
+    @PreAuthorize("@myAuthorization.isStuffAdmin(authentication)")
     public ResponseEntity<?> create(@RequestBody @Validated StuffAssignmentCreateDto stuffAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         StuffAssignment newStuffAssignment = convertToEntity(stuffAssignmentCreateDto, loginMember);

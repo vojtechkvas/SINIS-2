@@ -19,6 +19,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -46,7 +47,6 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
 
 
     @GetMapping("/elections/{electionId}/candidates")
-    // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
     public Iterable<CandidateResponseDto> getAllByElection(@PathVariable Long electionId,
                                                            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
     ) {
@@ -58,11 +58,10 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
         return convertManyToDTO(candidateService.getByElectionId(electionId, isNotDeleted));
     }
 
-    @GetMapping("/candidates/{candidateId}/files")
-    // @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
-    public ResponseEntity<byte[]> getCandidateFile(@PathVariable Long candidateId) {
+    @GetMapping("/candidates/{idCandidate}/files")
+    public ResponseEntity<byte[]> getCandidateFile(@PathVariable Long idCandidate) {
 
-        Candidate candidate = candidateService.getNotDeletedEntityById(candidateId);
+        Candidate candidate = candidateService.getNotDeletedEntityById(idCandidate);
 
         if (LocalDateTime.now().isBefore(candidate.getElection().getCandidatePublish())) {
             throw new TimeConflictException("Candidate can be access after publish date: " + candidate.getElection().getCandidatePublish());
@@ -83,6 +82,7 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
 
     @Transactional
     @PostMapping("/candidates")
+    @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getNotDeletedEntityById(#idElection))")
     public ResponseEntity<?> create(
             @AuthenticationPrincipal Member loginMember,
             @RequestParam(name = "file") MultipartFile file,
@@ -110,9 +110,10 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
 
 
     @Override
-    @PatchMapping(value = "/candidates/{candidateId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long candidateId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, candidateId, loginMember);
+    @PatchMapping(value = "/candidates/{idCandidate}")
+    @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
+    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idCandidate, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(deletedCreateDto, idCandidate, loginMember);
     }
 
 

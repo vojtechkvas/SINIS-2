@@ -40,19 +40,19 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
     @Override
     @GetMapping("/payment-mappings")
-    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public Iterable<PaymentMappingResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @GetMapping("/members/{idMember}/payment-mappings")
-    @PreAuthorize("@paymentAuthorization.isAccountantOrOwner(authentication, #idMember)")
+    @PreAuthorize("@myAuthorization.isAccountantOrOwner(authentication, #idMember)")
     Iterable<PaymentMappingResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
         return convertManyToDTO(paymentMappingService.getByMemberId(idMember, isDeletionRequested));
     }
 
     @PostMapping("/payment-mappings")
-    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody PaymentMappingCreateDto paymentMappingCreateDto, @AuthenticationPrincipal Member loginMember) {
 
 
@@ -65,7 +65,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
     @Override
     @PatchMapping("/payment-mappings/{idPaymentMapping}")
-    @PreAuthorize("@paymentAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idPaymentMapping, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, idPaymentMapping, loginMember);
     }

@@ -10,6 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
@@ -29,6 +30,7 @@ public class ElectionResultController extends AbstractDeleteController<Election,
     }
 
     @GetMapping("/elections/{electionId}/results")
+    @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#electionId))")
     ElectionResultResponseDto getAllElectionId(@PathVariable Long electionId) {
 
         Election election = electionService.getNotDeletedEntityById(electionId);

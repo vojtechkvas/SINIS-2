@@ -28,14 +28,14 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
 
     @Override
     @GetMapping("/switches")
-    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public Iterable<SwitchResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
 
     @PostMapping("/switches")
-    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<?> create(@Validated @RequestBody SwitchCreateDto switchCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Switch newSwitch = convertToEntity(switchCreateDto, loginMember);
@@ -47,7 +47,7 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
 
     @Override
     @PatchMapping("/switches/{idSwitch}")
-    @PreAuthorize("@networkAuthorization.isNetAdmin(authentication)")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idSwitch, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, idSwitch, loginMember);
     }
