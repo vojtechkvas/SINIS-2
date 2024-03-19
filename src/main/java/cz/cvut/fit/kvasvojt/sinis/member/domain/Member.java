@@ -506,9 +506,9 @@ public class Member implements EntityWithId, UserDetails {
                 (deletionRequestAt != null && deletionRequestBy == null && deletionRequestComment != null && willBeDeleteAt == null))) {
             throw new IllegalStateException("Invalid delete state: Either all delete fields should be null or all should have values.");
         }
+
         if (!((identityCheck == false && identityCheckBy == null && identityCheckAt == null) ||
-                (identityCheck == true && identityCheckBy != null && identityCheckAt != null) ||
-                (identityCheck == true && identityCheckBy == null && identityCheckAt != null))) {
+                (identityCheck == true && identityCheckAt != null))) {
             throw new IllegalStateException("Invalid identity check state: Either all identityCheck fields should be null or all should have values.");
         }
     }

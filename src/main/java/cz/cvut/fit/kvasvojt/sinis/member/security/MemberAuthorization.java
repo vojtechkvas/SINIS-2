@@ -40,13 +40,7 @@ public class MemberAuthorization extends MyAuthorization {
     public boolean updateMember(Authentication authentication, MemberPutDto memberPutDto, Member member) {
 
         if (!memberPutDto.getIdentityCheck() && !member.getIdentityCheck()) {
-            return true;
-        }
-
-        if (!memberPutDto.getIdentityCheck()) {
-            return authentication.getAuthorities().stream()
-                    .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString())) ||
-                    (Objects.equals(member.getIdMember(), ((Member) authentication.getPrincipal()).getIdMember()));
+            return isRegistrarOrOwner(authentication, member.getIdMember());
         }
 
 

@@ -4,18 +4,13 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.ChangePasswordPatchDto;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberCreateDto;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberPutDto;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.*;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -49,30 +44,30 @@ public class MemberController extends MyModelMapper<Member, MemberResponseDto, M
 
     @GetMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
-    ResponseEntity<MemberResponseDto> getById(@PathVariable Long idMember) {
+    ResponseEntity<MemberAllResponseDto> getById(@PathVariable Long idMember) {
         Member member = this.memberService.getEntityById(idMember);
 
-        return new ResponseEntity<>(convertToDto(member), HttpStatus.OK);
+        return new ResponseEntity<>(convertToAllDto(member), HttpStatus.OK);
     }
 
     @PostMapping("/members")
     @PreAuthorize("@memberAuthorization.createMember(authentication, #newMemberDto)")
-    public ResponseEntity<?> create(@Validated @RequestBody MemberCreateDto newMemberDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<MemberAllResponseDto> create(@Validated @RequestBody MemberCreateDto newMemberDto, @AuthenticationPrincipal Member loginMember) {
 
-        Member newMember = convertToEntity(newMemberDto);
+        Member newMember = convertToEntity(newMemberDto, loginMember);
         newMember = this.memberService.create(newMember);
 
-        return new ResponseEntity<>(convertToDto(newMember), HttpStatus.CREATED);
+        return new ResponseEntity<>(convertToAllDto(newMember), HttpStatus.CREATED);
     }
 
     @PatchMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
-    public ResponseEntity<?> deletionRequest(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<MemberAllResponseDto> deletionRequest(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
 
         Member deleteMember = this.memberService.getEntityById(idMember);
         deleteMember = this.memberService.deleteRequest(loginMember, deletedCreateDto.getDeletedComment(), deleteMember);
 
-        return new ResponseEntity<>(convertToDto(deleteMember), HttpStatus.OK);
+        return new ResponseEntity<>(convertToAllDto(deleteMember), HttpStatus.OK);
     }
 
     @PatchMapping("/members/{idMember}/passwords")
@@ -88,11 +83,8 @@ public class MemberController extends MyModelMapper<Member, MemberResponseDto, M
 
     @PutMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember))")
-    public ResponseEntity<?> update(@Validated @RequestBody MemberPutDto updateMemberDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<MemberAllResponseDto> update(@Validated @RequestBody MemberPutDto updateMemberDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
 
-        if (updateMemberDto.getIdentityCheck() && !loginMember.hasRole(RoleTypeEnum.ROLE_GOD_ADMIN)) {
-            throw new AccessDeniedException("You do not have rights to change attributes of identity check user.");
-        }
 
         Member member = this.memberService.getEntityById(idMember);
 
@@ -101,21 +93,26 @@ public class MemberController extends MyModelMapper<Member, MemberResponseDto, M
         }
 
 
-        Member newMember = convertToEntityUpdate(member, updateMemberDto);
+        Member newMember = convertToEntityUpdate(member, updateMemberDto, loginMember);
 
 
         newMember = this.memberService.update(newMember);
 
-        return new ResponseEntity<>(convertToDto(newMember), HttpStatus.CREATED);
+        return new ResponseEntity<>(convertToAllDto(newMember), HttpStatus.OK);
     }
 
 
     private Member convertToEntity(MemberCreateDto memberCreateDto, Member identityCheckBy) {
 
         Member member = convertToEntity(memberCreateDto);
-        member.setIdentityCheckBy(identityCheckBy);
-        member.setIdentityCheck(true);
-        member.setIdentityCheckAt(LocalDateTime.now());
+
+        if (memberCreateDto.getIdentityCheck()) {
+            member.setIdentityCheckBy(identityCheckBy);
+            member.setIdentityCheck(true);
+            member.setIdentityCheckAt(LocalDateTime.now());
+        } else {
+            member.setIdentityCheck(false);
+        }
 
         return member;
     }
@@ -130,11 +127,22 @@ public class MemberController extends MyModelMapper<Member, MemberResponseDto, M
         return member;
     }
 
+    protected MemberAllResponseDto convertToAllDto(Member entity) {
+        return modelMapper.map(entity, MemberAllResponseDto.class);
+    }
+
+
     private Member convertToEntityUpdate(Member member, MemberPutDto memberPutDto, Member identityCheckBy) {
         Member newMember = convertToEntityUpdate(member, memberPutDto);
-        newMember.setIdentityCheckBy(identityCheckBy);
-        newMember.setIdentityCheck(true);
-        newMember.setIdentityCheckAt(LocalDateTime.now());
+
+        if (memberPutDto.getIdentityCheck()) {
+            newMember.setIdentityCheckBy(identityCheckBy);
+            newMember.setIdentityCheck(true);
+            newMember.setIdentityCheckAt(LocalDateTime.now());
+        } else {
+            newMember.setIdentityCheck(false);
+        }
+
         return newMember;
     }
 
