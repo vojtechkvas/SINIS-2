@@ -13,11 +13,16 @@ import java.util.Optional;
 public interface SemesterRepository extends JpaRepository<Semester, Long> {
 
 
+
     @Query("SELECT  COUNT(s) > 0 FROM Semester s " +
-            "WHERE (:newSemesterStart BETWEEN s.startOfMappingPayment AND s.endOfMappingPayment) " +
+            "WHERE " +
+
+            "( " +
+            "(:newSemesterStart BETWEEN s.startOfMappingPayment AND s.endOfMappingPayment) " +
             "OR (:newSemesterEnd BETWEEN s.startOfMappingPayment AND s.endOfMappingPayment) " +
             "OR (s.startOfMappingPayment BETWEEN :newSemesterStart AND :newSemesterEnd) " +
-            "OR (s.endOfMappingPayment BETWEEN :newSemesterStart AND :newSemesterEnd)" +
+            "OR (s.endOfMappingPayment BETWEEN :newSemesterStart AND :newSemesterEnd) " +
+            ") " +
 
             "AND (s.idSemester != :idSemester OR :idSemester IS NULL)")
     boolean hasTimeConflict(@Param("newSemesterStart") LocalDateTime newSemesterStart,

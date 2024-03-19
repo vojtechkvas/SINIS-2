@@ -757,6 +757,8 @@ public class DataLoader implements CommandLineRunner {
 
         List<Semester> semesterTypeList = new ArrayList<>();
 
+        semesterTypeList.add(new Semester(sysMember, 2024, true, LocalDateTime.of(2024, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2025, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2024, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2025, Month.FEBRUARY, 28, 0, 0)));
+        semesterTypeList.add(new Semester(sysMember, 2024, false, LocalDateTime.of(2025, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2025, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2025, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2025, Month.SEPTEMBER, 1, 0, 0)));
         semesterTypeList.add(new Semester(sysMember, 2025, true, LocalDateTime.of(2025, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2025, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0)));
         semesterTypeList.add(new Semester(sysMember, 2025, false, LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2026, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2026, Month.SEPTEMBER, 1, 0, 0)));
 
