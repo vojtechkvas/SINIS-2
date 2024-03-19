@@ -71,7 +71,7 @@ public class MemberController extends MyModelMapper<Member, MemberResponseDto, M
     }
 
     @PatchMapping("/members/{idMember}/passwords")
-    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
+    @PreAuthorize("@memberAuthorization.changePassword(authentication, #changePasswordPatchDto, #idMember)")
     public ResponseEntity<?> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
 
         Member updateMember = this.memberService.getEntityById(idMember);

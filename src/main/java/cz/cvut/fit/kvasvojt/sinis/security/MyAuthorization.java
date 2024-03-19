@@ -12,6 +12,12 @@ import java.util.Objects;
 public class MyAuthorization {
 
 
+    public boolean isGodAdminOrOwner(Authentication authentication, Long idMember) {
+        return authentication.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_GOD_ADMIN.toString())) ||
+                (Objects.equals(idMember, ((Member) authentication.getPrincipal()).getIdMember()));
+    }
+
     public boolean isGodAdmin(Authentication authentication) {
         return authentication.getAuthorities().stream()
                 .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_GOD_ADMIN.toString()));

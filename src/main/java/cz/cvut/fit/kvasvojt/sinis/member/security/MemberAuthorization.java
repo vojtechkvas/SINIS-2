@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.member.security;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.ChangePasswordPatchDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberPutDto;
 import cz.cvut.fit.kvasvojt.sinis.security.MyAuthorization;
@@ -35,6 +36,14 @@ public class MemberAuthorization extends MyAuthorization {
 
         return authentication.getAuthorities().stream()
                 .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString()));
+    }
+
+    public boolean changePassword(Authentication authentication, ChangePasswordPatchDto changePasswordPatchDto, Long idMember) {
+
+        if (changePasswordPatchDto.getOldPassword() == null) {
+            return isGodAdmin(authentication);
+        }
+        return isGodAdminOrOwner(authentication, idMember);
     }
 
     public boolean updateMember(Authentication authentication, MemberPutDto memberPutDto, Member member) {

@@ -1,14 +1,18 @@
 package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 
 @Data
 public class ChangePasswordPatchDto {
 
-    @NotBlank(message = "Old password cannot be blank.")
+    @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=\\S+$).{8,}$|^$",
+            message = "Password must contain at least one digit, one lowercase letter, one uppercase letter, and be at least 8 characters long, or it can be empty.")
     private String oldPassword;
 
+    @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=\\S+$).{8,}$",
+            message = "Password must contain at least one digit, one lowercase letter, one uppercase letter, and be at least 8 characters long.")
     @NotBlank(message = "New password cannot be blank.")
     private String newPassword;
 }
