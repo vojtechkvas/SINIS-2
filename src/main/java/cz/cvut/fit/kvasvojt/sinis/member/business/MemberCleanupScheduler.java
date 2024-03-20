@@ -20,8 +20,7 @@ public class MemberCleanupScheduler {
         this.memberRepository = memberRepository;
     }
 
-    //   @Scheduled(cron = "0 0 0 * * *")
-    @Scheduled(cron = "0 * * * * *")
+    @Scheduled(cron = "0 0 0 * * *")
     public void processDeleteRequests() {
 
         logger.info("Member cleanup");
