@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberResponseDto;
 import lombok.Data;
 
@@ -8,6 +9,7 @@ import java.time.LocalDateTime;
 @Data
 public class CreatedResponseDto {
 
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime createdAt;
     private MemberResponseDto createdBy;
     private String createdComment;

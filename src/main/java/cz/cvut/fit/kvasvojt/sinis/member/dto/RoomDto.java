@@ -6,6 +6,7 @@ import lombok.Data;
 @Data
 public class RoomDto {
 
+    private Long idRoom;
     private DormitoryEnum dormitory;
     private String roomNumber;
 

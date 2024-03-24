@@ -54,7 +54,7 @@ public class BlockMembershipController extends AbstractDeleteAndMemberController
 
     @Override
     @PatchMapping("/block-memberships/{idBlockMembership}")
-    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idBlockMembership).getMember().getIdMember() )")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @blockMembershipService.getEntityById(#idBlockMembership).getMember().getIdMember() )")
     public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idBlockMembership, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(deletedCreateDto, idBlockMembership, loginMember);
     }

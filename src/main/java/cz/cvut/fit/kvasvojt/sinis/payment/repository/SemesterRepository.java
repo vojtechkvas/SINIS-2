@@ -13,7 +13,6 @@ import java.util.Optional;
 public interface SemesterRepository extends JpaRepository<Semester, Long> {
 
 
-
     @Query("SELECT  COUNT(s) > 0 FROM Semester s " +
             "WHERE " +
 

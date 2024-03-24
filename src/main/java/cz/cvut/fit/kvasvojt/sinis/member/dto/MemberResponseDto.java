@@ -14,7 +14,7 @@ public class MemberResponseDto {
     private String lastName;
     private Boolean identityCheck;
     private String activeEmail;
-    private LocalDateTime willBeDeleteAt;
     private String preferredLang;
+    private LocalDateTime willBeDeleteAt;
 
 }

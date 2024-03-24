@@ -1,7 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedDeletedResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedDeletedAndMemberResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipTypeResponseDto;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -9,11 +10,12 @@ import java.time.LocalDateTime;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class BlockMembershipResponseDto extends CreatedDeletedResponseDto {
+public class BlockMembershipResponseDto extends CreatedDeletedAndMemberResponseDto {
 
     private Long idBlockMembership;
-    private MembershipTypeEnum membershipType;
+    private MembershipTypeResponseDto membershipType;
     private String messageForBlockMember;
-    private LocalDateTime blockedTo;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    private LocalDateTime blockedEnd;
 
 }

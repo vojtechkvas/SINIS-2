@@ -11,4 +11,7 @@ public class AddressResponseDto extends CreatedDeletedResponseDto {
     private Long idAddress;
     private CountryDto country;
     private MemberResponseDto member;
+    private String city;
+    private String street;
+    private int streetNumber;
 }
