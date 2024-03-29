@@ -4,9 +4,13 @@ import lombok.Data;
 
 @Data
 public class BankTransferResponseDto extends PaymentResponseDto {
-    private String variable;
-    private String specific;
-    private String constant;
+
+    private int variable;
+    private int specific;
+    private int constant;
+
     private String bankTransactionId;
     private String transactionInfoJson;
+
+    private String note;
 }

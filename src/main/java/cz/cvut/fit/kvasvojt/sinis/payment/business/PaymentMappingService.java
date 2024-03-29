@@ -63,7 +63,7 @@ public class PaymentMappingService extends AbstractDeletedService<PaymentMapping
         PaymentMapping paymentMapping = new PaymentMapping(createdBy, paymentMappingCreateDto.getCreatedComment(), payment, false);
         paymentMapping = this.create(paymentMapping);
 
-        if (paymentMappingCreateDto.getType() == PaymentMappingTypeEnum.MEMBERSHIP) {
+        if (paymentMappingCreateDto.getMappedTo() == PaymentMappingTypeEnum.MEMBERSHIP) {
             for (MembershipTypeEnum membershipTypeEnum : paymentMappingCreateDto.getMembershipTypeList()) {
                 MembershipType membershipType = membershipTypeService.getByMembershipType(membershipTypeEnum);
                 Membership membership = new Membership(member, membershipType, semester);
@@ -72,7 +72,7 @@ public class PaymentMappingService extends AbstractDeletedService<PaymentMapping
 
                 membershipService.create(membership);
             }
-        } else if (paymentMappingCreateDto.getType() == PaymentMappingTypeEnum.PRINTER) {
+        } else if (paymentMappingCreateDto.getMappedTo() == PaymentMappingTypeEnum.PRINTER) {
             transactionService.createFromPaymentMapping(payment, member, paymentMapping);
         }
 

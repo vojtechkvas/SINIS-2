@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.PrePersist;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -12,17 +12,24 @@ import lombok.EqualsAndHashCode;
 @Entity
 public class BankTransfer extends PaymentAbstract {
 
-
     @Column(name = "variable")
-    private String variable = "";
+    private Long variable;
+
     @Column(name = "specific")
-    private String specific = "";
+    private int specific;
+
     @Column(name = "constant")
-    private String constant;
-    @Column(name = "bank_transaction_id")
+    private int constant;
+
+    @Column(name = "bank_transaction_id", unique = true)
     private String bankTransactionId;
+
     @Column(name = "transaction_info_json")
     private String transactionInfoJson;
+
+    @Column(name = "note")
+    private String note;
+
 
     public BankTransfer() {
         super();
@@ -32,24 +39,33 @@ public class BankTransfer extends PaymentAbstract {
     public BankTransfer(
             Member createdBy,
             String createdComment,
-            int sum,
-            String note
+            int sum
     ) {
-        super(createdBy, createdComment, sum, note);
+        super(createdBy, createdComment, sum);
     }
 
     @Override
     public boolean isMappedToMembership() {
-        return specific.equalsIgnoreCase(PaymentMappingTypeEnum.MEMBERSHIP.getType());
+        return specific == 1;
     }
 
     @Override
     public boolean isMappedToPrinter() {
-        return specific.equalsIgnoreCase(PaymentMappingTypeEnum.PRINTER.getType());
+        return specific == 2;
     }
 
     @Override
     public Long getPayerId() {
-        return Long.valueOf(this.getVariable().trim());
+        return variable;
+    }
+
+    @PrePersist
+    public void enforceNotNullConstraint() {
+
+        if (
+                bankTransactionId == null
+        ) {
+            throw new IllegalStateException("In bankTransfer bankTransactionId cannot be null.");
+        }
     }
 }

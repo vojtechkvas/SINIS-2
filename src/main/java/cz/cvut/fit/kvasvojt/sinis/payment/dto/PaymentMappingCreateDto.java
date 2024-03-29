@@ -24,15 +24,15 @@ public class PaymentMappingCreateDto extends CreatedCreateDto {
     @NotNull(message = "idPayment cannot be blank.")
     private Long idPayment;
 
-    @NotNull(message = "Type cannot be blank.")
-    private PaymentMappingTypeEnum type;
+    @NotNull(message = "mappedTo cannot be blank.")
+    private PaymentMappingTypeEnum mappedTo;
 
     private List<MembershipTypeEnum> membershipTypeList;
 
     @AssertTrue(message = "If type is equal to MEMBERSHIP than membershipType cannot be empty.")
     public boolean isValidMembershipTypeList() {
 
-        if (type == PaymentMappingTypeEnum.MEMBERSHIP) {
+        if (mappedTo == PaymentMappingTypeEnum.MEMBERSHIP) {
             return membershipTypeList != null && !membershipTypeList.isEmpty();
         }
         return true;

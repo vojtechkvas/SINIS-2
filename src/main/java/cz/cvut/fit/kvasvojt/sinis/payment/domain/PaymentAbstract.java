@@ -9,7 +9,11 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
-@Table(name = "payment")
+@Table(name = "payment", uniqueConstraints = {
+        @UniqueConstraint(name = "unique_merchant_id", columnNames = {"merchant_id"}),
+        @UniqueConstraint(name = "unique_order_id", columnNames = {"order_id"}),
+        @UniqueConstraint(name = "unique_bank_transaction_id", columnNames = {"bank_transaction_id"})
+})
 public abstract class PaymentAbstract extends CreatedDeleted {
 
     @Id
@@ -20,8 +24,6 @@ public abstract class PaymentAbstract extends CreatedDeleted {
     @Column(name = "sum", nullable = false)
     private Integer sum;
 
-    @Column(name = "note", nullable = false)
-    private String note;
 
     public PaymentAbstract() {
         super();
@@ -30,13 +32,11 @@ public abstract class PaymentAbstract extends CreatedDeleted {
     public PaymentAbstract(
             Member createdBy,
             String createdComment,
-            int sum,
-            String note
+            int sum
     ) {
         super(createdBy, createdComment);
 
         this.sum = sum;
-        this.note = note;
     }
 
     public Long getId() {
@@ -48,4 +48,6 @@ public abstract class PaymentAbstract extends CreatedDeleted {
     public abstract boolean isMappedToPrinter();
 
     public abstract Long getPayerId();
+
+
 }

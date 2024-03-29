@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentStatusEnum;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.PrePersist;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -16,16 +17,27 @@ import java.time.LocalDateTime;
 public class CreditCard extends PaymentAbstract {
 
 
-    @Column(name = "pays_merchant_id")
+    @Column(name = "merchant_id", unique = true)
     private String merchantId;
-    @Column(name = "pays_order_id")
+
+    @Column(name = "order_id", unique = true)
     private String orderId;
-    @Column(name = "pays_status")
+
+    @Column(name = "status")
     private PaymentStatusEnum status;
-    @Column(name = "pays_status_description")
+
+    @Column(name = "status_description")
     private String statusDescription;
-    @Column(name = "pays_payment_start")
+
+    @Column(name = "payment_start")
     private LocalDateTime paymentStart;
+
+    @Column(name = "mapped_to")
+    private PaymentMappingTypeEnum mappedTo;
+
+    @Column(name = "id_member")
+    private Long idMember;
+
 
     public CreditCard() {
         super();
@@ -35,42 +47,45 @@ public class CreditCard extends PaymentAbstract {
     public CreditCard(
             Member createdBy,
             String createdComment,
-            int sum,
-            String note
+            int sum
     ) {
-        super(createdBy, createdComment, sum, note);
+        super(createdBy, createdComment, sum);
 
     }
 
     @Override
     public boolean isMappedToMembership() {
-        return getTypeOfMapping().equalsIgnoreCase(PaymentMappingTypeEnum.MEMBERSHIP.getType());
+        return mappedTo == PaymentMappingTypeEnum.MEMBERSHIP;
     }
 
     @Override
     public boolean isMappedToPrinter() {
-        return getTypeOfMapping().equalsIgnoreCase(PaymentMappingTypeEnum.PRINTER.getType());
+        return mappedTo == PaymentMappingTypeEnum.PRINTER;
     }
 
 
     @Override
     public Long getPayerId() {
-        return Long.valueOf(this.getMemberId().trim());
+        return idMember;
     }
 
-    public String getTypeOfMapping() {
-        String[] parts = merchantId.split("-");
-        if (parts.length != 2) {
-            return "";
-        }
-        return parts[0];
-    }
+    @PrePersist
+    public void enforceNotNullConstraint() {
 
-    public String getMemberId() {
-        String[] parts = merchantId.split("-");
-        if (parts.length != 2) {
-            return "";
+        if (
+                merchantId == null
+        ) {
+            throw new IllegalStateException("In creditCard merchantId cannot be null.");
         }
-        return parts[1];
+        if (
+                orderId == null
+        ) {
+            throw new IllegalStateException("In creditCard orderId cannot be null.");
+        }
+        if (
+                status == null
+        ) {
+            throw new IllegalStateException("In creditCard status cannot be null.");
+        }
     }
 }

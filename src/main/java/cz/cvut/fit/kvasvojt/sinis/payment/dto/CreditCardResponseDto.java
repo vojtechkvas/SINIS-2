@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.dto;
 
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentStatusEnum;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -14,4 +15,6 @@ public class CreditCardResponseDto extends PaymentResponseDto {
     private PaymentStatusEnum status;
     private String statusDescription;
     private LocalDateTime paymentStart;
+    private PaymentMappingTypeEnum mappedTo;
+    private int idMember;
 }

@@ -1,8 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.dto;
 
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentStatusEnum;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -24,4 +26,10 @@ public class CreditCardCreateDto extends PaymentCreateDto {
 
     @NotNull(message = "PaymentStart cannot be blank.")
     private LocalDateTime paymentStart;
+
+    @NotNull(message = "mappedTo cannot be blank.")
+    private PaymentMappingTypeEnum mappedTo;
+
+    @PositiveOrZero(message = "id_member cannot be negative.")
+    private int idMember;
 }
