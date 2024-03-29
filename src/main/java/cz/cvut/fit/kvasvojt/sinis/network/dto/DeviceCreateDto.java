@@ -29,7 +29,7 @@ public class DeviceCreateDto extends CreatedAndMemberCreateDto {
 
     private InetAddress ipv6;
 
-    private InetAddress dns;
+    private String dns;
 
     @NotBlank(message = "Description cannot be blank.")
     private String description;
@@ -55,13 +55,5 @@ public class DeviceCreateDto extends CreatedAndMemberCreateDto {
             return true;
         }
         return ipv6 instanceof Inet6Address;
-    }
-
-    @AssertTrue(message = "Invalid format. Should be a valid DNS, IPv4, IPv6 address, or empty.")
-    public boolean isDNSValid() {
-        if (dns == null) {
-            return true;
-        }
-        return dns instanceof Inet6Address || dns instanceof Inet4Address;
     }
 }

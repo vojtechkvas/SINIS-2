@@ -33,8 +33,8 @@ public class Device extends CreatedDeletedAndMember {
     @Column(name = "ipv6", columnDefinition = "inet", nullable = false)
     private InetAddress ipv6;
 
-    @Column(name = "dns", columnDefinition = "inet", length = 30)
-    private InetAddress dns;
+    @Column(name = "dns", length = 256)
+    private String dns;
 
     @Column(name = "last_activity", nullable = false)
     private LocalDateTime lastActivity = LocalDateTime.now();
