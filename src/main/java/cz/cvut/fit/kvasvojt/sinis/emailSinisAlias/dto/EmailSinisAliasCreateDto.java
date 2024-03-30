@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedAndMemberCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedAndMemberCreateDto;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

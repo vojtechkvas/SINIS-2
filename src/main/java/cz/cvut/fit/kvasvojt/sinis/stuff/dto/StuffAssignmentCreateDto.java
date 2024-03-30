@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.stuff.dto;
 
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedAndMemberCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedAndMemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.enums.StuffTypeEnum;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;

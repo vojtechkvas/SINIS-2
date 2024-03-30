@@ -6,7 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.fitness.dto.GymAccessLogCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.dto.GymAccessLogResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

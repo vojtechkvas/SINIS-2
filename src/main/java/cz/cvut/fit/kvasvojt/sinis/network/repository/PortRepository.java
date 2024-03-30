@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;

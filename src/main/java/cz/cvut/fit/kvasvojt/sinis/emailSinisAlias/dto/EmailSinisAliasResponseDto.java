@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedDeletedAndMemberResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedDeletedAndMemberResponseDto;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.election.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.election.domain.OfflineVotes;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository

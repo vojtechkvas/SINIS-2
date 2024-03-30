@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedAndMemberCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedAndMemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;

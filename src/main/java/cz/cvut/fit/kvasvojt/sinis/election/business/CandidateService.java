@@ -5,10 +5,10 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepository;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.exception.TimeConflictException;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;

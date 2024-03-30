@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.CreatedDeletedAndMember;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeletedAndMember;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import jakarta.persistence.*;
 import lombok.Data;

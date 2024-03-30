@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.business.PortService;
 import cz.cvut.fit.kvasvojt.sinis.network.business.SocketService;
 import cz.cvut.fit.kvasvojt.sinis.network.business.SwitchService;

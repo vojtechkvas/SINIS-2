@@ -5,7 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.fitness.dto.GymAccessLogCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.repository.GymAccessLogRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 

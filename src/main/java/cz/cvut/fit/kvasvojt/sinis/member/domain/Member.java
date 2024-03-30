@@ -7,7 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.PreferredLangEnum;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.member.repository.MemberEntityListener;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;

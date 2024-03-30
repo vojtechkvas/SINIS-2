@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.stuff.business;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffAssignmentRepository;

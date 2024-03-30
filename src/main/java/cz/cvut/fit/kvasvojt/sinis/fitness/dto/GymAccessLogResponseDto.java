@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.enums.FitnessReaderEnum;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedResponseDto;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

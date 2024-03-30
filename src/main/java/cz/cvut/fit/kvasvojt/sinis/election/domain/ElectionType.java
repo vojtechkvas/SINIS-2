@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.election.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
 import jakarta.persistence.*;
 import lombok.Data;
 

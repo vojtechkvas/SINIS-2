@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
 import jakarta.validation.constraints.AssertTrue;

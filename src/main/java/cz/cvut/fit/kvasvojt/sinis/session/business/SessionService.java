@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.session.business;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.network.business.PortService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;

@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.member.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.CountryDto;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

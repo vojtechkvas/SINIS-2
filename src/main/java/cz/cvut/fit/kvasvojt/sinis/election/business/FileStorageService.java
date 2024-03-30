@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.election.business;
 
 import cz.cvut.fit.kvasvojt.sinis.election.business.exception.FileStorageException;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.config.FileStorageProperties;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.config.FileStorageProperties;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

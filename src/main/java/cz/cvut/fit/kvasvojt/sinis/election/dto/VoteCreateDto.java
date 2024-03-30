@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.election.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedCreateDto;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

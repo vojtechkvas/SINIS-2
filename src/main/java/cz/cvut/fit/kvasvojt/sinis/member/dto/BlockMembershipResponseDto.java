@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedDeletedAndMemberResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedDeletedAndMemberResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipTypeResponseDto;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

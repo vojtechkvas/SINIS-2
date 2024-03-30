@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
 
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedAndMemberCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedAndMemberCreateDto;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

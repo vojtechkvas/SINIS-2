@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.session.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.PortResponseDto;
 import lombok.Data;

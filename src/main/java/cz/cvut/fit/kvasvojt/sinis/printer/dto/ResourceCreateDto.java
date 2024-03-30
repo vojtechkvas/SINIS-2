@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;

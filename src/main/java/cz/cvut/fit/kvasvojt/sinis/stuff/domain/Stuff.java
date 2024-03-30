@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.stuff.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.enums.StuffTypeEnum;
 import jakarta.persistence.*;
 import lombok.Data;

@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.session.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.Created;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Created;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import jakarta.persistence.*;

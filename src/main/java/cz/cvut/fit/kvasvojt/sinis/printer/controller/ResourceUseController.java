@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.ResourceUseService;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.ResourceUse;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.ResourceUseResponseDto;

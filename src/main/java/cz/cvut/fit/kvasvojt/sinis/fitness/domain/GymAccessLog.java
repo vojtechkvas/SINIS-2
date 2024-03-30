@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.fitness.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.enums.FitnessReaderEnum;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.myInterfaces.domain.Created;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Created;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
