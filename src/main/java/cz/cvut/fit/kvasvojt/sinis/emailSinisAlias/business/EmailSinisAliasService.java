@@ -2,9 +2,12 @@ package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.exception.MemberNeedsActiveEmailAliasException;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.repository.EmailSinisAliasRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -36,5 +39,20 @@ public class EmailSinisAliasService extends AbstractDeletedAndMemberService<Emai
             throw new AttributeOfEntityTakenException("Email is already taken.");
         }
         return super.create(e);
+    }
+
+
+    @Override
+    public EmailSinisAlias delete(Member login, String comment, EmailSinisAlias entity) {
+
+        if (entity.isDeleted()) {
+            throw new EntityAlreadyDeletedException();
+        }
+
+        if (emailSinisAliasRepository.numberOfActiveEmailSinisAlias(entity.getMember()) <= 1) {
+            throw new MemberNeedsActiveEmailAliasException("Member needs at least 1 active sinis email alias.");
+        }
+
+        return super.delete(login, comment, entity);
     }
 }
