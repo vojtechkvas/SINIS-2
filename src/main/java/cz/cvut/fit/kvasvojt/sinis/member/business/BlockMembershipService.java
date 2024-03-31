@@ -1,10 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.member.business;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.BlockMembership;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.repository.BlockMembershipRepository;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service

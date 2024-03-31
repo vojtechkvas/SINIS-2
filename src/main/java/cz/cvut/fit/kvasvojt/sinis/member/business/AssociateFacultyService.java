@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.member.business;
 
-import cz.cvut.fit.kvasvojt.sinis.member.domain.AssociateFaculty;
-import cz.cvut.fit.kvasvojt.sinis.member.repository.AssociateFacultyRepository;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.AssociateFaculty;
+import cz.cvut.fit.kvasvojt.sinis.member.repository.AssociateFacultyRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

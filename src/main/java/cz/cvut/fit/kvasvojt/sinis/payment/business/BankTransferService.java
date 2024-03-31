@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.BankTransfer;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.BankTransferRepository;
 import org.springframework.stereotype.Service;

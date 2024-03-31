@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import jakarta.persistence.*;
 import lombok.Data;
 

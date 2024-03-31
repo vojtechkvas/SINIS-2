@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.member.business.BlockMembershipService;
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.member.business.BlockMembershipService;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;

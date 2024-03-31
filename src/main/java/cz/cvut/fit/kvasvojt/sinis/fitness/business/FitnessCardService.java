@@ -1,13 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.business;
 
-import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
-import cz.cvut.fit.kvasvojt.sinis.fitness.repository.FitnessCardRepository;
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
+import cz.cvut.fit.kvasvojt.sinis.fitness.repository.FitnessCardRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.stereotype.Service;
 

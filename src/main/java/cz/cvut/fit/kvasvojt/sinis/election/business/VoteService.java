@@ -1,12 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.election.business;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.election.business.exception.MemberCannotVoteException;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.VoteRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.DormitoryEnum;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 

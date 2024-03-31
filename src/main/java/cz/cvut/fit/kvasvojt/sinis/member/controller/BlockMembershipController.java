@@ -1,14 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.BlockMembershipService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.BlockMembership;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockMembershipCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockMembershipResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import org.modelmapper.ModelMapper;

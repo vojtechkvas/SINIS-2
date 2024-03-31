@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Print;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;

@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.election.dto;
 
 
-import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

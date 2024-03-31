@@ -1,10 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionCreateDto;

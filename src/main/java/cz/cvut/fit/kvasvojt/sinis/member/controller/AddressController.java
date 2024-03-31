@@ -1,5 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.AddressService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
@@ -8,9 +11,6 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

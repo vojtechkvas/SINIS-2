@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.member.business;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.University;
 import cz.cvut.fit.kvasvojt.sinis.member.repository.UniversityRepository;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 

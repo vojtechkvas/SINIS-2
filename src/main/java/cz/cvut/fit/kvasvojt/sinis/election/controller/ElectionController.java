@@ -1,5 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionTypeService;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
@@ -7,9 +10,6 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.ElectionType;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -1,14 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.exception.CandidateDoesNotHaveOfflineVotesException;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateResultResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionResultResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;

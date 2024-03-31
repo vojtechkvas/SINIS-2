@@ -1,10 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.election.business;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.ElectionRepository;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service

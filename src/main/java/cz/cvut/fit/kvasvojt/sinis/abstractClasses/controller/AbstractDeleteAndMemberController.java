@@ -1,10 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeletedAndMember;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedAndMemberCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;

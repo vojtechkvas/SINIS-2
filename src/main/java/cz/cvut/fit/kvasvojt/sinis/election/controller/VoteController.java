@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.VoteService;
@@ -9,7 +10,6 @@ import cz.cvut.fit.kvasvojt.sinis.election.dto.VoteCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.VoteResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.network.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

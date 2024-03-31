@@ -1,12 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.member.repository;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Created;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Created;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;

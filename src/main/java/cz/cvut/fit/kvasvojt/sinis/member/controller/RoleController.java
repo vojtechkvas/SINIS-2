@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
 import cz.cvut.fit.kvasvojt.sinis.member.business.RoleService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleDto;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

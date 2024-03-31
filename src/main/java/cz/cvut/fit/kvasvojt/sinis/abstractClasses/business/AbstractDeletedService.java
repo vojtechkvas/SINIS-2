@@ -1,10 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.business;
 
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeleted;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 
 public abstract class AbstractDeletedService<T extends CreatedDeleted> extends AbstractService<T> {
 
