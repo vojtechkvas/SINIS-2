@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.session.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.session.business.SessionService;
 import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
 import cz.cvut.fit.kvasvojt.sinis.session.dto.SessionCreateDto;

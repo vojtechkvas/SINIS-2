@@ -6,6 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.business.PortService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
+import cz.cvut.fit.kvasvojt.sinis.session.domain.SessionAddress;
 import cz.cvut.fit.kvasvojt.sinis.session.repository.SessionRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
@@ -42,7 +43,14 @@ public class SessionService extends AbstractService<Session> {
 
     @Override
     public Session create(Session session) {
-        return super.create(session);
+
+        for (SessionAddress sessionAddress : session.getAddresses()) {
+            sessionAddress.setSession(session);
+        }
+
+        Session newSession = super.create(session);
+
+        return newSession;
     }
 
     public Iterable<Session> findFiltered(

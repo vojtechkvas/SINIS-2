@@ -9,6 +9,8 @@ import lombok.EqualsAndHashCode;
 
 import java.net.InetAddress;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -56,6 +58,8 @@ public class Session extends Created {
     @JoinColumn(name = "id_device")
     private Device device;
 
+    @OneToMany(mappedBy = "session", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<SessionAddress> addresses = new ArrayList<>();
 
     public Session() {
         super();

@@ -5,6 +5,10 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNot
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public abstract class AbstractService<T extends EntityWithId> {
@@ -19,6 +23,15 @@ public abstract class AbstractService<T extends EntityWithId> {
         e = getRepository().save(e);
 
         return e;
+    }
+
+    @Transactional
+    public Iterable<T> createAll(Iterable<T> entities) {
+        List<T> createdEntities = new ArrayList<>();
+        for (T entity : entities) {
+            this.create(entity);
+        }
+        return createdEntities;
     }
 
 

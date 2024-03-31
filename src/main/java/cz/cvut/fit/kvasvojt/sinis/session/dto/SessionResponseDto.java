@@ -6,8 +6,8 @@ import cz.cvut.fit.kvasvojt.sinis.network.dto.PortResponseDto;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.net.InetAddress;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -21,10 +21,6 @@ public class SessionResponseDto extends CreatedResponseDto {
 
     private Integer radius;
 
-    private InetAddress ipv4;
-
-    private InetAddress ipv6;
-
     private String switchName;
 
     private String postName;
@@ -32,4 +28,6 @@ public class SessionResponseDto extends CreatedResponseDto {
     private DeviceResponseDto device;
 
     private PortResponseDto port;
+
+    private List<SessionAddressResponseDto> addresses;
 }

@@ -1,17 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.session.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedCreateDto;
-import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -30,27 +27,9 @@ public class SessionCreateDto extends CreatedCreateDto {
     @Positive(message = "Radius must be positive.")
     private Integer radius;
 
-    private InetAddress ipv4;
-
-    private InetAddress ipv6;
-
     private String switchName;
 
     private String postName;
 
-    @AssertTrue(message = "IPv4 address must be valid.")
-    public boolean isIPv4Valid() {
-        if (ipv4 == null) {
-            return true;
-        }
-        return ipv4 instanceof Inet4Address;
-    }
-
-    @AssertTrue(message = "IPv6 address must be valid.")
-    public boolean isIPv6Valid() {
-        if (ipv6 == null) {
-            return true;
-        }
-        return ipv6 instanceof Inet6Address;
-    }
+    private List<SessionAddressCreateDto> addresses;
 }
