@@ -55,4 +55,26 @@ public class EmailSinisAliasService extends AbstractDeletedAndMemberService<Emai
 
         return super.delete(login, comment, entity);
     }
+
+    public EmailSinisAlias create(Member member) {
+
+        int counter = 1;
+        while (emailSinisAliasRepository.existsByEmail(createEmail(member, counter))) {
+            counter++;
+        }
+        EmailSinisAlias emailSinisAlias = new EmailSinisAlias();
+        emailSinisAlias.setEmail(createEmail(member, counter));
+        emailSinisAlias.setMember(member);
+        return create(emailSinisAlias);
+    }
+
+    public String createEmail(Member member, int number) {
+        String stringNumber = String.valueOf(number);
+
+        if (number == 1) {
+            stringNumber = "";
+        }
+
+        return member.getFirstName() + "." + member.getLastName() + stringNumber + "@sin.cvut.cz";
+    }
 }

@@ -50,7 +50,7 @@ public class Member implements EntityWithId, UserDetails {
     private List<RoomAccommodation> roomAccommodations;
 
     @ToString.Exclude
-    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "member")
     private List<EmailSinisAlias> emailSinisAliases;
 
     @ToString.Exclude

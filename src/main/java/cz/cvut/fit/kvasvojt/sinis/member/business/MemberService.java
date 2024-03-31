@@ -3,11 +3,13 @@ package cz.cvut.fit.kvasvojt.sinis.member.business;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
+import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.EmailSinisAliasService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.repository.MemberRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -17,11 +19,13 @@ import java.util.Optional;
 public class MemberService extends AbstractService<Member> {
 
     private final MemberRepository memberRepository;
+    private final EmailSinisAliasService emailSinisAliasService;
 
     private final PasswordEncoder passwordEncoder;
 
-    public MemberService(MemberRepository memberRepository, PasswordEncoder passwordEncoder) {
+    public MemberService(MemberRepository memberRepository, EmailSinisAliasService emailSinisAliasService, PasswordEncoder passwordEncoder) {
         this.memberRepository = memberRepository;
+        this.emailSinisAliasService = emailSinisAliasService;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -94,6 +98,15 @@ public class MemberService extends AbstractService<Member> {
         return memberRepository.findValidAndCheckMemberById(idMember)
                 .orElseThrow(() -> new MyEntityNotFoundException("Member with id = " + idMember + " not found, because does not exist or was deleted or does not have identity check."));
 
+    }
+
+    @Transactional
+    public Member create(Member member) {
+
+        member = super.create(member);
+        emailSinisAliasService.create(member);
+
+        return member;
     }
 }
 
