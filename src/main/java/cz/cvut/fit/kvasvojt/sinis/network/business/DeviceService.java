@@ -3,15 +3,20 @@ package cz.cvut.fit.kvasvojt.sinis.network.business;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.network.business.exception.NumberOfActiveDevicesExceededException;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.net.InetAddress;
 
 @Service
 public class DeviceService extends AbstractDeletedAndMemberService<Device> {
+
+    @Value("${number_of_active_devices_per_user}")
+    private int numberOfDevices;
     private final DeviceRepository deviceRepository;
 
     public DeviceService(DeviceRepository deviceRepository) {
@@ -43,6 +48,11 @@ public class DeviceService extends AbstractDeletedAndMemberService<Device> {
 
     @Override
     public Device create(Device device) {
+
+        if (deviceRepository.numberOfActiveDevices(device.getMember()) >= numberOfDevices) {
+            throw new NumberOfActiveDevicesExceededException("Member already exceeded maximum of assigned devices. Maximum is " + numberOfDevices + ".");
+        }
+
 
         if (deviceRepository.existsMacAddress(device.getMacAddress())) {
             throw new AttributeOfEntityTakenException("Mac " + device.getMacAddress() + " is already taken.");

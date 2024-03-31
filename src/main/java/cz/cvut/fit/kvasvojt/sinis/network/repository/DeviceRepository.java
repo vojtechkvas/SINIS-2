@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.network.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.Query;
@@ -109,6 +110,14 @@ public interface DeviceRepository extends CreatedDeletedAndMemberJpaRepository<D
             " "
     )
     boolean existsByIpv4(InetAddress ipv4);
+
+    @Query(value = "SELECT COUNT(d.idDevice)  " +
+            "FROM Device d " +
+            "WHERE d.member = :member " +
+            "AND d.deletedAt IS  NULL  " +
+            " "
+    )
+    int numberOfActiveDevices(Member member);
 }
 
 
