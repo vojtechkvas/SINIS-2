@@ -19,7 +19,7 @@ public class SessionResponseDto extends RecordableEntityResponseDto {
 
     private String macAddress;
 
-    private Integer radius;
+    private Integer sessionId;
 
     private String switchName;
 

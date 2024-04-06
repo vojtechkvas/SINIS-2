@@ -24,8 +24,9 @@ public class SessionCreateDto extends RecordableEntityCreateDto {
             message = "Invalid MAC address format.")
     private String macAddress;
 
-    @Positive(message = "Radius must be positive.")
-    private Integer radius;
+    @NotNull(message = "sessionId cannot be blank.")
+    @Positive(message = "sessionId must be positive.")
+    private Integer sessionId;
 
     private String switchName;
 
