@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedDeletedResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
 import lombok.Data;
@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class DeviceResponseDto extends CreatedDeletedResponseDto {
+public class DeviceResponseDto extends RecordableDeleteEntityResponseDto {
 
     private Long idDevice;
     private String macAddress;

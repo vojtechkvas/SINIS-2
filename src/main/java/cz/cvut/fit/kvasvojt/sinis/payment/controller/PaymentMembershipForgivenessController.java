@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentMembershipForgivenessService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMembershipForgiveness;
@@ -48,12 +48,12 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     @Override
     @PatchMapping("/payment-membership-forgivenesses/{idPaymentMembershipForgiveness}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idPaymentMembershipForgiveness, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idPaymentMembershipForgiveness, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPaymentMembershipForgiveness, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idPaymentMembershipForgiveness, loginMember);
     }
 
     @Override
-    protected AbstractDeletedService<PaymentMembershipForgiveness> getService() {
+    protected AbstractDeleteService<PaymentMembershipForgiveness> getService() {
         return this.paymentMembershipForgivenessService;
     }
 

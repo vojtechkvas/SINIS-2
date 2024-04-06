@@ -1,31 +1,31 @@
 package cz.cvut.fit.kvasvojt.sinis.election.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
-import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepository;
-import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepository;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepositoryRecord;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepositoryRecord;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
 @Service
-public class CandidateService extends AbstractDeletedAndMemberService<Candidate> {
+public class CandidateService extends AbstractMemberService<Candidate> {
 
-    private final CandidateRepository candidateRepository;
-    private final CommissarRepository commissarRepository;
+    private final CandidateRepositoryRecord candidateRepository;
+    private final CommissarRepositoryRecord commissarRepository;
 
-    public CandidateService(CandidateRepository candidateRepository, CommissarRepository commissarRepository) {
+    public CandidateService(CandidateRepositoryRecord candidateRepository, CommissarRepositoryRecord commissarRepository) {
         this.candidateRepository = candidateRepository;
         this.commissarRepository = commissarRepository;
     }
 
     @Override
-    protected CreatedDeletedAndMemberJpaRepository<Candidate, Long> getRepository() {
+    protected MemberRecordJpaRepository<Candidate, Long> getRepository() {
         return this.candidateRepository;
     }
 

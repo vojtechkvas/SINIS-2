@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.BankTransfer;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.BankTransferRepository;
@@ -20,7 +20,7 @@ public class BankTransferService extends PaymentAbstractService<BankTransfer> {
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<BankTransfer, Long> getRepository() {
+    protected RecordableDeleteEntityJpaRepository<BankTransfer, Long> getRepository() {
         return this.bankTransferRepository;
     }
 

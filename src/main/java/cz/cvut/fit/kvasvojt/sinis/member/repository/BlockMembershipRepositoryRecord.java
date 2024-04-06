@@ -1,0 +1,20 @@
+package cz.cvut.fit.kvasvojt.sinis.member.repository;
+
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.BlockMembership;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface BlockMembershipRepositoryRecord extends MemberRecordJpaRepository<BlockMembership, Long> {
+
+    @Query("SELECT COUNT(bm) > 0 FROM BlockMembership bm " +
+            "WHERE bm.member = :member " +
+            "AND CURRENT_TIMESTAMP < bm.blockedEnd " +
+            "AND bm.deletedAt IS NULL  " +
+            " "
+
+    )
+    boolean isBlock(Member member);
+}

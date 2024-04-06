@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.election.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @Entity
 @Table(name = "offline_votes")
-public class OfflineVotes extends CreatedDeleted {
+public class OfflineVotes extends RecordableDeleteEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

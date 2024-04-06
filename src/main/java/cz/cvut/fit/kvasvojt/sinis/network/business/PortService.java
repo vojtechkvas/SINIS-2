@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.network.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.PortRepository;
 import org.springframework.stereotype.Service;
@@ -11,7 +11,7 @@ import java.util.Optional;
 
 
 @Service
-public class PortService extends AbstractDeletedService<Port> {
+public class PortService extends AbstractDeleteService<Port> {
 
     private final PortRepository portRepository;
 
@@ -21,7 +21,7 @@ public class PortService extends AbstractDeletedService<Port> {
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<Port, Long> getRepository() {
+    protected RecordableDeleteEntityJpaRepository<Port, Long> getRepository() {
         return this.portRepository;
     }
 

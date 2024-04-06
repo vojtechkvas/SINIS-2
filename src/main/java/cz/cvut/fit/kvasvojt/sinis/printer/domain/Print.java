@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -9,7 +9,7 @@ import java.util.List;
 @Data
 @Entity
 @Table(name = "print")
-public class Print implements EntityWithId {
+public class Print implements Identifiable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

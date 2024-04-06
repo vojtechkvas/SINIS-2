@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.SemesterService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
@@ -15,7 +15,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class SemesterController extends MyModelMapper<Semester, SemesterResponseDto, SemesterCreateDto> {
+public class SemesterController extends AbstractModelMapperController<Semester, SemesterResponseDto, SemesterCreateDto> {
 
 
     private final SemesterService semesterService;

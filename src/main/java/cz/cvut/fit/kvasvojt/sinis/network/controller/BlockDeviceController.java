@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.network.business.BlockDeviceService;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
@@ -61,12 +61,12 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     @Override
     @PatchMapping("/block-devices/{blockDevicesId}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long blockDevicesId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, blockDevicesId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long blockDevicesId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, blockDevicesId, loginMember);
     }
 
     @Override
-    protected AbstractDeletedService<BlockDevice> getService() {
+    protected AbstractDeleteService<BlockDevice> getService() {
         return blockDeviceService;
     }
 

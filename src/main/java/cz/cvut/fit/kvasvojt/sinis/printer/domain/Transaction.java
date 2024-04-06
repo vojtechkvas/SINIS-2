@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeletedAndMember;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.MemberRecord;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import jakarta.persistence.*;
@@ -12,7 +12,7 @@ import lombok.EqualsAndHashCode;
 @Entity
 @Data
 @Table(name = "transaction")
-public class Transaction extends CreatedDeletedAndMember {
+public class Transaction extends MemberRecord {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

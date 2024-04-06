@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.enums.FitnessReaderEnum;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class GymAccessLogCreateDto extends CreatedCreateDto {
+public class GymAccessLogCreateDto extends RecordableEntityCreateDto {
 
     private String cardPrint;
 

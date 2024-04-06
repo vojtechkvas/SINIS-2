@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class ResourceCreateDto extends CreatedCreateDto {
+public class ResourceCreateDto extends RecordableEntityCreateDto {
 
 
     @NotNull(message = "Printer Resource cannot be blank.")

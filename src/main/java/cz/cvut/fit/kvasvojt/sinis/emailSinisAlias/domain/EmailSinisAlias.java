@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeletedAndMember;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.MemberRecord;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @Entity
 @Table(name = "email_sinis_alias")
-public class EmailSinisAlias extends CreatedDeletedAndMember {
+public class EmailSinisAlias extends MemberRecord {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

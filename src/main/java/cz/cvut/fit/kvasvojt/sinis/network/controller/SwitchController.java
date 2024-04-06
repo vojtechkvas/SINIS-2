@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.network.business.SwitchService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
@@ -48,8 +48,8 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
     @Override
     @PatchMapping("/switches/{idSwitch}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idSwitch, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idSwitch, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idSwitch, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idSwitch, loginMember);
     }
 
     @Override
@@ -63,7 +63,7 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
     }
 
     @Override
-    protected AbstractDeletedService<Switch> getService() {
+    protected AbstractDeleteService<Switch> getService() {
         return switchService;
     }
 }

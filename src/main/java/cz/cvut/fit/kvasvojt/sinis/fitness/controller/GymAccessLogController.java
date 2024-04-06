@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.fitness.business.GymAccessLogService;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.fitness.dto.GymAccessLogCreateDto;
@@ -16,7 +16,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class GymAccessLogController extends MyModelMapper<GymAccessLog, GymAccessLogResponseDto, GymAccessLogCreateDto> {
+public class GymAccessLogController extends AbstractModelMapperController<GymAccessLog, GymAccessLogResponseDto, GymAccessLogCreateDto> {
 
     private final GymAccessLogService gymAccessLogService;
     private final MemberService memberService;

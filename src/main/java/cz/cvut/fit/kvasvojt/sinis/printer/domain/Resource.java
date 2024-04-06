@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
 import jakarta.persistence.*;
@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name = "resource")
-public class Resource extends CreatedDeleted {
+public class Resource extends RecordableDeleteEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

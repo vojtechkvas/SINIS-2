@@ -1,11 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.EmailSinisAliasService;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
-import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto.EmailSinisAliasCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto.EmailSinisAliasRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto.EmailSinisAliasResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -18,7 +18,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class EmailSinisAliasController extends AbstractDeleteAndMemberController<EmailSinisAlias, EmailSinisAliasResponseDto, EmailSinisAliasCreateDto> {
+public class EmailSinisAliasController extends AbstractMemberController<EmailSinisAlias, EmailSinisAliasResponseDto, EmailSinisAliasRecordCreateDto> {
 
     private final EmailSinisAliasService emailSinisAliasService;
 
@@ -37,7 +37,7 @@ public class EmailSinisAliasController extends AbstractDeleteAndMemberController
 
     @PostMapping("/email-aliases")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #emailSinisAliasCreateDto.getIdMember())")
-    public ResponseEntity<?> create(@Validated @RequestBody EmailSinisAliasCreateDto emailSinisAliasCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody EmailSinisAliasRecordCreateDto emailSinisAliasCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         EmailSinisAlias newEmailSinisAlias = convertToEntity(emailSinisAliasCreateDto, loginMember);
 
@@ -49,12 +49,12 @@ public class EmailSinisAliasController extends AbstractDeleteAndMemberController
     @Override
     @PatchMapping("/email-aliases/{idEmailAlias}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @emailSinisAliasService.getEntityById(#idEmailAlias).getMember().getIdMember())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idEmailAlias, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idEmailAlias, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idEmailAlias, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idEmailAlias, loginMember);
     }
 
     @Override
-    protected AbstractDeletedAndMemberService<EmailSinisAlias> getService() {
+    protected AbstractMemberService<EmailSinisAlias> getService() {
         return emailSinisAliasService;
     }
 

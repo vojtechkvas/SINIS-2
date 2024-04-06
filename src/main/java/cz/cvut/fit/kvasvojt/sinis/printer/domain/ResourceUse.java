@@ -1,13 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
 import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
 @Entity
 @Table(name = "resource_use")
-public class ResourceUse implements EntityWithId {
+public class ResourceUse implements Identifiable {
 
 
     @Id

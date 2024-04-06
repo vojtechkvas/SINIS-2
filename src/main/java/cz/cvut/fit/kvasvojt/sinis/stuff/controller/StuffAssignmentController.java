@@ -1,15 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.stuff.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffAssignmentService;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffService;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
-import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffAssignmentCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffAssignmentRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffAssignmentResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class StuffAssignmentController extends AbstractDeleteAndMemberController<StuffAssignment, StuffAssignmentResponseDto, StuffAssignmentCreateDto> {
+public class StuffAssignmentController extends AbstractMemberController<StuffAssignment, StuffAssignmentResponseDto, StuffAssignmentRecordCreateDto> {
 
     private final StuffAssignmentService stuffAssignmentService;
     private final StuffService stuffService;
@@ -41,7 +41,7 @@ public class StuffAssignmentController extends AbstractDeleteAndMemberController
 
     @PostMapping("/stuff-assignments")
     @PreAuthorize("@myAuthorization.isStuffAdmin(authentication)")
-    public ResponseEntity<?> create(@RequestBody @Validated StuffAssignmentCreateDto stuffAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@RequestBody @Validated StuffAssignmentRecordCreateDto stuffAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         StuffAssignment newStuffAssignment = convertToEntity(stuffAssignmentCreateDto, loginMember);
 
@@ -53,12 +53,12 @@ public class StuffAssignmentController extends AbstractDeleteAndMemberController
 
     @Override
     @PatchMapping("/stuff-assignments/{stuffAssignmentsId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long stuffAssignmentsId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, stuffAssignmentsId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long stuffAssignmentsId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, stuffAssignmentsId, loginMember);
     }
 
     @Override
-    protected StuffAssignment convertToEntity(StuffAssignmentCreateDto dto, Member loginMember) {
+    protected StuffAssignment convertToEntity(StuffAssignmentRecordCreateDto dto, Member loginMember) {
 
         Stuff stuff = this.stuffService.getByType(dto.getStuff());
         Member member = this.memberService.getValidEntityById(dto.getIdMember());
@@ -72,7 +72,7 @@ public class StuffAssignmentController extends AbstractDeleteAndMemberController
 
 
     @Override
-    protected AbstractDeletedAndMemberService<StuffAssignment> getService() {
+    protected AbstractMemberService<StuffAssignment> getService() {
         return stuffAssignmentService;
     }
 

@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.stuff.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffService;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffDto;
@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class StuffController extends MyModelMapper<Stuff, StuffDto, StuffDto> {
+public class StuffController extends AbstractModelMapperController<Stuff, StuffDto, StuffDto> {
 
     private final StuffService stuffService;
 

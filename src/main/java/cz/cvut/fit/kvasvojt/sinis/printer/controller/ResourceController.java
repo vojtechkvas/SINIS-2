@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.ResourceService;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
@@ -47,12 +47,12 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     @Override
     @PatchMapping("/printer-resources/{idPrinterResource}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idPrinterResource, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idPrinterResource, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPrinterResource, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idPrinterResource, loginMember);
     }
 
     @Override
-    protected AbstractDeletedService<Resource> getService() {
+    protected AbstractDeleteService<Resource> getService() {
         return resourceService;
     }
 

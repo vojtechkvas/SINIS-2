@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class SocketCreateDto extends CreatedCreateDto {
+public class SocketCreateDto extends RecordableEntityCreateDto {
 
 
     @Positive(message = "idRoom cannot be negative.")

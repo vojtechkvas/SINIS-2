@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.network.business.IpAddressService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.IPAddressCreateDto;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class IpAddressController extends MyModelMapper<IpAddress, IPAddressResponseDto, IPAddressCreateDto> {
+public class IpAddressController extends AbstractModelMapperController<IpAddress, IPAddressResponseDto, IPAddressCreateDto> {
 
 
     private final IpAddressService ipAddressService;

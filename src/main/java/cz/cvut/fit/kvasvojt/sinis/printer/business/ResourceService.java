@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
-public class ResourceService extends AbstractDeletedService<Resource> {
+public class ResourceService extends AbstractDeleteService<Resource> {
 
     private final ResourceRepository resourceRepository;
 
@@ -24,7 +24,7 @@ public class ResourceService extends AbstractDeletedService<Resource> {
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<Resource, Long> getRepository() {
+    protected RecordableDeleteEntityJpaRepository<Resource, Long> getRepository() {
         return this.resourceRepository;
     }
 

@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
 import org.springframework.data.jpa.repository.Query;
@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface ResourceRepository extends CreatedDeletedJpaRepository<Resource, Long> {
+public interface ResourceRepository extends RecordableDeleteEntityJpaRepository<Resource, Long> {
 
     @Query("SELECT e FROM Resource e WHERE  " +
             " e.deletedAt IS NOT NULL  " +

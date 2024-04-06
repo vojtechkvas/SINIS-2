@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeleted;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -13,16 +13,16 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
-public abstract class AbstractDeleteController<Entity extends CreatedDeleted, ResponseDto, PostDTO> extends MyModelMapper<Entity, ResponseDto, PostDTO> {
+public abstract class AbstractDeleteController<Entity extends RecordableDeleteEntity, ResponseDto, PostDTO> extends AbstractModelMapperController<Entity, ResponseDto, PostDTO> {
 
     public AbstractDeleteController(ModelMapper modelMapper) {
         super(modelMapper);
     }
 
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long id, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long id, @AuthenticationPrincipal Member loginMember) {
         Entity updateEntity = getService().getEntityById(id);
 
-        updateEntity = getService().delete(loginMember, deletedCreateDto.getDeletedComment(), updateEntity);
+        updateEntity = getService().delete(loginMember, recordableDeleteEntityCreateDto.getDeletedComment(), updateEntity);
 
         return new ResponseEntity<>(convertToDto(updateEntity), HttpStatus.OK);
     }
@@ -45,5 +45,5 @@ public abstract class AbstractDeleteController<Entity extends CreatedDeleted, Re
     }
 
 
-    protected abstract AbstractDeletedService<Entity> getService();
+    protected abstract AbstractDeleteService<Entity> getService();
 }

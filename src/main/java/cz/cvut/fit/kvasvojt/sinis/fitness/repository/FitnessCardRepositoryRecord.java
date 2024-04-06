@@ -1,0 +1,90 @@
+package cz.cvut.fit.kvasvojt.sinis.fitness.repository;
+
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface FitnessCardRepositoryRecord extends MemberRecordJpaRepository<FitnessCard, Long> {
+
+    @Query("SELECT card FROM FitnessCard card " +
+            "JOIN  Member m ON    card.member = m " +
+            "JOIN  Membership ms ON    ms.member = m " +
+            "JOIN  MembershipType mt ON    ms.membershipType = mt " +
+            "JOIN BlockMembership bms ON bms.member = m " +
+
+            "LEFT JOIN  PaymentMembershipForgiveness pf  ON    pf.membership = ms " +
+            "LEFT JOIN  PaymentMapping pm  ON    pm = ms.paymentMapping " +
+
+            "WHERE " +
+
+            "  ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
+            "AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
+            "AND ms.membershipType.membershipType = :membershipType " +
+
+            "AND  " +
+            "m.identityCheck = true " +
+            "AND  " +
+
+
+            "NOT( " +
+            " bms.membershipType.membershipType = :membershipType " +
+            "AND   CURRENT_TIMESTAMP < bms.blockedEnd " +
+            "AND bms.deletedAt IS NULL  " +
+            "  " +
+            ")" +
+
+            "AND  " +
+
+            "((" +
+            "pm IS  NULL " +
+            "AND pf IS NOT NULL " +
+            "AND pf.deletedAt IS NULL " +
+
+            ") OR (" +
+            "pf IS  NULL " +
+            "AND pm  IS NOT NULL " +
+            "AND pm.deletedAt IS NULL " +
+            "))" +
+
+
+            "AND card.deletedAt IS NULL  " +
+            " " +
+
+            "AND mt.membershipType = :membershipType "
+    )
+    Iterable<FitnessCard> findValidCard(@Param("membershipType") MembershipTypeEnum membershipType);
+
+
+    @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +
+            " e.cardPrint = :cardPrint " +
+            "AND e.deletedAt IS  NULL  " +
+            "   "
+    )
+    boolean existsByCardPrint(String cardPrint);
+
+
+    @Query("SELECT e FROM FitnessCard e WHERE  " +
+            " e.member = :member " +
+            " AND e.member IS NOT NULL " +
+            "AND e.deletedAt IS  NULL  " +
+            "   "
+    )
+    Optional<FitnessCard> findActiveCardByMember(Member member);
+
+    Optional<FitnessCard> findByCardPrintAndDeletedAtIsNull(String cardPrint);
+
+    @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +
+            " e.member = :member " +
+            "AND e.deletedAt IS  NULL  " +
+            "   "
+    )
+    boolean existsActiveCardByMember(Member member);
+
+}

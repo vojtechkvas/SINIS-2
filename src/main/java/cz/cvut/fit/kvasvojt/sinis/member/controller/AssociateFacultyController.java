@@ -1,15 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.AssociateFacultyService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.FacultyService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.AssociateFaculty;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Faculty;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class AssociateFacultyController extends AbstractDeleteAndMemberController<AssociateFaculty, AssociateFacultyResponseDto, AssociateFacultyCreateDto> {
+public class AssociateFacultyController extends AbstractMemberController<AssociateFaculty, AssociateFacultyResponseDto, AssociateFacultyRecordCreateDto> {
 
     private final AssociateFacultyService associateFacultyService;
     private final FacultyService facultyService;
@@ -42,7 +42,7 @@ public class AssociateFacultyController extends AbstractDeleteAndMemberControlle
 
     @PostMapping("/associate-faculties")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #associateFacultyCreateDto)")
-    public ResponseEntity<?> create(@Validated @RequestBody AssociateFacultyCreateDto associateFacultyCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody AssociateFacultyRecordCreateDto associateFacultyCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         AssociateFaculty newAssociateFaculty = convertToEntity(associateFacultyCreateDto, loginMember);
         newAssociateFaculty = this.associateFacultyService.create(newAssociateFaculty);
@@ -53,12 +53,12 @@ public class AssociateFacultyController extends AbstractDeleteAndMemberControlle
     @Override
     @PatchMapping("/associate-faculties/{idAssociateFaculty}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAssociateFaculty).getMember().getIdMember() )")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idAssociateFaculty, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idAssociateFaculty, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idAssociateFaculty, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idAssociateFaculty, loginMember);
     }
 
     @Override
-    protected AssociateFaculty convertToEntity(AssociateFacultyCreateDto associateFacultyCreateDto, Member loginMember) {
+    protected AssociateFaculty convertToEntity(AssociateFacultyRecordCreateDto associateFacultyCreateDto, Member loginMember) {
 
         Faculty faculty = this.facultyService.getEntityById(associateFacultyCreateDto.getIdFaculty());
 
@@ -79,7 +79,7 @@ public class AssociateFacultyController extends AbstractDeleteAndMemberControlle
     }
 
     @Override
-    protected AbstractDeletedAndMemberService<AssociateFaculty> getService() {
+    protected AbstractMemberService<AssociateFaculty> getService() {
         return associateFacultyService;
     }
 }

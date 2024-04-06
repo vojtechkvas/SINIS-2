@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.election.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class VoteCreateDto extends CreatedCreateDto {
+public class VoteCreateDto extends RecordableEntityCreateDto {
 
     @Positive(message = "idCandidate must be a positive integer.")
     private Long idCandidate;

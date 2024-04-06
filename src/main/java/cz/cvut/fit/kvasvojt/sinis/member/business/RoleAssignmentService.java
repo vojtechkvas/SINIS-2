@@ -1,23 +1,23 @@
 package cz.cvut.fit.kvasvojt.sinis.member.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoleAssignment;
-import cz.cvut.fit.kvasvojt.sinis.member.repository.RoleAssignmentRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.repository.RoleAssignmentRepositoryRecord;
 import org.springframework.stereotype.Service;
 
 @Service
-public class RoleAssignmentService extends AbstractDeletedAndMemberService<RoleAssignment> {
-    private final RoleAssignmentRepository roleAssignmentRepository;
+public class RoleAssignmentService extends AbstractMemberService<RoleAssignment> {
+    private final RoleAssignmentRepositoryRecord roleAssignmentRepository;
 
-    public RoleAssignmentService(RoleAssignmentRepository roleAssignmentRepository) {
+    public RoleAssignmentService(RoleAssignmentRepositoryRecord roleAssignmentRepository) {
         this.roleAssignmentRepository = roleAssignmentRepository;
 
     }
 
     @Override
-    protected CreatedDeletedAndMemberJpaRepository<RoleAssignment, Long> getRepository() {
+    protected MemberRecordJpaRepository<RoleAssignment, Long> getRepository() {
         return this.roleAssignmentRepository;
     }
 

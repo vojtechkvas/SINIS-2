@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public abstract class PaymentAbstractService<T extends PaymentAbstract> extends AbstractDeletedService<T> {
+public abstract class PaymentAbstractService<T extends PaymentAbstract> extends AbstractDeleteService<T> {
 
     private static final Logger logger = LoggerFactory.getLogger(PaymentAbstractService.class);
     protected final PaymentMappingService paymentMappingService;
@@ -26,7 +26,7 @@ public abstract class PaymentAbstractService<T extends PaymentAbstract> extends 
     }
 
     @Override
-    protected abstract CreatedDeletedJpaRepository<T, Long> getRepository();
+    protected abstract RecordableDeleteEntityJpaRepository<T, Long> getRepository();
 
 
     @Transactional

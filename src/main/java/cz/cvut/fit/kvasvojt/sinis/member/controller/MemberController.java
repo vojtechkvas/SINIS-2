@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
@@ -21,7 +21,7 @@ import java.time.LocalDateTime;
 
 @RestController
 @Validated
-public class MemberController extends MyModelMapper<Member, MemberResponseDto, MemberCreateDto> {
+public class MemberController extends AbstractModelMapperController<Member, MemberResponseDto, MemberCreateDto> {
 
     private final MemberService memberService;
     private final PasswordEncoder passwordEncoder;
@@ -62,10 +62,10 @@ public class MemberController extends MyModelMapper<Member, MemberResponseDto, M
 
     @PatchMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
-    public ResponseEntity<MemberAllResponseDto> deletionRequest(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<MemberAllResponseDto> deletionRequest(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
 
         Member deleteMember = this.memberService.getEntityById(idMember);
-        deleteMember = this.memberService.deleteRequest(loginMember, deletedCreateDto.getDeletedComment(), deleteMember);
+        deleteMember = this.memberService.deleteRequest(loginMember, recordableDeleteEntityCreateDto.getDeletedComment(), deleteMember);
 
         return new ResponseEntity<>(convertToAllDto(deleteMember), HttpStatus.OK);
     }

@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.election.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -14,7 +14,7 @@ import java.util.List;
 @Data
 @Entity
 @Table(name = "election")
-public class Election extends CreatedDeleted {
+public class Election extends RecordableDeleteEntity {
 
     @Id
     @Column(name = "id_election")

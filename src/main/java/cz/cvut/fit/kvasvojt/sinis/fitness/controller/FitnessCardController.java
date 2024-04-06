@@ -1,11 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.business.FitnessCardService;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
-import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @RestController
-public class FitnessCardController extends AbstractDeleteAndMemberController<FitnessCard, FitnessCardResponseDto, FitnessCardCreateDto> {
+public class FitnessCardController extends AbstractMemberController<FitnessCard, FitnessCardResponseDto, FitnessCardRecordCreateDto> {
 
     private final FitnessCardService fitnessCardService;
 
@@ -55,7 +55,7 @@ public class FitnessCardController extends AbstractDeleteAndMemberController<Fit
 
     @PostMapping("/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #fitnessCardCreateDto.getIdMember())")
-    public ResponseEntity<?> create(@Validated @RequestBody FitnessCardCreateDto fitnessCardCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody FitnessCardRecordCreateDto fitnessCardCreateDto, @AuthenticationPrincipal Member loginMember) {
 
 
         FitnessCard newFitnessCard = convertToEntity(fitnessCardCreateDto, loginMember);
@@ -69,12 +69,12 @@ public class FitnessCardController extends AbstractDeleteAndMemberController<Fit
     @Override
     @PatchMapping("/fitness-cards/{idFitnessCards}")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, @fitnessCardService.getEntityById(#idFitnessCards).getMember().getIdMember())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idFitnessCards, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idFitnessCards, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idFitnessCards, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idFitnessCards, loginMember);
     }
 
     @Override
-    protected AbstractDeletedAndMemberService<FitnessCard> getService() {
+    protected AbstractMemberService<FitnessCard> getService() {
         return fitnessCardService;
     }
 

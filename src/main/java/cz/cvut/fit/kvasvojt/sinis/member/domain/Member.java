@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
 @Entity
 @Table(name = "member", uniqueConstraints = @UniqueConstraint(name = "unique_active_email_constraint", columnNames = "active_email"))
 @EntityListeners(MemberEntityListener.class)
-public class Member implements EntityWithId, UserDetails {
+public class Member implements Identifiable, UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -369,7 +369,7 @@ public class Member implements EntityWithId, UserDetails {
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<? extends CreatedDeleted> createdByList;
+    private List<? extends RecordableDeleteEntity> createdByList;
 */
 
 

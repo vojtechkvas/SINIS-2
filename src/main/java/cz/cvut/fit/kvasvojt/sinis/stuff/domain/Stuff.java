@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.stuff.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.enums.StuffTypeEnum;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -11,7 +11,7 @@ import lombok.Data;
         @UniqueConstraint(columnNames = {"type"}),
         @UniqueConstraint(columnNames = {"description"})
 })
-public class Stuff implements EntityWithId {
+public class Stuff implements Identifiable {
 
     @Id
     @Column(name = "id_stuff")

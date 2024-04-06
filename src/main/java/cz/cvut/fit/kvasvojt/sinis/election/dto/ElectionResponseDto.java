@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.election.dto;
 
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedDeletedResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class ElectionResponseDto extends CreatedDeletedResponseDto {
+public class ElectionResponseDto extends RecordableDeleteEntityResponseDto {
 
     private Long idElection;
     private String description;

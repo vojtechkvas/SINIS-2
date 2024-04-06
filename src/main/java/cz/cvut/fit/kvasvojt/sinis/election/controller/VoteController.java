@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.VoteService;
@@ -18,7 +18,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class VoteController extends MyModelMapper<Vote, VoteResponseDto, VoteCreateDto> {
+public class VoteController extends AbstractModelMapperController<Vote, VoteResponseDto, VoteCreateDto> {
 
     private final VoteService voteService;
     private final MemberService memberService;

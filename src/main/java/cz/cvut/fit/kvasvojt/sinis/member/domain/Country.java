@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -11,7 +11,7 @@ import lombok.Data;
                 @UniqueConstraint(name = "unique_constraint_country_short", columnNames = "country_short"),
                 @UniqueConstraint(name = "unique_constraint_country_long", columnNames = "country_long")
         })
-public class Country implements EntityWithId {
+public class Country implements Identifiable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

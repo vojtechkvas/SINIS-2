@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
@@ -62,7 +62,7 @@ public class ElectionResultController extends AbstractDeleteController<Election,
 
 
     @Override
-    protected AbstractDeletedService<Election> getService() {
+    protected AbstractDeleteService<Election> getService() {
         return electionService;
     }
 

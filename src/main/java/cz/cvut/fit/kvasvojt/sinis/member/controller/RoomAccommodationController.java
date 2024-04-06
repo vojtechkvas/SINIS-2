@@ -1,15 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.RoomAccommodationService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.RoomService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoomAccommodation;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class RoomAccommodationController extends AbstractDeleteAndMemberController<RoomAccommodation, RoomAccommodationResponseDto, RoomAccommodationCreateDto> {
+public class RoomAccommodationController extends AbstractMemberController<RoomAccommodation, RoomAccommodationResponseDto, RoomAccommodationRecordCreateDto> {
 
 
     private final RoomAccommodationService roomAccommodationService;
@@ -44,7 +44,7 @@ public class RoomAccommodationController extends AbstractDeleteAndMemberControll
 
     @PostMapping("/room-accommodations")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
-    public ResponseEntity<?> create(@RequestBody RoomAccommodationCreateDto roomAccommodationCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@RequestBody RoomAccommodationRecordCreateDto roomAccommodationCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         RoomAccommodation newRoomAccommodation = convertToEntity(roomAccommodationCreateDto, loginMember);
 
@@ -57,12 +57,12 @@ public class RoomAccommodationController extends AbstractDeleteAndMemberControll
     @Override
     @PatchMapping(value = "/room-accommodations/{idRoomAccommodation}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @roomAccommodationService.getEntityById(#idRoomAccommodation).getMember().getIdMember())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idRoomAccommodation, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idRoomAccommodation, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idRoomAccommodation, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idRoomAccommodation, loginMember);
     }
 
     @Override
-    protected RoomAccommodation convertToEntity(RoomAccommodationCreateDto roomAccommodationCreateDto, Member loginMember) {
+    protected RoomAccommodation convertToEntity(RoomAccommodationRecordCreateDto roomAccommodationCreateDto, Member loginMember) {
 
         Room room = this.roomService.getEntityById(roomAccommodationCreateDto.getIdRoom());
 
@@ -75,7 +75,7 @@ public class RoomAccommodationController extends AbstractDeleteAndMemberControll
 
 
     @Override
-    protected AbstractDeletedAndMemberService<RoomAccommodation> getService() {
+    protected AbstractMemberService<RoomAccommodation> getService() {
         return roomAccommodationService;
     }
 

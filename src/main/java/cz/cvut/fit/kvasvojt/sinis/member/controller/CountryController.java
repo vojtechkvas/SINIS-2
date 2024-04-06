@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.member.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.CountryDto;
@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class CountryController extends MyModelMapper<Country, CountryDto, CountryDto> {
+public class CountryController extends AbstractModelMapperController<Country, CountryDto, CountryDto> {
 
     private final CountryService countryService;
 

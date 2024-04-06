@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import jakarta.persistence.*;
@@ -13,7 +13,7 @@ import java.util.List;
 @Data
 @Entity
 @Table(name = "payment_mapping")
-public class PaymentMapping extends CreatedDeleted {
+public class PaymentMapping extends RecordableDeleteEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

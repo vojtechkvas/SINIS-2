@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeletedAndMember;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.MemberRecord;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Pattern;
@@ -16,7 +16,7 @@ import java.util.List;
 @Data
 @Entity
 @Table(name = "device")
-public class Device extends CreatedDeletedAndMember {
+public class Device extends MemberRecord {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.PaymentMappingException;
@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class PaymentMappingService extends AbstractDeletedService<PaymentMapping> {
+public class PaymentMappingService extends AbstractDeleteService<PaymentMapping> {
     private static final Logger logger = LoggerFactory.getLogger(PaymentMappingService.class);
     private final PaymentMappingRepository paymentMappingRepository;
     private final MembershipService membershipService;
@@ -41,7 +41,7 @@ public class PaymentMappingService extends AbstractDeletedService<PaymentMapping
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<PaymentMapping, Long> getRepository() {
+    protected RecordableDeleteEntityJpaRepository<PaymentMapping, Long> getRepository() {
         return this.paymentMappingRepository;
     }
 

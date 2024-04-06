@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.network.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeleted;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name = "block_device")
-public class BlockDevice extends CreatedDeleted implements EntityWithId {
+public class BlockDevice extends RecordableDeleteEntity implements Identifiable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.member.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Created;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
@@ -135,11 +135,11 @@ public class MemberEntityListener {
         member.getMembersUpdatedBy().forEach(s -> s.setUpdatedBy(null));
     }
 
-    private void setCreatedByToNull(Iterable<? extends Created> list) {
+    private void setCreatedByToNull(Iterable<? extends RecordableEntity> list) {
         list.forEach(created -> created.setCreatedBy(null));
     }
 
-    private void setDeletedByToNull(Iterable<? extends CreatedDeleted> list) {
+    private void setDeletedByToNull(Iterable<? extends RecordableDeleteEntity> list) {
         list.forEach(deleted -> deleted.setDeletedBy(null));
     }
 }

@@ -1,15 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.FileStorageService;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
-import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -30,7 +30,7 @@ import java.nio.file.Files;
 import java.time.LocalDateTime;
 
 @RestController
-public class CandidateController extends AbstractDeleteAndMemberController<Candidate, CandidateResponseDto, CandidateCreateDto> {
+public class CandidateController extends AbstractMemberController<Candidate, CandidateResponseDto, CandidateRecordCreateDto> {
 
 
     private final CandidateService candidateService;
@@ -112,8 +112,8 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
     @Override
     @PatchMapping(value = "/candidates/{idCandidate}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idCandidate, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idCandidate, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCandidate, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idCandidate, loginMember);
     }
 
 
@@ -133,7 +133,7 @@ public class CandidateController extends AbstractDeleteAndMemberController<Candi
 
 
     @Override
-    protected AbstractDeletedAndMemberService<Candidate> getService() {
+    protected AbstractMemberService<Candidate> getService() {
         return candidateService;
     }
 

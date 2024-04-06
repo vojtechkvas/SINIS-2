@@ -1,13 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
-import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -18,7 +18,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class TransactionController extends AbstractDeleteAndMemberController<Transaction, TransactionResponseDto, TransactionCreateDto> {
+public class TransactionController extends AbstractMemberController<Transaction, TransactionResponseDto, TransactionRecordCreateDto> {
 
     private final TransactionService transactionService;
 
@@ -37,7 +37,7 @@ public class TransactionController extends AbstractDeleteAndMemberController<Tra
 
     @PostMapping("/transactions")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody TransactionRecordCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Transaction newTransaction = convertToEntity(transactionCreateDto, loginMember);
 
@@ -50,12 +50,12 @@ public class TransactionController extends AbstractDeleteAndMemberController<Tra
     @Override
     @PatchMapping("/transactions/{idTransaction}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idTransaction, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idTransaction, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idTransaction, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idTransaction, loginMember);
     }
 
     @Override
-    protected AbstractDeletedAndMemberService<Transaction> getService() {
+    protected AbstractMemberService<Transaction> getService() {
         return transactionService;
     }
 

@@ -1,15 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.network.business.IpAddressService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
-import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class DeviceController extends AbstractDeleteAndMemberController<Device, DeviceResponseDto, DeviceCreateDto> {
+public class DeviceController extends AbstractMemberController<Device, DeviceResponseDto, DeviceRecordCreateDto> {
 
 
     private final IpAddressService ipAddressService;
@@ -49,7 +49,7 @@ public class DeviceController extends AbstractDeleteAndMemberController<Device, 
 
     @PostMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #deviceCreateDto.getIdMember() )")
-    public ResponseEntity<?> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody DeviceRecordCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Device newDevice = convertToEntity(deviceCreateDto, loginMember);
 
@@ -62,17 +62,17 @@ public class DeviceController extends AbstractDeleteAndMemberController<Device, 
     @Override
     @PatchMapping("/devices/{deviceId}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#deviceId).getMember().getIdMember())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long deviceId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, deviceId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long deviceId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, deviceId, loginMember);
     }
 
     @Override
-    protected AbstractDeletedAndMemberService<Device> getService() {
+    protected AbstractMemberService<Device> getService() {
         return deviceService;
     }
 
     @Override
-    protected Device convertToEntity(DeviceCreateDto deviceCreateDto, Member createdBy) {
+    protected Device convertToEntity(DeviceRecordCreateDto deviceCreateDto, Member createdBy) {
 
         IpAddress ipAddress;
         if (deviceCreateDto.getIpv4() == null) {

@@ -1,27 +1,27 @@
 package cz.cvut.fit.kvasvojt.sinis.election.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
-import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepository;
-import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepository;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepositoryRecord;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepositoryRecord;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import org.springframework.stereotype.Service;
 
 @Service
-public class CommissarService extends AbstractDeletedAndMemberService<Commissar> {
-    private final CommissarRepository commissarRepository;
-    private final CandidateRepository candidateRepository;
+public class CommissarService extends AbstractMemberService<Commissar> {
+    private final CommissarRepositoryRecord commissarRepository;
+    private final CandidateRepositoryRecord candidateRepository;
 
-    public CommissarService(CommissarRepository commissarRepository, CandidateRepository candidateRepository) {
+    public CommissarService(CommissarRepositoryRecord commissarRepository, CandidateRepositoryRecord candidateRepository) {
         this.commissarRepository = commissarRepository;
         this.candidateRepository = candidateRepository;
     }
 
     @Override
-    protected CreatedDeletedAndMemberJpaRepository<Commissar, Long> getRepository() {
+    protected MemberRecordJpaRepository<Commissar, Long> getRepository() {
         return this.commissarRepository;
     }
 

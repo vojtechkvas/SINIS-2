@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.session.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.PortResponseDto;
 import lombok.Data;
@@ -11,7 +11,7 @@ import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class SessionResponseDto extends CreatedResponseDto {
+public class SessionResponseDto extends RecordableEntityResponseDto {
 
     private LocalDateTime sessionStart;
 

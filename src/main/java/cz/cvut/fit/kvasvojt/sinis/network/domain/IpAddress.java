@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -9,7 +9,7 @@ import java.net.InetAddress;
 @Data
 @Entity
 @Table(name = "ip_address", uniqueConstraints = @UniqueConstraint(name = "unique_ipv4", columnNames = "ipv4"))
-public class IpAddress implements EntityWithId {
+public class IpAddress implements Identifiable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

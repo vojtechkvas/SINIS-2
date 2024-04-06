@@ -1,14 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.network.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.SocketRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class SocketService extends AbstractDeletedService<Socket> {
+public class SocketService extends AbstractDeleteService<Socket> {
 
     private final SocketRepository socketRepository;
 
@@ -17,7 +17,7 @@ public class SocketService extends AbstractDeletedService<Socket> {
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<Socket, Long> getRepository() {
+    protected RecordableDeleteEntityJpaRepository<Socket, Long> getRepository() {
         return this.socketRepository;
     }
 

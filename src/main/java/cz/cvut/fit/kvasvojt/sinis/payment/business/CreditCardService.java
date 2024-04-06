@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.CreditCard;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.CreditCardRepository;
@@ -18,7 +18,7 @@ public class CreditCardService extends PaymentAbstractService<CreditCard> {
 
 
     @Override
-    protected CreatedDeletedJpaRepository<CreditCard, Long> getRepository() {
+    protected RecordableDeleteEntityJpaRepository<CreditCard, Long> getRepository() {
         return this.creditCardRepository;
     }
 

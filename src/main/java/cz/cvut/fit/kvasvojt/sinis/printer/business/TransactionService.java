@@ -1,25 +1,25 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
-import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionRepository;
+import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionRepositoryRecord;
 import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionSums;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class TransactionService extends AbstractDeletedAndMemberService<Transaction> {
+public class TransactionService extends AbstractMemberService<Transaction> {
 
-    private final TransactionRepository transactionRepository;
+    private final TransactionRepositoryRecord transactionRepository;
 
 
-    public TransactionService(TransactionRepository transactionRepository) {
+    public TransactionService(TransactionRepositoryRecord transactionRepository) {
 
         this.transactionRepository = transactionRepository;
     }
@@ -30,7 +30,7 @@ public class TransactionService extends AbstractDeletedAndMemberService<Transact
     }
 
     @Override
-    protected CreatedDeletedAndMemberJpaRepository<Transaction, Long> getRepository() {
+    protected MemberRecordJpaRepository<Transaction, Long> getRepository() {
         return this.transactionRepository;
     }
 

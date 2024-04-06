@@ -1,13 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.BlockMembershipService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.BlockMembership;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockMembershipCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockMembershipRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockMembershipResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class BlockMembershipController extends AbstractDeleteAndMemberController<BlockMembership, BlockMembershipResponseDto, BlockMembershipCreateDto> {
+public class BlockMembershipController extends AbstractMemberController<BlockMembership, BlockMembershipResponseDto, BlockMembershipRecordCreateDto> {
 
     private final BlockMembershipService blockMembershipService;
     private final MembershipTypeService membershipTypeService;
@@ -42,7 +42,7 @@ public class BlockMembershipController extends AbstractDeleteAndMemberController
 
     @PostMapping("/block-memberships")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #blockMembershipCreateDto)")
-    public ResponseEntity<?> create(@Validated @RequestBody BlockMembershipCreateDto blockMembershipCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody BlockMembershipRecordCreateDto blockMembershipCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         BlockMembership newBlockMembership = convertToEntity(blockMembershipCreateDto, loginMember);
 
@@ -55,17 +55,17 @@ public class BlockMembershipController extends AbstractDeleteAndMemberController
     @Override
     @PatchMapping("/block-memberships/{idBlockMembership}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @blockMembershipService.getEntityById(#idBlockMembership).getMember().getIdMember() )")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idBlockMembership, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idBlockMembership, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idBlockMembership, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idBlockMembership, loginMember);
     }
 
     @Override
-    protected AbstractDeletedAndMemberService<BlockMembership> getService() {
+    protected AbstractMemberService<BlockMembership> getService() {
         return blockMembershipService;
     }
 
     @Override
-    protected BlockMembership convertToEntity(BlockMembershipCreateDto blockMembershipCreateDto, Member createdBy) {
+    protected BlockMembership convertToEntity(BlockMembershipRecordCreateDto blockMembershipCreateDto, Member createdBy) {
         MembershipType membershipType = this.membershipTypeService.getByMembershipType(blockMembershipCreateDto.getMembershipType());
 
         BlockMembership newBlockMembership = super.convertToEntity(blockMembershipCreateDto, createdBy);

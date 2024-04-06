@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -10,7 +10,7 @@ import lombok.Data;
         @UniqueConstraint(name = "unique_university_faculty", columnNames = {"id_university", "faculty"}),
         @UniqueConstraint(name = "unique_university_faculty_en", columnNames = {"id_university", "faculty_en"})
 })
-public class Faculty implements EntityWithId {
+public class Faculty implements Identifiable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

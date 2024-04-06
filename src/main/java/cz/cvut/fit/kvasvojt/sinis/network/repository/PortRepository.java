@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface PortRepository extends CreatedDeletedJpaRepository<Port, Long> {
+public interface PortRepository extends RecordableDeleteEntityJpaRepository<Port, Long> {
 
     @Query("SELECT COUNT(e) > 0 FROM Port e WHERE " +
             "e.deletedAt IS NULL  " +

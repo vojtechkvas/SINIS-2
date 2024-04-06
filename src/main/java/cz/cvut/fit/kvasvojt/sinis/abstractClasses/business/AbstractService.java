@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.abstractClasses.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyCreatedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.EntityWithId;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public abstract class AbstractService<T extends EntityWithId> {
+public abstract class AbstractService<T extends Identifiable> {
 
 
     public T create(T e) {

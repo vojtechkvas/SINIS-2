@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.session.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Created;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import jakarta.persistence.*;
@@ -16,7 +16,7 @@ import java.util.List;
 @Data
 @Entity
 @Table(name = "session")
-public class Session extends Created {
+public class Session extends RecordableEntity {
 
 
     @Id

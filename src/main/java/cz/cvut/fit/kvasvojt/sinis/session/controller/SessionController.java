@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.session.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.session.business.SessionService;
 import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
@@ -22,7 +22,7 @@ import java.net.UnknownHostException;
 import java.time.LocalDateTime;
 
 @RestController
-public class SessionController extends MyModelMapper<Session, SessionResponseDto, SessionCreateDto> {
+public class SessionController extends AbstractModelMapperController<Session, SessionResponseDto, SessionCreateDto> {
 
 
     private final SessionService sessionService;

@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class BlockDeviceCreateDto extends CreatedCreateDto {
+public class BlockDeviceCreateDto extends RecordableEntityCreateDto {
 
     @Positive(message = "idDevice must be a positive integer.")
     @NotNull(message = "idDevice cannot be blank.")

@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.member.business.UniversityService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.University;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.UniversityCreateDto;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class UniversityController extends MyModelMapper<University, UniversityResponseDto, UniversityCreateDto> {
+public class UniversityController extends AbstractModelMapperController<University, UniversityResponseDto, UniversityCreateDto> {
 
     private final UniversityService universityService;
 

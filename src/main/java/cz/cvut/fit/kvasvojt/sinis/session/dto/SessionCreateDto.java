@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.session.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
@@ -12,7 +12,7 @@ import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class SessionCreateDto extends CreatedCreateDto {
+public class SessionCreateDto extends RecordableEntityCreateDto {
 
     @NotNull(message = "Session start cannot be blank.")
     private LocalDateTime sessionStart;

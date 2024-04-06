@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.security;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedAndMemberCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import org.springframework.security.core.Authentication;
@@ -40,11 +40,11 @@ public class MyAuthorization {
     }
 
 
-    public boolean isRegistrarOrOwner(Authentication authentication, CreatedAndMemberCreateDto createdAndMemberCreateDto) {
+    public boolean isRegistrarOrOwner(Authentication authentication, MemberRecordCreateDto memberRecordCreateDto) {
 
         return authentication.getAuthorities().stream()
                 .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString())) ||
-                (Objects.equals(createdAndMemberCreateDto.getIdMember(), ((Member) authentication.getPrincipal()).getIdMember()));
+                (Objects.equals(memberRecordCreateDto.getIdMember(), ((Member) authentication.getPrincipal()).getIdMember()));
     }
 
     public boolean isNetAdmin(Authentication authentication) {

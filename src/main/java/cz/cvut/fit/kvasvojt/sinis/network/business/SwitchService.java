@@ -1,14 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.network.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.SwitchRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class SwitchService extends AbstractDeletedService<Switch> {
+public class SwitchService extends AbstractDeleteService<Switch> {
 
     private final SwitchRepository switchRepository;
 
@@ -17,7 +17,7 @@ public class SwitchService extends AbstractDeletedService<Switch> {
     }
 
     @Override
-    protected CreatedDeletedJpaRepository<Switch, Long> getRepository() {
+    protected RecordableDeleteEntityJpaRepository<Switch, Long> getRepository() {
         return this.switchRepository;
     }
 

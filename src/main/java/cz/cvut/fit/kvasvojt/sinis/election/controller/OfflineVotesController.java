@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.OfflineVotesService;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
@@ -51,8 +51,8 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     @Override
     @PatchMapping("/offline-votes/{idOfflineVotes}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @offlineVotesService.getEntityById(#idOfflineVotes).getCandidate().getElection())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idOfflineVotes, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idOfflineVotes, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idOfflineVotes, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idOfflineVotes, loginMember);
     }
 
     @Override
@@ -77,7 +77,7 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     }
 
     @Override
-    protected AbstractDeletedService<OfflineVotes> getService() {
+    protected AbstractDeleteService<OfflineVotes> getService() {
         return offlineVotesService;
     }
 }

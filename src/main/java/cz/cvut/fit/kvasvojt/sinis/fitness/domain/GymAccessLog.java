@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Created;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.enums.FitnessReaderEnum;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import jakarta.persistence.*;
@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name = "gym_access_log")
-public class GymAccessLog extends Created {
+public class GymAccessLog extends RecordableEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

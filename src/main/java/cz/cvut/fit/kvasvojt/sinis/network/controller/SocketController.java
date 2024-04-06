@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.network.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.RoomService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.network.business.SocketService;
@@ -51,8 +51,8 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
     @Override
     @PatchMapping("/sockets/{socketId}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long socketId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, socketId, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long socketId, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, socketId, loginMember);
     }
 
     @Override
@@ -75,7 +75,7 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
     }
 
     @Override
-    protected AbstractDeletedService<Socket> getService() {
+    protected AbstractDeleteService<Socket> getService() {
         return socketService;
     }
 }

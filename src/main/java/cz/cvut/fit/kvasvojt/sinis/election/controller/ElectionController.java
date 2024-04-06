@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionTypeService;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
@@ -59,8 +59,8 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
     @Override
     @PatchMapping("/elections/{idElection}")
     @PreAuthorize("@electionAuthorization.isChairMan(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idElection, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idElection, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idElection, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idElection, loginMember);
     }
 
 
@@ -76,7 +76,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
 
     @Override
-    protected AbstractDeletedService<Election> getService() {
+    protected AbstractDeleteService<Election> getService() {
         return electionService;
     }
 

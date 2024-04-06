@@ -1,11 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.election.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.OfflineVotes;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface OfflineVotesRepository extends CreatedDeletedJpaRepository<OfflineVotes, Long> {
+public interface OfflineVotesRepository extends RecordableDeleteEntityJpaRepository<OfflineVotes, Long> {
 
     Iterable<OfflineVotes> findByCandidateIdAndDeletedAtIsNull(Long candidateId);
 

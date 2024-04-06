@@ -1,15 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteAndMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.DeletedCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.AddressService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Address;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class AddressController extends AbstractDeleteAndMemberController<Address, AddressResponseDto, AddressCreateDto> {
+public class AddressController extends AbstractMemberController<Address, AddressResponseDto, AddressRecordCreateDto> {
 
 
     private final AddressService addressService;
@@ -41,7 +41,7 @@ public class AddressController extends AbstractDeleteAndMemberController<Address
 
     @PostMapping("/addresses")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #addressCreateDto)")
-    public ResponseEntity<?> create(@Validated @RequestBody AddressCreateDto addressCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody AddressRecordCreateDto addressCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Address newAddress = convertToEntity(addressCreateDto, loginMember);
 
@@ -54,17 +54,17 @@ public class AddressController extends AbstractDeleteAndMemberController<Address
     @Override
     @PatchMapping("/addresses/{idAddress}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAddress).getMember().getIdMember() )")
-    public ResponseEntity<?> deletion(@Validated @RequestBody DeletedCreateDto deletedCreateDto, @PathVariable Long idAddress, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(deletedCreateDto, idAddress, loginMember);
+    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idAddress, @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idAddress, loginMember);
     }
 
     @Override
-    protected AbstractDeletedAndMemberService<Address> getService() {
+    protected AbstractMemberService<Address> getService() {
         return addressService;
     }
 
     @Override
-    protected Address convertToEntity(AddressCreateDto addressCreateDto, Member createdBy) {
+    protected Address convertToEntity(AddressRecordCreateDto addressCreateDto, Member createdBy) {
 
         Country country = this.countryService.getByCountryShort(addressCreateDto.getCountryShort());
 

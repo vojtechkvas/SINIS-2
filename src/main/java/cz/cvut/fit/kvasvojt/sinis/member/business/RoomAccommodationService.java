@@ -1,23 +1,23 @@
 package cz.cvut.fit.kvasvojt.sinis.member.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoomAccommodation;
-import cz.cvut.fit.kvasvojt.sinis.member.repository.RoomAccommodationRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.repository.RoomAccommodationRepositoryRecord;
 import org.springframework.stereotype.Service;
 
 @Service
-public class RoomAccommodationService extends AbstractDeletedAndMemberService<RoomAccommodation> {
+public class RoomAccommodationService extends AbstractMemberService<RoomAccommodation> {
 
-    private final RoomAccommodationRepository roomAccommodationRepository;
+    private final RoomAccommodationRepositoryRecord roomAccommodationRepository;
 
-    public RoomAccommodationService(RoomAccommodationRepository roomAccommodationRepository) {
+    public RoomAccommodationService(RoomAccommodationRepositoryRecord roomAccommodationRepository) {
         this.roomAccommodationRepository = roomAccommodationRepository;
     }
 
     @Override
-    protected CreatedDeletedAndMemberJpaRepository<RoomAccommodation, Long> getRepository() {
+    protected MemberRecordJpaRepository<RoomAccommodation, Long> getRepository() {
         return this.roomAccommodationRepository;
     }
 

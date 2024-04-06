@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.election.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Created;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -10,7 +10,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @Entity
 @Table(name = "vote")
-public class Vote extends Created {
+public class Vote extends RecordableEntity {
 
     @Id
     @Column(name = "id_vote")

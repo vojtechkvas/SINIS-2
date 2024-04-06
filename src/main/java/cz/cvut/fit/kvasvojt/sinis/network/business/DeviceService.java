@@ -1,11 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.network.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeletedAndMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.CreatedDeletedAndMemberJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.business.exception.NumberOfActiveDevicesExceededException;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
-import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
+import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepositoryRecord;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -13,18 +13,18 @@ import org.springframework.stereotype.Service;
 import java.net.InetAddress;
 
 @Service
-public class DeviceService extends AbstractDeletedAndMemberService<Device> {
+public class DeviceService extends AbstractMemberService<Device> {
 
     @Value("${number_of_active_devices_per_user}")
     private int numberOfDevices;
-    private final DeviceRepository deviceRepository;
+    private final DeviceRepositoryRecord deviceRepository;
 
-    public DeviceService(DeviceRepository deviceRepository) {
+    public DeviceService(DeviceRepositoryRecord deviceRepository) {
         this.deviceRepository = deviceRepository;
     }
 
     @Override
-    protected CreatedDeletedAndMemberJpaRepository<Device, Long> getRepository() {
+    protected MemberRecordJpaRepository<Device, Long> getRepository() {
         return this.deviceRepository;
     }
 

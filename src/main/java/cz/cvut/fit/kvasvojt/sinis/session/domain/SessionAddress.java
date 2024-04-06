@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.session.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Created;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableEntity;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name = "session_address")
-public class SessionAddress extends Created {
+public class SessionAddress extends RecordableEntity {
 
 
     @Id

@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.CreatedDeleted;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -14,7 +14,7 @@ import lombok.EqualsAndHashCode;
         @UniqueConstraint(name = "unique_order_id", columnNames = {"order_id"}),
         @UniqueConstraint(name = "unique_bank_transaction_id", columnNames = {"bank_transaction_id"})
 })
-public abstract class PaymentAbstract extends CreatedDeleted {
+public abstract class PaymentAbstract extends RecordableDeleteEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

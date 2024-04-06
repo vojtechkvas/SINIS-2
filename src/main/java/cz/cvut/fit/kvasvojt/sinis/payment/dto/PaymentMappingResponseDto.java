@@ -1,12 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.CreatedDeletedResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
 import lombok.Data;
 
 import java.util.List;
 
 @Data
-public class PaymentMappingResponseDto extends CreatedDeletedResponseDto {
+public class PaymentMappingResponseDto extends RecordableDeleteEntityResponseDto {
 
     private Long idPaymentMapping;
     private PaymentResponseDto payment;

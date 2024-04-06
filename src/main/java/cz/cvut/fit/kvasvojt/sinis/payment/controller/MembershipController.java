@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.MyModelMapper;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipResponseDto;
@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @Validated
-public class MembershipController extends MyModelMapper<Membership, MembershipResponseDto, MembershipResponseDto> {
+public class MembershipController extends AbstractModelMapperController<Membership, MembershipResponseDto, MembershipResponseDto> {
 
     private final MembershipService membershipService;
 
