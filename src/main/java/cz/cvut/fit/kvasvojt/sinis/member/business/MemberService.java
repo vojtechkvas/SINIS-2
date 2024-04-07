@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.EmailSinisAliasService;
+import cz.cvut.fit.kvasvojt.sinis.member.business.exception.MemberCannotCheckIdentityException;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.repository.MemberRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -101,12 +102,33 @@ public class MemberService extends AbstractService<Member> {
     }
 
     @Transactional
+    @Override
     public Member create(Member member) {
 
         member = super.create(member);
         emailSinisAliasService.create(member);
 
+        if (member.isIdentityCheck() && !hasMemberAllRequiredFieldsFilledOut(member)) {
+            throw new MemberCannotCheckIdentityException("Cannot check identity, some fields are not filled out.");
+        }
+
         return member;
     }
+
+
+    @Override
+    public Member update(Member member) {
+
+        if (member.isIdentityCheck() && !hasMemberAllRequiredFieldsFilledOut(member)) {
+            throw new MemberCannotCheckIdentityException("Cannot check identity, some fields are not filled out.");
+        }
+
+        return super.update(member);
+    }
+
+    private boolean hasMemberAllRequiredFieldsFilledOut(Member member) {
+        return !member.getAddresses().isEmpty() && !member.getActiveEmail().isEmpty() && !member.getAssociateFaculties().isEmpty() && !member.getRoomAccommodations().isEmpty() && member.getCountry() != null;
+    }
+
 }
 
