@@ -8,6 +8,8 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.VoteRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.DormitoryEnum;
+import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
@@ -20,10 +22,12 @@ import java.util.List;
 public class VoteService extends AbstractService<Vote> {
     private final VoteRepository voteRepository;
     private final CandidateService candidateService;
+    private final MembershipTypeService membershipTypeService;
 
-    public VoteService(VoteRepository voteRepository, CandidateService candidateService) {
+    public VoteService(VoteRepository voteRepository, CandidateService candidateService, MembershipTypeService membershipTypeService) {
         this.voteRepository = voteRepository;
         this.candidateService = candidateService;
+        this.membershipTypeService = membershipTypeService;
     }
 
     @Override
@@ -100,5 +104,35 @@ public class VoteService extends AbstractService<Vote> {
         }
 
         candidatesList.forEach(Candidate::addVote);
+    }
+
+    public boolean canVote(Vote newVote) {
+
+        if (newVote.getMember().isDeleted() || !newVote.getMember().isIdentityCheck()) {
+            return false;
+        }
+
+
+        if (newVote.getElection().getElectionType().getType() == ElectionTypeEnum.SINKULEHO_REPRESENTATIVE) {
+            return newVote.getMember().getRoomAccommodations()
+                    .stream()
+                    .anyMatch(roomAccommodation -> !roomAccommodation.isDeleted() &&
+                            roomAccommodation.getRoom().getDormitory() == DormitoryEnum.SINKULE
+                    );
+
+        }
+        if (newVote.getElection().getElectionType().getType() == ElectionTypeEnum.DEJVICKA_REPRESENTATIVE) {
+            return newVote.getMember().getRoomAccommodations()
+                    .stream()
+                    .anyMatch(roomAccommodation -> !roomAccommodation.isDeleted() &&
+                            roomAccommodation.getRoom().getDormitory() == DormitoryEnum.DEJVICKA
+                    );
+        }
+
+        if (membershipTypeService.getCurrentValidMembershipTypes(newVote.getMember()).contains(MembershipTypeEnum.BASIC_MEMBERSHIP)) {
+            return true;
+        }
+
+        return false;
     }
 }

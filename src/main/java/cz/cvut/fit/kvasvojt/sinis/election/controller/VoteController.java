@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapper
 import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.VoteService;
+import cz.cvut.fit.kvasvojt.sinis.election.business.exception.MemberCannotVoteException;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.VoteCreateDto;
@@ -44,6 +45,10 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
     public ResponseEntity<?> create(@Validated @RequestBody VoteCreateDto voteCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Vote newVote = convertToEntity(voteCreateDto, loginMember);
+
+        if (!voteService.canVote(newVote)) {
+            throw new MemberCannotVoteException("Member cannot vote in this election");
+        }
 
         voteService.addOnlineVotes(voteCreateDto.getCandidates());
         voteService.create(newVote);
