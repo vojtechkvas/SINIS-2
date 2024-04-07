@@ -36,7 +36,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     }
 
     @GetMapping("/members")
-    @PreAuthorize("@memberAuthorization.canSeeAllMembers(authentication)")
+    @PreAuthorize("@memberAuthorization.canSeeAllMembersAndTheirMemberships(authentication)")
     Iterable<MemberResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
                                        @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested
     ) {

@@ -24,14 +24,14 @@ public class MembershipController extends AbstractModelMapperController<Membersh
     }
 
     @GetMapping("/memberships")
-    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
+    @PreAuthorize("@myAuthorization.canSeeAllMembersAndTheirMemberships(authentication)")
     Iterable<MembershipResponseDto> getAll() {
         return convertManyToDTO(membershipService.getAll());
     }
 
 
     @GetMapping("/members/{idMember}/memberships")
-    @PreAuthorize("@myAuthorization.isAccountantOrOwner(authentication, #idMember)")
+    @PreAuthorize("@myAuthorization.canSeeAllMembersAndTheirMembershipsOrIsOwner(authentication, #idMember)")
     Iterable<MembershipResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(membershipService.getByMemberId(idMember, isNotDeleted));
     }

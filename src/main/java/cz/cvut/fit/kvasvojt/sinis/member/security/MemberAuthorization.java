@@ -15,18 +15,6 @@ import java.util.Objects;
 @Component
 public class MemberAuthorization extends MyAuthorization {
 
-    public boolean canSeeAllMembers(Authentication authentication) {
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_NET_ADMIN.toString())
-                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_NET_ADMIN.toString())
-                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_GYM_ADMIN.toString())
-                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS.toString())
-                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS.toString())
-                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_CHAIR_MAN.toString())
-                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_ACCOUNTANT.toString())
-                );
-    }
-
 
     public boolean createMember(Authentication authentication, MemberCreateDto memberCreateDto) {
 

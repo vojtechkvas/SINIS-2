@@ -34,7 +34,7 @@ public class BlockMembershipController extends AbstractMemberController<BlockMem
 
     @Override
     @GetMapping("/members/{idMember}/block-memberships")
-    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
+    @PreAuthorize("@memberAuthorization.canSeeAllMembersAndTheirMembershipsOrIsOwner(authentication, #idMember)")
     public Iterable<BlockMembershipResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
