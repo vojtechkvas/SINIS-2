@@ -7,12 +7,14 @@ import jakarta.validation.constraints.Positive;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class VoteCreateDto extends RecordableEntityCreateDto {
 
-    @Positive(message = "idCandidate must be a positive integer.")
-    private Long idCandidate;
+    private List<Long> candidates = new ArrayList<>();
 
     @Positive(message = "idElection must be a positive integer.")
     private Long idElection;
@@ -22,10 +24,10 @@ public class VoteCreateDto extends RecordableEntityCreateDto {
     private Long idMember;
 
 
-    @AssertTrue(message = "Vote must have idElection xor idCandidate.")
+    @AssertTrue(message = "Vote must have idElection xor idCandidate cannot be empty.")
     public boolean isValidBody() {
 
-        if ((idCandidate == null && idElection == null) || (idCandidate != null && idElection != null)) {
+        if ((candidates.isEmpty() && idElection == null) || (!candidates.isEmpty() && idElection != null)) {
             return false;
         }
         return true;

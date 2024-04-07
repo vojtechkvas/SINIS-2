@@ -14,6 +14,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -39,9 +40,12 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
     }
 
     @PostMapping("/votes")
+    @Transactional
     public ResponseEntity<?> create(@Validated @RequestBody VoteCreateDto voteCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Vote newVote = convertToEntity(voteCreateDto, loginMember);
+
+        voteService.addOnlineVotes(voteCreateDto.getCandidates());
         voteService.create(newVote);
 
         return new ResponseEntity<>(convertToDto(newVote), HttpStatus.CREATED);
@@ -54,11 +58,10 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
         Vote newVote = convertToEntity(voteCreateDto);
         newVote.setMember(member);
 
-        if (voteCreateDto.getIdCandidate() != null) {
-            Candidate candidate = candidateService.getNotDeletedEntityById(voteCreateDto.getIdCandidate());
+        if (!voteCreateDto.getCandidates().isEmpty()) {
+            Candidate candidate = candidateService.getNotDeletedEntityById(voteCreateDto.getCandidates().getFirst());
             newVote.setElection(candidate.getElection());
             newVote.setIsOnline(true);
-            candidateService.addVoteTo(candidate);
         } else {
             newVote.setElection(electionService.getNotDeletedEntityById(voteCreateDto.getIdElection()));
             newVote.setIsOnline(false);

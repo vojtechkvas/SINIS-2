@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.election.business;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.election.business.exception.MemberCannotVoteException;
+import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.VoteRepository;
@@ -11,14 +12,18 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 
 @Service
 public class VoteService extends AbstractService<Vote> {
     private final VoteRepository voteRepository;
+    private final CandidateService candidateService;
 
-    public VoteService(VoteRepository voteRepository) {
+    public VoteService(VoteRepository voteRepository, CandidateService candidateService) {
         this.voteRepository = voteRepository;
+        this.candidateService = candidateService;
     }
 
     @Override
@@ -56,6 +61,12 @@ public class VoteService extends AbstractService<Vote> {
         if (e.getElection().isDeleted()) {
             return false;
         }
+        if (e.getMember().isDeleted()) {
+            return false;
+        }
+        if (!e.getMember().isIdentityCheck()) {
+            return false;
+        }
 
         if (e.getElection().getElectionType().getType() == ElectionTypeEnum.DEJVICKA_REPRESENTATIVE) {
             return voteRepository.canMemberVote(e.getMember(), DormitoryEnum.DEJVICKA);
@@ -63,5 +74,31 @@ public class VoteService extends AbstractService<Vote> {
             return voteRepository.canMemberVote(e.getMember(), DormitoryEnum.SINKULE);
         }
         return voteRepository.isValidVoter(e.getMember());
+    }
+
+
+    public void addOnlineVotes(List<Long> candidates) {
+
+        if (candidates.isEmpty()) {
+            return;
+        }
+
+        List<Candidate> candidatesList = new ArrayList<>();
+
+
+        Long electionId = candidateService.getNotDeletedEntityById(candidates.getFirst()).getElection().getIdElection();
+        for (Long candidateId : candidates) {
+
+            Candidate candidate = (candidateService.getNotDeletedEntityById(candidateId)
+            );
+
+            if (electionId != candidate.getElection().getIdElection()) {
+                throw new MemberCannotVoteException("Candidates do not belong into same elections. Problem with candidates " + candidates.getFirst() + " and " + candidateId);
+            }
+
+            candidatesList.add(candidate);
+        }
+
+        candidatesList.forEach(Candidate::addVote);
     }
 }

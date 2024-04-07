@@ -34,16 +34,49 @@ public interface ElectionRepository extends RecordableDeleteEntityJpaRepository<
     @Query("SELECT " +
             "(SELECT COALESCE(SUM(c.onlineVoteCounter), 0) " +
             "FROM Election e JOIN Candidate c ON c.election.idElection = e.idElection " +
-            "WHERE e.idElection = :electionId AND c.deletedAt IS NULL) + " +
+            "WHERE e.idElection = :electionId AND c.deletedAt IS NULL)" +
+
+            " + " +
 
             "(SELECT COALESCE(SUM(ov.voteCounter), 0) " +
             "FROM Election e JOIN Candidate c ON c.election.idElection = e.idElection " +
             "JOIN OfflineVotes ov ON c.idCandidate = ov.candidate.idCandidate " +
-            "WHERE e.idElection = :electionId AND c.deletedAt IS NULL AND ov.deletedAt IS NULL) <> " +
+            "WHERE e.idElection = :electionId AND c.deletedAt IS NULL AND ov.deletedAt IS NULL) " +
+
+            " < " +
 
             "(SELECT COALESCE(COUNT(v), 0) " +
             "FROM Election e JOIN Vote v ON v.election.idElection = e.idElection " +
-            "WHERE e.idElection = :electionId)"
+            "WHERE e.idElection = :electionId)" +
+
+            " AND " +
+
+            "(SELECT COALESCE(MAX(c.onlineVoteCounter), 0) " +
+            "FROM Election e JOIN Candidate c ON c.election.idElection = e.idElection " +
+            "WHERE e.idElection = :electionId AND c.deletedAt IS NULL) " +
+
+            " < " +
+
+            "(SELECT COALESCE(COUNT(v), 0) " +
+            "FROM Election e JOIN Vote v ON v.election.idElection = e.idElection " +
+            "WHERE e.idElection = :electionId AND v.isOnline = true )" +
+
+            " AND " +
+
+
+            "(SELECT COALESCE(MAX(ov.voteCounter), 0) " +
+            "FROM Election e JOIN Candidate c ON c.election.idElection = e.idElection " +
+            "JOIN OfflineVotes ov ON c.idCandidate = ov.candidate.idCandidate " +
+            "WHERE e.idElection = :electionId AND c.deletedAt IS NULL AND ov.deletedAt IS NULL) " +
+
+
+            " < " +
+
+            "(SELECT COALESCE(COUNT(v), 0) " +
+            "FROM Election e JOIN Vote v ON v.election.idElection = e.idElection " +
+            "WHERE e.idElection = :electionId AND v.isOnline = false )"
+
+
     )
     boolean isElectionFraudPresent(Long electionId);
 
