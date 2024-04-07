@@ -16,7 +16,7 @@ public class EmailSinisAlias extends MemberRecord {
     @Column(name = "id_email_sinis_alias")
     private Long idEmailSinisAlias;
 
-    @Column(name = "email", nullable = false)
+    @Column(name = "email", nullable = false, unique = true)
     private String email;
 
     public EmailSinisAlias() {
