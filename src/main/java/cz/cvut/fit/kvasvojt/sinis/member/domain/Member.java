@@ -416,6 +416,7 @@ public class Member implements Identifiable, UserDetails {
     public boolean isDeleted() {
         return this.deletionRequestAt != null || this.willBeDeleteAt != null;
     }
+
     public boolean isIdentityCheck() {
         return this.identityCheck;
     }
