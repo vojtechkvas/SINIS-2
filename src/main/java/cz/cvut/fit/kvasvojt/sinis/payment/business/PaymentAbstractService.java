@@ -10,7 +10,6 @@ import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public abstract class PaymentAbstractService<T extends PaymentAbstract> extends AbstractDeleteService<T> {
@@ -28,22 +27,50 @@ public abstract class PaymentAbstractService<T extends PaymentAbstract> extends 
     @Override
     protected abstract RecordableDeleteEntityJpaRepository<T, Long> getRepository();
 
-
+/*
     @Transactional
     public T createWithMapping(T newPayment, Member loginMember) {
         newPayment.setCreatedBy(loginMember);
         newPayment = this.create(newPayment);
 
-
+        Member payer;
         try {
-            Member payer = memberService.getValidEntityById(newPayment.getPayerId());
-            paymentMappingService.createFromPayment(newPayment, payer);
+            payer = memberService.getValidEntityById(newPayment.getPayerId());
         } catch (NumberFormatException | EntityNotFoundException e) {
             logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because it cannot be mapped to user.");
+            return newPayment;
         }
 
+        if (!newPayment.isReadyToBeMapped()) {
+            logger.info("Payment with id = " + newPayment.getId() + " is not ready to be mapped.");
+            return newPayment;
+
+        }
+
+        paymentMappingService.createFromPayment(newPayment, payer);
 
         return newPayment;
+    }
+*/
+
+
+    public void mappedPayment(T newPayment) {
+
+        Member payer;
+        try {
+            payer = memberService.getValidEntityById(newPayment.getPayerId());
+        } catch (NumberFormatException | EntityNotFoundException e) {
+            logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because it cannot be mapped to user.");
+            return;
+        }
+
+        if (!newPayment.isReadyToBeMapped()) {
+            logger.info("Payment with id = " + newPayment.getId() + " is not ready to be mapped.");
+            return;
+
+        }
+        paymentMappingService.createFromPayment(newPayment, payer);
+
     }
 
 

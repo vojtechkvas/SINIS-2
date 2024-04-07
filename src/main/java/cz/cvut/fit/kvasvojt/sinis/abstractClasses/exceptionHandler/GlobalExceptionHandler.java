@@ -8,6 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.business.exception.FileStorageExcepti
 import cz.cvut.fit.kvasvojt.sinis.election.business.exception.MemberCannotVoteException;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.exception.MemberNeedsActiveEmailAliasException;
 import cz.cvut.fit.kvasvojt.sinis.network.business.exception.NumberOfActiveDevicesExceededException;
+import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.CannotUpdateCreditCardPaymentException;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.exception.PaymentMappingException;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
@@ -74,7 +75,7 @@ public class GlobalExceptionHandler {
     }
 
 
-    @ExceptionHandler({MemberNeedsActiveEmailAliasException.class, NumberOfActiveDevicesExceededException.class, CandidateDoesNotHaveOfflineVotesException.class, FileStorageException.class, MemberCannotVoteException.class, EntityAlreadyAssignedException.class, EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class, PriceForPrinterResourceHasGapException.class, PrinterTransactionBalanceException.class, NumberOfStuffAssigmentExceededMaximumException.class, EntityAlreadyCreatedException.class, IllegalArgumentException.class, PaymentMappingException.class})
+    @ExceptionHandler({CannotUpdateCreditCardPaymentException.class, MemberNeedsActiveEmailAliasException.class, NumberOfActiveDevicesExceededException.class, CandidateDoesNotHaveOfflineVotesException.class, FileStorageException.class, MemberCannotVoteException.class, EntityAlreadyAssignedException.class, EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class, PriceForPrinterResourceHasGapException.class, PrinterTransactionBalanceException.class, NumberOfStuffAssigmentExceededMaximumException.class, EntityAlreadyCreatedException.class, IllegalArgumentException.class, PaymentMappingException.class})
     @ResponseStatus(HttpStatus.CONFLICT)
     @ResponseBody
     public Map<String, Object> handleEntityAlreadyDeletedException(Exception ex) {

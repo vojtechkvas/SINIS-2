@@ -55,6 +55,11 @@ public class BankTransfer extends PaymentAbstract {
     }
 
     @Override
+    public boolean isReadyToBeMapped() {
+        return true;
+    }
+
+    @Override
     public Long getPayerId() {
         return variable;
     }
@@ -62,9 +67,7 @@ public class BankTransfer extends PaymentAbstract {
     @PrePersist
     public void enforceNotNullConstraint() {
 
-        if (
-                bankTransactionId == null
-        ) {
+        if (bankTransactionId == null) {
             throw new IllegalStateException("In bankTransfer bankTransactionId cannot be null.");
         }
     }

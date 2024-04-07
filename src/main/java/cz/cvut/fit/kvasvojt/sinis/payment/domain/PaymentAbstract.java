@@ -47,6 +47,8 @@ public abstract class PaymentAbstract extends RecordableDeleteEntity {
 
     public abstract boolean isMappedToPrinter();
 
+    public abstract boolean isReadyToBeMapped();
+
     public abstract Long getPayerId();
 
 

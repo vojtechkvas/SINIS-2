@@ -7,10 +7,10 @@ public enum PaymentStatusEnum {
 
 
     PENDING("PENDING"),
-    OK("OK"),
-    ERROR("ERROR"),
+    //  OK("OK"),
+    //  ERROR("ERROR"),
     PAID("PAID"),
-    AUTHORIZED("AUTHORIZED"),
+    //  AUTHORIZED("AUTHORIZED"),
     CANCELLED("CANCELLED");
 
 

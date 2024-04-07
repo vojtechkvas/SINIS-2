@@ -39,6 +39,10 @@ public class CreditCard extends PaymentAbstract {
     private Long idMember;
 
 
+    @Column(name = "updated_status_at")
+    private LocalDateTime updatedStatusAt;
+
+
     public CreditCard() {
         super();
     }
@@ -61,6 +65,11 @@ public class CreditCard extends PaymentAbstract {
     @Override
     public boolean isMappedToPrinter() {
         return mappedTo == PaymentMappingTypeEnum.PRINTER;
+    }
+
+    @Override
+    public boolean isReadyToBeMapped() {
+        return PaymentStatusEnum.PAID == status;
     }
 
 
