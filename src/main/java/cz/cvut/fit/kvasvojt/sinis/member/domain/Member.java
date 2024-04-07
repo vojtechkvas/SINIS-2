@@ -454,7 +454,9 @@ public class Member implements Identifiable, UserDetails {
                 .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
                 .collect(Collectors.toSet());
 
-        setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_MEMBER.getValue()));
+        if (this.isIdentityCheck() && !this.isDeleted()) {
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_MEMBER.getValue()));
+        }
 
         if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_GOD_ADMIN))) {
             setSimpleGrantedAuthority.addAll(Arrays.stream(RoleTypeEnum.values())
