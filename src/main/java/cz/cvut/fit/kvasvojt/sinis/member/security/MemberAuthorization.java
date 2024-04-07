@@ -3,9 +3,11 @@ package cz.cvut.fit.kvasvojt.sinis.member.security;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockMembershipRecordCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.ChangePasswordPatchDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberPutDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.security.MyAuthorization;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
@@ -108,4 +110,17 @@ public class MemberAuthorization extends MyAuthorization {
     }
 
 
+    public boolean canBlockMembership(Authentication authentication, BlockMembershipRecordCreateDto blockMembershipCreateDto) {
+
+        Member loginMember = ((Member) authentication.getPrincipal());
+
+        if (loginMember.hasRole(RoleTypeEnum.ROLE_NET_ADMIN) && blockMembershipCreateDto.getMembershipType() == MembershipTypeEnum.BASIC_MEMBERSHIP) {
+            return true;
+        }
+
+        if (loginMember.hasRole(RoleTypeEnum.ROLE_GYM_ADMIN) && blockMembershipCreateDto.getMembershipType() == MembershipTypeEnum.SPORTS_MEMBERSHIP) {
+            return true;
+        }
+        return false;
+    }
 }

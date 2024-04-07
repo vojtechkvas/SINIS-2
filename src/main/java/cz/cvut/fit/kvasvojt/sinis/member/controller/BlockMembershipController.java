@@ -41,7 +41,7 @@ public class BlockMembershipController extends AbstractMemberController<BlockMem
 
 
     @PostMapping("/block-memberships")
-    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #blockMembershipCreateDto)")
+    @PreAuthorize("@memberAuthorization.canBlockMembership(authentication, #blockMembershipCreateDto)")
     public ResponseEntity<?> create(@Validated @RequestBody BlockMembershipRecordCreateDto blockMembershipCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         BlockMembership newBlockMembership = convertToEntity(blockMembershipCreateDto, loginMember);
