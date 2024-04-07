@@ -1,8 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MemberDoesNotHaveValidMembershipException;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
+import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Print;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
@@ -28,14 +31,16 @@ public class PrintService extends AbstractService<Print> {
     private final ResourceService resourceService;
     private final ResourceUseService resourceUseService;
     private final MemberService memberService;
+    private final MembershipTypeService membershipTypeService;
 
 
-    public PrintService(PrintRepository printRepository, TransactionService transactionService, ResourceService resourceService, ResourceUseService resourceUseService, MemberService memberService) {
+    public PrintService(PrintRepository printRepository, TransactionService transactionService, ResourceService resourceService, ResourceUseService resourceUseService, MemberService memberService, MembershipTypeService membershipTypeService) {
         this.printRepository = printRepository;
         this.transactionService = transactionService;
         this.resourceService = resourceService;
         this.resourceUseService = resourceUseService;
         this.memberService = memberService;
+        this.membershipTypeService = membershipTypeService;
     }
 
     @Override
@@ -46,6 +51,11 @@ public class PrintService extends AbstractService<Print> {
 
     @Transactional
     public Print create(Member loginMember, PrintCreateDto printCreateDto) {
+
+        if (!membershipTypeService.getCurrentValidMembershipTypes(loginMember).contains(MembershipTypeEnum.BASIC_MEMBERSHIP)) {
+            throw new MemberDoesNotHaveValidMembershipException("Member has to own " + MembershipTypeEnum.BASIC_MEMBERSHIP);
+        }
+
 
         Member member = memberService.getValidEntityById(printCreateDto.getIdMember());
 

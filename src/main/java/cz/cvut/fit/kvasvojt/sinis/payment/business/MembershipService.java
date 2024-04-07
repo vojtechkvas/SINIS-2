@@ -20,11 +20,13 @@ public class MembershipService extends AbstractService<Membership> {
     private final MembershipRepository membershipRepository;
     private final MembershipTypeService membershipTypeService;
     private final BlockMembershipService blockMembershipService;
+    private final SemesterService semesterService;
 
-    public MembershipService(MembershipRepository membershipRepository, MembershipTypeService membershipTypeService, BlockMembershipService blockMembershipService) {
+    public MembershipService(MembershipRepository membershipRepository, MembershipTypeService membershipTypeService, BlockMembershipService blockMembershipService, SemesterService semesterService) {
         this.membershipRepository = membershipRepository;
         this.membershipTypeService = membershipTypeService;
         this.blockMembershipService = blockMembershipService;
+        this.semesterService = semesterService;
     }
 
     @Override

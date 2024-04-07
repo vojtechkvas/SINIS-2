@@ -45,4 +45,33 @@ public interface MembershipTypeRepository extends JpaRepository<MembershipType, 
             @Param("m_semester") Semester m_semester
     );
 
+    @Query("SELECT DISTINCT mt.membershipType FROM MembershipType mt " +
+            "JOIN Membership ms ON ms.membershipType = mt " +
+            "JOIN Member m ON ms.member = m " +
+
+
+            "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership = ms " +
+            "LEFT JOIN PaymentMapping pm ON pm = ms.paymentMapping " +
+
+            "WHERE " +
+
+
+            "(( " +
+            "pm IS  NULL " +
+            "AND pf IS NOT NULL " +
+            "AND pf.deletedAt IS NULL " +
+
+            ") OR (" +
+            "pf IS  NULL " +
+            "AND pm  IS NOT NULL " +
+            "AND pm.deletedAt IS NULL " +
+            ")) " +
+
+
+            "AND ms.semester.startOfSemester <= CURRENT_TIMESTAMP " +
+            "AND  CURRENT_TIMESTAMP <= ms.semester.endOfSemester  " +
+
+            "AND m = :member "
+    )
+    List<MembershipTypeEnum> findCurrentValidMemberships(Member member);
 }

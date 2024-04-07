@@ -80,4 +80,8 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
 
         return membershipTypeList;
     }
+
+    public List<MembershipTypeEnum> getCurrentValidMembershipTypes(Member member) {
+        return membershipTypeRepository.findCurrentValidMemberships(member);
+    }
 }
