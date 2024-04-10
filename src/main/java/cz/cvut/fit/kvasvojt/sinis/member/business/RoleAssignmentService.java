@@ -4,14 +4,14 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoleAssignment;
-import cz.cvut.fit.kvasvojt.sinis.member.repository.RoleAssignmentRepositoryRecord;
+import cz.cvut.fit.kvasvojt.sinis.member.repository.RoleAssignmentRepository;
 import org.springframework.stereotype.Service;
 
 @Service
 public class RoleAssignmentService extends AbstractMemberService<RoleAssignment> {
-    private final RoleAssignmentRepositoryRecord roleAssignmentRepository;
+    private final RoleAssignmentRepository roleAssignmentRepository;
 
-    public RoleAssignmentService(RoleAssignmentRepositoryRecord roleAssignmentRepository) {
+    public RoleAssignmentService(RoleAssignmentRepository roleAssignmentRepository) {
         this.roleAssignmentRepository = roleAssignmentRepository;
 
     }

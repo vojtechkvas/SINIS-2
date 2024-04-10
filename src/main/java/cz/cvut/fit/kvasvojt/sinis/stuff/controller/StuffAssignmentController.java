@@ -9,7 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffAssignmentService;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffService;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
-import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffAssignmentRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffAssignmentCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffAssignmentResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class StuffAssignmentController extends AbstractMemberController<StuffAssignment, StuffAssignmentResponseDto, StuffAssignmentRecordCreateDto> {
+public class StuffAssignmentController extends AbstractMemberController<StuffAssignment, StuffAssignmentResponseDto, StuffAssignmentCreateDto> {
 
     private final StuffAssignmentService stuffAssignmentService;
     private final StuffService stuffService;
@@ -41,7 +41,7 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
 
     @PostMapping("/stuff-assignments")
     @PreAuthorize("@myAuthorization.isStuffAdmin(authentication)")
-    public ResponseEntity<?> create(@RequestBody @Validated StuffAssignmentRecordCreateDto stuffAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@RequestBody @Validated StuffAssignmentCreateDto stuffAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         StuffAssignment newStuffAssignment = convertToEntity(stuffAssignmentCreateDto, loginMember);
 
@@ -58,7 +58,7 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
     }
 
     @Override
-    protected StuffAssignment convertToEntity(StuffAssignmentRecordCreateDto dto, Member loginMember) {
+    protected StuffAssignment convertToEntity(StuffAssignmentCreateDto dto, Member loginMember) {
 
         Stuff stuff = this.stuffService.getByType(dto.getStuff());
         Member member = this.memberService.getValidEntityById(dto.getIdMember());

@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface EmailRecordSinisAliasRepository extends MemberRecordJpaRepository<EmailSinisAlias, Long> {
+public interface EmailSinisAliasRepository extends MemberRecordJpaRepository<EmailSinisAlias, Long> {
 
     @Query("SELECT COUNT(e) > 0 FROM EmailSinisAlias e WHERE  " +
             " e.email = :email " +

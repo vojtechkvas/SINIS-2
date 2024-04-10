@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 
 
 @Repository
-public interface StuffAssignmentRepositoryRecord extends MemberRecordJpaRepository<StuffAssignment, Long> {
+public interface StuffAssignmentRepository extends MemberRecordJpaRepository<StuffAssignment, Long> {
 
     @Query("SELECT COUNT(sa) " +
             "FROM StuffAssignment sa " +

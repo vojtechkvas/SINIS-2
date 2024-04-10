@@ -43,7 +43,7 @@ public class DataLoader implements CommandLineRunner {
     private final SemesterRepository semesterRepository;
     private final CountryRepository countryRepository;
     private final RoomRepository roomRepository;
-    private final RoleAssignmentRepositoryRecord roleAssignmentRepository;
+    private final RoleAssignmentRepository roleAssignmentRepository;
     private final RoleRepository roleRepository;
     private final MemberRepository memberRepository;
     private final UniversityRepository universityRepository;
@@ -57,7 +57,7 @@ public class DataLoader implements CommandLineRunner {
     private final PortRepository portRepository;
     private final ElectionTypeRepository electionTypeRepository;
 
-    public DataLoader(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepositoryRecord roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository, StuffRepository stuffRepository, IpAddressRepository ipAddressRepository, SwitchRepository switchRepository, SocketRepository socketRepository, PortRepository portRepository, ElectionTypeRepository electionTypeRepository) {
+    public DataLoader(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository, StuffRepository stuffRepository, IpAddressRepository ipAddressRepository, SwitchRepository switchRepository, SocketRepository socketRepository, PortRepository portRepository, ElectionTypeRepository electionTypeRepository) {
         this.semesterRepository = semesterRepository;
         this.countryRepository = countryRepository;
         this.roomRepository = roomRepository;

@@ -9,7 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.AssociateFaculty;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Faculty;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class AssociateFacultyController extends AbstractMemberController<AssociateFaculty, AssociateFacultyResponseDto, AssociateFacultyRecordCreateDto> {
+public class AssociateFacultyController extends AbstractMemberController<AssociateFaculty, AssociateFacultyResponseDto, AssociateFacultyCreateDto> {
 
     private final AssociateFacultyService associateFacultyService;
     private final FacultyService facultyService;
@@ -42,7 +42,7 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
 
     @PostMapping("/associate-faculties")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #associateFacultyCreateDto)")
-    public ResponseEntity<?> create(@Validated @RequestBody AssociateFacultyRecordCreateDto associateFacultyCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody AssociateFacultyCreateDto associateFacultyCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         AssociateFaculty newAssociateFaculty = convertToEntity(associateFacultyCreateDto, loginMember);
         newAssociateFaculty = this.associateFacultyService.create(newAssociateFaculty);
@@ -58,7 +58,7 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
     }
 
     @Override
-    protected AssociateFaculty convertToEntity(AssociateFacultyRecordCreateDto associateFacultyCreateDto, Member loginMember) {
+    protected AssociateFaculty convertToEntity(AssociateFacultyCreateDto associateFacultyCreateDto, Member loginMember) {
 
         Faculty faculty = this.facultyService.getEntityById(associateFacultyCreateDto.getIdFaculty());
 

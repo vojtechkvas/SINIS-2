@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface FitnessCardRepositoryRecord extends MemberRecordJpaRepository<FitnessCard, Long> {
+public interface FitnessCardRepository extends MemberRecordJpaRepository<FitnessCard, Long> {
 
     @Query("SELECT card FROM FitnessCard card " +
             "JOIN  Member m ON    card.member = m " +

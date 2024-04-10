@@ -4,15 +4,15 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
-import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffAssignmentRepositoryRecord;
+import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffAssignmentRepository;
 import org.springframework.stereotype.Service;
 
 @Service
 public class StuffAssignmentService extends AbstractMemberService<StuffAssignment> {
-    private final StuffAssignmentRepositoryRecord stuffAssignmentRepository;
+    private final StuffAssignmentRepository stuffAssignmentRepository;
 
 
-    public StuffAssignmentService(StuffAssignmentRepositoryRecord stuffAssignmentRepository) {
+    public StuffAssignmentService(StuffAssignmentRepository stuffAssignmentRepository) {
         this.stuffAssignmentRepository = stuffAssignmentRepository;
     }
 

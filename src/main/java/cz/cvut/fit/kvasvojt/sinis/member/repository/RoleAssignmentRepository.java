@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 
 
 @Repository
-public interface RoleAssignmentRepositoryRecord extends MemberRecordJpaRepository<RoleAssignment, Long> {
+public interface RoleAssignmentRepository extends MemberRecordJpaRepository<RoleAssignment, Long> {
     boolean existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNullAndDeletedCommentIsNull(Long idMember, Long roleId);
 }

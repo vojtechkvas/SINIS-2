@@ -4,15 +4,15 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoomAccommodation;
-import cz.cvut.fit.kvasvojt.sinis.member.repository.RoomAccommodationRepositoryRecord;
+import cz.cvut.fit.kvasvojt.sinis.member.repository.RoomAccommodationRepository;
 import org.springframework.stereotype.Service;
 
 @Service
 public class RoomAccommodationService extends AbstractMemberService<RoomAccommodation> {
 
-    private final RoomAccommodationRepositoryRecord roomAccommodationRepository;
+    private final RoomAccommodationRepository roomAccommodationRepository;
 
-    public RoomAccommodationService(RoomAccommodationRepositoryRecord roomAccommodationRepository) {
+    public RoomAccommodationService(RoomAccommodationRepository roomAccommodationRepository) {
         this.roomAccommodationRepository = roomAccommodationRepository;
     }
 

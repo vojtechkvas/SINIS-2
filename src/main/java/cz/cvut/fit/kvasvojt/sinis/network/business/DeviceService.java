@@ -5,7 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOf
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.network.business.exception.NumberOfActiveDevicesExceededException;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
-import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepositoryRecord;
+import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -17,9 +17,9 @@ public class DeviceService extends AbstractMemberService<Device> {
 
     @Value("${number_of_active_devices_per_user}")
     private int numberOfDevices;
-    private final DeviceRepositoryRecord deviceRepository;
+    private final DeviceRepository deviceRepository;
 
-    public DeviceService(DeviceRepositoryRecord deviceRepository) {
+    public DeviceService(DeviceRepository deviceRepository) {
         this.deviceRepository = deviceRepository;
     }
 

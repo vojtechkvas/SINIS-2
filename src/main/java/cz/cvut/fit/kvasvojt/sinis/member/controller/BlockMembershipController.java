@@ -7,7 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.BlockMembershipService;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.BlockMembership;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockMembershipRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockMembershipCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockMembershipResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class BlockMembershipController extends AbstractMemberController<BlockMembership, BlockMembershipResponseDto, BlockMembershipRecordCreateDto> {
+public class BlockMembershipController extends AbstractMemberController<BlockMembership, BlockMembershipResponseDto, BlockMembershipCreateDto> {
 
     private final BlockMembershipService blockMembershipService;
     private final MembershipTypeService membershipTypeService;
@@ -42,7 +42,7 @@ public class BlockMembershipController extends AbstractMemberController<BlockMem
 
     @PostMapping("/block-memberships")
     @PreAuthorize("@memberAuthorization.canBlockMembership(authentication, #blockMembershipCreateDto)")
-    public ResponseEntity<?> create(@Validated @RequestBody BlockMembershipRecordCreateDto blockMembershipCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody BlockMembershipCreateDto blockMembershipCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         BlockMembership newBlockMembership = convertToEntity(blockMembershipCreateDto, loginMember);
 
@@ -65,7 +65,7 @@ public class BlockMembershipController extends AbstractMemberController<BlockMem
     }
 
     @Override
-    protected BlockMembership convertToEntity(BlockMembershipRecordCreateDto blockMembershipCreateDto, Member createdBy) {
+    protected BlockMembership convertToEntity(BlockMembershipCreateDto blockMembershipCreateDto, Member createdBy) {
         MembershipType membershipType = this.membershipTypeService.getByMembershipType(blockMembershipCreateDto.getMembershipType());
 
         BlockMembership newBlockMembership = super.convertToEntity(blockMembershipCreateDto, createdBy);

@@ -9,7 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Address;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class AddressController extends AbstractMemberController<Address, AddressResponseDto, AddressRecordCreateDto> {
+public class AddressController extends AbstractMemberController<Address, AddressResponseDto, AddressCreateDto> {
 
 
     private final AddressService addressService;
@@ -41,7 +41,7 @@ public class AddressController extends AbstractMemberController<Address, Address
 
     @PostMapping("/addresses")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #addressCreateDto)")
-    public ResponseEntity<?> create(@Validated @RequestBody AddressRecordCreateDto addressCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody AddressCreateDto addressCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Address newAddress = convertToEntity(addressCreateDto, loginMember);
 
@@ -64,7 +64,7 @@ public class AddressController extends AbstractMemberController<Address, Address
     }
 
     @Override
-    protected Address convertToEntity(AddressRecordCreateDto addressCreateDto, Member createdBy) {
+    protected Address convertToEntity(AddressCreateDto addressCreateDto, Member createdBy) {
 
         Country country = this.countryService.getByCountryShort(addressCreateDto.getCountryShort());
 

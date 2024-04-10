@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.member.security;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockMembershipRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockMembershipCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.ChangePasswordPatchDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberPutDto;
@@ -110,7 +110,7 @@ public class MemberAuthorization extends MyAuthorization {
     }
 
 
-    public boolean canBlockMembership(Authentication authentication, BlockMembershipRecordCreateDto blockMembershipCreateDto) {
+    public boolean canBlockMembership(Authentication authentication, BlockMembershipCreateDto blockMembershipCreateDto) {
 
         Member loginMember = ((Member) authentication.getPrincipal());
 

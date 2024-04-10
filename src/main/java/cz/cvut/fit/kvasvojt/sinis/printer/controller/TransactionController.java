@@ -7,7 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
-import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -18,7 +18,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class TransactionController extends AbstractMemberController<Transaction, TransactionResponseDto, TransactionRecordCreateDto> {
+public class TransactionController extends AbstractMemberController<Transaction, TransactionResponseDto, TransactionCreateDto> {
 
     private final TransactionService transactionService;
 
@@ -37,7 +37,7 @@ public class TransactionController extends AbstractMemberController<Transaction,
 
     @PostMapping("/transactions")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody TransactionRecordCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Transaction newTransaction = convertToEntity(transactionCreateDto, loginMember);
 

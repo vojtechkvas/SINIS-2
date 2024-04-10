@@ -6,8 +6,8 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflic
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
-import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepositoryRecord;
-import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepositoryRecord;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepository;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import org.springframework.stereotype.Service;
 
@@ -16,10 +16,10 @@ import java.time.LocalDateTime;
 @Service
 public class CandidateService extends AbstractMemberService<Candidate> {
 
-    private final CandidateRepositoryRecord candidateRepository;
-    private final CommissarRepositoryRecord commissarRepository;
+    private final CandidateRepository candidateRepository;
+    private final CommissarRepository commissarRepository;
 
-    public CandidateService(CandidateRepositoryRecord candidateRepository, CommissarRepositoryRecord commissarRepository) {
+    public CandidateService(CandidateRepository candidateRepository, CommissarRepository commissarRepository) {
         this.candidateRepository = candidateRepository;
         this.commissarRepository = commissarRepository;
     }

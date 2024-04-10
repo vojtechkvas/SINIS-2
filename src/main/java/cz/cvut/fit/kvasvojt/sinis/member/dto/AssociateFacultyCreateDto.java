@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
@@ -8,7 +8,7 @@ import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class AssociateFacultyRecordCreateDto extends MemberRecordCreateDto {
+public class AssociateFacultyCreateDto extends MemberCreateDto {
 
     @Positive(message = "idFaculty must be a positive integer.")
     @NotNull(message = "idFaculty cannot be blank.")

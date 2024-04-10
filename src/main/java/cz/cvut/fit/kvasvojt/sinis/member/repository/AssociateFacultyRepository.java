@@ -5,6 +5,6 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.AssociateFaculty;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface AssociateFacultyRepositoryRecord extends MemberRecordJpaRepository<AssociateFaculty, Long> {
+public interface AssociateFacultyRepository extends MemberRecordJpaRepository<AssociateFaculty, Long> {
 
 }

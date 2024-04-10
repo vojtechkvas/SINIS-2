@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class EmailSinisAliasRecordCreateDto extends MemberRecordCreateDto {
+public class EmailSinisAliasCreateDto extends MemberCreateDto {
 
     @NotBlank(message = "Email cannot be blank.")
     @Email(message = "Email has to have a valid format.")

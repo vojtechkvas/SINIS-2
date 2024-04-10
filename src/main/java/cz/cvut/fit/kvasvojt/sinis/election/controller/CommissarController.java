@@ -7,7 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.business.CommissarService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
-import cz.cvut.fit.kvasvojt.sinis.election.dto.CommisarRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.CommisarCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.CommissarResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class CommissarController extends AbstractMemberController<Commissar, CommissarResponseDto, CommisarRecordCreateDto> {
+public class CommissarController extends AbstractMemberController<Commissar, CommissarResponseDto, CommisarCreateDto> {
 
 
     private final CommissarService commissarService;
@@ -41,7 +41,7 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
 
     @PostMapping("/commissars")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#commisarCreateDto.getIdElection()))")
-    public ResponseEntity<?> create(@Validated @RequestBody CommisarRecordCreateDto commisarCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody CommisarCreateDto commisarCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Commissar newCommissar = convertToEntity(commisarCreateDto, loginMember);
         newCommissar = this.commissarService.create(newCommissar);
@@ -63,7 +63,7 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
     }
 
     @Override
-    protected Commissar convertToEntity(CommisarRecordCreateDto commisarCreateDto, Member loginMember) {
+    protected Commissar convertToEntity(CommisarCreateDto commisarCreateDto, Member loginMember) {
 
         Election election = this.electionService.getNotDeletedEntityById(commisarCreateDto.getIdElection());
 

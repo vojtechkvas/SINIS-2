@@ -6,7 +6,7 @@ import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class MemberRecordCreateDto extends RecordableEntityCreateDto {
+public class MemberCreateDto extends RecordableEntityCreateDto {
 
     @NotNull(message = "idMember cannot be blank.")
     private Long idMember;

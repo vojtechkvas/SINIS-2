@@ -6,16 +6,16 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlrea
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.exception.MemberNeedsActiveEmailAliasException;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
-import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.repository.EmailRecordSinisAliasRepository;
+import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.repository.EmailSinisAliasRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import org.springframework.stereotype.Service;
 
 @Service
 public class EmailSinisAliasService extends AbstractMemberService<EmailSinisAlias> {
 
-    private final EmailRecordSinisAliasRepository emailSinisAliasRepository;
+    private final EmailSinisAliasRepository emailSinisAliasRepository;
 
-    public EmailSinisAliasService(EmailRecordSinisAliasRepository emailSinisAliasRepository) {
+    public EmailSinisAliasService(EmailSinisAliasRepository emailSinisAliasRepository) {
         this.emailSinisAliasRepository = emailSinisAliasRepository;
     }
 

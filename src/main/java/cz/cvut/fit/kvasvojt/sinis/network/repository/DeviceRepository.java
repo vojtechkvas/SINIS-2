@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 import java.net.InetAddress;
 
 @Repository
-public interface DeviceRepositoryRecord extends MemberRecordJpaRepository<Device, Long> {
+public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long> {
 
     @Query("SELECT d FROM Device d " +
 

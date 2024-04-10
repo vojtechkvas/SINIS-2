@@ -6,7 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlrea
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
-import cz.cvut.fit.kvasvojt.sinis.fitness.repository.FitnessCardRepositoryRecord;
+import cz.cvut.fit.kvasvojt.sinis.fitness.repository.FitnessCardRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.stereotype.Service;
@@ -14,10 +14,10 @@ import org.springframework.stereotype.Service;
 @Service
 public class FitnessCardService extends AbstractMemberService<FitnessCard> {
 
-    private final FitnessCardRepositoryRecord fitnessCardRepository;
+    private final FitnessCardRepository fitnessCardRepository;
 
 
-    public FitnessCardService(FitnessCardRepositoryRecord fitnessCardRepository) {
+    public FitnessCardService(FitnessCardRepository fitnessCardRepository) {
 
         this.fitnessCardRepository = fitnessCardRepository;
     }

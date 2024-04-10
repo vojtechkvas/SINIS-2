@@ -1,13 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class TransactionRecordCreateDto extends MemberRecordCreateDto {
+public class TransactionCreateDto extends MemberCreateDto {
 
     @NotNull(message = "Credit cannot be blank.")
     private int credit;

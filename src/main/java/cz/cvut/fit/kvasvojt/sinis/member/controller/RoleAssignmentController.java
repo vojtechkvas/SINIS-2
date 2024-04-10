@@ -9,7 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.RoleService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoleAssignment;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleAssignmentRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleAssignmentCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleAssignmentResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class RoleAssignmentController extends AbstractMemberController<RoleAssignment, RoleAssignmentResponseDto, RoleAssignmentRecordCreateDto> {
+public class RoleAssignmentController extends AbstractMemberController<RoleAssignment, RoleAssignmentResponseDto, RoleAssignmentCreateDto> {
 
     private final RoleAssignmentService roleAssignmentService;
     private final RoleService roleService;
@@ -41,7 +41,7 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
     @PostMapping("/role-assignments")
     @PreAuthorize("@memberAuthorization.isRegistrarOfRole(authentication, #roleAssignmentCreateDto.getRole())")
     //  @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember))")
-    public ResponseEntity<?> create(@RequestBody @Validated RoleAssignmentRecordCreateDto roleAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@RequestBody @Validated RoleAssignmentCreateDto roleAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         RoleAssignment newRoleAssignment = convertToEntity(roleAssignmentCreateDto, loginMember);
         newRoleAssignment = this.roleAssignmentService.create(newRoleAssignment);
@@ -59,7 +59,7 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
     }
 
 
-    protected RoleAssignment convertToEntity(RoleAssignmentRecordCreateDto roleAssignmentCreateDto, Member loginMember) {
+    protected RoleAssignment convertToEntity(RoleAssignmentCreateDto roleAssignmentCreateDto, Member loginMember) {
 
         Role role = this.roleService.getByType(roleAssignmentCreateDto.getRole());
 

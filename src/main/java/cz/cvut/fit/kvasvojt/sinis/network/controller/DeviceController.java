@@ -9,7 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.network.business.IpAddressService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
-import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class DeviceController extends AbstractMemberController<Device, DeviceResponseDto, DeviceRecordCreateDto> {
+public class DeviceController extends AbstractMemberController<Device, DeviceResponseDto, DeviceCreateDto> {
 
 
     private final IpAddressService ipAddressService;
@@ -49,7 +49,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
 
     @PostMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #deviceCreateDto.getIdMember() )")
-    public ResponseEntity<?> create(@Validated @RequestBody DeviceRecordCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Device newDevice = convertToEntity(deviceCreateDto, loginMember);
 
@@ -72,7 +72,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     }
 
     @Override
-    protected Device convertToEntity(DeviceRecordCreateDto deviceCreateDto, Member createdBy) {
+    protected Device convertToEntity(DeviceCreateDto deviceCreateDto, Member createdBy) {
 
         IpAddress ipAddress;
         if (deviceCreateDto.getIpv4() == null) {

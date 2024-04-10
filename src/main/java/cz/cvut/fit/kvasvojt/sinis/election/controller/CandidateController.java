@@ -9,7 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.FileStorageService;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
-import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -30,7 +30,7 @@ import java.nio.file.Files;
 import java.time.LocalDateTime;
 
 @RestController
-public class CandidateController extends AbstractMemberController<Candidate, CandidateResponseDto, CandidateRecordCreateDto> {
+public class CandidateController extends AbstractMemberController<Candidate, CandidateResponseDto, CandidateCreateDto> {
 
 
     private final CandidateService candidateService;

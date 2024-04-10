@@ -5,7 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberContr
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.EmailSinisAliasService;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.domain.EmailSinisAlias;
-import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto.EmailSinisAliasRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto.EmailSinisAliasCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto.EmailSinisAliasResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -18,7 +18,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class EmailSinisAliasController extends AbstractMemberController<EmailSinisAlias, EmailSinisAliasResponseDto, EmailSinisAliasRecordCreateDto> {
+public class EmailSinisAliasController extends AbstractMemberController<EmailSinisAlias, EmailSinisAliasResponseDto, EmailSinisAliasCreateDto> {
 
     private final EmailSinisAliasService emailSinisAliasService;
 
@@ -37,7 +37,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
 
     @PostMapping("/email-aliases")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #emailSinisAliasCreateDto.getIdMember())")
-    public ResponseEntity<?> create(@Validated @RequestBody EmailSinisAliasRecordCreateDto emailSinisAliasCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody EmailSinisAliasCreateDto emailSinisAliasCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         EmailSinisAlias newEmailSinisAlias = convertToEntity(emailSinisAliasCreateDto, loginMember);
 

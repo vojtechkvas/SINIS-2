@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface TransactionRepositoryRecord extends MemberRecordJpaRepository<Transaction, Long> {
+public interface TransactionRepository extends MemberRecordJpaRepository<Transaction, Long> {
 
     @Query("SELECT new cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionSums(SUM(e.credit), SUM(e.bonusCredit)) " +
             "FROM Transaction e WHERE  " +

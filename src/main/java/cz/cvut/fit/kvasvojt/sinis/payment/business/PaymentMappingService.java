@@ -51,7 +51,7 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         Semester semester = this.semesterService.getEntityById(paymentMappingCreateDto.getIdSemester());
 
         if (payment.isDeleted()) {
-            throw new PaymentMappingException("Unable to map deleted payment");
+            throw new PaymentMappingException("U.Recordable to map deleted payment");
         }
 
         Optional<PaymentMapping> paymentMappingOptional = paymentMappingRepository.findActiveMapping(payment);
@@ -109,7 +109,7 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         } else if (newPayment.isMappedToPrinter()) {
             transactionService.createFromPaymentMapping(newPayment, payer, paymentMapping);
         } else {
-            logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because unable to make decision if map to printer or membership.");
+            logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because u.Recordable to make decision if map to printer or membership.");
 
             this.delete(paymentMapping);
         }

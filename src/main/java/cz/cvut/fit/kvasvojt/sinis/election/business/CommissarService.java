@@ -5,17 +5,17 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlrea
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
-import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepositoryRecord;
-import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepositoryRecord;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateRepository;
+import cz.cvut.fit.kvasvojt.sinis.election.repository.CommissarRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import org.springframework.stereotype.Service;
 
 @Service
 public class CommissarService extends AbstractMemberService<Commissar> {
-    private final CommissarRepositoryRecord commissarRepository;
-    private final CandidateRepositoryRecord candidateRepository;
+    private final CommissarRepository commissarRepository;
+    private final CandidateRepository candidateRepository;
 
-    public CommissarService(CommissarRepositoryRecord commissarRepository, CandidateRepositoryRecord candidateRepository) {
+    public CommissarService(CommissarRepository commissarRepository, CandidateRepository candidateRepository) {
         this.commissarRepository = commissarRepository;
         this.candidateRepository = candidateRepository;
     }

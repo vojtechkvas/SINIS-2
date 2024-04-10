@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface CommissarRepositoryRecord extends MemberRecordJpaRepository<Commissar, Long> {
+public interface CommissarRepository extends MemberRecordJpaRepository<Commissar, Long> {
 
     Iterable<Commissar> findByElectionIdAndDeletedAtIsNull(Long electionsId);
 

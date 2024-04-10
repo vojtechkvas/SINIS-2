@@ -5,7 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberContr
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.business.FitnessCardService;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
-import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.dto.FitnessCardResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @RestController
-public class FitnessCardController extends AbstractMemberController<FitnessCard, FitnessCardResponseDto, FitnessCardRecordCreateDto> {
+public class FitnessCardController extends AbstractMemberController<FitnessCard, FitnessCardResponseDto, FitnessCardCreateDto> {
 
     private final FitnessCardService fitnessCardService;
 
@@ -55,7 +55,7 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
 
     @PostMapping("/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #fitnessCardCreateDto.getIdMember())")
-    public ResponseEntity<?> create(@Validated @RequestBody FitnessCardRecordCreateDto fitnessCardCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@Validated @RequestBody FitnessCardCreateDto fitnessCardCreateDto, @AuthenticationPrincipal Member loginMember) {
 
 
         FitnessCard newFitnessCard = convertToEntity(fitnessCardCreateDto, loginMember);

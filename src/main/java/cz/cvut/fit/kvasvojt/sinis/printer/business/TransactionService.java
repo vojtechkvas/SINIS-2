@@ -7,7 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
-import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionRepositoryRecord;
+import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.repository.TransactionSums;
 import org.springframework.stereotype.Service;
 
@@ -16,10 +16,10 @@ import java.util.List;
 @Service
 public class TransactionService extends AbstractMemberService<Transaction> {
 
-    private final TransactionRepositoryRecord transactionRepository;
+    private final TransactionRepository transactionRepository;
 
 
-    public TransactionService(TransactionRepositoryRecord transactionRepository) {
+    public TransactionService(TransactionRepository transactionRepository) {
 
         this.transactionRepository = transactionRepository;
     }

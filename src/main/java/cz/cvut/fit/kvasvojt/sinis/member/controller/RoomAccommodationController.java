@@ -9,7 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.RoomService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoomAccommodation;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationResponseDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class RoomAccommodationController extends AbstractMemberController<RoomAccommodation, RoomAccommodationResponseDto, RoomAccommodationRecordCreateDto> {
+public class RoomAccommodationController extends AbstractMemberController<RoomAccommodation, RoomAccommodationResponseDto, RoomAccommodationCreateDto> {
 
 
     private final RoomAccommodationService roomAccommodationService;
@@ -44,7 +44,7 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
 
     @PostMapping("/room-accommodations")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
-    public ResponseEntity<?> create(@RequestBody RoomAccommodationRecordCreateDto roomAccommodationCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<?> create(@RequestBody RoomAccommodationCreateDto roomAccommodationCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         RoomAccommodation newRoomAccommodation = convertToEntity(roomAccommodationCreateDto, loginMember);
 
@@ -62,7 +62,7 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
     }
 
     @Override
-    protected RoomAccommodation convertToEntity(RoomAccommodationRecordCreateDto roomAccommodationCreateDto, Member loginMember) {
+    protected RoomAccommodation convertToEntity(RoomAccommodationCreateDto roomAccommodationCreateDto, Member loginMember) {
 
         Room room = this.roomService.getEntityById(roomAccommodationCreateDto.getIdRoom());
 

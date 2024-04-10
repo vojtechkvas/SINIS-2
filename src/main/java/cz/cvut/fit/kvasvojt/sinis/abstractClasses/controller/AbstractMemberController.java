@@ -2,14 +2,14 @@ package cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.MemberRecord;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberRecordCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
-public abstract class AbstractMemberController<Entity extends MemberRecord, ResponseDto, PostDTO extends MemberRecordCreateDto> extends AbstractDeleteController<Entity, ResponseDto, PostDTO> {
+public abstract class AbstractMemberController<Entity extends MemberRecord, ResponseDto, PostDTO extends MemberCreateDto> extends AbstractDeleteController<Entity, ResponseDto, PostDTO> {
 
 
     protected final MemberService memberService;

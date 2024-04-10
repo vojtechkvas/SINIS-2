@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface BlockMembershipRepositoryRecord extends MemberRecordJpaRepository<BlockMembership, Long> {
+public interface BlockMembershipRepository extends MemberRecordJpaRepository<BlockMembership, Long> {
 
     @Query("SELECT COUNT(bm) > 0 FROM BlockMembership bm " +
             "WHERE bm.member = :member " +
