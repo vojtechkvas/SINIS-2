@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.MemberRecord;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -10,7 +10,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @Entity
 @Table(name = "fitness_card")
-public class FitnessCard extends MemberRecord {
+public class FitnessCard extends RecordableMember {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

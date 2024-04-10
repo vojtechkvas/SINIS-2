@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.MemberRecord;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 @Data
 @Entity
 @Table(name = "role_assignment")
-public class RoleAssignment extends MemberRecord {
+public class RoleAssignment extends RecordableMember {
 
     @Id
     @Column(name = "id_role_assignment")

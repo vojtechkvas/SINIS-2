@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.MemberRecord;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name = "block_membership")
-public class BlockMembership extends MemberRecord {
+public class BlockMembership extends RecordableMember {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)

@@ -10,13 +10,13 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @MappedSuperclass
-public class MemberRecord extends RecordableDeleteEntity {
+public class RecordableMember extends RecordableDeleteEntity {
 
     @ManyToOne
     @JoinColumn(name = "id_member")
     protected Member member;
 
-    public MemberRecord(
+    public RecordableMember(
             Member createdBy,
             String createdComment,
             Member member
@@ -25,7 +25,7 @@ public class MemberRecord extends RecordableDeleteEntity {
         this.member = member;
     }
 
-    public MemberRecord() {
+    public RecordableMember() {
         super();
     }
 
