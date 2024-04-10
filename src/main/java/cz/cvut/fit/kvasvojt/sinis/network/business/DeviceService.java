@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.network.business;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.network.business.exception.NumberOfActiveDevicesExceededException;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.repository.DeviceRepository;
@@ -15,8 +16,13 @@ import java.net.InetAddress;
 @Service
 public class DeviceService extends AbstractMemberService<Device> {
 
-    @Value("${number_of_active_devices_per_user}")
+    @Value("${network.number_of_active_devices_per_user}")
     private int numberOfDevices;
+    @Value("${network.free_internet_access_after_pre_registration}")
+    private int freeInternetAccessAfterPreRegistration;
+    @Value("${network.free_internet_access_after_identity_check}")
+    private int freeInternetAccessIdentityCheck;
+
     private final DeviceRepository deviceRepository;
 
     public DeviceService(DeviceRepository deviceRepository) {
@@ -31,7 +37,7 @@ public class DeviceService extends AbstractMemberService<Device> {
 
     public Iterable<Device> getValid(Boolean isValid) {
         if (isValid) {
-            return deviceRepository.findValid(MembershipTypeEnum.BASIC_MEMBERSHIP);
+            return deviceRepository.findValid(MembershipTypeEnum.BASIC_MEMBERSHIP, BlockAccessTypeEnum.NETWORK_ACCESS, freeInternetAccessAfterPreRegistration, freeInternetAccessIdentityCheck);
         } else {
             return getAll();
         }

@@ -8,6 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepo
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.fitness.repository.FitnessCardRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.stereotype.Service;
 
@@ -31,7 +32,7 @@ public class FitnessCardService extends AbstractMemberService<FitnessCard> {
 
     public Iterable<FitnessCard> getAll(Boolean isCardForCardReader) {
         if (isCardForCardReader) {
-            return fitnessCardRepository.findValidCard(MembershipTypeEnum.SPORTS_MEMBERSHIP);
+            return fitnessCardRepository.findValidCard(MembershipTypeEnum.SPORTS_MEMBERSHIP, BlockAccessTypeEnum.GYM_ACCESS);
         } else {
             return this.getAll();
         }

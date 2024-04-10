@@ -42,7 +42,7 @@ public class Member implements Identifiable, UserDetails {
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private List<BlockMembership> blockMemberships;
+    private List<BlockAccess> blockAccesses;
 
 
     @ToString.Exclude
@@ -227,7 +227,7 @@ public class Member implements Identifiable, UserDetails {
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<BlockMembership> blockMembershipsCreated;
+    private List<BlockAccess> blockMembershipsCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
@@ -316,7 +316,7 @@ public class Member implements Identifiable, UserDetails {
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<BlockMembership> blockMembershipsDeletedBy;
+    private List<BlockAccess> blockMembershipsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")

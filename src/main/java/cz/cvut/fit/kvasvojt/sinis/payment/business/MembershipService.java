@@ -2,7 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.member.business.BlockMembershipService;
+import cz.cvut.fit.kvasvojt.sinis.member.business.BlockAccessService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
@@ -19,13 +19,13 @@ import java.util.List;
 public class MembershipService extends AbstractService<Membership> {
     private final MembershipRepository membershipRepository;
     private final MembershipTypeService membershipTypeService;
-    private final BlockMembershipService blockMembershipService;
+    private final BlockAccessService blockAccessService;
     private final SemesterService semesterService;
 
-    public MembershipService(MembershipRepository membershipRepository, MembershipTypeService membershipTypeService, BlockMembershipService blockMembershipService, SemesterService semesterService) {
+    public MembershipService(MembershipRepository membershipRepository, MembershipTypeService membershipTypeService, BlockAccessService blockAccessService, SemesterService semesterService) {
         this.membershipRepository = membershipRepository;
         this.membershipTypeService = membershipTypeService;
-        this.blockMembershipService = blockMembershipService;
+        this.blockAccessService = blockAccessService;
         this.semesterService = semesterService;
     }
 
@@ -66,7 +66,7 @@ public class MembershipService extends AbstractService<Membership> {
     @Override
     public Membership create(Membership e) {
 
-        if (blockMembershipService.isBlockByMembership(e.getMember())) {
+        if (blockAccessService.isBlockByMembership(e.getMember())) {
             throw new EntityAlreadyAssignedException("Cannot create membership because user is block.");
         }
 

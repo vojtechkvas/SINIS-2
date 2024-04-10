@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.member.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
-import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.BlockAccessTypeEnum;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -11,30 +11,29 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
-@Table(name = "block_membership")
-public class BlockMembership extends RecordableMember {
+@Table(name = "block_access")
+public class BlockAccess extends RecordableMember {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @Column(name = "id_block_membership")
-    private Long idBlockMembership;
+    @Column(name = "id_block_access")
+    private Long idBlockAccess;
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "blocked_end", nullable = false)
     private LocalDateTime blockedEnd;
 
-    @ManyToOne
-    @JoinColumn(name = "id_membership_type", nullable = false)
-    private MembershipType membershipType;
+    @Column(name = "block_access_type", nullable = false)
+    private BlockAccessTypeEnum blockAccessType;
 
     @Column(name = "message_for_block_member", nullable = false, length = 100)
     private String messageForBlockMember;
 
-    public BlockMembership() {
+    public BlockAccess() {
         super();
     }
 
     public Long getId() {
-        return idBlockMembership;
+        return idBlockAccess;
     }
 }

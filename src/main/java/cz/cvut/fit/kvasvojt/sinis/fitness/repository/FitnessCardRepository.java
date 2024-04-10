@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.fitness.repository;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -14,17 +15,15 @@ import java.util.Optional;
 public interface FitnessCardRepository extends MemberRecordJpaRepository<FitnessCard, Long> {
 
     @Query("SELECT card FROM FitnessCard card " +
-            "JOIN  Member m ON    card.member = m " +
-            "JOIN  Membership ms ON    ms.member = m " +
-            "JOIN  MembershipType mt ON    ms.membershipType = mt " +
-            "JOIN BlockMembership bms ON bms.member = m " +
+            "JOIN  Member m ON card.member = m " +
+            "JOIN  Membership ms ON ms.member = m " +
+            "JOIN  MembershipType mt ON ms.membershipType = mt " +
+            "JOIN BlockAccess ba ON ba.member = m " +
 
-            "LEFT JOIN  PaymentMembershipForgiveness pf  ON    pf.membership = ms " +
-            "LEFT JOIN  PaymentMapping pm  ON    pm = ms.paymentMapping " +
+            "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership = ms " +
+            "LEFT JOIN PaymentMapping pm  ON pm = ms.paymentMapping " +
 
-            "WHERE " +
-
-            "  ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
+            " WHERE ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
             "AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
             "AND ms.membershipType.membershipType = :membershipType " +
 
@@ -32,11 +31,10 @@ public interface FitnessCardRepository extends MemberRecordJpaRepository<Fitness
             "m.identityCheck = true " +
             "AND  " +
 
-
             "NOT( " +
-            " bms.membershipType.membershipType = :membershipType " +
-            "AND   CURRENT_TIMESTAMP < bms.blockedEnd " +
-            "AND bms.deletedAt IS NULL  " +
+            " ba.blockAccessType  = :blockAccessTypeEnum " +
+            " AND CURRENT_TIMESTAMP < ba.blockedEnd " +
+            " AND ba.deletedAt IS NULL  " +
             "  " +
             ")" +
 
@@ -55,11 +53,9 @@ public interface FitnessCardRepository extends MemberRecordJpaRepository<Fitness
 
 
             "AND card.deletedAt IS NULL  " +
-            " " +
-
             "AND mt.membershipType = :membershipType "
     )
-    Iterable<FitnessCard> findValidCard(@Param("membershipType") MembershipTypeEnum membershipType);
+    Iterable<FitnessCard> findValidCard(@Param("membershipType") MembershipTypeEnum membershipType, @Param("blockAccessTypeEnum") BlockAccessTypeEnum blockAccessTypeEnum);
 
 
     @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +
