@@ -85,4 +85,9 @@ public class DeviceService extends AbstractMemberService<Device> {
 
         return getEntityById(deviceId);
     }
+
+    public Device getByMacAddress(String macAddress) {
+        return deviceRepository.findByMacAddressAndDeletedAtIsNull(macAddress);
+
+    }
 }

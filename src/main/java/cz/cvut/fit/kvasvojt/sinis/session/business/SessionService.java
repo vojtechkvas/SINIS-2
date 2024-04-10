@@ -83,6 +83,7 @@ public class SessionService extends AbstractService<Session> {
     }
 
     public Device deviceMapping(Session session) {
-        return deviceService.getByMacAddressAndIpv6AndIpv4(session.getMacAddress(), session.getIpv4(), session.getIpv6());
+        //    return deviceService.getByMacAddressAndIpv6AndIpv4(session.getMacAddress(), session.getIpv4(), session.getIpv6());
+        return deviceService.getByMacAddress(session.getMacAddress());
     }
 }

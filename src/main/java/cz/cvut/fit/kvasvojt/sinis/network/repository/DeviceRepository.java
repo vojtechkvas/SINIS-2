@@ -110,6 +110,8 @@ public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long
             "AND d.deletedAt IS  NULL"
     )
     int numberOfActiveDevices(Member member);
+
+    Device findByMacAddressAndDeletedAtIsNull(String macAddress);
 }
 
 
