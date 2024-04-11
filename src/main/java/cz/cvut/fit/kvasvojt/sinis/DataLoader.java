@@ -155,14 +155,14 @@ public class DataLoader implements CommandLineRunner {
 
         List<Role> roleList = new ArrayList<>();
 
-        roleList.add(new Role(RoleTypeEnum.ROLE_NET_ADMIN, "Spravuje síť"));
-        roleList.add(new Role(RoleTypeEnum.ROLE_GYM_ADMIN, "Spravuje posilovnu a saunu"));
-        roleList.add(new Role(RoleTypeEnum.ROLE_GOD_ADMIN, "Spravuje vše"));
-        roleList.add(new Role(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS, "Spravuje fitness adminy"));
-        roleList.add(new Role(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS, "Spravuje síťové adminy"));
-        roleList.add(new Role(RoleTypeEnum.ROLE_REGISTRAR, "Registruje uživatele"));
-        roleList.add(new Role(RoleTypeEnum.ROLE_CHAIR_MAN, "Předseda"));
-        roleList.add(new Role(RoleTypeEnum.ROLE_ACCOUNTANT, "Účetní"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_NET_ADMIN, "Spravuje síť, přidává prvky sítě a má stejná práva jako ROLE_REGISTRAR."));
+        roleList.add(new Role(RoleTypeEnum.ROLE_GYM_ADMIN, "Spravuje posilovnu, saunu a přidává karty pro přístup."));
+        roleList.add(new Role(RoleTypeEnum.ROLE_GOD_ADMIN, "Má všechna privilegia"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS, "Spravuje ROLE_GYM_ADMIN, má stejná práva jako ROLE_GYM_ADMIN"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS, "Spravuje ROLE_GYM_ADMIN, má stejná práva jako ROLE_NET_ADMIN"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_REGISTRAR, "Registruje nové členy"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_CHAIR_MAN, "Předseda klubu, vytváří volby a spravuje ROLE_HEAD_OF_GYM_ADMINS a ROLE_HEAD_OF_NET_ADMINS"));
+        roleList.add(new Role(RoleTypeEnum.ROLE_ACCOUNTANT, "Pokladník spravuje platby"));
         roleList.add(new Role(RoleTypeEnum.ROLE_MULTI_MEDIA, "Správce multimediální místnosti"));
 
 
