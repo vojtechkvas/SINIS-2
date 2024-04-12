@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 public abstract class RecordableEntity implements Identifiable {
 
     @Temporal(TemporalType.TIMESTAMP)
-    @Column(name = "created_at", nullable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     protected LocalDateTime createdAt;
 
     @ManyToOne
@@ -20,7 +20,7 @@ public abstract class RecordableEntity implements Identifiable {
     @JoinColumn(name = "created_by", referencedColumnName = "id_member")
     protected Member createdBy;
 
-    @Column(name = "created_comment", nullable = false, length = 256)
+    @Column(name = "created_comment", nullable = false, length = 256, updatable = false)
     protected String createdComment;
 
 

@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -17,6 +18,7 @@ public abstract class RecordableDeleteEntity extends RecordableEntity {
     protected LocalDateTime deletedAt;
 
     @ManyToOne
+    @JsonIgnore
     @JoinColumn(name = "deleted_by", referencedColumnName = "id_member")
     protected Member deletedBy;
 

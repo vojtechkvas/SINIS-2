@@ -13,6 +13,7 @@ import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PreRemove;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @Component
 public class MemberEntityListener {
@@ -21,6 +22,7 @@ public class MemberEntityListener {
     private EntityManager entityManager;
 
     @PreRemove
+    @Transactional
     public void preRemove(Member member) {
 
         //////////////////////////////

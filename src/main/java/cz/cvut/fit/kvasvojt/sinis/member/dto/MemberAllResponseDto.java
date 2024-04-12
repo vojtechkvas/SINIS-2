@@ -16,9 +16,9 @@ public class MemberAllResponseDto {
     private String lastName;
     private CountryDto country;
 
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private Boolean identityCheck;
     private MemberResponseDto identityCheckBy;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime identityCheckAt;
     private String activeEmail;
     private String note;
@@ -27,9 +27,11 @@ public class MemberAllResponseDto {
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime createdAt;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime deletionRequestAt;
     private MemberResponseDto deletionRequestBy;
     private String deletionRequestComment;
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime willBeDeleteAt;
 
 }

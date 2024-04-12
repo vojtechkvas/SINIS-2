@@ -33,12 +33,10 @@ public class PrintController extends AbstractModelMapperController<Print, PrintR
 
     @PostMapping("/prints")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #printCreateDto.getIdMember())")
-    public ResponseEntity<?> create(@Validated @RequestBody PrintCreateDto printCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<PrintResponseDto> create(@Validated @RequestBody PrintCreateDto printCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Print newPrint = this.printService.create(loginMember, printCreateDto);
-
         newPrint = printService.getEntityById(newPrint.getId());
-
         return new ResponseEntity<>(convertToDto(newPrint), HttpStatus.CREATED);
     }
 

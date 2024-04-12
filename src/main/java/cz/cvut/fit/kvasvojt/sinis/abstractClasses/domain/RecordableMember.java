@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -13,6 +14,7 @@ import lombok.EqualsAndHashCode;
 public class RecordableMember extends RecordableDeleteEntity {
 
     @ManyToOne
+    @JsonIgnore
     @JoinColumn(name = "id_member")
     protected Member member;
 

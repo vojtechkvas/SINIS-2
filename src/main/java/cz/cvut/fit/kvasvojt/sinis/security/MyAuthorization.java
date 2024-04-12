@@ -12,12 +12,6 @@ import java.util.Objects;
 public class MyAuthorization {
 
 
-    public boolean isGodAdminOrOwner(Authentication authentication, Long idMember) {
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_GOD_ADMIN.toString())) ||
-                (Objects.equals(idMember, ((Member) authentication.getPrincipal()).getIdMember()));
-    }
-
     public boolean isGodAdmin(Authentication authentication) {
         return authentication.getAuthorities().stream()
                 .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_GOD_ADMIN.toString()));
@@ -33,47 +27,9 @@ public class MyAuthorization {
                 .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString()));
     }
 
-    public boolean isRegistrarOrOwner(Authentication authentication, Long idMember) {
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString())) ||
-                (Objects.equals(idMember, ((Member) authentication.getPrincipal()).getIdMember()));
-    }
-
-
-    public boolean isRegistrarOrOwner(Authentication authentication, MemberCreateDto memberCreateDto) {
-
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString())) ||
-                (Objects.equals(memberCreateDto.getIdMember(), ((Member) authentication.getPrincipal()).getIdMember()));
-    }
-
     public boolean isNetAdmin(Authentication authentication) {
         return authentication.getAuthorities().stream()
                 .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_NET_ADMIN.toString()));
-    }
-
-    public boolean isNetAdminOrOwner(Authentication authentication, Long idMember) {
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_NET_ADMIN.toString())) ||
-                (Objects.equals(idMember, ((Member) authentication.getPrincipal()).getIdMember()));
-    }
-
-    public boolean isNetAdminOrAccountant(Authentication authentication) {
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_NET_ADMIN.toString()) ||
-                        authority.getAuthority().equals(RoleTypeEnum.ROLE_ACCOUNTANT.toString()));
-    }
-
-
-    public boolean isStuffAdmin(Authentication authentication) {
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_STUFF_ADMIN.toString()));
-    }
-
-    public boolean isStuffAdminOrOwner(Authentication authentication, Long idMember) {
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_STUFF_ADMIN.toString())) ||
-                (Objects.equals(idMember, ((Member) authentication.getPrincipal()).getIdMember()));
     }
 
     public boolean isGymAdmin(Authentication authentication) {
@@ -81,10 +37,9 @@ public class MyAuthorization {
                 .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_GYM_ADMIN.toString()));
     }
 
-    public boolean isGymAdminOrOwner(Authentication authentication, Long idMember) {
+    public boolean isStuffAdmin(Authentication authentication) {
         return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_GYM_ADMIN.toString())) ||
-                (Objects.equals(idMember, ((Member) authentication.getPrincipal()).getIdMember()));
+                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_STUFF_ADMIN.toString()));
     }
 
     public boolean isAccountant(Authentication authentication) {
@@ -92,10 +47,56 @@ public class MyAuthorization {
                 .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_ACCOUNTANT.toString()));
     }
 
+    public boolean isOwner(Authentication authentication, Long idMember) {
+        return (Objects.equals(idMember, ((Member) authentication.getPrincipal()).getIdMember()));
+    }
+
+    public boolean isGodAdminOrOwner(Authentication authentication, Long idMember) {
+        return isGodAdmin(authentication) || isOwner(authentication, idMember);
+
+    }
+
+    public boolean isRegistrarOrOwner(Authentication authentication, Long idMember) {
+        return isRegistrar(authentication) || isOwner(authentication, idMember);
+    }
+
+    public boolean isRegistrarAndNotOwner(Authentication authentication, Long idMember) {
+        return isRegistrar(authentication) && !isOwner(authentication, idMember);
+    }
+
+
+    public boolean isRegistrarOrOwner(Authentication authentication, MemberCreateDto memberCreateDto) {
+        return isRegistrar(authentication) || isOwner(authentication, memberCreateDto.getIdMember());
+    }
+
+
+    public boolean isNetAdminOrOwner(Authentication authentication, Long idMember) {
+        return isNetAdmin(authentication) || isOwner(authentication, idMember);
+    }
+
+    public boolean isNetAdminOrAccountant(Authentication authentication) {
+    /*    return authentication.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_NET_ADMIN.toString()) ||
+                        authority.getAuthority().equals(RoleTypeEnum.ROLE_ACCOUNTANT.toString()));
+ */
+
+        return isNetAdmin(authentication) || isAccountant(authentication);
+
+    }
+
+
+    public boolean isStuffAdminOrOwner(Authentication authentication, Long idMember) {
+        return isStuffAdmin(authentication) || isOwner(authentication, idMember);
+    }
+
+
+    public boolean isGymAdminOrOwner(Authentication authentication, Long idMember) {
+        return isGymAdmin(authentication) || isOwner(authentication, idMember);
+    }
+
+
     public boolean isAccountantOrOwner(Authentication authentication, Long idMember) {
-        return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_ACCOUNTANT.toString())) ||
-                (Objects.equals(idMember, ((Member) authentication.getPrincipal()).getIdMember()));
+        return isAccountant(authentication) || isOwner(authentication, idMember);
     }
 
     public boolean canSeeAllMembersAndTheirMemberships(Authentication authentication) {
@@ -114,9 +115,6 @@ public class MyAuthorization {
         return isOwner(authentication, idMember) || canSeeAllMembersAndTheirMemberships(authentication);
     }
 
-    public boolean isOwner(Authentication authentication, Long idMember) {
-        return (Objects.equals(idMember, ((Member) authentication.getPrincipal()).getIdMember()));
-    }
 }
 
 

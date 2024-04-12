@@ -62,7 +62,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     }
 
     @PatchMapping("/members/{idMember}")
-    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
+    @PreAuthorize("@memberAuthorization.isRegistrarAndNotOwner(authentication, #idMember)")
     public ResponseEntity<MemberAllResponseDto> deletionRequest(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
 
         Member deleteMember = this.memberService.getEntityById(idMember);
