@@ -2,19 +2,12 @@ package cz.cvut.fit.kvasvojt.sinis.abstractClasses.config;
 
 
 import io.swagger.v3.oas.models.Operation;
-import io.swagger.v3.oas.models.media.Content;
-import io.swagger.v3.oas.models.media.MediaType;
 import io.swagger.v3.oas.models.responses.ApiResponse;
 import org.springdoc.core.customizers.OperationCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.method.HandlerMethod;
-import org.springframework.web.servlet.mvc.method.RequestMappingInfo;
-
-import java.util.Arrays;
 
 @Configuration
 public class SpringDocConfiguration {
@@ -28,8 +21,8 @@ public class SpringDocConfiguration {
             }
 
 
-    //       customizeResponse(operation, HttpStatus.OK);
-     //     customizeResponse(operation, HttpStatus.CREATED);
+            //       customizeResponse(operation, HttpStatus.OK);
+            //     customizeResponse(operation, HttpStatus.CREATED);
             return operation;
         };
     }
@@ -51,9 +44,9 @@ public class SpringDocConfiguration {
         response.description(status.getReasonPhrase());
         if (response.getContent() == null) {
             return;
-          //  response.setContent(new Content());
+            //  response.setContent(new Content());
         }
-    //    response.getContent().addMediaType("application/json", new MediaType());
+        //    response.getContent().addMediaType("application/json", new MediaType());
         operation.getResponses().put(statusCode, response);
     }
 

@@ -1,7 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.NoRepositoryBean;
 

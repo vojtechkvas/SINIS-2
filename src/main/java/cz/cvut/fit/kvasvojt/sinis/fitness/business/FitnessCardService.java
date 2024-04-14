@@ -30,8 +30,8 @@ public class FitnessCardService extends AbstractMemberService<FitnessCard> {
     }
 
 
-    public Iterable<FitnessCard> getAll(Boolean isCardForCardReader) {
-        if (isCardForCardReader) {
+    public Iterable<FitnessCard> getAll(Boolean isValid) {
+        if (isValid) {
             return fitnessCardRepository.findValidCard(MembershipTypeEnum.SPORTS_MEMBERSHIP, BlockAccessTypeEnum.GYM_ACCESS);
         } else {
             return this.getAll();
