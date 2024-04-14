@@ -18,6 +18,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class ElectionController extends AbstractDeleteController<Election, ElectionResponseDto, ElectionCreateDto> {
 
@@ -33,7 +35,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
     @Override
     @GetMapping("/elections")
-    public Iterable<ElectionResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<ElectionResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 

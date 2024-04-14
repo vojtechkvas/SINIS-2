@@ -20,6 +20,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class PaymentMappingController extends AbstractDeleteController<PaymentMapping, PaymentMappingResponseDto, PaymentMappingResponseDto> {
 
@@ -41,7 +43,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
     @Override
     @GetMapping("/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public Iterable<PaymentMappingResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<PaymentMappingResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 

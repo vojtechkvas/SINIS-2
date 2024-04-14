@@ -18,6 +18,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class PortController extends AbstractDeleteController<Port, PortResponseDto, PortCreateDto> {
 
@@ -34,7 +36,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
 
     @GetMapping("/ports")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public Iterable<PortResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<PortResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(portService.getAll(isNotDeleted));
     }
 

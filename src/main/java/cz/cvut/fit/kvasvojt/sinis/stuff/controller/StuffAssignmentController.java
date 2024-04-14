@@ -19,6 +19,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class StuffAssignmentController extends AbstractMemberController<StuffAssignment, StuffAssignmentResponseDto, StuffAssignmentCreateDto> {
 
@@ -35,7 +37,7 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
     @GetMapping("/members/{idMember}/stuff-assignments")
     @PreAuthorize("@myAuthorization.isStuffAdminOrOwner(authentication, #idMember)")
     //  @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")
-    public Iterable<StuffAssignmentResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<StuffAssignmentResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 

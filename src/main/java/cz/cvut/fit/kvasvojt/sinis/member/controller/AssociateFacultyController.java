@@ -19,6 +19,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class AssociateFacultyController extends AbstractMemberController<AssociateFaculty, AssociateFacultyResponseDto, AssociateFacultyCreateDto> {
 
@@ -35,7 +37,7 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
     @Override
     @GetMapping("/members/{idMember}/associate-faculties")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
-    public Iterable<AssociateFacultyResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<AssociateFacultyResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 

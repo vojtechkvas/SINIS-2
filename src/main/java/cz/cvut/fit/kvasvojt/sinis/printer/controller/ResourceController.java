@@ -16,6 +16,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class ResourceController extends AbstractDeleteController<Resource, ResourceResponseDto, ResourceCreateDto> {
 
@@ -29,7 +31,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     @Override
     @GetMapping("/printer-resources")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public Iterable<ResourceResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<ResourceResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 

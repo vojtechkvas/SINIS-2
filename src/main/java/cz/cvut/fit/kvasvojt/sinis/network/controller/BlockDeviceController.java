@@ -18,6 +18,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class BlockDeviceController extends AbstractDeleteController<BlockDevice, BlockDeviceResponseDto, BlockDeviceCreateDto> {
 
@@ -35,13 +37,13 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     @Override
     @GetMapping("/block-devices")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public Iterable<BlockDeviceResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<BlockDeviceResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
     @GetMapping("/devices/{idNetDevice}/block-devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#idNetDevice).getMember().getIdMember() )")
-    public Iterable<BlockDeviceResponseDto> getAllByMemberId(@PathVariable Long idNetDevice, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<BlockDeviceResponseDto> getAllByMemberId(@PathVariable Long idNetDevice, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(blockDeviceService.getByDeviceId(idNetDevice, isNotDeleted));
     }
 

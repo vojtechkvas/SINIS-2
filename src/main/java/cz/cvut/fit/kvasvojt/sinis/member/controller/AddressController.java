@@ -19,6 +19,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class AddressController extends AbstractMemberController<Address, AddressResponseDto, AddressCreateDto> {
 
@@ -35,7 +37,7 @@ public class AddressController extends AbstractMemberController<Address, Address
     @Override
     @GetMapping("/members/{idMember}/addresses")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
-    public Iterable<AddressResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<AddressResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 

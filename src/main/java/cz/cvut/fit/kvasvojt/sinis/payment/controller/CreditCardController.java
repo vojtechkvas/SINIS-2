@@ -19,6 +19,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class CreditCardController extends AbstractDeleteController<CreditCard, CreditCardResponseDto, CreditCardCreateDto> {
 
@@ -32,7 +34,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     @Override
     @GetMapping("/credit-card-payments")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public Iterable<CreditCardResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<CreditCardResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 

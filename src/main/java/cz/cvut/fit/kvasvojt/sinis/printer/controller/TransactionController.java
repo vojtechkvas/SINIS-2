@@ -17,6 +17,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class TransactionController extends AbstractMemberController<Transaction, TransactionResponseDto, TransactionCreateDto> {
 
@@ -30,7 +32,7 @@ public class TransactionController extends AbstractMemberController<Transaction,
     @Override
     @GetMapping("/members/{idMember}/transactions")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public Iterable<TransactionResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<TransactionResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 

@@ -17,6 +17,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class EmailSinisAliasController extends AbstractMemberController<EmailSinisAlias, EmailSinisAliasResponseDto, EmailSinisAliasCreateDto> {
 
@@ -30,7 +32,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
     @Override
     @GetMapping("/members/{idMember}/email-aliases")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember)")
-    public Iterable<EmailSinisAliasResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<EmailSinisAliasResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 

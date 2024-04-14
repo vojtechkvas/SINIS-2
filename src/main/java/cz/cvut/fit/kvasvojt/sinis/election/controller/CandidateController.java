@@ -28,6 +28,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.time.LocalDateTime;
+import java.util.Collection;
 
 @RestController
 public class CandidateController extends AbstractMemberController<Candidate, CandidateResponseDto, CandidateCreateDto> {
@@ -47,8 +48,8 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
 
 
     @GetMapping("/elections/{electionId}/candidates")
-    public Iterable<CandidateResponseDto> getAllByElection(@PathVariable Long electionId,
-                                                           @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
+    public Collection<CandidateResponseDto> getAllByElection(@PathVariable Long electionId,
+                                                             @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
     ) {
         Election election = this.electionService.getNotDeletedEntityById(electionId);
         if (LocalDateTime.now().isBefore(election.getCandidatePublish())) {

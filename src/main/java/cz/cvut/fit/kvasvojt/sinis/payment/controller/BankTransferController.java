@@ -17,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class BankTransferController extends AbstractDeleteController<BankTransfer, BankTransferResponseDto, BankTransferCreateDto> {
 
@@ -30,7 +32,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
     @Override
     @GetMapping("/bank-transfers")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public Iterable<BankTransferResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<BankTransferResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 

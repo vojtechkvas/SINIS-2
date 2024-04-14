@@ -19,6 +19,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class DeviceController extends AbstractMemberController<Device, DeviceResponseDto, DeviceCreateDto> {
 
@@ -35,14 +37,14 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
 
     @GetMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication )")
-    public Iterable<DeviceResponseDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
+    public Collection<DeviceResponseDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
         return convertManyToDTO(deviceService.getValid(isValid));
     }
 
     @Override
     @GetMapping("/members/{idMember}/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember)")
-    public Iterable<DeviceResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<DeviceResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 

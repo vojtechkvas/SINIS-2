@@ -16,6 +16,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class SwitchController extends AbstractDeleteController<Switch, SwitchResponseDto, SwitchCreateDto> {
 
@@ -29,7 +31,7 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
     @Override
     @GetMapping("/switches")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public Iterable<SwitchResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<SwitchResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 

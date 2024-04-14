@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.Collection;
+
 public abstract class AbstractDeleteController<Entity extends RecordableDeleteEntity, ResponseDto, PostDTO> extends AbstractModelMapperController<Entity, ResponseDto, PostDTO> {
 
     public AbstractDeleteController(ModelMapper modelMapper) {
@@ -28,7 +30,7 @@ public abstract class AbstractDeleteController<Entity extends RecordableDeleteEn
     }
 
 
-    protected Iterable<ResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    protected Collection<ResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         if (isNotDeleted) {
             return convertManyToDTO(getService().getByDeletedAtIsNotNull());
         } else {

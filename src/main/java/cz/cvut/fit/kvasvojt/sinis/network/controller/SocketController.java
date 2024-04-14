@@ -17,6 +17,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @RestController
 public class SocketController extends AbstractDeleteController<Socket, SocketResponseDto, SocketCreateDto> {
 
@@ -32,7 +34,7 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
     @Override
     @GetMapping("/sockets")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public Iterable<SocketResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<SocketResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
