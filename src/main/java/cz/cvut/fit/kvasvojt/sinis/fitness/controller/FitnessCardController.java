@@ -11,20 +11,33 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springdoc.core.annotations.RouterOperation;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @RestController
+@RequestMapping(produces = MediaType.APPLICATION_JSON_VALUE)
+@Tag(name = "Fitness", description = "Groups all endpoints that are related to fitness.")
 public class FitnessCardController extends AbstractMemberController<FitnessCard, FitnessCardResponseDto, FitnessCardCreateDto> {
 
     private final FitnessCardService fitnessCardService;
@@ -33,6 +46,9 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
         super(modelMapper, memberService);
         this.fitnessCardService = fitnessCardService;
     }
+
+
+    @Operation(summary = "Get Hello Message", description = "Returns a simple hello message.")
 
     @GetMapping("/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdmin(authentication)")
@@ -45,14 +61,22 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
 
     }
 
+
+    @RouterOperation(operation = @Operation(operationId = "findEmployeeById", summary = "Find purchase order by ID", tags = { "MyEmployee" },
+            parameters = { @Parameter(in = ParameterIn.PATH, name = "id", description = "Employee Id") },
+            responses = { @ApiResponse(responseCode = "200", description = "successful operation", content = @Content(schema = @Schema(implementation = FitnessCardResponseDto.class))),
+                    @ApiResponse(responseCode = "400", description = "Invalid Employee ID supplied"),
+                    @ApiResponse(responseCode = "404", description = "Employee not found") }))
     @Override
     @GetMapping("/members/{idMember}/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #idMember)")
-    public Iterable<FitnessCardResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<FitnessCardResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
-
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201"),
+    })
     @PostMapping("/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #fitnessCardCreateDto.getIdMember())")
     public ResponseEntity<?> create(@Validated @RequestBody FitnessCardCreateDto fitnessCardCreateDto, @AuthenticationPrincipal Member loginMember) {

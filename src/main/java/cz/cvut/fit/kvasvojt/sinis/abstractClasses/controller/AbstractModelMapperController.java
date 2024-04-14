@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
 import org.modelmapper.ModelMapper;
 
+import java.util.Collection;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -22,7 +23,7 @@ public abstract class AbstractModelMapperController<Entity extends Identifiable,
         return modelMapper.map(entity, getDtoClass());
     }
 
-    protected Iterable<ResponseDto> convertManyToDTO(Iterable<Entity> entities) {
+    protected Collection<ResponseDto> convertManyToDTO(Iterable<Entity> entities) {
         return StreamSupport.stream(entities.spliterator(), false)
                 .map(this::convertToDto)
                 .collect(Collectors.toList());
