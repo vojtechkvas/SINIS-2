@@ -51,7 +51,8 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.GET, "/countries").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/login").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/members").permitAll()
-                                .anyRequest().authenticated()
+                        //        .anyRequest().authenticated()
+                             .anyRequest().permitAll()
 
                 );
 

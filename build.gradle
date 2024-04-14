@@ -13,6 +13,9 @@ java {
 
 repositories {
     mavenCentral()
+    maven {
+        url = uri("https://username:password@repo.spring.io/milestone")
+    }
 }
 
 dependencies {
@@ -53,6 +56,12 @@ dependencies {
     implementation('org.apache.pdfbox:pdfbox:2.0.24') {
         exclude group: 'commons-logging', module: 'commons-logging'
     }
+
+
+ implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
+ //   implementation 'org.springdoc:springdoc-openapi-starter-webmvc-api:2.5.0'
+  //  implementation 'org.springdoc:springdoc-openapi-webflux-ui:2.5.0'
+
 }
 
 tasks.named('test') {
