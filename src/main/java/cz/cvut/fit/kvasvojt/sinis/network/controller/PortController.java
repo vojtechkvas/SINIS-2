@@ -42,7 +42,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
 
     @PostMapping("/ports")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody PortCreateDto portCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<PortResponseDto> create(@Validated @RequestBody PortCreateDto portCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Port newPort = convertToEntity(portCreateDto, loginMember);
 
@@ -54,7 +54,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
     @Override
     @PatchMapping("/ports/{portId}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long portId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<PortResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long portId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, portId, loginMember);
     }
 

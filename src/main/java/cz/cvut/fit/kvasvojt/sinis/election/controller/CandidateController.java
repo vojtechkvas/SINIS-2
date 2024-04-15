@@ -84,7 +84,7 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
     @Transactional
     @PostMapping("/candidates")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getNotDeletedEntityById(#idElection))")
-    public ResponseEntity<?> create(
+    public ResponseEntity<CandidateResponseDto> create(
             @AuthenticationPrincipal Member loginMember,
             @RequestParam(name = "file") MultipartFile file,
             @RequestParam(name = "idElection") Long idElection,
@@ -113,7 +113,7 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
     @Override
     @PatchMapping(value = "/candidates/{idCandidate}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCandidate, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<CandidateResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCandidate, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idCandidate, loginMember);
     }
 

@@ -33,7 +33,7 @@ public class CountryController extends AbstractModelMapperController<Country, Co
 
     @PostMapping("/countries")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody CountryDto newCountry) {
+    public ResponseEntity<CountryDto> create(@Validated @RequestBody CountryDto newCountry) {
 
         this.countryService.create(convertToEntity(newCountry));
 

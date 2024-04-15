@@ -40,7 +40,7 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
 
     @PostMapping("/sockets")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody SocketCreateDto socketCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<SocketResponseDto> create(@Validated @RequestBody SocketCreateDto socketCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Socket newSocket = convertToEntity(socketCreateDto, loginMember);
 
@@ -53,7 +53,7 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
     @Override
     @PatchMapping("/sockets/{socketId}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long socketId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<SocketResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long socketId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, socketId, loginMember);
     }
 

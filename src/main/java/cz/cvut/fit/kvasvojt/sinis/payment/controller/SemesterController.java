@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberAllResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.SemesterService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterCreateDto;
@@ -34,7 +35,7 @@ public class SemesterController extends AbstractModelMapperController<Semester, 
 
     @PostMapping("/semesters")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<SemesterResponseDto> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Semester newSemester = convertToEntity(semesterCreateDto, loginMember);
 
@@ -46,7 +47,7 @@ public class SemesterController extends AbstractModelMapperController<Semester, 
 
     @PutMapping("/semesters/{idSemester}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @PathVariable Long idSemester, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<SemesterResponseDto> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @PathVariable Long idSemester, @AuthenticationPrincipal Member loginMember) {
 
         Semester existingSemester = this.semesterService.getEntityById(idSemester);
 

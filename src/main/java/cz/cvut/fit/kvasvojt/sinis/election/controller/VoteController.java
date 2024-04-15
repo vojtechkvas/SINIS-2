@@ -42,7 +42,7 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
 
     @PostMapping("/votes")
     @Transactional
-    public ResponseEntity<?> create(@Validated @RequestBody VoteCreateDto voteCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<VoteResponseDto> create(@Validated @RequestBody VoteCreateDto voteCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Vote newVote = convertToEntity(voteCreateDto, loginMember);
 

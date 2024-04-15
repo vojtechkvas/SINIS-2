@@ -39,7 +39,7 @@ public class TransactionController extends AbstractMemberController<Transaction,
 
     @PostMapping("/transactions")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<TransactionResponseDto> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Transaction newTransaction = convertToEntity(transactionCreateDto, loginMember);
 
@@ -52,7 +52,7 @@ public class TransactionController extends AbstractMemberController<Transaction,
     @Override
     @PatchMapping("/transactions/{idTransaction}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idTransaction, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<TransactionResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idTransaction, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idTransaction, loginMember);
     }
 

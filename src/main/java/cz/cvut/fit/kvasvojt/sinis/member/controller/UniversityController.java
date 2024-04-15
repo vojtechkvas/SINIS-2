@@ -33,7 +33,7 @@ public class UniversityController extends AbstractModelMapperController<Universi
 
     @PostMapping("/universities")
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR')")
-    public ResponseEntity<?> create(@Validated @RequestBody UniversityCreateDto universityCreateDto) {
+    public ResponseEntity<UniversityResponseDto> create(@Validated @RequestBody UniversityCreateDto universityCreateDto) {
 
         University newUniversity = this.universityService.create(convertToEntity(universityCreateDto));
 

@@ -41,7 +41,7 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
 
     @PostMapping("/commissars")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#commisarCreateDto.getIdElection()))")
-    public ResponseEntity<?> create(@Validated @RequestBody CommisarCreateDto commisarCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<CommissarResponseDto> create(@Validated @RequestBody CommisarCreateDto commisarCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Commissar newCommissar = convertToEntity(commisarCreateDto, loginMember);
         newCommissar = this.commissarService.create(newCommissar);
@@ -53,7 +53,7 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
     @Override
     @PatchMapping("/commissars/{idCommissar}")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @commissarService.getNotDeletedEntityById(#idCommissar).getElection())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCommissar, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<CommissarResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCommissar, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idCommissar, loginMember);
     }
 

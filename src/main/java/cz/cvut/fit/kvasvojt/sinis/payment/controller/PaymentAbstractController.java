@@ -36,7 +36,7 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
     @Override
     @PatchMapping("/payments/{idPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPayment, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<PaymentResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPayment, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPayment, loginMember);
     }
 

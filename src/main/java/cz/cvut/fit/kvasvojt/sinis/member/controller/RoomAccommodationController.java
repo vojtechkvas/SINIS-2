@@ -46,7 +46,7 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
 
     @PostMapping("/room-accommodations")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
-    public ResponseEntity<?> create(@RequestBody RoomAccommodationCreateDto roomAccommodationCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<RoomAccommodationResponseDto> create(@RequestBody RoomAccommodationCreateDto roomAccommodationCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         RoomAccommodation newRoomAccommodation = convertToEntity(roomAccommodationCreateDto, loginMember);
 
@@ -59,7 +59,7 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
     @Override
     @PatchMapping(value = "/room-accommodations/{idRoomAccommodation}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @roomAccommodationService.getEntityById(#idRoomAccommodation).getMember().getIdMember())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idRoomAccommodation, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<RoomAccommodationResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idRoomAccommodation, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idRoomAccommodation, loginMember);
     }
 

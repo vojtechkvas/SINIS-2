@@ -85,7 +85,7 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     @Override
     @PatchMapping("/fitness-cards/{idFitnessCards}")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, @fitnessCardService.getEntityById(#idFitnessCards).getMember().getIdMember())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idFitnessCards, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<FitnessCardResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idFitnessCards, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idFitnessCards, loginMember);
     }
 

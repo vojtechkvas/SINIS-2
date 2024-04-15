@@ -21,7 +21,7 @@ public abstract class AbstractDeleteController<Entity extends RecordableDeleteEn
         super(modelMapper);
     }
 
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long id, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<ResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long id, @AuthenticationPrincipal Member loginMember) {
         Entity updateEntity = getService().getEntityById(id);
 
         updateEntity = getService().delete(loginMember, recordableDeleteEntityCreateDto.getDeletedComment(), updateEntity);

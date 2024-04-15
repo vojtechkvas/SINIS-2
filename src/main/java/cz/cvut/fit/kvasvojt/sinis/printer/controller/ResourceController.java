@@ -37,7 +37,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
 
     @PostMapping("/printer-resources")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody ResourceCreateDto resourceCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<ResourceResponseDto> create(@Validated @RequestBody ResourceCreateDto resourceCreateDto, @AuthenticationPrincipal Member loginMember) {
         Resource newResource = convertToEntity(resourceCreateDto, loginMember);
 
         newResource = this.resourceService.create(newResource);
@@ -49,7 +49,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     @Override
     @PatchMapping("/printer-resources/{idPrinterResource}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPrinterResource, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<ResourceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPrinterResource, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPrinterResource, loginMember);
     }
 

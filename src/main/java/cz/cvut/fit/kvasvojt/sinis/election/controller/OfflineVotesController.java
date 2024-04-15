@@ -39,7 +39,7 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
 
     @PostMapping("/offline-votes")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#offlineVotesCreateDto.getIdCandidate()).getElection())")
-    public ResponseEntity<?> create(@Validated @RequestBody OfflineVotesCreateDto offlineVotesCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<OfflineVotesResponseDto> create(@Validated @RequestBody OfflineVotesCreateDto offlineVotesCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         OfflineVotes newOfflineVotes = convertToEntity(offlineVotesCreateDto, loginMember);
 
@@ -51,7 +51,7 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     @Override
     @PatchMapping("/offline-votes/{idOfflineVotes}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @offlineVotesService.getEntityById(#idOfflineVotes).getCandidate().getElection())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idOfflineVotes, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<OfflineVotesResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idOfflineVotes, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idOfflineVotes, loginMember);
     }
 

@@ -39,7 +39,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
 
     @PostMapping("/email-aliases")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #emailSinisAliasCreateDto.getIdMember())")
-    public ResponseEntity<?> create(@Validated @RequestBody EmailSinisAliasCreateDto emailSinisAliasCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<EmailSinisAliasResponseDto> create(@Validated @RequestBody EmailSinisAliasCreateDto emailSinisAliasCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         EmailSinisAlias newEmailSinisAlias = convertToEntity(emailSinisAliasCreateDto, loginMember);
 
@@ -51,7 +51,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
     @Override
     @PatchMapping("/email-aliases/{idEmailAlias}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @emailSinisAliasService.getEntityById(#idEmailAlias).getMember().getIdMember())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idEmailAlias, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<EmailSinisAliasResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idEmailAlias, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idEmailAlias, loginMember);
     }
 

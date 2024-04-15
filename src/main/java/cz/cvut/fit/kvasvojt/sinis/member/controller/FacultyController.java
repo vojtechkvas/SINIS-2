@@ -37,7 +37,7 @@ public class FacultyController extends AbstractModelMapperController<Faculty, Fa
 
     @PostMapping("/faculties")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody FacultyCreateDto newFaculty) {
+    public ResponseEntity<FacultyResponseDto> create(@Validated @RequestBody FacultyCreateDto newFaculty) {
 
         Faculty newEntityFaculty = this.facultyService.create(convertToEntity(newFaculty));
 

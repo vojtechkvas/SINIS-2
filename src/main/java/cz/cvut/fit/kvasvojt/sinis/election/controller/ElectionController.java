@@ -40,14 +40,14 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
     }
 
     @GetMapping("/elections/{electionsId}")
-    ElectionResponseDto getValid(@PathVariable Long electionsId) {
+    public ElectionResponseDto getValid(@PathVariable Long electionsId) {
         return convertToDto(electionService.getEntityById(electionsId));
     }
 
 
     @PostMapping("/elections")
     @PreAuthorize("@electionAuthorization.isChairMan(authentication)")
-    public ResponseEntity<?> create(@RequestBody @Validated ElectionCreateDto electionCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<ElectionResponseDto> create(@RequestBody @Validated ElectionCreateDto electionCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Election newElection = this.convertToEntity(electionCreateDto, loginMember);
 
@@ -61,7 +61,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
     @Override
     @PatchMapping("/elections/{idElection}")
     @PreAuthorize("@electionAuthorization.isChairMan(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idElection, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<ElectionResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idElection, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idElection, loginMember);
     }
 

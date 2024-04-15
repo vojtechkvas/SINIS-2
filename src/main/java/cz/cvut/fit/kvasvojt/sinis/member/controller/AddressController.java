@@ -43,7 +43,7 @@ public class AddressController extends AbstractMemberController<Address, Address
 
     @PostMapping("/addresses")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #addressCreateDto)")
-    public ResponseEntity<?> create(@Validated @RequestBody AddressCreateDto addressCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<AddressResponseDto> create(@Validated @RequestBody AddressCreateDto addressCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Address newAddress = convertToEntity(addressCreateDto, loginMember);
 
@@ -56,7 +56,7 @@ public class AddressController extends AbstractMemberController<Address, Address
     @Override
     @PatchMapping("/addresses/{idAddress}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAddress).getMember().getIdMember() )")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idAddress, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<AddressResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idAddress, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idAddress, loginMember);
     }
 

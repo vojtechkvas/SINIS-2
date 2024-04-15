@@ -41,7 +41,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     @Transactional
     @PostMapping("/credit-card-payments")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<CreditCardResponseDto> create(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto, @AuthenticationPrincipal Member loginMember) {
         CreditCard newCreditCard = convertToEntity(creditCardCreateDto, loginMember);
 
         newCreditCard = this.creditCardService.create(newCreditCard);
@@ -55,14 +55,14 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     @Override
     @PatchMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCreditCardPayment, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCreditCardPayment, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idCreditCardPayment, loginMember);
     }
 
     @Transactional
     @PutMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto, @PathVariable Long idCreditCardPayment, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto, @PathVariable Long idCreditCardPayment, @AuthenticationPrincipal Member loginMember) {
 
         CreditCard existingCreditCard = this.creditCardService.getNotDeletedEntityById(idCreditCardPayment);
 

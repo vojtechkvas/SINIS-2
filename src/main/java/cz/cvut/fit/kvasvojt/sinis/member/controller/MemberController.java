@@ -73,7 +73,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
 
     @PatchMapping("/members/{idMember}/passwords")
     @PreAuthorize("@memberAuthorization.changePassword(authentication, #changePasswordPatchDto, #idMember)")
-    public ResponseEntity<?> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<MemberResponseDto> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
 
         Member updateMember = this.memberService.getEntityById(idMember);
 

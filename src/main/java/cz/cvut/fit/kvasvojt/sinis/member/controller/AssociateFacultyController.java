@@ -44,7 +44,7 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
 
     @PostMapping("/associate-faculties")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #associateFacultyCreateDto)")
-    public ResponseEntity<?> create(@Validated @RequestBody AssociateFacultyCreateDto associateFacultyCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<AssociateFacultyResponseDto> create(@Validated @RequestBody AssociateFacultyCreateDto associateFacultyCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         AssociateFaculty newAssociateFaculty = convertToEntity(associateFacultyCreateDto, loginMember);
         newAssociateFaculty = this.associateFacultyService.create(newAssociateFaculty);
@@ -55,7 +55,7 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
     @Override
     @PatchMapping("/associate-faculties/{idAssociateFaculty}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAssociateFaculty).getMember().getIdMember() )")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idAssociateFaculty, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<AssociateFacultyResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idAssociateFaculty, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idAssociateFaculty, loginMember);
     }
 

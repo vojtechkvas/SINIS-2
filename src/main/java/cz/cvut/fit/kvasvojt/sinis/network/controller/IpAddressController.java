@@ -36,7 +36,7 @@ public class IpAddressController extends AbstractModelMapperController<IpAddress
 
     @PostMapping("/ip-addresses")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody IPAddressCreateDto iPAddressCreateDto) {
+    public ResponseEntity<IPAddressResponseDto> create(@Validated @RequestBody IPAddressCreateDto iPAddressCreateDto) {
 
         IpAddress newIpAddress = convertToEntity(iPAddressCreateDto);
 

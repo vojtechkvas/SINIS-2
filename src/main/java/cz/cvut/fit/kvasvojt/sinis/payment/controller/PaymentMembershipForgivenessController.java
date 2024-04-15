@@ -38,7 +38,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     @Transactional
     @PostMapping("/payment-membership-forgivenesses")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> create(@RequestBody PaymentMembershipForgivenessCreateDto paymentMembershipWaivedCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<PaymentMembershipForgivenessResponseDto> create(@RequestBody PaymentMembershipForgivenessCreateDto paymentMembershipWaivedCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         PaymentMembershipForgiveness paymentMembershipWaived = paymentMembershipForgivenessService.create(paymentMembershipWaivedCreateDto, loginMember);
 
@@ -48,7 +48,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     @Override
     @PatchMapping("/payment-membership-forgivenesses/{idPaymentMembershipForgiveness}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPaymentMembershipForgiveness, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<PaymentMembershipForgivenessResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPaymentMembershipForgiveness, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPaymentMembershipForgiveness, loginMember);
     }
 

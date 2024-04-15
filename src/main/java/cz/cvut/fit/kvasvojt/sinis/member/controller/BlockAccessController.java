@@ -9,7 +9,6 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.BlockAccess;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockAccessCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockAccessResponseDto;
-import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,12 +23,12 @@ import java.util.Collection;
 public class BlockAccessController extends AbstractMemberController<BlockAccess, BlockAccessResponseDto, BlockAccessCreateDto> {
 
     private final BlockAccessService blockAccessService;
-    private final MembershipTypeService membershipTypeService;
 
-    BlockAccessController(ModelMapper modelMapper, BlockAccessService blockAccessService, MemberService memberService, MembershipTypeService membershipTypeService) {
+
+    BlockAccessController(ModelMapper modelMapper, BlockAccessService blockAccessService, MemberService memberService) {
         super(modelMapper, memberService);
         this.blockAccessService = blockAccessService;
-        this.membershipTypeService = membershipTypeService;
+
     }
 
 
@@ -43,7 +42,7 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
 
     @PostMapping("/block-accesses")
     @PreAuthorize("@memberAuthorization.canBlockAccess(authentication, #blockAccessCreateDto)")
-    public ResponseEntity<?> create(@Validated @RequestBody BlockAccessCreateDto blockAccessCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<BlockAccessResponseDto> create(@Validated @RequestBody BlockAccessCreateDto blockAccessCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         BlockAccess newBlockAccess = convertToEntity(blockAccessCreateDto, loginMember);
 
@@ -56,7 +55,7 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
     @Override
     @PatchMapping("/block-accesses/{idBlockMembership}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @blockAccessService.getEntityById(#idBlockMembership).getMember().getIdMember() )")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idBlockMembership, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<BlockAccessResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idBlockMembership, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idBlockMembership, loginMember);
     }
 
@@ -65,12 +64,14 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
         return blockAccessService;
     }
 
+    /*
     @Override
     protected BlockAccess convertToEntity(BlockAccessCreateDto blockAccessCreateDto, Member createdBy) {
 
         BlockAccess newBlockAccess = super.convertToEntity(blockAccessCreateDto, createdBy);
         return newBlockAccess;
     }
+*/
 
     @Override
     protected Class<BlockAccess> getEntityClass() {

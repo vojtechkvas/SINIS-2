@@ -39,7 +39,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
     @Transactional
     @PostMapping("/bank-transfers")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody BankTransferCreateDto bankTransferCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<BankTransferResponseDto> create(@Validated @RequestBody BankTransferCreateDto bankTransferCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         BankTransfer newBankTransfer = convertToEntity(bankTransferCreateDto, loginMember);
 
@@ -54,7 +54,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
     @Override
     @PatchMapping("/bank-transfers/{idBankTransfer}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idBankTransfer, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<BankTransferResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idBankTransfer, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idBankTransfer, loginMember);
     }
 

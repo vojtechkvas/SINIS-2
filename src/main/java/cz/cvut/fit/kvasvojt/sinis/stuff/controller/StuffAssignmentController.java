@@ -43,7 +43,7 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
 
     @PostMapping("/stuff-assignments")
     @PreAuthorize("@myAuthorization.isStuffAdmin(authentication)")
-    public ResponseEntity<?> create(@RequestBody @Validated StuffAssignmentCreateDto stuffAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<StuffAssignmentResponseDto> create(@RequestBody @Validated StuffAssignmentCreateDto stuffAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         StuffAssignment newStuffAssignment = convertToEntity(stuffAssignmentCreateDto, loginMember);
 
@@ -55,7 +55,7 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
 
     @Override
     @PatchMapping("/stuff-assignments/{stuffAssignmentsId}")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long stuffAssignmentsId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<StuffAssignmentResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long stuffAssignmentsId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, stuffAssignmentsId, loginMember);
     }
 

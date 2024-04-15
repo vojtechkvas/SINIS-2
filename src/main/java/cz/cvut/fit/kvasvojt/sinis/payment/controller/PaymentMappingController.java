@@ -55,7 +55,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
     @PostMapping("/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> create(@Validated @RequestBody PaymentMappingCreateDto paymentMappingCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<PaymentMappingResponseDto> create(@Validated @RequestBody PaymentMappingCreateDto paymentMappingCreateDto, @AuthenticationPrincipal Member loginMember) {
 
 
         PaymentAbstract payment = this.paymentService.getEntityById(paymentMappingCreateDto.getIdPayment());
@@ -68,7 +68,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
     @Override
     @PatchMapping("/payment-mappings/{idPaymentMapping}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPaymentMapping, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<PaymentMappingResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPaymentMapping, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPaymentMapping, loginMember);
     }
 

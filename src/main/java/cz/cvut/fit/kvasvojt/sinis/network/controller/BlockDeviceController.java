@@ -50,7 +50,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
 
     @PostMapping("/block-devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#blockDeviceCreateDto.getIdDevice()).getMember().getIdMember() )")
-    public ResponseEntity<?> create(@Validated @RequestBody BlockDeviceCreateDto blockDeviceCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<BlockDeviceResponseDto> create(@Validated @RequestBody BlockDeviceCreateDto blockDeviceCreateDto, @AuthenticationPrincipal Member loginMember) {
 
 
         BlockDevice newBlockDevice = convertToEntity(blockDeviceCreateDto, loginMember);
@@ -63,7 +63,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     @Override
     @PatchMapping("/block-devices/{blockDevicesId}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long blockDevicesId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<BlockDeviceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long blockDevicesId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, blockDevicesId, loginMember);
     }
 

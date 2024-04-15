@@ -51,7 +51,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
 
     @PostMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #deviceCreateDto.getIdMember() )")
-    public ResponseEntity<?> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<DeviceResponseDto> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Device newDevice = convertToEntity(deviceCreateDto, loginMember);
 
@@ -64,7 +64,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @Override
     @PatchMapping("/devices/{deviceId}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#deviceId).getMember().getIdMember())")
-    public ResponseEntity<?> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long deviceId, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<DeviceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long deviceId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, deviceId, loginMember);
     }
 
