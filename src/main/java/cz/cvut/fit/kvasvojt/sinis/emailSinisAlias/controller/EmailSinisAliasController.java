@@ -9,6 +9,8 @@ import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto.EmailSinisAliasCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto.EmailSinisAliasResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
+@Tag(name = "Email", description = "Groups all endpoints that are related to email.")
 @RestController
 public class EmailSinisAliasController extends AbstractMemberController<EmailSinisAlias, EmailSinisAliasResponseDto, EmailSinisAliasCreateDto> {
 
@@ -29,6 +32,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
         this.emailSinisAliasService = emailSinisAliasService;
     }
 
+    @Operation(summary = "Get all email aliases related to election", description = "This endpoint return email aliases related to member. Endpoint can filter out deleted email aliases.")
     @Override
     @GetMapping("/members/{idMember}/email-aliases")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember)")
@@ -36,7 +40,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
-
+    @Operation(summary = "Create email alias", description = "Create email alias and add it to member.")
     @PostMapping("/email-aliases")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #emailSinisAliasCreateDto.getIdMember())")
     public ResponseEntity<EmailSinisAliasResponseDto> create(@Validated @RequestBody EmailSinisAliasCreateDto emailSinisAliasCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -48,6 +52,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
         return new ResponseEntity<>(convertToDto(newEmailSinisAlias), HttpStatus.CREATED);
     }
 
+    @Operation(summary = "Delete email alias", description = "This endpoint will soft delete email alias. I another words it will fill attribute related to deletion.")
     @Override
     @PatchMapping("/email-aliases/{idEmailAlias}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @emailSinisAliasService.getEntityById(#idEmailAlias).getMember().getIdMember())")
