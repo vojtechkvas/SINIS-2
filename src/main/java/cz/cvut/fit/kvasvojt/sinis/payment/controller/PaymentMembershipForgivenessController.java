@@ -47,6 +47,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
             description = "Create payment membership forgivenesses and link it to member."
     )
     @Transactional
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/payment-membership-forgivenesses")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<PaymentMembershipForgivenessResponseDto> create(@RequestBody PaymentMembershipForgivenessCreateDto paymentMembershipWaivedCreateDto, @AuthenticationPrincipal Member loginMember) {

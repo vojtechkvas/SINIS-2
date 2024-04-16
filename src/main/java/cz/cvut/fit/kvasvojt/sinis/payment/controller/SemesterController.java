@@ -43,6 +43,7 @@ public class SemesterController extends AbstractModelMapperController<Semester, 
             summary = "Create semester",
             description = "Create semester."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/semesters")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<SemesterResponseDto> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @AuthenticationPrincipal Member loginMember) {

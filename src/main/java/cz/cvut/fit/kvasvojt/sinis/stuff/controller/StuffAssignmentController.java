@@ -56,6 +56,7 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
             description = "Create stuff assignments and link it to member."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/stuff-assignments")
     @PreAuthorize("@myAuthorization.isStuffAdmin(authentication)")
     public ResponseEntity<StuffAssignmentResponseDto> create(@RequestBody @Validated StuffAssignmentCreateDto stuffAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {

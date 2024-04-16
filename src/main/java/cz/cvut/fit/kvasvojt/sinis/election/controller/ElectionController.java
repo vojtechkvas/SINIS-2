@@ -54,6 +54,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
 
     @Operation(summary = "Create election", description = "Create election and link it to member.")
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/elections")
     @PreAuthorize("@electionAuthorization.isChairMan(authentication)")
     public ResponseEntity<ElectionResponseDto> create(@RequestBody @Validated ElectionCreateDto electionCreateDto, @AuthenticationPrincipal Member loginMember) {

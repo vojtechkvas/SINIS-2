@@ -53,6 +53,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
             description = "Create credit card payments and link it to member."
     )
     @Transactional
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/credit-card-payments")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<CreditCardResponseDto> create(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto, @AuthenticationPrincipal Member loginMember) {

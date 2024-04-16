@@ -51,6 +51,7 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
             summary = "Create role assignment",
             description = "Create role assignment and link it to member."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/role-assignments")
     @PreAuthorize("@memberAuthorization.isRegistrarOfRole(authentication, #roleAssignmentCreateDto.getRole())")
     //  @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember))")

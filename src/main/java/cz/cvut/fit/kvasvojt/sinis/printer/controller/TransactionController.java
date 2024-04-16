@@ -51,6 +51,7 @@ public class TransactionController extends AbstractMemberController<Transaction,
             description = "Create transaction and link it to member."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/transactions")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public ResponseEntity<TransactionResponseDto> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {

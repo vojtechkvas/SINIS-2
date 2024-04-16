@@ -11,10 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
@@ -43,6 +40,7 @@ public class CountryController extends AbstractModelMapperController<Country, Co
             summary = "Create country",
             description = "Create country for address creation and birth country."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/countries")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
     public ResponseEntity<CountryDto> create(@Validated @RequestBody CountryDto newCountry) {

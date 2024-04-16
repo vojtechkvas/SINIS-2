@@ -71,6 +71,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
             summary = "Create member",
             description = "Create member."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/members")
     @PreAuthorize("@memberAuthorization.createMember(authentication, #newMemberDto)")
     public ResponseEntity<MemberAllResponseDto> create(@Validated @RequestBody MemberCreateDto newMemberDto, @AuthenticationPrincipal Member loginMember) {

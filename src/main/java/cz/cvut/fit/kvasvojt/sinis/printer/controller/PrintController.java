@@ -47,6 +47,7 @@ public class PrintController extends AbstractModelMapperController<Print, PrintR
             description = "Create print and link it to member."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/prints")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #printCreateDto.getIdMember())")
     public ResponseEntity<PrintResponseDto> create(@Validated @RequestBody PrintCreateDto printCreateDto, @AuthenticationPrincipal Member loginMember) {

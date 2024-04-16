@@ -98,6 +98,7 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
 
     @Operation(summary = "Create candidate", description = "Create candidate and link it to member.")
     @Transactional
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/candidates")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getNotDeletedEntityById(#idElection))")
     public ResponseEntity<CandidateResponseDto> create(

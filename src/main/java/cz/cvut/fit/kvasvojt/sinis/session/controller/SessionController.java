@@ -79,6 +79,7 @@ public class SessionController extends AbstractModelMapperController<Session, Se
             summary = "Create sessions",
             description = "Create sessions and link it to device if it is possible."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/sessions")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SessionResponseDto> create(@Validated @RequestBody SessionCreateDto sessionCreateDto, @AuthenticationPrincipal Member loginMember) {

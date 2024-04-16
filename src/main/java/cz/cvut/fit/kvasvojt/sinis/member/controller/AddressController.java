@@ -53,6 +53,7 @@ public class AddressController extends AbstractMemberController<Address, Address
             summary = "Create address",
             description = "Create address and add it to member."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/addresses")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #addressCreateDto)")
     public ResponseEntity<AddressResponseDto> create(@Validated @RequestBody AddressCreateDto addressCreateDto, @AuthenticationPrincipal Member loginMember) {

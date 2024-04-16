@@ -45,6 +45,7 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     }
 
     @Operation(summary = "Create offline vote", description = "Create offline vote and link it to member.")
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/offline-votes")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#offlineVotesCreateDto.getIdCandidate()).getElection())")
     public ResponseEntity<OfflineVotesResponseDto> create(@Validated @RequestBody OfflineVotesCreateDto offlineVotesCreateDto, @AuthenticationPrincipal Member loginMember) {

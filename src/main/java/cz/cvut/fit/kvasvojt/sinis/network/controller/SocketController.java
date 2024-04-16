@@ -49,6 +49,7 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
             summary = "Create socket",
             description = "Create socket"
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/sockets")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SocketResponseDto> create(@Validated @RequestBody SocketCreateDto socketCreateDto, @AuthenticationPrincipal Member loginMember) {

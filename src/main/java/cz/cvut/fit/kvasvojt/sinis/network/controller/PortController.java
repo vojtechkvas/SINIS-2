@@ -55,6 +55,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
             description = "Create port and link it to switch and socket."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/ports")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<PortResponseDto> create(@Validated @RequestBody PortCreateDto portCreateDto, @AuthenticationPrincipal Member loginMember) {

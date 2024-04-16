@@ -46,6 +46,7 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
             summary = "Create switch",
             description = "Create switch"
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/switches")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SwitchResponseDto> create(@Validated @RequestBody SwitchCreateDto switchCreateDto, @AuthenticationPrincipal Member loginMember) {

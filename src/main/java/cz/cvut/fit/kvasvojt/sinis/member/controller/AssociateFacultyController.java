@@ -51,6 +51,7 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
             summary = "Create associate faculty",
             description = "Create associate faculty and link it to member."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/associate-faculties")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #associateFacultyCreateDto)")
     public ResponseEntity<AssociateFacultyResponseDto> create(@Validated @RequestBody AssociateFacultyCreateDto associateFacultyCreateDto, @AuthenticationPrincipal Member loginMember) {

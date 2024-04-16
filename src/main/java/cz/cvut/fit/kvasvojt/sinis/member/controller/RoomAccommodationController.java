@@ -53,6 +53,7 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
             summary = "Create room accommodation",
             description = "Create room accommodation and link it to member."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/room-accommodations")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
     public ResponseEntity<RoomAccommodationResponseDto> create(@RequestBody RoomAccommodationCreateDto roomAccommodationCreateDto, @AuthenticationPrincipal Member loginMember) {

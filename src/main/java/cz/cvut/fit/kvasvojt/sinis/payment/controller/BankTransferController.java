@@ -48,6 +48,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
             description = "Create bank transfer and try to link it to membership or translate."
     )
     @Transactional
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/bank-transfers")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<BankTransferResponseDto> create(@Validated @RequestBody BankTransferCreateDto bankTransferCreateDto, @AuthenticationPrincipal Member loginMember) {

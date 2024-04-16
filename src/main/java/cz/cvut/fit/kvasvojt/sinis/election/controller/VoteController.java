@@ -50,6 +50,7 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
     }
 
     @Operation(summary = "Create vote", description = "Create vote and link it to member.")
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/votes")
     @Transactional
     public ResponseEntity<VoteResponseDto> create(@Validated @RequestBody VoteCreateDto voteCreateDto, @AuthenticationPrincipal Member loginMember) {

@@ -62,6 +62,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
             summary = "Create devices",
             description = "Create devices and link it to member."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #deviceCreateDto.getIdMember() )")
     public ResponseEntity<DeviceResponseDto> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {

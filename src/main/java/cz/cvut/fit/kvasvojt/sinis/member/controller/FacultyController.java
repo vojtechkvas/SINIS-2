@@ -14,10 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
@@ -47,6 +44,7 @@ public class FacultyController extends AbstractModelMapperController<Faculty, Fa
             summary = "Create faculty",
             description = "Create faculty link to university"
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/faculties")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
     public ResponseEntity<FacultyResponseDto> create(@Validated @RequestBody FacultyCreateDto newFaculty) {

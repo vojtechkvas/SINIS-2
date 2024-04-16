@@ -49,6 +49,7 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
             summary = "Create block access",
             description = "Create block access and link it to member."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/block-accesses")
     @PreAuthorize("@memberAuthorization.canBlockAccess(authentication, #blockAccessCreateDto)")
     public ResponseEntity<BlockAccessResponseDto> create(@Validated @RequestBody BlockAccessCreateDto blockAccessCreateDto, @AuthenticationPrincipal Member loginMember) {

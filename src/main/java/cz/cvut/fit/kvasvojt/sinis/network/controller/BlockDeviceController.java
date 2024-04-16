@@ -67,6 +67,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
             summary = "Create block device",
             description = "Create block device and link it to device."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/block-devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#blockDeviceCreateDto.getIdDevice()).getMember().getIdMember() )")
     public ResponseEntity<BlockDeviceResponseDto> create(@Validated @RequestBody BlockDeviceCreateDto blockDeviceCreateDto, @AuthenticationPrincipal Member loginMember) {

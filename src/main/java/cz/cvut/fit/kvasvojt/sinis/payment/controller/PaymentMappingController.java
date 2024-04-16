@@ -67,6 +67,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
             summary = "Create payment mapping",
             description = "Create payment mapping and link it to member."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<PaymentMappingResponseDto> create(@Validated @RequestBody PaymentMappingCreateDto paymentMappingCreateDto, @AuthenticationPrincipal Member loginMember) {

@@ -16,6 +16,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @Tag(name = "Login")
@@ -36,6 +37,7 @@ public class AuthController {
             summary = "Login member",
             description = "This endpoint login existing member."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/login")
     public ResponseEntity<AuthResponseDto> login(@Validated @RequestBody LoginDto loginDto) {
         Authentication authentication = authenticationManager.authenticate(

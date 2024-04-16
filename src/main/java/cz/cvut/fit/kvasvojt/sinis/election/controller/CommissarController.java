@@ -48,6 +48,7 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
 
 
     @Operation(summary = "Create commissar", description = "Create commissar and link it to member.")
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/commissars")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#commisarCreateDto.getIdElection()))")
     public ResponseEntity<CommissarResponseDto> create(@Validated @RequestBody CommisarCreateDto commisarCreateDto, @AuthenticationPrincipal Member loginMember) {

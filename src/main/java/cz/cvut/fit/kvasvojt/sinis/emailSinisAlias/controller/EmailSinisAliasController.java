@@ -41,6 +41,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
     }
 
     @Operation(summary = "Create email alias", description = "Create email alias and add it to member.")
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/email-aliases")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #emailSinisAliasCreateDto.getIdMember())")
     public ResponseEntity<EmailSinisAliasResponseDto> create(@Validated @RequestBody EmailSinisAliasCreateDto emailSinisAliasCreateDto, @AuthenticationPrincipal Member loginMember) {

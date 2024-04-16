@@ -47,6 +47,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
             summary = "Create printer resource",
             description = "Create printer resource."
     )
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/printer-resources")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public ResponseEntity<ResourceResponseDto> create(@Validated @RequestBody ResourceCreateDto resourceCreateDto, @AuthenticationPrincipal Member loginMember) {
