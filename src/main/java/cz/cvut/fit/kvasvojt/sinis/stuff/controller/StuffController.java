@@ -5,12 +5,14 @@ import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffService;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Collection;
 
+@Tag(name = "Stuff")
 @RestController
 public class StuffController extends AbstractModelMapperController<Stuff, StuffDto, StuffDto> {
 
