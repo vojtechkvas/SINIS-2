@@ -4,9 +4,12 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapper
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.StuffService;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffDto;
+import io.swagger.v3.oas.annotations.Operation;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Collection;
 
 @RestController
 public class StuffController extends AbstractModelMapperController<Stuff, StuffDto, StuffDto> {
@@ -18,8 +21,12 @@ public class StuffController extends AbstractModelMapperController<Stuff, StuffD
         this.stuffService = stuffService;
     }
 
+    @Operation(
+            summary = "Get all stuff",
+            description = "This endpoint returns all stuff."
+    )
     @GetMapping("/stuff")
-    Iterable<StuffDto> getAll() {
+    public Collection<StuffDto> getAll() {
         return convertManyToDTO(stuffService.getAll());
     }
 

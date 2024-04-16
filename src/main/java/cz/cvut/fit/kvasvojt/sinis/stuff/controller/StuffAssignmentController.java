@@ -11,6 +11,10 @@ import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffAssignmentCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffAssignmentResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,6 +37,10 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
         this.stuffService = stuffService;
     }
 
+    @Operation(
+            summary = "Get all stuff assignments related to member",
+            description = "This endpoint return stuff assignments related to member. Endpoint can filter out deleted stuff assignments."
+    )
     @Override
     @GetMapping("/members/{idMember}/stuff-assignments")
     @PreAuthorize("@myAuthorization.isStuffAdminOrOwner(authentication, #idMember)")
@@ -41,6 +49,11 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
+    @Operation(
+            summary = "Create stuff assignments",
+            description = "Create stuff assignments and link it to member."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @PostMapping("/stuff-assignments")
     @PreAuthorize("@myAuthorization.isStuffAdmin(authentication)")
     public ResponseEntity<StuffAssignmentResponseDto> create(@RequestBody @Validated StuffAssignmentCreateDto stuffAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -52,7 +65,10 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
         return new ResponseEntity<>(convertToDto(newStuffAssignment), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete stuff assignments",
+            description = "This endpoint will soft delete stuff assignments. In another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/stuff-assignments/{stuffAssignmentsId}")
     public ResponseEntity<StuffAssignmentResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long stuffAssignmentsId, @AuthenticationPrincipal Member loginMember) {
