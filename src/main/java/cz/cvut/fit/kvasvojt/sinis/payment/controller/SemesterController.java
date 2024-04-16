@@ -6,6 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.business.SemesterService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +14,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Collection;
 
 @RestController
 public class SemesterController extends AbstractModelMapperController<Semester, SemesterResponseDto, SemesterCreateDto> {
@@ -25,13 +28,19 @@ public class SemesterController extends AbstractModelMapperController<Semester, 
         this.semesterService = semesterService;
     }
 
-
+    @Operation(
+            summary = "Get all semesters",
+            description = "This endpoint return all semesters."
+    )
     @GetMapping("/semesters")
-    Iterable<SemesterResponseDto> getAll() {
+    public Collection<SemesterResponseDto> getAll() {
         return convertManyToDTO(semesterService.getAll());
     }
 
-
+    @Operation(
+            summary = "Create semester",
+            description = "Create semester."
+    )
     @PostMapping("/semesters")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<SemesterResponseDto> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -43,7 +52,10 @@ public class SemesterController extends AbstractModelMapperController<Semester, 
         return new ResponseEntity<>(convertToDto(newSemester), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Update semester",
+            description = "Update semester."
+    )
     @PutMapping("/semesters/{idSemester}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<SemesterResponseDto> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @PathVariable Long idSemester, @AuthenticationPrincipal Member loginMember) {

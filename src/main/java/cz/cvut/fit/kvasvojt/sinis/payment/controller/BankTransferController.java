@@ -8,6 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.business.BankTransferService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.BankTransfer;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,6 +30,10 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
         this.bankTransferService = bankTransferService;
     }
 
+    @Operation(
+            summary = "Get all bank transfers",
+            description = "This endpoint return bank transfers. Endpoint can filter out deleted bank transfers."
+    )
     @Override
     @GetMapping("/bank-transfers")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
@@ -36,6 +41,10 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
         return super.getAll(isNotDeleted);
     }
 
+    @Operation(
+            summary = "Create bank transfer",
+            description = "Create bank transfer and try to link it to membership or translate."
+    )
     @Transactional
     @PostMapping("/bank-transfers")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
@@ -50,7 +59,10 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
         return new ResponseEntity<>(convertToDto(newBankTransfer), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete bank transfer",
+            description = "This endpoint will soft delete bank transfer. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/bank-transfers/{idBankTransfer}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")

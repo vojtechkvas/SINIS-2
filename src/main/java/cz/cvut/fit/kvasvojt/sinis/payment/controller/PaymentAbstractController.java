@@ -7,6 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,6 +27,10 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
         this.paymentService = paymentService;
     }
 
+    @Operation(
+            summary = "Get all payments",
+            description = "This endpoint return payments. Endpoint can filter out deleted payments."
+    )
     @Override
     @GetMapping("/payments")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
@@ -33,6 +38,10 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
         return super.getAll(isNotDeleted);
     }
 
+    @Operation(
+            summary = "Delete payment",
+            description = "This endpoint will soft delete payment. In another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/payments/{idPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")

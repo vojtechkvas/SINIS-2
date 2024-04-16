@@ -10,6 +10,10 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.CreditCard;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentStatusEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.CreditCardCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.CreditCardResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,6 +35,10 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
         this.creditCardService = creditCardService;
     }
 
+    @Operation(
+            summary = "Get all credit card payments",
+            description = "This endpoint return credit card payments. Endpoint can filter out deleted credit card payments."
+    )
     @Override
     @GetMapping("/credit-card-payments")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
@@ -38,6 +46,10 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
         return super.getAll(isNotDeleted);
     }
 
+    @Operation(
+            summary = "Create credit card payments",
+            description = "Create credit card payments and link it to member."
+    )
     @Transactional
     @PostMapping("/credit-card-payments")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
@@ -51,7 +63,10 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
         return new ResponseEntity<>(convertToDto(newCreditCard), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete credit card payment",
+            description = "This endpoint will soft delete credit card payment. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
@@ -59,6 +74,11 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
         return super.deletion(recordableDeleteEntityCreateDto, idCreditCardPayment, loginMember);
     }
 
+    @Operation(
+            summary = "Update credit card state",
+            description = "This endpoint will update state credit card."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @Transactional
     @PutMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")

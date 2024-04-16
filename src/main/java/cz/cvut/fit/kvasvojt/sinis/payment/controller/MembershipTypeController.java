@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipTypePutDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipTypeResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,19 +28,24 @@ public class MembershipTypeController extends AbstractModelMapperController<Memb
         this.membershipTypeService = membershipTypeService;
     }
 
+    @Operation(
+            summary = "Get all membership types",
+            description = "This endpoint return all membership types."
+    )
     @GetMapping("/membership-types")
     Iterable<MembershipTypeResponseDto> getAll() {
         return convertManyToDTO(membershipTypeService.getAll());
     }
 
-
+    @Operation(
+            summary = "Update membership type",
+            description = "This endpoint update membership type by id."
+    )
     @PutMapping("/membership-types")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     ResponseEntity<MembershipTypeResponseDto> update(@Validated @RequestBody MembershipTypePutDto membershipTypePutDto) {
 
-
         MembershipType updateMembershipType = convertToEntityUpdate(membershipTypePutDto);
-
         this.membershipTypeService.update(updateMembershipType);
 
         return new ResponseEntity<>(convertToDto(updateMembershipType), HttpStatus.OK);

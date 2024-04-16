@@ -3,15 +3,17 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
-import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentMappingService;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentService;
-import cz.cvut.fit.kvasvojt.sinis.payment.business.SemesterService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMappingCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMappingResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,19 +29,20 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
 
     private final PaymentMappingService paymentMappingService;
-    private final MemberService memberService;
-    private final SemesterService semesterService;
+
     private final PaymentService paymentService;
 
 
-    PaymentMappingController(PaymentMappingService paymentMappingService, ModelMapper modelMapper, MemberService memberService, SemesterService semesterService, PaymentService paymentService) {
+    PaymentMappingController(PaymentMappingService paymentMappingService, ModelMapper modelMapper, PaymentService paymentService) {
         super(modelMapper);
         this.paymentMappingService = paymentMappingService;
-        this.memberService = memberService;
-        this.semesterService = semesterService;
         this.paymentService = paymentService;
     }
 
+    @Operation(
+            summary = "Get all payment mappings related to member",
+            description = "This endpoint return payment mappings related to member. Endpoint can filter out deleted payment mappings."
+    )
     @Override
     @GetMapping("/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
@@ -47,12 +50,21 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
         return super.getAll(isNotDeleted);
     }
 
+    @Operation(
+            summary = "Get all payment mappings related to member",
+            description = "This endpoint return payment mappings related to member. Endpoint can filter out deleted payment mappings."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @GetMapping("/members/{idMember}/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountantOrOwner(authentication, #idMember)")
     Iterable<PaymentMappingResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
         return convertManyToDTO(paymentMappingService.getByMemberId(idMember, isDeletionRequested));
     }
 
+    @Operation(
+            summary = "Create payment mapping",
+            description = "Create payment mapping and link it to member."
+    )
     @PostMapping("/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<PaymentMappingResponseDto> create(@Validated @RequestBody PaymentMappingCreateDto paymentMappingCreateDto, @AuthenticationPrincipal Member loginMember) {

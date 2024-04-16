@@ -8,6 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.business.PaymentMembershipForgivenessS
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMembershipForgiveness;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMembershipForgivenessCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMembershipForgivenessResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,11 +31,19 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
         this.paymentMembershipForgivenessService = paymentMembershipForgivenessService;
     }
 
+    @Operation(
+            summary = "Get all payment membership forgivenesses related to member",
+            description = "This endpoint return payment membership forgivenesses related to member. Endpoint can filter out deleted payment membership forgivenesses."
+    )
     @GetMapping("/members/{idMember}/payment-membership-forgivenesses")
     Iterable<PaymentMembershipForgivenessResponseDto> getAll(@PathVariable Long idMember) {
         return convertManyToDTO(paymentMembershipForgivenessService.getByMembership_Member_Id(idMember));
     }
 
+    @Operation(
+            summary = "Create payment membership forgivenesses",
+            description = "Create payment membership forgivenesses and link it to member."
+    )
     @Transactional
     @PostMapping("/payment-membership-forgivenesses")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
@@ -45,6 +54,10 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
         return new ResponseEntity<>(convertToDto(paymentMembershipWaived), HttpStatus.CREATED);
     }
 
+    @Operation(
+            summary = "Delete payment membership forgivenesses",
+            description = "This endpoint will soft delete payment membership forgivenesses. In another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/payment-membership-forgivenesses/{idPaymentMembershipForgiveness}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
