@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.business.IpAddressService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.IPAddressCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.IPAddressResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +15,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Collection;
 
 @RestController
 public class IpAddressController extends AbstractModelMapperController<IpAddress, IPAddressResponseDto, IPAddressCreateDto> {
@@ -29,11 +32,14 @@ public class IpAddressController extends AbstractModelMapperController<IpAddress
 
     @GetMapping("/ip-addresses")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    Iterable<IPAddressResponseDto> getAll() {
+    public Collection<IPAddressResponseDto> getAll() {
         return convertManyToDTO(ipAddressService.getAll());
     }
 
-
+    @Operation(
+            summary = "Create ip address",
+            description = "Create ip address."
+    )
     @PostMapping("/ip-addresses")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<IPAddressResponseDto> create(@Validated @RequestBody IPAddressCreateDto iPAddressCreateDto) {

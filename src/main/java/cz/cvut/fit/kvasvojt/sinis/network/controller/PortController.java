@@ -10,6 +10,10 @@ import cz.cvut.fit.kvasvojt.sinis.network.business.SwitchService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.PortCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.PortResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,12 +38,21 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
         this.switchService = switchService;
     }
 
+    @Operation(
+            summary = "Get all ports",
+            description = "This endpoint return all ports."
+    )
     @GetMapping("/ports")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public Collection<PortResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(portService.getAll(isNotDeleted));
     }
 
+    @Operation(
+            summary = "Create port",
+            description = "Create port and link it to switch and socket."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @PostMapping("/ports")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<PortResponseDto> create(@Validated @RequestBody PortCreateDto portCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -51,6 +64,10 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
         return new ResponseEntity<>(convertToDto(newPort), HttpStatus.CREATED);
     }
 
+    @Operation(
+            summary = "Delete port",
+            description = "This endpoint will soft delete port. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/ports/{portId}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")

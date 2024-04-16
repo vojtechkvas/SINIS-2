@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.business.SocketService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SocketCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SocketResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,6 +32,10 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
         this.roomService = roomService;
     }
 
+    @Operation(
+            summary = "Get all sockets",
+            description = "This endpoint return all sockets."
+    )
     @Override
     @GetMapping("/sockets")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
@@ -38,6 +43,10 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
         return super.getAll(isNotDeleted);
     }
 
+    @Operation(
+            summary = "Create socket",
+            description = "Create socket"
+    )
     @PostMapping("/sockets")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SocketResponseDto> create(@Validated @RequestBody SocketCreateDto socketCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -49,7 +58,10 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
         return new ResponseEntity<>(convertToDto(newSocket), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete socket",
+            description = "This endpoint will soft delete socket. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/sockets/{socketId}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")

@@ -10,6 +10,10 @@ import cz.cvut.fit.kvasvojt.sinis.network.domain.BlockDevice;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.BlockDeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.BlockDeviceResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,6 +38,10 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     }
 
 
+    @Operation(
+            summary = "Get all block devices",
+            description = "This endpoint return block devices. Endpoint can filter out deleted block devices."
+    )
     @Override
     @GetMapping("/block-devices")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
@@ -41,13 +49,22 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
         return super.getAll(isNotDeleted);
     }
 
+
+    @Operation(
+            summary = "Get all block devices related to device",
+            description = "This endpoint return block devices related to device. Endpoint can filter out deleted block devices."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @GetMapping("/devices/{idNetDevice}/block-devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#idNetDevice).getMember().getIdMember() )")
     public Collection<BlockDeviceResponseDto> getAllByMemberId(@PathVariable Long idNetDevice, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(blockDeviceService.getByDeviceId(idNetDevice, isNotDeleted));
     }
 
-
+    @Operation(
+            summary = "Create block device",
+            description = "Create block device and link it to device."
+    )
     @PostMapping("/block-devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#blockDeviceCreateDto.getIdDevice()).getMember().getIdMember() )")
     public ResponseEntity<BlockDeviceResponseDto> create(@Validated @RequestBody BlockDeviceCreateDto blockDeviceCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -59,7 +76,10 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
         return new ResponseEntity<>(convertToDto(newBlockDevice), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete block device",
+            description = "This endpoint will soft delete block device. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/block-devices/{blockDevicesId}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")

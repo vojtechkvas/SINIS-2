@@ -8,6 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.business.SwitchService;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SwitchCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SwitchResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,6 +29,10 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
         this.switchService = switchService;
     }
 
+    @Operation(
+            summary = "Get all switches",
+            description = "This endpoint return all switches."
+    )
     @Override
     @GetMapping("/switches")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
@@ -35,7 +40,10 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
         return super.getAll(isNotDeleted);
     }
 
-
+    @Operation(
+            summary = "Create switch",
+            description = "Create switch"
+    )
     @PostMapping("/switches")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SwitchResponseDto> create(@Validated @RequestBody SwitchCreateDto switchCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -46,7 +54,10 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
         return new ResponseEntity<>(convertToDto(newSwitch), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete switch",
+            description = "This endpoint will soft delete switch. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/switches/{idSwitch}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")

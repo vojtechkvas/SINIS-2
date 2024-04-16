@@ -11,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,13 +35,20 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
         this.ipAddressService = ipAddressService;
     }
 
-
+    @Operation(
+            summary = "Get all devices",
+            description = "This endpoint return devices. Endpoint can filter out invalid devices."
+    )
     @GetMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication )")
     public Collection<DeviceResponseDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
         return convertManyToDTO(deviceService.getValid(isValid));
     }
 
+    @Operation(
+            summary = "Get all devices related to member",
+            description = "This endpoint return devices related to member. Endpoint can filter out deleted devices."
+    )
     @Override
     @GetMapping("/members/{idMember}/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember)")
@@ -48,7 +56,10 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
-
+    @Operation(
+            summary = "Create devices",
+            description = "Create devices and link it to member."
+    )
     @PostMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #deviceCreateDto.getIdMember() )")
     public ResponseEntity<DeviceResponseDto> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -60,7 +71,10 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
         return new ResponseEntity<>(convertToDto(newDevice), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete device",
+            description = "This endpoint will soft delete device. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/devices/{deviceId}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#deviceId).getMember().getIdMember())")
