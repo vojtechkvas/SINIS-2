@@ -39,6 +39,7 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
             description = "This endpoint return block accesses related to member. Endpoint can filter out deleted block accesses."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/block-accesses")
     @PreAuthorize("@memberAuthorization.canSeeAllMembersAndTheirMembershipsOrIsOwner(authentication, #idMember)")
     public Collection<BlockAccessResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

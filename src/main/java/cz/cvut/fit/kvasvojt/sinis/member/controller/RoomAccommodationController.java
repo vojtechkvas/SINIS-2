@@ -43,6 +43,7 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
             description = "This endpoint return room accommodations related to member. Endpoint can filter out deleted room accommodations."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/room-accommodations")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     public Collection<RoomAccommodationResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

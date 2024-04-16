@@ -36,6 +36,7 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
             description = "This endpoint return all switches."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/switches")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public Collection<SwitchResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

@@ -7,7 +7,9 @@ import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Collection;
@@ -27,6 +29,7 @@ public class RoomController extends AbstractModelMapperController<Room, RoomDto,
             summary = "Get all rooms",
             description = "This endpoint return all rooms, which can be possibly link to member."
     )
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/rooms")
     public Collection<RoomDto> getAll() {
         return convertManyToDTO(roomService.getAll());

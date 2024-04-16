@@ -46,6 +46,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
             summary = "Get all members",
             description = "This endpoint return all members. Endpoint can filter out deleted members and members without identity check."
     )
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members")
     @PreAuthorize("@memberAuthorization.canSeeAllMembersAndTheirMemberships(authentication)")
     public Collection<MemberResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
@@ -59,6 +60,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
             description = "This endpoint return member selected by his ID."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     ResponseEntity<MemberAllResponseDto> getById(@PathVariable Long idMember) {

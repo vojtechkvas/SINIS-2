@@ -43,6 +43,7 @@ public class AddressController extends AbstractMemberController<Address, Address
             description = "This endpoint return addresses related to member. Endpoint can filter out deleted addresses."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/addresses")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     public Collection<AddressResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

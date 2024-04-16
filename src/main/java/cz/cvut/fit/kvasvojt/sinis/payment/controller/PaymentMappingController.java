@@ -46,6 +46,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
             description = "This endpoint return payment mappings related to member. Endpoint can filter out deleted payment mappings."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public Collection<PaymentMappingResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
@@ -57,6 +58,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
             description = "This endpoint return payment mappings related to member. Endpoint can filter out deleted payment mappings."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountantOrOwner(authentication, #idMember)")
     Iterable<PaymentMappingResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {

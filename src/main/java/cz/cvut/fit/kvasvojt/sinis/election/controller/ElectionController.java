@@ -40,6 +40,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
     @Operation(summary = "Get all elections", description = "This endpoint return all elections.")
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/elections")
     public Collection<ElectionResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
@@ -47,6 +48,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
     @Operation(summary = "Get election", description = "This endpoint return election by ID.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/elections/{electionsId}")
     public ElectionResponseDto getValid(@PathVariable Long electionsId) {
         return convertToDto(electionService.getEntityById(electionsId));

@@ -40,6 +40,7 @@ public class TransactionController extends AbstractMemberController<Transaction,
             description = "This endpoint return transactions related to member. Endpoint can filter out deleted transactions."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/transactions")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public Collection<TransactionResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

@@ -31,6 +31,7 @@ public class CountryController extends AbstractModelMapperController<Country, Co
             summary = "Get all countries",
             description = "Get all countries for address creation and birth country."
     )
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/countries")
     public Collection<CountryDto> getAll() {
         return convertManyToDTO(countryService.getAllSorted());

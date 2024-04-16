@@ -39,6 +39,7 @@ public class SessionController extends AbstractModelMapperController<Session, Se
             summary = "Get all sessions",
             description = "This endpoint return all sessions."
     )
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/sessions")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     Iterable<SessionResponseDto> getAll(

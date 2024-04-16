@@ -37,6 +37,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
             description = "This endpoint return bank transfers. Endpoint can filter out deleted bank transfers."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/bank-transfers")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public Collection<BankTransferResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

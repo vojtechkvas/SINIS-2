@@ -39,6 +39,7 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
             description = "This endpoint return all sockets."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/sockets")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public Collection<SocketResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

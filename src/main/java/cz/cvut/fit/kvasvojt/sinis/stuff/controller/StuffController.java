@@ -7,7 +7,9 @@ import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Collection;
@@ -27,6 +29,7 @@ public class StuffController extends AbstractModelMapperController<Stuff, StuffD
             summary = "Get all stuff",
             description = "This endpoint returns all stuff."
     )
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/stuff")
     public Collection<StuffDto> getAll() {
         return convertManyToDTO(stuffService.getAll());

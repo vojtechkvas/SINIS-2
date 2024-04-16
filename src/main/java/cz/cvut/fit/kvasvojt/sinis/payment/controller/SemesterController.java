@@ -34,6 +34,7 @@ public class SemesterController extends AbstractModelMapperController<Semester, 
             summary = "Get all semesters",
             description = "This endpoint return all semesters."
     )
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/semesters")
     public Collection<SemesterResponseDto> getAll() {
         return convertManyToDTO(semesterService.getAll());

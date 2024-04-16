@@ -37,6 +37,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
             description = "This endpoint return printer resources related to member. Endpoint can filter out deleted printer resources."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/printer-resources")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public Collection<ResourceResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

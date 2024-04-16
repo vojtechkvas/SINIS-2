@@ -42,6 +42,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
             description = "This endpoint return credit card payments. Endpoint can filter out deleted credit card payments."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/credit-card-payments")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public Collection<CreditCardResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

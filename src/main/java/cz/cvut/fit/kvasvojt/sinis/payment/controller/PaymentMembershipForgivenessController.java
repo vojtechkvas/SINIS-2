@@ -37,6 +37,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
             summary = "Get all payment membership forgivenesses related to member",
             description = "This endpoint return payment membership forgivenesses related to member. Endpoint can filter out deleted payment membership forgivenesses."
     )
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/payment-membership-forgivenesses")
     Iterable<PaymentMembershipForgivenessResponseDto> getAll(@PathVariable Long idMember) {
         return convertManyToDTO(paymentMembershipForgivenessService.getByMembership_Member_Id(idMember));

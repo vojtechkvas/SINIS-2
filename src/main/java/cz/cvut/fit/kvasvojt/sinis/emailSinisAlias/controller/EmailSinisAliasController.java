@@ -34,6 +34,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
 
     @Operation(summary = "Get all email aliases related to election", description = "This endpoint return email aliases related to member. Endpoint can filter out deleted email aliases.")
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/email-aliases")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember)")
     public Collection<EmailSinisAliasResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

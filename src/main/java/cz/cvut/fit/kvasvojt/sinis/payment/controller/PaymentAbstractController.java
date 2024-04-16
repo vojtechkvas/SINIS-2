@@ -10,6 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -34,6 +35,7 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
             description = "This endpoint return payments. Endpoint can filter out deleted payments."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/payments")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public Collection<PaymentResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

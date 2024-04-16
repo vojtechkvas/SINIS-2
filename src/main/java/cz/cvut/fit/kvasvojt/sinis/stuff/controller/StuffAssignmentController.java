@@ -44,6 +44,7 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
             description = "This endpoint return stuff assignments related to member. Endpoint can filter out deleted stuff assignments."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/stuff-assignments")
     @PreAuthorize("@myAuthorization.isStuffAdminOrOwner(authentication, #idMember)")
     //  @PreAuthorize("hasRole('ROLE_GOD_ADMIN') or (hasRole('ROLE_MEMBER') and #idMember == authentication.principal.getIdMember())")

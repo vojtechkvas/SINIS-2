@@ -40,6 +40,7 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
 
     @Operation(summary = "Get all commissars related to election", description = "This endpoint return commissars related to election. Endpoint can filter out deleted commissars.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/elections/{idElection}/commissars")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#idElection))")
     Iterable<CommissarResponseDto> getAllByElectionsId(@PathVariable Long idElection, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

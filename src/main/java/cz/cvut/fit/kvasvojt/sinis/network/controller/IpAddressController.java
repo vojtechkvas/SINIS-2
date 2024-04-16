@@ -29,6 +29,7 @@ public class IpAddressController extends AbstractModelMapperController<IpAddress
     }
 
 
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/ip-addresses")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public Collection<IPAddressResponseDto> getAll() {

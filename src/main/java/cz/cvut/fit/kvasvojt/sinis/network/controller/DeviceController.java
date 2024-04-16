@@ -41,6 +41,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
             summary = "Get all devices",
             description = "This endpoint return devices. Endpoint can filter out invalid devices."
     )
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication )")
     public Collection<DeviceResponseDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
@@ -52,6 +53,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
             description = "This endpoint return devices related to member. Endpoint can filter out deleted devices."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember)")
     public Collection<DeviceResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

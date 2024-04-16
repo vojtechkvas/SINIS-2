@@ -41,6 +41,7 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
             description = "This endpoint return associate faculties related to member. Endpoint can filter out deleted associate faculties."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/associate-faculties")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     public Collection<AssociateFacultyResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

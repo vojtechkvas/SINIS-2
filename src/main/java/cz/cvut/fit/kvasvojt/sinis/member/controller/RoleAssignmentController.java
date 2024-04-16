@@ -41,6 +41,7 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
             description = "This endpoint return role assignments related to member. Endpoint can filter out deleted role assignments."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/role-assignments")
     @PreAuthorize("@memberAuthorization.isRegistrarOfRoleOrOwner(authentication, #idMember)")
     public Collection<RoleAssignmentResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

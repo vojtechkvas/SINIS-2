@@ -33,6 +33,7 @@ public class GymAccessLogController extends AbstractModelMapperController<GymAcc
     }
 
     @Operation(summary = "Get all gym access logs", description = "This endpoint will return all gym access logs.")
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping(value = "/gym-access-logs")
     @PreAuthorize("@myAuthorization.isGymAdmin(authentication)")
     public ResponseEntity<Collection<GymAccessLogResponseDto>> getAll() {
@@ -41,6 +42,7 @@ public class GymAccessLogController extends AbstractModelMapperController<GymAcc
 
     @Operation(summary = "Get all gym access logs related to member", description = "This endpoint will return all gym access logs related to member.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 520 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/gym-access-logs")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #idMember)")
     public Collection<GymAccessLogResponseDto> getAllByMemberId(@PathVariable Long idMember) {

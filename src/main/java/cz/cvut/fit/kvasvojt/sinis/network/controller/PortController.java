@@ -44,6 +44,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
             summary = "Get all ports",
             description = "This endpoint return all ports."
     )
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/ports")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public Collection<PortResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

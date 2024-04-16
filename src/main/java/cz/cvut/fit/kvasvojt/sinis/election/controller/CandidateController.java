@@ -55,6 +55,7 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
 
     @Operation(summary = "Get all candidate related to election", description = "This endpoint return candidate related to election. Endpoint can filter out deleted candidates.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/elections/{electionId}/candidates")
     public Collection<CandidateResponseDto> getAllByElection(@PathVariable Long electionId,
                                                              @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
@@ -74,6 +75,7 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
                     content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/pdf")
             )
     })
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/candidates/{idCandidate}/files")
     public ResponseEntity<byte[]> getCandidateFile(@PathVariable Long idCandidate) {
 

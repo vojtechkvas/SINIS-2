@@ -46,6 +46,7 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     @Operation(summary = "Get all fitness cards for card reader or for admin", description = "This endpoint return fitness card in two format first is for gym admin and second is for administrator. Parameter isValid can filter out every invalid card and display all valid cards.")
     @ApiResponse(responseCode = "200", content = @Content(array = @ArraySchema(schema = @Schema(implementation = FitnessCardResponseDto.class))))
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 520 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdmin(authentication)")
     Object getAllFormatted(
@@ -61,6 +62,7 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
 
     @Operation(summary = "Get all fitness cards related to member", description = "This endpoint return fitness card related to member. Endpoint can filter out deleted cards.")
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #idMember)")
     public Collection<FitnessCardResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

@@ -31,6 +31,7 @@ public class UniversityController extends AbstractModelMapperController<Universi
             summary = "Get all universities",
             description = "Get all universities."
     )
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/universities")
     public Collection<UniversityResponseDto> getAll() {
         return convertManyToDTO(universityService.getAll());

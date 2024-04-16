@@ -44,6 +44,7 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
     @Operation(summary = "Get all votes related to election", description = "This endpoint return votes related to election. Endpoint can filter out deleted votes.")
 
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/elections/{electionId}/votes")
     Iterable<VoteResponseDto> getAllElectionId(@PathVariable Long electionId) {
         return convertManyToDTO(voteService.getByElectionId(electionId));

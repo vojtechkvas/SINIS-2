@@ -35,6 +35,7 @@ public class FacultyController extends AbstractModelMapperController<Faculty, Fa
             summary = "Get all faculties",
             description = "Get all faculties."
     )
+    @ResponseStatus(HttpStatus.OK)
     @GetMapping("/faculties")
     public Collection<FacultyResponseDto> getAll() {
         return convertManyToDTO(facultyService.getAll());
