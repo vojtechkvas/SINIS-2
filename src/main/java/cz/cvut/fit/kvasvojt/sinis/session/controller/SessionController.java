@@ -6,6 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.session.business.SessionService;
 import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
 import cz.cvut.fit.kvasvojt.sinis.session.dto.SessionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.session.dto.SessionResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.constraints.Min;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -32,7 +33,10 @@ public class SessionController extends AbstractModelMapperController<Session, Se
         this.sessionService = sessionService;
     }
 
-
+    @Operation(
+            summary = "Get all sessions",
+            description = "This endpoint return all sessions."
+    )
     @GetMapping("/sessions")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     Iterable<SessionResponseDto> getAll(
@@ -69,6 +73,10 @@ public class SessionController extends AbstractModelMapperController<Session, Se
         return convertManyToDTO(sessionList);
     }
 
+    @Operation(
+            summary = "Create sessions",
+            description = "Create sessions and link it to device if it is possible."
+    )
     @PostMapping("/sessions")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SessionResponseDto> create(@Validated @RequestBody SessionCreateDto sessionCreateDto, @AuthenticationPrincipal Member loginMember) {
