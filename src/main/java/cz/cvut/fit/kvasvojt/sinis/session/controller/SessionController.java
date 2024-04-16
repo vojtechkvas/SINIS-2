@@ -7,6 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
 import cz.cvut.fit.kvasvojt.sinis.session.dto.SessionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.session.dto.SessionResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Min;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -22,6 +23,7 @@ import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.time.LocalDateTime;
 
+@Tag(name = "Session", description = "Groups all endpoints that are related to session.")
 @RestController
 public class SessionController extends AbstractModelMapperController<Session, SessionResponseDto, SessionCreateDto> {
 
