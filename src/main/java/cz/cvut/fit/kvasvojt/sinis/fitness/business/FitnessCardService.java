@@ -52,7 +52,7 @@ public class FitnessCardService extends AbstractMemberService<FitnessCard> {
         if (fitnessCardRepository.existsByCardPrint(e.getCardPrint())) {
             throw new AttributeOfEntityTakenException("Card with CardPrint " + e.getCardPrint() + " already exist.");
         } else if (fitnessCardRepository.existsActiveCardByMember(e.getMember())) {
-            throw new EntityAlreadyAssignedException("Member already has valid fitness card.");
+            throw new EntityAlreadyAssignedException("Member already owns valid fitness card.");
         }
 
         return super.create(e);

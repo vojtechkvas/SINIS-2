@@ -1,17 +1,20 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
@@ -21,6 +24,14 @@ public abstract class AbstractDeleteController<Entity extends RecordableDeleteEn
         super(modelMapper);
     }
 
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "404",// description = "Entity not found",
+                    content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 520 not found.\"}"))),
+            @ApiResponse(responseCode = "409", description = "Entity already deleted",
+                    content = @Content(mediaType = "application/json", schema = @Schema(example = "{\"message\": \"The entity has already been deleted.\"}")))
+    })
+    @ResponseStatus(HttpStatus.OK)
+    @ExceptionHandler(MyEntityNotFoundException.class)
     public ResponseEntity<ResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long id, @AuthenticationPrincipal Member loginMember) {
         Entity updateEntity = getService().getEntityById(id);
 

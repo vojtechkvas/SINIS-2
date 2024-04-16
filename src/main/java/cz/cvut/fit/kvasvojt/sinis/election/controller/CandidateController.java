@@ -13,6 +13,8 @@ import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpHeaders;
@@ -59,6 +61,10 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
         return convertManyToDTO(candidateService.getByElectionId(electionId, isNotDeleted));
     }
 
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "PDF file retrieved",
+                    content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/pdf"))
+    })
     @GetMapping("/candidates/{idCandidate}/files")
     public ResponseEntity<byte[]> getCandidateFile(@PathVariable Long idCandidate) {
 

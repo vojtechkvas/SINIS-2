@@ -19,7 +19,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -33,7 +32,6 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @RestController
-@RequestMapping(produces = MediaType.APPLICATION_JSON_VALUE)
 @Tag(name = "Fitness", description = "Groups all endpoints that are related to fitness.")
 public class FitnessCardController extends AbstractMemberController<FitnessCard, FitnessCardResponseDto, FitnessCardCreateDto> {
 
@@ -45,7 +43,7 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     }
 
 
-    @Operation(summary = "Get Hello Message", description = "Returns a simple hello message.")
+    @Operation(summary = "Get all fitness cards for card reader or for admin", description = "This endpoint return fitness card in two format first is for gym admin and second is for administrator. Parameter isValid can filter out every invalid card and display all valid cards.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", content = @Content(schema = @Schema(implementation = FitnessCardResponseDto.class))),
     })
@@ -62,7 +60,7 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
         return convertManyToDTO(fitnessCardList);
     }
 
-
+    @Operation(summary = "Get all fitness cards related to member", description = "This endpoint return fitness card related to member. Endpoint can filter out deleted cards.")
     @Override
     @GetMapping("/members/{idMember}/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #idMember)")
@@ -70,6 +68,8 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
+    @Operation(summary = "Create fitness card", description = "Create fitness card and add it to member.")
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\": \"Member already owns valid fitness card.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #fitnessCardCreateDto.getIdMember())")
@@ -81,7 +81,7 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
         return new ResponseEntity<>(convertToDto(newFitnessCard), HttpStatus.CREATED);
     }
 
-
+    @Operation(summary = "Delete fitness card", description = "This endpoint will soft delete fitness card. I another words it will fill attribute related to deletion.")
     @Override
     @PatchMapping("/fitness-cards/{idFitnessCards}")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, @fitnessCardService.getEntityById(#idFitnessCards).getMember().getIdMember())")
