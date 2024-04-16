@@ -9,6 +9,10 @@ import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,6 +33,10 @@ public class TransactionController extends AbstractMemberController<Transaction,
         this.transactionService = transactionService;
     }
 
+    @Operation(
+            summary = "Get all transactions related to member",
+            description = "This endpoint return transactions related to member. Endpoint can filter out deleted transactions."
+    )
     @Override
     @GetMapping("/members/{idMember}/transactions")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
@@ -36,7 +44,11 @@ public class TransactionController extends AbstractMemberController<Transaction,
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
-
+    @Operation(
+            summary = "Create transaction",
+            description = "Create transaction and link it to member."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @PostMapping("/transactions")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public ResponseEntity<TransactionResponseDto> create(@Validated @RequestBody TransactionCreateDto transactionCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -48,7 +60,10 @@ public class TransactionController extends AbstractMemberController<Transaction,
         return new ResponseEntity<>(convertToDto(newTransaction), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete transaction",
+            description = "This endpoint will soft delete transaction. In another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/transactions/{idTransaction}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")

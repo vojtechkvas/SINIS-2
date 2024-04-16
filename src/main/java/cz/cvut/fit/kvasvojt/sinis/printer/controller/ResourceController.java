@@ -8,6 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.printer.business.ResourceService;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.ResourceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.ResourceResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,6 +29,10 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
         this.resourceService = resourceService;
     }
 
+    @Operation(
+            summary = "Get all printer resources related to member",
+            description = "This endpoint return printer resources related to member. Endpoint can filter out deleted printer resources."
+    )
     @Override
     @GetMapping("/printer-resources")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
@@ -35,6 +40,10 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
         return super.getAll(isNotDeleted);
     }
 
+    @Operation(
+            summary = "Create printer resource",
+            description = "Create printer resource."
+    )
     @PostMapping("/printer-resources")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public ResponseEntity<ResourceResponseDto> create(@Validated @RequestBody ResourceCreateDto resourceCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -45,7 +54,10 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
         return new ResponseEntity<>(convertToDto(newResource), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete printer resource",
+            description = "This endpoint will soft delete printer resource. In another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/printer-resources/{idPrinterResource}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
