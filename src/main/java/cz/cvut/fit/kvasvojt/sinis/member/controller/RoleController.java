@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Collection;
 
-@Tag(name = "Member" )
+@Tag(name = "Member")
 @RestController
 public class RoleController extends AbstractModelMapperController<Role, RoleDto, RoleDto> {
 

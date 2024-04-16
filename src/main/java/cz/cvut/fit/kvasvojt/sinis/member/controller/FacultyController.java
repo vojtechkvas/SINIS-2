@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Collection;
 
-@Tag(name = "Member" )
+@Tag(name = "Member")
 @RestController
 public class FacultyController extends AbstractModelMapperController<Faculty, FacultyResponseDto, FacultyCreateDto> {
 
