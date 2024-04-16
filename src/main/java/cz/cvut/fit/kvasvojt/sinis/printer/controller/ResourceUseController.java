@@ -4,9 +4,11 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapper
 import cz.cvut.fit.kvasvojt.sinis.printer.business.ResourceUseService;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.ResourceUse;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.ResourceUseResponseDto;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.RestController;
 
+@Tag(name = "Printer")
 @RestController
 public class ResourceUseController extends AbstractModelMapperController<ResourceUse, ResourceUseResponseDto, ResourceUseResponseDto> {
 

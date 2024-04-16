@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.ResourceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.ResourceResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +19,8 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
+
+@Tag(name = "Printer")
 
 @RestController
 public class ResourceController extends AbstractDeleteController<Resource, ResourceResponseDto, ResourceCreateDto> {
