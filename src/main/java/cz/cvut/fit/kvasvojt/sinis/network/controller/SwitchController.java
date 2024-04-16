@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SwitchCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SwitchResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
+@Tag(name = "Network")
 @RestController
 public class SwitchController extends AbstractDeleteController<Switch, SwitchResponseDto, SwitchCreateDto> {
 

@@ -10,6 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SocketCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SocketResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
+@Tag(name = "Network")
 @RestController
 public class SocketController extends AbstractDeleteController<Socket, SocketResponseDto, SocketCreateDto> {
 
