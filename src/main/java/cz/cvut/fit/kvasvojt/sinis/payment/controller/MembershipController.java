@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+@Tag(name = "Payment")
 @RestController
 @Validated
 public class MembershipController extends AbstractModelMapperController<Membership, MembershipResponseDto, MembershipResponseDto> {

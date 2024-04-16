@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMembershipForgiveness;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMembershipForgivenessCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMembershipForgivenessResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Payment")
 @RestController
 @Validated
 public class PaymentMembershipForgivenessController extends AbstractDeleteController<PaymentMembershipForgiveness, PaymentMembershipForgivenessResponseDto, PaymentMembershipForgivenessCreateDto> {

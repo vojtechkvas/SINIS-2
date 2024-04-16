@@ -7,6 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
+@Tag(name = "Payment")
 @RestController
 public class SemesterController extends AbstractModelMapperController<Semester, SemesterResponseDto, SemesterCreateDto> {
 

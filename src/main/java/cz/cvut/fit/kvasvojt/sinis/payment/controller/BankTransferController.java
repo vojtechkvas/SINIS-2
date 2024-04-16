@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.BankTransfer;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
+@Tag(name = "Payment", description = "Groups all endpoints that are related to payment.")
 @RestController
 public class BankTransferController extends AbstractDeleteController<BankTransfer, BankTransferResponseDto, BankTransferCreateDto> {
 
