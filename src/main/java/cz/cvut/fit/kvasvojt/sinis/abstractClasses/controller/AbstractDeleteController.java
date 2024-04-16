@@ -40,7 +40,7 @@ public abstract class AbstractDeleteController<Entity extends RecordableDeleteEn
         return new ResponseEntity<>(convertToDto(updateEntity), HttpStatus.OK);
     }
 
-
+    @ResponseStatus(HttpStatus.OK)
     protected Collection<ResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         if (isNotDeleted) {
             return convertManyToDTO(getService().getByDeletedAtIsNotNull());
