@@ -4,10 +4,13 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapper
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionTypeService;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.ElectionType;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionTypeResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@Tag(name = "Election")
 @RestController
 public class ElectionTypeController extends AbstractModelMapperController<ElectionType, ElectionTypeResponseDto, ElectionTypeResponseDto> {
 
@@ -18,6 +21,8 @@ public class ElectionTypeController extends AbstractModelMapperController<Electi
         this.electionTypeService = electionTypeService;
     }
 
+
+    @Operation(summary = "Get all election types", description = "This endpoint return result related to election.")
     @GetMapping("/election-types")
     Iterable<ElectionTypeResponseDto> getAll() {
         return convertManyToDTO(electionTypeService.getAll());

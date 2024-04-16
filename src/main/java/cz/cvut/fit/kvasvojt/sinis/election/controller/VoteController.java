@@ -11,6 +11,11 @@ import cz.cvut.fit.kvasvojt.sinis.election.dto.VoteCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.VoteResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Election")
 @RestController
 public class VoteController extends AbstractModelMapperController<Vote, VoteResponseDto, VoteCreateDto> {
 
@@ -35,11 +41,15 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
         this.candidateService = candidateService;
     }
 
+    @Operation(summary = "Get all votes related to election", description = "This endpoint return votes related to election. Endpoint can filter out deleted votes.")
+
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @GetMapping("/elections/{electionId}/votes")
     Iterable<VoteResponseDto> getAllElectionId(@PathVariable Long electionId) {
         return convertManyToDTO(voteService.getByElectionId(electionId));
     }
 
+    @Operation(summary = "Create vote", description = "Create vote and link it to member.")
     @PostMapping("/votes")
     @Transactional
     public ResponseEntity<VoteResponseDto> create(@Validated @RequestBody VoteCreateDto voteCreateDto, @AuthenticationPrincipal Member loginMember) {

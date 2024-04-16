@@ -11,6 +11,11 @@ import cz.cvut.fit.kvasvojt.sinis.election.dto.CommisarCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.CommissarResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +24,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Election")
 @RestController
 public class CommissarController extends AbstractMemberController<Commissar, CommissarResponseDto, CommisarCreateDto> {
 
@@ -32,6 +38,8 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
         this.electionService = electionService;
     }
 
+    @Operation(summary = "Get all commissars related to election", description = "This endpoint return commissars related to election. Endpoint can filter out deleted commissars.")
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @GetMapping("/elections/{idElection}/commissars")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#idElection))")
     Iterable<CommissarResponseDto> getAllByElectionsId(@PathVariable Long idElection, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
@@ -39,6 +47,7 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
     }
 
 
+    @Operation(summary = "Create commissar", description = "Create commissar and link it to member.")
     @PostMapping("/commissars")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#commisarCreateDto.getIdElection()))")
     public ResponseEntity<CommissarResponseDto> create(@Validated @RequestBody CommisarCreateDto commisarCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -49,7 +58,7 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
         return new ResponseEntity<>(convertToDto(newCommissar), HttpStatus.CREATED);
     }
 
-
+    @Operation(summary = "Delete commissar", description = "This endpoint will soft delete commissar. In another words it will fill attribute related to deletion.")
     @Override
     @PatchMapping("/commissars/{idCommissar}")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @commissarService.getNotDeletedEntityById(#idCommissar).getElection())")

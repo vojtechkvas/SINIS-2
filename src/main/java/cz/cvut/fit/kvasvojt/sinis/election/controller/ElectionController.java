@@ -10,6 +10,11 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.ElectionType;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +25,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
+@Tag(name = "Election")
 @RestController
 public class ElectionController extends AbstractDeleteController<Election, ElectionResponseDto, ElectionCreateDto> {
 
@@ -32,19 +38,22 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
         this.electionTypeService = electionTypeService;
     }
 
-
+    @Operation(summary = "Get all elections", description = "This endpoint return all elections.")
     @Override
     @GetMapping("/elections")
     public Collection<ElectionResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
+    @Operation(summary = "Get election", description = "This endpoint return election by ID.")
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @GetMapping("/elections/{electionsId}")
     public ElectionResponseDto getValid(@PathVariable Long electionsId) {
         return convertToDto(electionService.getEntityById(electionsId));
     }
 
 
+    @Operation(summary = "Create election", description = "Create election and link it to member.")
     @PostMapping("/elections")
     @PreAuthorize("@electionAuthorization.isChairMan(authentication)")
     public ResponseEntity<ElectionResponseDto> create(@RequestBody @Validated ElectionCreateDto electionCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -57,7 +66,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
     }
 
-
+    @Operation(summary = "Delete election", description = "This endpoint will soft delete election. In another words it will fill attribute related to deletion.")
     @Override
     @PatchMapping("/elections/{idElection}")
     @PreAuthorize("@electionAuthorization.isChairMan(authentication)")

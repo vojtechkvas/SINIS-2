@@ -1,8 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.config;
 
 
+import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Operation;
+import io.swagger.v3.oas.models.info.Contact;
+import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.responses.ApiResponse;
+import io.swagger.v3.oas.models.servers.Server;
 import org.springdoc.core.customizers.OperationCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,6 +15,18 @@ import org.springframework.web.method.HandlerMethod;
 
 @Configuration
 public class SpringDocConfiguration {
+
+
+    @Bean
+    public OpenAPI customOpenAPI() {
+        return new OpenAPI()
+                .info(new Info()
+                        .title("Sinis")
+                        .description("Dokumentation for API endpoints for sinis")
+                        .version("1.0.0")
+                        .contact(new Contact().name("Vojtech Kvas").email("kvasvojt@cvut.cz")))
+                .addServersItem(new Server().url("https://sinis.sin.cvut.cz").description("Production Server"));
+    }
 
     @Bean
     public OperationCustomizer customOperationCustomizer() {
@@ -30,11 +46,12 @@ public class SpringDocConfiguration {
     private boolean shouldExcludeEndpoint(HandlerMethod handlerMethod) {
         String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();
         String methodName = handlerMethod.getMethod().getName();
-        return (path.equals("RoomController") && methodName.equals("getRooms")) ||
-                (path.equals("FacultyController") && methodName.equals("getFaculties")) ||
-                (path.equals("UniversityController") && methodName.equals("getUniversities")) ||
-                (path.equals("CountryController") && methodName.equals("getCountries")) ||
-                (methodName.equals("login")) ||
+        return (path.equals("RoomController") && methodName.equals("getAll")) ||
+                (path.equals("FacultyController") && methodName.equals("getAll")) ||
+                (path.equals("UniversityController") && methodName.equals("getAll")) ||
+                (path.equals("CountryController") && methodName.equals("getAll")) ||
+                (path.equals("AuthController") && methodName.equals("login")) ||
+                (path.equals("ElectionTypeController") && methodName.equals("getAll")) ||
                 (path.equals("MemberController") && methodName.equals("addMember"));
     }
 

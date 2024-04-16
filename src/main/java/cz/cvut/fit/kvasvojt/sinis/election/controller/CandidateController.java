@@ -13,8 +13,12 @@ import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpHeaders;
@@ -32,6 +36,7 @@ import java.nio.file.Files;
 import java.time.LocalDateTime;
 import java.util.Collection;
 
+@Tag(name = "Election", description = "Groups all endpoints that are related to election.")
 @RestController
 public class CandidateController extends AbstractMemberController<Candidate, CandidateResponseDto, CandidateCreateDto> {
 
@@ -48,7 +53,8 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
         this.fileStorageService = fileStorageService;
     }
 
-
+    @Operation(summary = "Get all candidate related to election", description = "This endpoint return candidate related to election. Endpoint can filter out deleted candidates.")
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @GetMapping("/elections/{electionId}/candidates")
     public Collection<CandidateResponseDto> getAllByElection(@PathVariable Long electionId,
                                                              @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
@@ -61,9 +67,12 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
         return convertManyToDTO(candidateService.getByElectionId(electionId, isNotDeleted));
     }
 
+    @Operation(summary = "Get all candidate file", description = "This endpoint return file ralated to candidate, which was created by candidate and should encourage to vote for him.")
     @ApiResponses(value = {
+            @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}"))),
             @ApiResponse(responseCode = "200", description = "PDF file retrieved",
-                    content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/pdf"))
+                    content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/pdf")
+            )
     })
     @GetMapping("/candidates/{idCandidate}/files")
     public ResponseEntity<byte[]> getCandidateFile(@PathVariable Long idCandidate) {
@@ -87,6 +96,7 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
         }
     }
 
+    @Operation(summary = "Create candidate", description = "Create candidate and link it to member.")
     @Transactional
     @PostMapping("/candidates")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getNotDeletedEntityById(#idElection))")
@@ -115,7 +125,7 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
         return new ResponseEntity<>(convertToDto(newCandidate), HttpStatus.CREATED);
     }
 
-
+    @Operation(summary = "Delete candidate", description = "This endpoint will soft delete candidate. In another words it will fill attribute related to deletion.")
     @Override
     @PatchMapping(value = "/candidates/{idCandidate}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")

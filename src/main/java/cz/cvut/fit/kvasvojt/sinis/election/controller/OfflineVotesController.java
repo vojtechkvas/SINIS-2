@@ -10,6 +10,11 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.OfflineVotes;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.OfflineVotesCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.OfflineVotesResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +23,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Election")
 @RestController
 public class OfflineVotesController extends AbstractDeleteController<OfflineVotes, OfflineVotesResponseDto, OfflineVotesCreateDto> {
 
@@ -30,13 +36,15 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
         this.candidateService = candidateService;
     }
 
-
+    @Operation(summary = "Get all offline votes related to candidate", description = "This endpoint return offline votes related to candidate. Endpoint can filter out deleted offline votes.")
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @GetMapping("/candidates/{idCandidate}/offline-votes")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
     Iterable<OfflineVotesResponseDto> getAllByMemberId(@PathVariable Long idCandidate, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(offlineVotesService.getByCandidateId(idCandidate, isNotDeleted));
     }
 
+    @Operation(summary = "Create offline vote", description = "Create offline vote and link it to member.")
     @PostMapping("/offline-votes")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#offlineVotesCreateDto.getIdCandidate()).getElection())")
     public ResponseEntity<OfflineVotesResponseDto> create(@Validated @RequestBody OfflineVotesCreateDto offlineVotesCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -48,6 +56,7 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
         return new ResponseEntity<>(convertToDto(newOfflineVotes), HttpStatus.CREATED);
     }
 
+    @Operation(summary = "Delete offline vote", description = "This endpoint will soft delete offline vote. In another words it will fill attribute related to deletion.")
     @Override
     @PatchMapping("/offline-votes/{idOfflineVotes}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @offlineVotesService.getEntityById(#idOfflineVotes).getCandidate().getElection())")

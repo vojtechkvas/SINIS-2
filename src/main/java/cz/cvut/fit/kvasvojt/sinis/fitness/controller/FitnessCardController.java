@@ -81,7 +81,7 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
         return new ResponseEntity<>(convertToDto(newFitnessCard), HttpStatus.CREATED);
     }
 
-    @Operation(summary = "Delete fitness card", description = "This endpoint will soft delete fitness card. I another words it will fill attribute related to deletion.")
+    @Operation(summary = "Delete fitness card", description = "This endpoint will soft delete fitness card. In another words it will fill attribute related to deletion.")
     @Override
     @PatchMapping("/fitness-cards/{idFitnessCards}")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, @fitnessCardService.getEntityById(#idFitnessCards).getMember().getIdMember())")

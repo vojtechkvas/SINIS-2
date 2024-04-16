@@ -9,6 +9,11 @@ import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateResultResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionResultResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +24,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+@Tag(name = "Election")
 @RestController
 public class ElectionResultController extends AbstractDeleteController<Election, ElectionResultResponseDto, ElectionResultResponseDto> {
 
@@ -29,6 +35,8 @@ public class ElectionResultController extends AbstractDeleteController<Election,
         this.electionService = electionService;
     }
 
+    @Operation(summary = "Get result related to election", description = "This endpoint return result related to election.")
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @GetMapping("/elections/{electionId}/results")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#electionId))")
     ElectionResultResponseDto getAllElectionId(@PathVariable Long electionId) {
