@@ -11,6 +11,8 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoomAccommodation;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
+@Tag(name = "Member" )
 @RestController
 public class RoomAccommodationController extends AbstractMemberController<RoomAccommodation, RoomAccommodationResponseDto, RoomAccommodationCreateDto> {
 
@@ -35,7 +38,10 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
         this.roomService = roomService;
     }
 
-
+    @Operation(
+            summary = "Get all room accommodations related to member",
+            description = "This endpoint return room accommodations related to member. Endpoint can filter out deleted room accommodations."
+    )
     @Override
     @GetMapping("/members/{idMember}/room-accommodations")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
@@ -43,7 +49,10 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
-
+    @Operation(
+            summary = "Create room accommodation",
+            description = "Create room accommodation and link it to member."
+    )
     @PostMapping("/room-accommodations")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
     public ResponseEntity<RoomAccommodationResponseDto> create(@RequestBody RoomAccommodationCreateDto roomAccommodationCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -55,7 +64,10 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
         return new ResponseEntity<>(convertToDto(newRoomAccommodation), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete room accommodation",
+            description = "This endpoint will soft delete room accommodation. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping(value = "/room-accommodations/{idRoomAccommodation}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @roomAccommodationService.getEntityById(#idRoomAccommodation).getMember().getIdMember())")

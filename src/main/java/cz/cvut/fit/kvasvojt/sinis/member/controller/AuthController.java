@@ -4,6 +4,8 @@ package cz.cvut.fit.kvasvojt.sinis.member.controller;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AuthResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.LoginDto;
 import cz.cvut.fit.kvasvojt.sinis.security.JWTGenerator;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+@Tag(name = "Member" )
 @RestController
 public class AuthController {
 
@@ -29,6 +32,10 @@ public class AuthController {
         this.jwtGenerator = jwtGenerator;
     }
 
+    @Operation(
+            summary = "Login member",
+            description = "This endpoint login existing member."
+    )
     @PostMapping("/login")
     public ResponseEntity<AuthResponseDto> login(@Validated @RequestBody LoginDto loginDto) {
         Authentication authentication = authenticationManager.authenticate(

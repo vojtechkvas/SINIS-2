@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -24,6 +25,7 @@ public abstract class AbstractMemberController<Entity extends RecordableMember, 
         this.memberService = memberService;
     }
 
+    @Parameter(name = "idMember", description = "ID of the Member")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 520 not found.\"}")))
     public Collection<ResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(getService().getByMemberId(idMember, isNotDeleted));

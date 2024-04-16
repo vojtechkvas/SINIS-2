@@ -4,10 +4,15 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapper
 import cz.cvut.fit.kvasvojt.sinis.member.business.RoleService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Collection;
+
+@Tag(name = "Member" )
 @RestController
 public class RoleController extends AbstractModelMapperController<Role, RoleDto, RoleDto> {
 
@@ -18,8 +23,12 @@ public class RoleController extends AbstractModelMapperController<Role, RoleDto,
         this.roleService = roleService;
     }
 
+    @Operation(
+            summary = "Get all roles",
+            description = "This endpoint return all roles, which can be possibly link to member."
+    )
     @GetMapping("/roles")
-    Iterable<RoleDto> getAll() {
+    public Collection<RoleDto> getAll() {
         return convertManyToDTO(roleService.getAll());
     }
 

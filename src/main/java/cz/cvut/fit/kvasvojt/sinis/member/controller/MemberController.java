@@ -8,6 +8,11 @@ import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.*;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +24,9 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 
+@Tag(name = "Member" )
 @RestController
 @Validated
 public class MemberController extends AbstractModelMapperController<Member, MemberResponseDto, MemberCreateDto> {
@@ -35,14 +42,23 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
         this.countryService = countryService;
     }
 
+    @Operation(
+            summary = "Get all members",
+            description = "This endpoint return all members. Endpoint can filter out deleted members and members without identity check."
+    )
     @GetMapping("/members")
     @PreAuthorize("@memberAuthorization.canSeeAllMembersAndTheirMemberships(authentication)")
-    Iterable<MemberResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
-                                       @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested
+    public Collection<MemberResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
+                                                @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested
     ) {
         return convertManyToDTO(memberService.getAllMembersIdentityCheckAndDeletionCheck(isIdentityCheck, isDeletionRequested));
     }
 
+    @Operation(
+            summary = "Get member by Id",
+            description = "This endpoint return member selected by his ID."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @GetMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     ResponseEntity<MemberAllResponseDto> getById(@PathVariable Long idMember) {
@@ -51,6 +67,10 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
         return new ResponseEntity<>(convertToAllDto(member), HttpStatus.OK);
     }
 
+    @Operation(
+            summary = "Create member",
+            description = "Create member."
+    )
     @PostMapping("/members")
     @PreAuthorize("@memberAuthorization.createMember(authentication, #newMemberDto)")
     public ResponseEntity<MemberAllResponseDto> create(@Validated @RequestBody MemberCreateDto newMemberDto, @AuthenticationPrincipal Member loginMember) {
@@ -61,6 +81,12 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
         return new ResponseEntity<>(convertToAllDto(newMember), HttpStatus.CREATED);
     }
 
+
+    @Operation(
+            summary = "Delete member",
+            description = "This endpoint will soft delete member. I another words it will fill attribute related to deletion."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @PatchMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarAndNotOwner(authentication, #idMember)")
     public ResponseEntity<MemberAllResponseDto> deletionRequest(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
@@ -71,6 +97,11 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
         return new ResponseEntity<>(convertToAllDto(deleteMember), HttpStatus.OK);
     }
 
+    @Operation(
+            summary = "Change password",
+            description = "This endpoint will change password of user."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @PatchMapping("/members/{idMember}/passwords")
     @PreAuthorize("@memberAuthorization.changePassword(authentication, #changePasswordPatchDto, #idMember)")
     public ResponseEntity<MemberResponseDto> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
@@ -82,11 +113,15 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
         return new ResponseEntity<>(convertToDto(updateMember), HttpStatus.OK);
     }
 
+    @Operation(
+            summary = "Update member",
+            description = "This endpoint will update member."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @Transactional
     @PutMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember))")
     public ResponseEntity<MemberAllResponseDto> update(@Validated @RequestBody MemberPutDto updateMemberDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
-
 
         Member member = this.memberService.getEntityById(idMember);
 
@@ -94,10 +129,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
             throw new AttributeOfEntityTakenException("Email is already taken!");
         }
 
-
         Member newMember = convertToEntityUpdate(member, updateMemberDto, loginMember);
-
-
         newMember = this.memberService.update(newMember);
 
         return new ResponseEntity<>(convertToAllDto(newMember), HttpStatus.OK);

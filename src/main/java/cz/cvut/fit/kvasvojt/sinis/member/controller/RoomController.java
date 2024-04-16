@@ -4,10 +4,15 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapper
 import cz.cvut.fit.kvasvojt.sinis.member.business.RoomService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Collection;
+
+@Tag(name = "Member" )
 @RestController
 public class RoomController extends AbstractModelMapperController<Room, RoomDto, RoomDto> {
 
@@ -18,8 +23,12 @@ public class RoomController extends AbstractModelMapperController<Room, RoomDto,
         this.roomService = roomService;
     }
 
+    @Operation(
+            summary = "Get all rooms",
+            description = "This endpoint return all rooms, which can be possibly link to member."
+    )
     @GetMapping("/rooms")
-    Iterable<RoomDto> getAll() {
+    public Collection<RoomDto> getAll() {
         return convertManyToDTO(roomService.getAll());
     }
 

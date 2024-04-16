@@ -11,6 +11,8 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Faculty;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
+@Tag(name = "Login")
 @RestController
 public class AssociateFacultyController extends AbstractMemberController<AssociateFaculty, AssociateFacultyResponseDto, AssociateFacultyCreateDto> {
 
@@ -33,7 +36,10 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
         this.facultyService = facultyService;
     }
 
-
+    @Operation(
+            summary = "Get all associate faculties related to member",
+            description = "This endpoint return associate faculties related to member. Endpoint can filter out deleted associate faculties."
+    )
     @Override
     @GetMapping("/members/{idMember}/associate-faculties")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
@@ -41,7 +47,10 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
-
+    @Operation(
+            summary = "Create associate faculty",
+            description = "Create associate faculty and link it to member."
+    )
     @PostMapping("/associate-faculties")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #associateFacultyCreateDto)")
     public ResponseEntity<AssociateFacultyResponseDto> create(@Validated @RequestBody AssociateFacultyCreateDto associateFacultyCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -52,6 +61,10 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
         return new ResponseEntity<>(convertToDto(newAssociateFaculty), HttpStatus.CREATED);
     }
 
+    @Operation(
+            summary = "Delete associate faculty",
+            description = "This endpoint will soft delete associate faculty. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/associate-faculties/{idAssociateFaculty}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAssociateFaculty).getMember().getIdMember() )")

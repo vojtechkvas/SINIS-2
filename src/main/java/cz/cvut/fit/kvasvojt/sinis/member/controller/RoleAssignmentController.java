@@ -11,6 +11,8 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleAssignmentCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleAssignmentResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
+@Tag(name = "Member" )
 @RestController
 public class RoleAssignmentController extends AbstractMemberController<RoleAssignment, RoleAssignmentResponseDto, RoleAssignmentCreateDto> {
 
@@ -33,6 +36,10 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
         this.roleService = roleService;
     }
 
+    @Operation(
+            summary = "Get all role assignment related to member",
+            description = "This endpoint return role assignments related to member. Endpoint can filter out deleted role assignments."
+    )
     @Override
     @GetMapping("/members/{idMember}/role-assignments")
     @PreAuthorize("@memberAuthorization.isRegistrarOfRoleOrOwner(authentication, #idMember)")
@@ -40,6 +47,10 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
+    @Operation(
+            summary = "Create role assignment",
+            description = "Create role assignment and link it to member."
+    )
     @PostMapping("/role-assignments")
     @PreAuthorize("@memberAuthorization.isRegistrarOfRole(authentication, #roleAssignmentCreateDto.getRole())")
     //  @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember))")
@@ -52,7 +63,10 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
 
     }
 
-
+    @Operation(
+            summary = "Delete role assignment",
+            description = "This endpoint will soft delete role assignment. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/role-assignments/{idRoleAssignment}")
     @PreAuthorize("@memberAuthorization.isRegistrarOfRoleOrOwner(authentication, @roleAssignmentService.getEntityById(#idRoleAssignment).getMember().getIdMember() )")

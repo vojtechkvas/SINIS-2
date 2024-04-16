@@ -9,6 +9,8 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.BlockAccess;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockAccessCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockAccessResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
+@Tag(name = "Member" )
 @RestController
 public class BlockAccessController extends AbstractMemberController<BlockAccess, BlockAccessResponseDto, BlockAccessCreateDto> {
 
@@ -31,7 +34,10 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
 
     }
 
-
+    @Operation(
+            summary = "Get all block accesses faculties related to member",
+            description = "This endpoint return block accesses related to member. Endpoint can filter out deleted block accesses."
+    )
     @Override
     @GetMapping("/members/{idMember}/block-accesses")
     @PreAuthorize("@memberAuthorization.canSeeAllMembersAndTheirMembershipsOrIsOwner(authentication, #idMember)")
@@ -39,7 +45,10 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
-
+    @Operation(
+            summary = "Create block access",
+            description = "Create block access and link it to member."
+    )
     @PostMapping("/block-accesses")
     @PreAuthorize("@memberAuthorization.canBlockAccess(authentication, #blockAccessCreateDto)")
     public ResponseEntity<BlockAccessResponseDto> create(@Validated @RequestBody BlockAccessCreateDto blockAccessCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -51,7 +60,10 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
         return new ResponseEntity<>(convertToDto(newBlockAccess), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete block access",
+            description = "This endpoint will soft delete block access. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/block-accesses/{idBlockMembership}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @blockAccessService.getEntityById(#idBlockMembership).getMember().getIdMember() )")

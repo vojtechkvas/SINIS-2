@@ -11,6 +11,8 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
+@Tag(name = "Member", description = "Groups all endpoints that are related to member.")
 @RestController
 public class AddressController extends AbstractMemberController<Address, AddressResponseDto, AddressCreateDto> {
 
@@ -34,6 +37,11 @@ public class AddressController extends AbstractMemberController<Address, Address
         this.countryService = countryService;
     }
 
+
+    @Operation(
+            summary = "Get all addresses related to member",
+            description = "This endpoint return addresses related to member. Endpoint can filter out deleted addresses."
+    )
     @Override
     @GetMapping("/members/{idMember}/addresses")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
@@ -41,6 +49,10 @@ public class AddressController extends AbstractMemberController<Address, Address
         return super.getAllByMemberId(idMember, isNotDeleted);
     }
 
+    @Operation(
+            summary = "Create address",
+            description = "Create address and add it to member."
+    )
     @PostMapping("/addresses")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #addressCreateDto)")
     public ResponseEntity<AddressResponseDto> create(@Validated @RequestBody AddressCreateDto addressCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -53,6 +65,10 @@ public class AddressController extends AbstractMemberController<Address, Address
     }
 
 
+    @Operation(
+            summary = "Delete address",
+            description = "This endpoint will soft delete address. I another words it will fill attribute related to deletion."
+    )
     @Override
     @PatchMapping("/addresses/{idAddress}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAddress).getMember().getIdMember() )")

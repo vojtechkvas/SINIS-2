@@ -7,6 +7,8 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Faculty;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.University;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.FacultyCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.FacultyResponseDto;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +19,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Collection;
+
+@Tag(name = "Member" )
 @RestController
 public class FacultyController extends AbstractModelMapperController<Faculty, FacultyResponseDto, FacultyCreateDto> {
 
@@ -29,12 +34,19 @@ public class FacultyController extends AbstractModelMapperController<Faculty, Fa
         this.universityService = universityService;
     }
 
-
+    @Operation(
+            summary = "Get all faculties",
+            description = "Get all faculties."
+    )
     @GetMapping("/faculties")
-    Iterable<FacultyResponseDto> getAll() {
+    public Collection<FacultyResponseDto> getAll() {
         return convertManyToDTO(facultyService.getAll());
     }
 
+    @Operation(
+            summary = "Create faculty",
+            description = "Create faculty link to university"
+    )
     @PostMapping("/faculties")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
     public ResponseEntity<FacultyResponseDto> create(@Validated @RequestBody FacultyCreateDto newFaculty) {
