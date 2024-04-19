@@ -81,6 +81,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
             description = "This endpoint will soft delete device. I another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/devices/{deviceId}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#deviceId).getMember().getIdMember())")
     public ResponseEntity<DeviceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long deviceId, @AuthenticationPrincipal Member loginMember) {

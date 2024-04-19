@@ -94,6 +94,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
 
 
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarAndNotOwner(authentication, #idMember)")
     public ResponseEntity<MemberAllResponseDto> deletionRequest(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
@@ -109,6 +110,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
             description = "This endpoint will change password of user."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/members/{idMember}/passwords")
     @PreAuthorize("@memberAuthorization.changePassword(authentication, #changePasswordPatchDto, #idMember)")
     public ResponseEntity<MemberResponseDto> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
@@ -126,6 +128,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @Transactional
+    @ResponseStatus(HttpStatus.OK)
     @PutMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember))")
     public ResponseEntity<MemberAllResponseDto> update(@Validated @RequestBody MemberPutDto updateMemberDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {

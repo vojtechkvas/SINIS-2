@@ -63,6 +63,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
             description = "This endpoint will soft delete payment membership forgivenesses. In another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/payment-membership-forgivenesses/{idPaymentMembershipForgiveness}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<PaymentMembershipForgivenessResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPaymentMembershipForgiveness, @AuthenticationPrincipal Member loginMember) {

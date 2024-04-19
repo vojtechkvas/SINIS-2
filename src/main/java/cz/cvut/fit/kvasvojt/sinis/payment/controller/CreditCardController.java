@@ -72,6 +72,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
             description = "This endpoint will soft delete credit card payment. I another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCreditCardPayment, @AuthenticationPrincipal Member loginMember) {
@@ -84,6 +85,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @Transactional
+    @ResponseStatus(HttpStatus.OK)
     @PutMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto, @PathVariable Long idCreditCardPayment, @AuthenticationPrincipal Member loginMember) {

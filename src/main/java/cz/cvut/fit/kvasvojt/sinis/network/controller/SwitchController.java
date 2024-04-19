@@ -63,6 +63,7 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
             description = "This endpoint will soft delete switch. I another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/switches/{idSwitch}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SwitchResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idSwitch, @AuthenticationPrincipal Member loginMember) {

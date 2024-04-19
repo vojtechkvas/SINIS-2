@@ -71,6 +71,7 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
             description = "This endpoint will soft delete room accommodation. I another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping(value = "/room-accommodations/{idRoomAccommodation}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @roomAccommodationService.getEntityById(#idRoomAccommodation).getMember().getIdMember())")
     public ResponseEntity<RoomAccommodationResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idRoomAccommodation, @AuthenticationPrincipal Member loginMember) {

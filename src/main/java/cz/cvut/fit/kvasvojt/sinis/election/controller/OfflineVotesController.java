@@ -60,6 +60,7 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
 
     @Operation(summary = "Delete offline vote", description = "This endpoint will soft delete offline vote. In another words it will fill attribute related to deletion.")
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/offline-votes/{idOfflineVotes}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @offlineVotesService.getEntityById(#idOfflineVotes).getCandidate().getElection())")
     public ResponseEntity<OfflineVotesResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idOfflineVotes, @AuthenticationPrincipal Member loginMember) {

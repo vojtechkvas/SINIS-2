@@ -101,7 +101,7 @@ public class SpringDocConfiguration {
                 (path.equals("FacultyController") && methodName.equals("getAll")) ||
                 (path.equals("UniversityController") && methodName.equals("getAll")) ||
                 (path.equals("CountryController") && methodName.equals("getAll")) ||
-          //      (path.equals("AuthController") && methodName.equals("login")) ||
+                //      (path.equals("AuthController") && methodName.equals("login")) ||
                 (path.equals("ElectionTypeController") && methodName.equals("getAll")) ||
                 (path.equals("MemberController") && methodName.equals("addMember"));
     }

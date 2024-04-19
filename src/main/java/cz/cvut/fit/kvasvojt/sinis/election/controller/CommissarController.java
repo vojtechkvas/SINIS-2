@@ -62,6 +62,7 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
 
     @Operation(summary = "Delete commissar", description = "This endpoint will soft delete commissar. In another words it will fill attribute related to deletion.")
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/commissars/{idCommissar}")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @commissarService.getNotDeletedEntityById(#idCommissar).getElection())")
     public ResponseEntity<CommissarResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCommissar, @AuthenticationPrincipal Member loginMember) {

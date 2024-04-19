@@ -68,6 +68,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
             description = "This endpoint will soft delete bank transfer. I another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/bank-transfers/{idBankTransfer}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<BankTransferResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idBankTransfer, @AuthenticationPrincipal Member loginMember) {

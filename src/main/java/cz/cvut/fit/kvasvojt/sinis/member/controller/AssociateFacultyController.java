@@ -68,6 +68,7 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
             description = "This endpoint will soft delete associate faculty. I another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/associate-faculties/{idAssociateFaculty}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAssociateFaculty).getMember().getIdMember() )")
     public ResponseEntity<AssociateFacultyResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idAssociateFaculty, @AuthenticationPrincipal Member loginMember) {

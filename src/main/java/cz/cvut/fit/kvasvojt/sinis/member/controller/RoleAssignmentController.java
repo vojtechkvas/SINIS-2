@@ -70,6 +70,7 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
             description = "This endpoint will soft delete role assignment. I another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/role-assignments/{idRoleAssignment}")
     @PreAuthorize("@memberAuthorization.isRegistrarOfRoleOrOwner(authentication, @roleAssignmentService.getEntityById(#idRoleAssignment).getMember().getIdMember() )")
     public ResponseEntity<RoleAssignmentResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idRoleAssignment, @AuthenticationPrincipal Member loginMember) {

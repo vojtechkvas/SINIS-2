@@ -49,7 +49,7 @@ public class FacultyController extends AbstractModelMapperController<Faculty, Fa
             description = "Create faculty link to university"
     )
     @ApiResponse(responseCode = "409", description = "Entity already deleted",
-            content = @Content(mediaType = "application/json", schema = @Schema(example =  "{\n" +
+            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n" +
                     "    \"detail\": \"Key (id_university, faculty)=(6259, Fakulta architektury) already exists.\",\n" +
                     "    \"message\": \"duplicate key value violates unique constraint \\\"unique_university_faculty\\\"\"\n" +
                     "}")))

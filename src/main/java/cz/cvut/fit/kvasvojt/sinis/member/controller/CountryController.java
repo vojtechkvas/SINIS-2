@@ -41,13 +41,12 @@ public class CountryController extends AbstractModelMapperController<Country, Co
     }
 
 
-
     @Operation(
             summary = "Create country",
             description = "Create country for address creation and birth country."
     )
     @ApiResponse(responseCode = "409", description = "Entity already deleted",
-            content = @Content(mediaType = "application/json", schema = @Schema(example =  "{\n" +
+            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n" +
                     "    \"detail\": \"Key (country_short)=(10) already exists.\",\n" +
                     "    \"message\": \"duplicate key value violates unique constraint \\\"unique_constraint_country_short\\\"\"\n" +
                     "}")))

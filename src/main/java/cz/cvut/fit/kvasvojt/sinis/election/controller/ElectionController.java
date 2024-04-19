@@ -71,6 +71,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
     @Operation(summary = "Delete election", description = "This endpoint will soft delete election. In another words it will fill attribute related to deletion.")
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/elections/{idElection}")
     @PreAuthorize("@electionAuthorization.isChairMan(authentication)")
     public ResponseEntity<ElectionResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idElection, @AuthenticationPrincipal Member loginMember) {

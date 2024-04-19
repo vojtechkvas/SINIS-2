@@ -73,6 +73,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
             description = "This endpoint will soft delete port. I another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/ports/{portId}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<PortResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long portId, @AuthenticationPrincipal Member loginMember) {

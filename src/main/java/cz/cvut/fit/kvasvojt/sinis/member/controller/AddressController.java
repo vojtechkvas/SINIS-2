@@ -72,6 +72,7 @@ public class AddressController extends AbstractMemberController<Address, Address
             description = "This endpoint will soft delete address. I another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/addresses/{idAddress}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAddress).getMember().getIdMember() )")
     public ResponseEntity<AddressResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idAddress, @AuthenticationPrincipal Member loginMember) {

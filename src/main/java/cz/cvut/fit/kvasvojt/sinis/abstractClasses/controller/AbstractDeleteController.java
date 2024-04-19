@@ -30,7 +30,7 @@ public abstract class AbstractDeleteController<Entity extends RecordableDeleteEn
             @ApiResponse(responseCode = "404",// description = "Entity not found",
                     content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 520 not found.\"}"))),
             @ApiResponse(responseCode = "409", description = "Entity already deleted",
-                    content = @Content(mediaType = "application/json", schema = @Schema(example =  "{\"message\": \"The entity has already been deleted.\"}")))
+                    content = @Content(mediaType = "application/json", schema = @Schema(example = "{\"message\": \"The entity has already been deleted.\"}")))
     })
     @ResponseStatus(HttpStatus.OK)
     @ExceptionHandler(MyEntityNotFoundException.class)

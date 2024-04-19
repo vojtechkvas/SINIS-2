@@ -74,6 +74,7 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
             description = "This endpoint will soft delete stuff assignments. In another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/stuff-assignments/{stuffAssignmentsId}")
     public ResponseEntity<StuffAssignmentResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long stuffAssignmentsId, @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, stuffAssignmentsId, loginMember);

@@ -69,6 +69,7 @@ public class TransactionController extends AbstractMemberController<Transaction,
             description = "This endpoint will soft delete transaction. In another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/transactions/{idTransaction}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public ResponseEntity<TransactionResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idTransaction, @AuthenticationPrincipal Member loginMember) {

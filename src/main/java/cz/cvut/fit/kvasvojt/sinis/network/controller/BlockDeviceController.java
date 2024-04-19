@@ -86,6 +86,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
             description = "This endpoint will soft delete block device. I another words it will fill attribute related to deletion."
     )
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/block-devices/{blockDevicesId}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<BlockDeviceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long blockDevicesId, @AuthenticationPrincipal Member loginMember) {

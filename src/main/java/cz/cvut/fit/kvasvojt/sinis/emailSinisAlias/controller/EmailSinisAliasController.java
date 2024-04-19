@@ -56,6 +56,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
 
     @Operation(summary = "Delete email alias", description = "This endpoint will soft delete email alias. I another words it will fill attribute related to deletion.")
     @Override
+    @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/email-aliases/{idEmailAlias}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @emailSinisAliasService.getEntityById(#idEmailAlias).getMember().getIdMember())")
     public ResponseEntity<EmailSinisAliasResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idEmailAlias, @AuthenticationPrincipal Member loginMember) {

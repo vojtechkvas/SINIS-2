@@ -41,6 +41,7 @@ public class MembershipTypeController extends AbstractModelMapperController<Memb
             summary = "Update membership type",
             description = "This endpoint update membership type by id."
     )
+    @ResponseStatus(HttpStatus.OK)
     @PutMapping("/membership-types")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     ResponseEntity<MembershipTypeResponseDto> update(@Validated @RequestBody MembershipTypePutDto membershipTypePutDto) {
