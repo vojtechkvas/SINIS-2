@@ -7,11 +7,14 @@ import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.responses.ApiResponse;
 import io.swagger.v3.oas.models.servers.Server;
+import io.swagger.v3.oas.models.tags.Tag;
 import org.springdoc.core.customizers.OperationCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.method.HandlerMethod;
+
+import java.util.Arrays;
 
 @Configuration
 public class SpringDocConfiguration {
@@ -25,7 +28,18 @@ public class SpringDocConfiguration {
                         .description("Dokumentation for API endpoints for sinis")
                         .version("1.0.0")
                         .contact(new Contact().name("Vojtech Kvas").email("kvasvojt@cvut.cz")))
-                .addServersItem(new Server().url("https://sinis.sin.cvut.cz").description("Production Server"));
+                .addServersItem(new Server().url("https://sinis.sin.cvut.cz").description("Production Server"))
+                .tags(Arrays.asList(
+                        new Tag().name("Member").description("Groups all endpoints that are related to member."),
+                        new Tag().name("Network").description("Groups all endpoints that are related to network."),
+                        new Tag().name("Session").description("Groups all endpoints that are related to session."),
+                        new Tag().name("Fitness").description("Groups all endpoints that are related to fitness."),
+                        new Tag().name("Stuff").description("Groups all endpoints that are related to stuff."),
+                        new Tag().name("Email").description("Groups all endpoints that are related to email."),
+                        new Tag().name("Payment").description("Groups all endpoints that are related to payment."),
+                        new Tag().name("Printer").description("Groups all endpoints that are related to printer."),
+                        new Tag().name("Election").description("Groups all endpoints that are related to election.")
+                ));
     }
 
     @Bean
