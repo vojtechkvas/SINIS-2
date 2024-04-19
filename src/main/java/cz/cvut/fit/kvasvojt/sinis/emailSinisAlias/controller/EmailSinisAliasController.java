@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
-@Tag(name = "Email", description = "Groups all endpoints that are related to email.")
+@Tag(name = "Email")
 @RestController
 public class EmailSinisAliasController extends AbstractMemberController<EmailSinisAlias, EmailSinisAliasResponseDto, EmailSinisAliasCreateDto> {
 

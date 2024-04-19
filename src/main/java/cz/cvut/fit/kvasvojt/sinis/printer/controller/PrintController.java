@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
-@Tag(name = "Printer", description = "Groups all endpoints that are related to printer.")
+@Tag(name = "Printer")
 @RestController
 public class PrintController extends AbstractModelMapperController<Print, PrintResponseDto, PrintCreateDto> {
 

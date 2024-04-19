@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
-@Tag(name = "Member", description = "Groups all endpoints that are related to member.")
+@Tag(name = "Member")
 @RestController
 public class AddressController extends AbstractMemberController<Address, AddressResponseDto, AddressCreateDto> {
 

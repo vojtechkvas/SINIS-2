@@ -23,7 +23,7 @@ import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.time.LocalDateTime;
 
-@Tag(name = "Session", description = "Groups all endpoints that are related to session.")
+@Tag(name = "Session")
 @RestController
 public class SessionController extends AbstractModelMapperController<Session, SessionResponseDto, SessionCreateDto> {
 

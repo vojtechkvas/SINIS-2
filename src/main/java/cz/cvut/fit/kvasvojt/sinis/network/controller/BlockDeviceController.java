@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
-@Tag(name = "Network", description = "Groups all endpoints that are related to network.")
+@Tag(name = "Network")
 @RestController
 public class BlockDeviceController extends AbstractDeleteController<BlockDevice, BlockDeviceResponseDto, BlockDeviceCreateDto> {
 

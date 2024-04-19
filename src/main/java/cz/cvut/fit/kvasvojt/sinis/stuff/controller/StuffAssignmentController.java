@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
-@Tag(name = "Stuff", description = "Groups all endpoints that are related to stuff.")
+@Tag(name = "Stuff")
 @RestController
 public class StuffAssignmentController extends AbstractMemberController<StuffAssignment, StuffAssignmentResponseDto, StuffAssignmentCreateDto> {
 

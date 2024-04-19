@@ -32,7 +32,7 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @RestController
-@Tag(name = "Fitness", description = "Groups all endpoints that are related to fitness.")
+@Tag(name = "Fitness")
 public class FitnessCardController extends AbstractMemberController<FitnessCard, FitnessCardResponseDto, FitnessCardCreateDto> {
 
     private final FitnessCardService fitnessCardService;

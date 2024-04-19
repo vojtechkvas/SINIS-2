@@ -36,7 +36,7 @@ import java.nio.file.Files;
 import java.time.LocalDateTime;
 import java.util.Collection;
 
-@Tag(name = "Election", description = "Groups all endpoints that are related to election.")
+@Tag(name = "Election")
 @RestController
 public class CandidateController extends AbstractMemberController<Candidate, CandidateResponseDto, CandidateCreateDto> {
 
