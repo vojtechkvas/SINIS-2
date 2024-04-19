@@ -12,6 +12,9 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleAssignmentCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoleAssignmentResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -52,6 +55,9 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
             summary = "Create role assignment",
             description = "Create role assignment and link it to member."
     )
+    @ApiResponse(responseCode = "409", description = "Entity already deleted",
+            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n    \"message\": \"Member already owns this role.\"\n}")))
+
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/role-assignments")
     @PreAuthorize("@memberAuthorization.isRegistrarOfRole(authentication, #roleAssignmentCreateDto.getRole())")

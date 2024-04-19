@@ -12,6 +12,9 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.RoomAccommodation;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -54,6 +57,9 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
             summary = "Create room accommodation",
             description = "Create room accommodation and link it to member."
     )
+    @ApiResponse(responseCode = "409", description = "Entity already deleted",
+            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n    \"message\": \"Member with id = 55 already has room.\"\n}")))
+
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/room-accommodations")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")

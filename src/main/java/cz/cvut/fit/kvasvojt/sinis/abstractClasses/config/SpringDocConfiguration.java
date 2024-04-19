@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.config;
 
 
+import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.info.Contact;
@@ -8,6 +9,8 @@ import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.media.Content;
 import io.swagger.v3.oas.models.media.MapSchema;
 import io.swagger.v3.oas.models.responses.ApiResponse;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.servers.Server;
 import io.swagger.v3.oas.models.tags.Tag;
 import org.springdoc.core.customizers.OperationCustomizer;
@@ -15,7 +18,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.method.HandlerMethod;
 
 import java.util.Arrays;
@@ -44,7 +49,12 @@ public class SpringDocConfiguration {
                         new Tag().name("Payment").description("Groups all endpoints that are related to payment."),
                         new Tag().name("Printer").description("Groups all endpoints that are related to printer."),
                         new Tag().name("Election").description("Groups all endpoints that are related to election.")
-                ));
+                ))
+                .components(new Components().addSecuritySchemes("bearerAuth",
+                        new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")))
+                .addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
+
+
     }
 
     @Bean
@@ -55,15 +65,14 @@ public class SpringDocConfiguration {
             if (!shouldExcludeEndpoint(handlerMethod)) {
                 operation.getResponses().addApiResponse("401", new ApiResponse().description("Unauthorized"));
                 operation.getResponses().addApiResponse("403", new ApiResponse().description("Forbidden"));
+                operation.addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
             }
-            System.out.println(handlerMethod.getMethod());
-            //  System.out.println(     handlerMethod.()   );
-            System.out.println(handlerMethod.getResolvedFromHandlerMethod());
-            //    System.out.println(     operation.mapp   );
-            System.out.println(handlerMethod.getMethod());
-            System.out.println(operation.getOperationId());
 
-            if (handlerMethod.getMethod().isAnnotationPresent(PostMapping.class)) {
+
+            if (handlerMethod.getMethod().isAnnotationPresent(PostMapping.class) ||
+                    handlerMethod.getMethod().isAnnotationPresent(PutMapping.class) ||
+                    handlerMethod.getMethod().isAnnotationPresent(PatchMapping.class)
+            ) {
 
 
                 operation.getResponses().addApiResponse("400", new ApiResponse().description("Bad Request")
@@ -101,7 +110,7 @@ public class SpringDocConfiguration {
                 (path.equals("FacultyController") && methodName.equals("getAll")) ||
                 (path.equals("UniversityController") && methodName.equals("getAll")) ||
                 (path.equals("CountryController") && methodName.equals("getAll")) ||
-                //      (path.equals("AuthController") && methodName.equals("login")) ||
+                (path.equals("AuthController") && methodName.equals("login")) ||
                 (path.equals("ElectionTypeController") && methodName.equals("getAll")) ||
                 (path.equals("MemberController") && methodName.equals("addMember"));
     }

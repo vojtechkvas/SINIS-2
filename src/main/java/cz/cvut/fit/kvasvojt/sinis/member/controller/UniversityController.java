@@ -6,6 +6,9 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.University;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.UniversityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.UniversityResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -43,6 +46,12 @@ public class UniversityController extends AbstractModelMapperController<Universi
     )
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/universities")
+    @ApiResponse(responseCode = "409", description = "Entity already deleted",
+            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n" +
+                    "    \"detail\": \"Key (university)=(CVUT) already exists.\",\n" +
+                    "    \"message\": \"duplicate key value violates unique constraint \\\"university_university\\\"\"\n" +
+                    "}")))
+
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR')")
     public ResponseEntity<UniversityResponseDto> create(@Validated @RequestBody UniversityCreateDto universityCreateDto) {
 
