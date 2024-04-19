@@ -96,8 +96,8 @@ public class GlobalExceptionHandler {
         String error = errorMessage.substring(errorMessage.indexOf("[ERROR:") + 7, errorMessage.indexOf("Detail:"));
         String detail = errorMessage.substring(errorMessage.indexOf("Detail:") + 7, errorMessage.indexOf("]"));
 
-        response.put("ERROR", error.trim());
-        response.put("Detail", detail.trim());
+        response.put("message", error.trim());
+        response.put("detail", detail.trim());
         return response;
     }
 

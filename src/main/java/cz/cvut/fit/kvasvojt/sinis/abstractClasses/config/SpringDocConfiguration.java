@@ -5,6 +5,8 @@ import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Operation;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.media.Content;
+import io.swagger.v3.oas.models.media.MapSchema;
 import io.swagger.v3.oas.models.responses.ApiResponse;
 import io.swagger.v3.oas.models.servers.Server;
 import io.swagger.v3.oas.models.tags.Tag;
@@ -12,9 +14,12 @@ import org.springdoc.core.customizers.OperationCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.method.HandlerMethod;
 
 import java.util.Arrays;
+import java.util.HashMap;
 
 @Configuration
 public class SpringDocConfiguration {
@@ -45,9 +50,30 @@ public class SpringDocConfiguration {
     @Bean
     public OperationCustomizer customOperationCustomizer() {
         return (operation, handlerMethod) -> {
+
+
             if (!shouldExcludeEndpoint(handlerMethod)) {
                 operation.getResponses().addApiResponse("401", new ApiResponse().description("Unauthorized"));
                 operation.getResponses().addApiResponse("403", new ApiResponse().description("Forbidden"));
+            }
+            System.out.println(handlerMethod.getMethod());
+            //  System.out.println(     handlerMethod.()   );
+            System.out.println(handlerMethod.getResolvedFromHandlerMethod());
+            //    System.out.println(     operation.mapp   );
+            System.out.println(handlerMethod.getMethod());
+            System.out.println(operation.getOperationId());
+
+            if (handlerMethod.getMethod().isAnnotationPresent(PostMapping.class)) {
+
+
+                operation.getResponses().addApiResponse("400", new ApiResponse().description("Bad Request")
+                        .content(new Content().addMediaType(
+                                MediaType.APPLICATION_JSON_VALUE,
+                                new io.swagger.v3.oas.models.media.MediaType()
+                                        .schema(new MapSchema().example(new HashMap<String, String>() {{
+                                            put("key", "Reason why request body is invalid.");
+                                        }}))
+                        )));
             }
 
 
@@ -57,6 +83,17 @@ public class SpringDocConfiguration {
         };
     }
 
+/*
+    @Bean
+    public OpenApiCustomiser sortTagsAlphabetically() {
+        return openApi -> openApi.setTags(openApi.getTags()
+                .stream()
+                .sorted(Comparator.comparing(tag -> StringUtils.stripAccents(tag.getName())))
+                .collect(Collectors.toList()));
+    }
+
+*/
+
     private boolean shouldExcludeEndpoint(HandlerMethod handlerMethod) {
         String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();
         String methodName = handlerMethod.getMethod().getName();
@@ -64,7 +101,7 @@ public class SpringDocConfiguration {
                 (path.equals("FacultyController") && methodName.equals("getAll")) ||
                 (path.equals("UniversityController") && methodName.equals("getAll")) ||
                 (path.equals("CountryController") && methodName.equals("getAll")) ||
-                (path.equals("AuthController") && methodName.equals("login")) ||
+          //      (path.equals("AuthController") && methodName.equals("login")) ||
                 (path.equals("ElectionTypeController") && methodName.equals("getAll")) ||
                 (path.equals("MemberController") && methodName.equals("addMember"));
     }

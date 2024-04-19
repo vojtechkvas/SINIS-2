@@ -89,6 +89,10 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
             summary = "Delete member",
             description = "This endpoint will soft delete member. I another words it will fill attribute related to deletion."
     )
+    @ApiResponse(responseCode = "400",// description = "Entity not found",
+            content = @Content(schema = @Schema(example = "{\"deletedComment\": \"Delete comment cannot be blank.\"}")))
+
+
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @PatchMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarAndNotOwner(authentication, #idMember)")
