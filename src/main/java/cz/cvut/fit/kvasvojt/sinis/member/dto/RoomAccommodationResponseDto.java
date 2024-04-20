@@ -1,12 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class RoomAccommodationResponseDto extends RecordableDeleteEntityResponseDto {
+
+    @Schema(defaultValue = "88")
     private Long idRoomAccommodation;
     private MemberResponseDto member;
     private RoomDto room;

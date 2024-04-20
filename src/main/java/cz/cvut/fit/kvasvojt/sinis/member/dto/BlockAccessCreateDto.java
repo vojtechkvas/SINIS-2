@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.BlockAccessTypeEnum;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -14,12 +15,13 @@ import java.time.LocalDateTime;
 @Data
 public class BlockAccessCreateDto extends MemberCreateDto {
 
-    @NotNull(message = "blockAccessTypeEnum cannot be blank.")
+    @Schema(defaultValue = "NETWORK_ACCESS")
     private BlockAccessTypeEnum blockAccessType;
 
-    @NotBlank(message = "Message for block member cannot be blank.")
+    @Schema(defaultValue = "He complain too much.")
     private String messageForBlockMember;
 
+    @Schema(defaultValue = "2026-04-06T18:36:06")
     @NotNull(message = "Blocked end cannot be blank.")
     private LocalDateTime blockedEnd;
 

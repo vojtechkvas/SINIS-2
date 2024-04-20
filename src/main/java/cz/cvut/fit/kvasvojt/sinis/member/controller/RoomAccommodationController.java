@@ -12,6 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.RoomAccommodation;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomAccommodationResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -80,7 +81,9 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping(value = "/room-accommodations/{idRoomAccommodation}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @roomAccommodationService.getEntityById(#idRoomAccommodation).getMember().getIdMember())")
-    public ResponseEntity<RoomAccommodationResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idRoomAccommodation, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<RoomAccommodationResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                                 @Parameter(description = "The ID of the room accommodation to delete", example = "{{idRoomAccommodation}}", required = true) @PathVariable Long idRoomAccommodation,
+                                                                 @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idRoomAccommodation, loginMember);
     }
 

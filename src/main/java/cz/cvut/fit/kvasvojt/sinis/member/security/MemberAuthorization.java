@@ -7,7 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockAccessCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.ChangePasswordPatchDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberCreateDto;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberPutDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberUpdateDto;
 import cz.cvut.fit.kvasvojt.sinis.security.MyAuthorization;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
@@ -36,14 +36,14 @@ public class MemberAuthorization extends MyAuthorization {
         return isGodAdminOrOwner(authentication, idMember);
     }
 
-    public boolean updateMember(Authentication authentication, MemberPutDto memberPutDto, Member member) {
+    public boolean updateMember(Authentication authentication, MemberUpdateDto memberUpdateDto, Member member) {
 
-        if (!memberPutDto.getIdentityCheck() && !member.getIdentityCheck()) {
+        if (!memberUpdateDto.getIdentityCheck() && !member.getIdentityCheck()) {
             return isRegistrarOrOwner(authentication, member.getIdMember());
         }
 
 
-        if (memberPutDto.getIdentityCheck() && !member.getIdentityCheck()) {
+        if (memberUpdateDto.getIdentityCheck() && !member.getIdentityCheck()) {
             return authentication.getAuthorities().stream()
                     .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString()));
         }

@@ -12,6 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -71,7 +72,9 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/associate-faculties/{idAssociateFaculty}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAssociateFaculty).getMember().getIdMember() )")
-    public ResponseEntity<AssociateFacultyResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idAssociateFaculty, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<AssociateFacultyResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                                @Parameter(description = "The ID of the associate faculty to delete", example = "{{idAssociateFaculty}}", required = true) @PathVariable Long idAssociateFaculty,
+                                                                @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idAssociateFaculty, loginMember);
     }
 

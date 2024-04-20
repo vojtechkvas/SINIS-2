@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.*;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -63,7 +64,9 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
-    ResponseEntity<MemberAllResponseDto> getById(@PathVariable Long idMember) {
+    ResponseEntity<MemberAllResponseDto> getById(
+            @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember
+            ) {
         Member member = this.memberService.getEntityById(idMember);
 
         return new ResponseEntity<>(convertToAllDto(member), HttpStatus.OK);
@@ -97,7 +100,9 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarAndNotOwner(authentication, #idMember)")
-    public ResponseEntity<MemberAllResponseDto> deletionRequest(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<MemberAllResponseDto> deletionRequest(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                                @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
+                                                                @AuthenticationPrincipal Member loginMember) {
 
         Member deleteMember = this.memberService.getEntityById(idMember);
         deleteMember = this.memberService.deleteRequest(loginMember, recordableDeleteEntityCreateDto.getDeletedComment(), deleteMember);
@@ -113,7 +118,9 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/members/{idMember}/passwords")
     @PreAuthorize("@memberAuthorization.changePassword(authentication, #changePasswordPatchDto, #idMember)")
-    public ResponseEntity<MemberResponseDto> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<MemberResponseDto> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto,
+                                                            @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
+                                                            @AuthenticationPrincipal Member loginMember) {
 
         Member updateMember = this.memberService.getEntityById(idMember);
 
@@ -131,7 +138,9 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember))")
-    public ResponseEntity<MemberAllResponseDto> update(@Validated @RequestBody MemberPutDto updateMemberDto, @PathVariable Long idMember, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<MemberAllResponseDto> update(@Validated @RequestBody MemberUpdateDto updateMemberDto,
+                                                       @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
+                                                       @AuthenticationPrincipal Member loginMember) {
 
         Member member = this.memberService.getEntityById(idMember);
 
@@ -176,10 +185,10 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     }
 
 
-    private Member convertToEntityUpdate(Member member, MemberPutDto memberPutDto, Member identityCheckBy) {
-        Member newMember = convertToEntityUpdate(member, memberPutDto);
+    private Member convertToEntityUpdate(Member member, MemberUpdateDto memberUpdateDto, Member identityCheckBy) {
+        Member newMember = convertToEntityUpdate(member, memberUpdateDto);
 
-        if (memberPutDto.getIdentityCheck()) {
+        if (memberUpdateDto.getIdentityCheck()) {
             newMember.setIdentityCheckBy(identityCheckBy);
             newMember.setIdentityCheck(true);
             newMember.setIdentityCheckAt(LocalDateTime.now());
@@ -190,17 +199,17 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
         return newMember;
     }
 
-    private Member convertToEntityUpdate(Member member, MemberPutDto memberPutDto) {
-        Country country = this.countryService.getByCountryShort(memberPutDto.getCountryShort());
+    private Member convertToEntityUpdate(Member member, MemberUpdateDto memberUpdateDto) {
+        Country country = this.countryService.getByCountryShort(memberUpdateDto.getCountryShort());
 
         String passwordOld = member.getPassword();
 
-        modelMapper.map(memberPutDto, member);
+        modelMapper.map(memberUpdateDto, member);
 
-        if (memberPutDto.getPassword() == null || memberPutDto.getPassword().isBlank()) {
+        if (memberUpdateDto.getPassword() == null || memberUpdateDto.getPassword().isBlank()) {
             member.setPassword(passwordOld);
         } else {
-            member.setPassword(passwordEncoder.encode(memberPutDto.getPassword()));
+            member.setPassword(passwordEncoder.encode(memberUpdateDto.getPassword()));
         }
 
         member.setCountry(country);

@@ -12,6 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -75,7 +76,9 @@ public class AddressController extends AbstractMemberController<Address, Address
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/addresses/{idAddress}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAddress).getMember().getIdMember() )")
-    public ResponseEntity<AddressResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idAddress, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<AddressResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                       @Parameter(description = "The ID of the address to delete", example = "{{idAddress}}", required = true) @PathVariable Long idAddress,
+                                                       @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idAddress, loginMember);
     }
 

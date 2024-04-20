@@ -10,6 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockAccessCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.BlockAccessResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -70,7 +71,9 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/block-accesses/{idBlockMembership}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @blockAccessService.getEntityById(#idBlockMembership).getMember().getIdMember() )")
-    public ResponseEntity<BlockAccessResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idBlockMembership, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<BlockAccessResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                           @Parameter(description = "The ID of the block membership to delete", example = "{{idBlockMembership}}", required = true) @PathVariable Long idBlockMembership,
+                                                           @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idBlockMembership, loginMember);
     }
 
