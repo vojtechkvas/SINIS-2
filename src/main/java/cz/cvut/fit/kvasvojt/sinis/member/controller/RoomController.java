@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.member.controller;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.member.business.RoomService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Room;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
@@ -16,7 +16,7 @@ import java.util.Collection;
 
 @Tag(name = "Member")
 @RestController
-public class RoomController extends AbstractModelMapperController<Room, RoomDto, RoomDto> {
+public class RoomController extends AbstractModelMapperController<Room, RoomResponseDto, RoomResponseDto> {
 
     private final RoomService roomService;
 
@@ -31,7 +31,7 @@ public class RoomController extends AbstractModelMapperController<Room, RoomDto,
     )
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/rooms")
-    public Collection<RoomDto> getAll() {
+    public Collection<RoomResponseDto> getAll() {
         return convertManyToDTO(roomService.getAll());
     }
 
@@ -41,7 +41,7 @@ public class RoomController extends AbstractModelMapperController<Room, RoomDto,
     }
 
     @Override
-    protected Class<RoomDto> getDtoClass() {
-        return RoomDto.class;
+    protected Class<RoomResponseDto> getDtoClass() {
+        return RoomResponseDto.class;
     }
 }

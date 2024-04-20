@@ -12,6 +12,6 @@ public class RoomAccommodationResponseDto extends RecordableDeleteEntityResponse
     @Schema(defaultValue = "88")
     private Long idRoomAccommodation;
     private MemberResponseDto member;
-    private RoomDto room;
+    private RoomResponseDto room;
 
 }

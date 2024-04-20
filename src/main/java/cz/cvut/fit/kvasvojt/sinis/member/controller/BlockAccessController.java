@@ -36,7 +36,7 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
     }
 
     @Operation(
-            summary = "Get all block accesses faculties related to member",
+            summary = "Get all block accesses related to member",
             description = "This endpoint return block accesses related to member. Endpoint can filter out deleted block accesses."
     )
     @Override
@@ -70,7 +70,7 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/block-accesses/{idBlockAccess}")
-    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @blockAccessService.getEntityById(#idBlockMembership).getMember().getIdMember() )")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @blockAccessService.getEntityById(#idBlockAccess).getMember().getIdMember() )")
     public ResponseEntity<BlockAccessResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
                                                            @Parameter(description = "The ID of the block membership to delete", example = "{{idBlockAccess}}", required = true) @PathVariable Long idBlockAccess,
                                                            @AuthenticationPrincipal Member loginMember) {
