@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.network.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -14,13 +15,16 @@ import java.time.LocalDateTime;
 @Data
 public class BlockDeviceCreateDto extends RecordableEntityCreateDto {
 
+    @Schema(example = "{{idDevice}}")
     @Positive(message = "idDevice must be a positive integer.")
     @NotNull(message = "idDevice cannot be blank.")
     private Long idDevice;
 
+    @Schema(example = "Stop using torrents.")
     @NotBlank(message = "Message for block member cannot be blank.")
     private String messageForBlockMember;
 
+    @Schema(example = "2026-08-15T18:36:06")
     @NotNull(message = "Blocked end cannot be blank.")
     private LocalDateTime blockedEnd;
 

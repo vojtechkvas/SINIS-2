@@ -17,11 +17,13 @@ import java.net.InetAddress;
 public class DeviceService extends AbstractMemberService<Device> {
 
     @Value("${network.number_of_active_devices_per_user}")
-    private int numberOfDevices;
+    private int numberOfActiveDevicesPerUser;
+
     @Value("${network.free_internet_access_after_pre_registration}")
-    private int freeInternetAccessAfterPreRegistration;
+    private int freeAccessAfterPreRegistration;
+
     @Value("${network.free_internet_access_after_identity_check}")
-    private int freeInternetAccessIdentityCheck;
+    private int freeAccessAfterIdentityCheck;
 
     private final DeviceRepository deviceRepository;
 
@@ -37,7 +39,7 @@ public class DeviceService extends AbstractMemberService<Device> {
 
     public Iterable<Device> getValid(Boolean isValid) {
         if (isValid) {
-            return deviceRepository.findValid(MembershipTypeEnum.BASIC_MEMBERSHIP, BlockAccessTypeEnum.NETWORK_ACCESS, freeInternetAccessAfterPreRegistration, freeInternetAccessIdentityCheck);
+            return deviceRepository.findValid(MembershipTypeEnum.BASIC_MEMBERSHIP, BlockAccessTypeEnum.NETWORK_ACCESS, freeAccessAfterPreRegistration, freeAccessAfterIdentityCheck);
         } else {
             return getAll();
         }
@@ -55,8 +57,8 @@ public class DeviceService extends AbstractMemberService<Device> {
     @Override
     public Device create(Device device) {
 
-        if (deviceRepository.numberOfActiveDevices(device.getMember()) >= numberOfDevices) {
-            throw new NumberOfActiveDevicesExceededException("Member already exceeded maximum of assigned devices. Maximum is " + numberOfDevices + ".");
+        if (deviceRepository.numberOfActiveDevices(device.getMember()) >= numberOfActiveDevicesPerUser) {
+            throw new NumberOfActiveDevicesExceededException("Member already exceeded maximum of assigned devices. Maximum is " + numberOfActiveDevicesPerUser + ".");
         }
 
 

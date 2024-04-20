@@ -10,6 +10,10 @@ import cz.cvut.fit.kvasvojt.sinis.network.domain.Socket;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SocketCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SocketResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -50,6 +54,7 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
             summary = "Create socket",
             description = "Create socket"
     )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/sockets")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
@@ -68,10 +73,13 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
-    @PatchMapping("/sockets/{socketId}")
+
+    @PatchMapping("/sockets/{isSocket}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<SocketResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long socketId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(recordableDeleteEntityCreateDto, socketId, loginMember);
+    public ResponseEntity<SocketResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                      @Parameter(description = "The ID of the socket to delete", example = "{{isSocket}}", required = true)      @PathVariable Long isSocket,
+                                                      @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, isSocket, loginMember);
     }
 
     @Override

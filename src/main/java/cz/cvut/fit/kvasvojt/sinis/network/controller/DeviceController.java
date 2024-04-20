@@ -12,6 +12,10 @@ import cz.cvut.fit.kvasvojt.sinis.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -65,6 +69,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
             description = "Create devices and link it to member."
     )
     @ResponseStatus(HttpStatus.CREATED)
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @PostMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #deviceCreateDto.getIdMember() )")
     public ResponseEntity<DeviceResponseDto> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -82,10 +87,12 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
-    @PatchMapping("/devices/{deviceId}")
-    @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#deviceId).getMember().getIdMember())")
-    public ResponseEntity<DeviceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long deviceId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(recordableDeleteEntityCreateDto, deviceId, loginMember);
+    @PatchMapping("/devices/{idDevice}")
+    @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#idDevice).getMember().getIdMember())")
+    public ResponseEntity<DeviceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                      @Parameter(description = "The ID of the device to delete", example = "{{idDevice}}", required = true) @PathVariable Long idDevice,
+                                                      @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idDevice, loginMember);
     }
 
     @Override

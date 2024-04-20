@@ -28,7 +28,10 @@ public class IpAddressController extends AbstractModelMapperController<IpAddress
         this.ipAddressService = ipAddressService;
     }
 
-
+    @Operation(
+            summary = "Get all ip address",
+            description = "Get all ip address, possibly link to device"
+    )
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/ip-addresses")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")

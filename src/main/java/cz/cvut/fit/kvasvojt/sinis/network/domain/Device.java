@@ -30,7 +30,7 @@ public class Device extends RecordableMember {
     @Column(name = "type", nullable = false)
     private DeviceTypeEnum type;
 
-    @Column(name = "ipv6", columnDefinition = "inet", nullable = false)
+    @Column(name = "ipv6", columnDefinition = "inet")
     private InetAddress ipv6;
 
     @Column(name = "dns", length = 256)

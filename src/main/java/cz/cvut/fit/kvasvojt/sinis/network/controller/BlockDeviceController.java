@@ -11,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.BlockDeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.BlockDeviceResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -69,6 +70,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
             summary = "Create block device",
             description = "Create block device and link it to device."
     )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/block-devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#blockDeviceCreateDto.getIdDevice()).getMember().getIdMember() )")
@@ -87,10 +89,13 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
-    @PatchMapping("/block-devices/{blockDevicesId}")
+
+    @PatchMapping("/block-devices/{idBlockDevice}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<BlockDeviceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long blockDevicesId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(recordableDeleteEntityCreateDto, blockDevicesId, loginMember);
+    public ResponseEntity<BlockDeviceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                           @Parameter(description = "The ID of the block device to delete", example = "{{idBlockDevice}}", required = true)    @PathVariable Long idBlockDevice,
+                                                           @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idBlockDevice, loginMember);
     }
 
     @Override

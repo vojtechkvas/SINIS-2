@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.domain.Switch;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SwitchCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.SwitchResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -66,7 +67,9 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/switches/{idSwitch}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<SwitchResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idSwitch, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<SwitchResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                      @Parameter(description = "The ID of the switch to delete", example = "{{idSwitch}}", required = true) @PathVariable Long idSwitch,
+                                                      @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idSwitch, loginMember);
     }
 

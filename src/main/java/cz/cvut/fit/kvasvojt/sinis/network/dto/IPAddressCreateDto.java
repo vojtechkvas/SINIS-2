@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.network.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
 import lombok.Data;
 
@@ -9,6 +10,7 @@ import java.net.InetAddress;
 @Data
 public class IPAddressCreateDto {
 
+    @Schema(defaultValue = "147.32.110.4")
     private InetAddress ipv4;
 
     @AssertTrue(message = "IPv4 address must be valid.")

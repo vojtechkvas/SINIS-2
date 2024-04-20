@@ -11,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.PortCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.PortResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -74,10 +75,13 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
-    @PatchMapping("/ports/{portId}")
+
+    @PatchMapping("/ports/{idPort}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public ResponseEntity<PortResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long portId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(recordableDeleteEntityCreateDto, portId, loginMember);
+    public ResponseEntity<PortResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                    @Parameter(description = "The ID of the port to delete", example = "{{idPort}}", required = true)      @PathVariable Long idPort,
+                                                    @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idPort, loginMember);
     }
 
     @Override
