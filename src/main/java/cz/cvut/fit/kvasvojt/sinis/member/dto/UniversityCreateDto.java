@@ -8,12 +8,12 @@ import lombok.Data;
 public class UniversityCreateDto {
 
 
-    @Schema(defaultValue = "CVUT {{$randomCity}}")
+    @Schema(defaultValue = "CVUT {{countryShort3Chars}}")
     @NotBlank(message = "University cannot be blank")
     private String university;
 
 
-    @Schema(defaultValue = "CVUT {{$randomCity}}")
+    @Schema(defaultValue = "CVUT {{countryShort3Chars}}")
     @NotBlank(message = "University english cannot be blank")
     private String universityEn;
 }

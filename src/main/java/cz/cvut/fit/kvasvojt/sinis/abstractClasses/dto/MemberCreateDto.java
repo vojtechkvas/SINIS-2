@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class MemberCreateDto extends RecordableEntityCreateDto {
 
-    @Schema(defaultValue = "10")
+    @Schema(defaultValue = "7227")
     @NotNull(message = "idMember cannot be blank.")
     private Long idMember;
 }

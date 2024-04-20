@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class AssociateFacultyCreateDto extends MemberCreateDto {
 
-    @Schema(defaultValue = "100")
+    @Schema(defaultValue = "1")
     @Positive(message = "idFaculty must be a positive integer.")
     @NotNull(message = "idFaculty cannot be blank.")
     private Long idFaculty;

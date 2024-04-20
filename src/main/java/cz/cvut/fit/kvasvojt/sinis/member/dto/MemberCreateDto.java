@@ -29,7 +29,7 @@ public class MemberCreateDto {
             message = "Password must contain at least one digit, one lowercase letter, one uppercase letter, and be at least 8 characters long.")
     private String password;
 
-    @Schema(defaultValue = "{{randomEmail}}")
+    @Schema(defaultValue = "{{$randomEmail}}")
     @NotBlank(message = "Active email cannot be blank")
     @Email(message = "Invalid email")
     private String activeEmail;

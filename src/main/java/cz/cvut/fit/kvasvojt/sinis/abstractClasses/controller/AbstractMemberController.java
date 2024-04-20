@@ -27,10 +27,13 @@ public abstract class AbstractMemberController<Entity extends RecordableMember, 
         this.memberService = memberService;
     }
 
-    @Parameter(name = "idMember", description = "ID of the Member")
+    @Parameter(name = "idMember", description = "ID of the Member", example = "{{idMember}}")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 520 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
-    public Collection<ResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<ResponseDto> getAllByMemberId(
+        //    @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
+            @PathVariable Long idMember,
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(getService().getByMemberId(idMember, isNotDeleted));
     }
 

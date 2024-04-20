@@ -69,12 +69,12 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
-    @PatchMapping("/block-accesses/{idBlockMembership}")
+    @PatchMapping("/block-accesses/{idBlockAccess}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @blockAccessService.getEntityById(#idBlockMembership).getMember().getIdMember() )")
     public ResponseEntity<BlockAccessResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                           @Parameter(description = "The ID of the block membership to delete", example = "{{idBlockMembership}}", required = true) @PathVariable Long idBlockMembership,
+                                                           @Parameter(description = "The ID of the block membership to delete", example = "{{idBlockAccess}}", required = true) @PathVariable Long idBlockAccess,
                                                            @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(recordableDeleteEntityCreateDto, idBlockMembership, loginMember);
+        return super.deletion(recordableDeleteEntityCreateDto, idBlockAccess, loginMember);
     }
 
     @Override

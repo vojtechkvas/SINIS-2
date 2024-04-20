@@ -24,7 +24,7 @@ public class MemberResponseDto {
     @Schema(defaultValue = "true")
     private Boolean identityCheck;
 
-    @Schema(defaultValue = "Harvey_Gerhold@hotmail.com")
+    @Schema(defaultValue = "{{$randomEmail}}")
     private String activeEmail;
 
     @Schema(defaultValue = "ENG")
