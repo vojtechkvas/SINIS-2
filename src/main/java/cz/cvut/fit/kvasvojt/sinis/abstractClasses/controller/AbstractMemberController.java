@@ -31,7 +31,7 @@ public abstract class AbstractMemberController<Entity extends RecordableMember, 
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 520 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     public Collection<ResponseDto> getAllByMemberId(
-        //    @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
+            //    @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
             @PathVariable Long idMember,
             @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(getService().getByMemberId(idMember, isNotDeleted));

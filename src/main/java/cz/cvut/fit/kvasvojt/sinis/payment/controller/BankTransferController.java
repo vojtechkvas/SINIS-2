@@ -73,7 +73,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
     @PatchMapping("/bank-transfers/{idBankTransfer}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<BankTransferResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                            @Parameter(description = "The ID of the BankTransfer to delete", example = "{{idBankTransfer}}", required = true)   @PathVariable Long idBankTransfer,
+                                                            @Parameter(description = "The ID of the BankTransfer to delete", example = "{{idBankTransfer}}", required = true) @PathVariable Long idBankTransfer,
                                                             @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idBankTransfer, loginMember);
     }

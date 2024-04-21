@@ -40,7 +40,7 @@ public class ResourceCreateDto extends RecordableEntityCreateDto {
 
     @AssertTrue(message = "Price begin must be in the future.")
     public boolean isPriceBeginInFuture() {
-       return priceBegin.isAfter(LocalDateTime.now());
+        return priceBegin.isAfter(LocalDateTime.now());
     }
     /**/
 }

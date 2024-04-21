@@ -74,7 +74,7 @@ public class TransactionController extends AbstractMemberController<Transaction,
     @PatchMapping("/transactions/{idTransaction}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public ResponseEntity<TransactionResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                           @Parameter(description = "The ID of the Transaction to delete", example = "{{idTransaction}}", required = true)      @PathVariable Long idTransaction,
+                                                           @Parameter(description = "The ID of the Transaction to delete", example = "{{idTransaction}}", required = true) @PathVariable Long idTransaction,
                                                            @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idTransaction, loginMember);
     }

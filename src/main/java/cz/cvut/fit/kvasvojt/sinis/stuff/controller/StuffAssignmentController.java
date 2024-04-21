@@ -78,7 +78,7 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/stuff-assignments/{idStuffAssignment}")
     public ResponseEntity<StuffAssignmentResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                               @Parameter(description = "The ID of the StuffAssignment to delete", example = "{{idStuffAssignment}}", required = true)      @PathVariable Long idStuffAssignment,
+                                                               @Parameter(description = "The ID of the StuffAssignment to delete", example = "{{idStuffAssignment}}", required = true) @PathVariable Long idStuffAssignment,
                                                                @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idStuffAssignment, loginMember);
     }

@@ -1,10 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import io.swagger.v3.oas.annotations.media.Schema;
 
 @EqualsAndHashCode(callSuper = true)
 @Data

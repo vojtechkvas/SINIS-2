@@ -100,6 +100,7 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
 
     @Operation(summary = "Create candidate", description = "Create candidate and link it to member.")
     @Transactional
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/candidates")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getNotDeletedEntityById(#idElection))")

@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.election.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -14,11 +15,14 @@ import java.util.List;
 @Data
 public class VoteCreateDto extends RecordableEntityCreateDto {
 
+    @Schema(example = "[{{idCandidate}}]")
     private List<Long> candidates = new ArrayList<>();
 
+    @Schema(example = "{{idElection}}")
     @Positive(message = "idElection must be a positive integer.")
     private Long idElection;
 
+    @Schema(example = "{{idMember}}")
     @Positive(message = "idMember must be a positive integer.")
     @NotNull(message = "idMember cannot be blank.")
     private Long idMember;

@@ -93,7 +93,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     @PatchMapping("/block-devices/{idBlockDevice}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<BlockDeviceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                           @Parameter(description = "The ID of the block device to delete", example = "{{idBlockDevice}}", required = true)    @PathVariable Long idBlockDevice,
+                                                           @Parameter(description = "The ID of the block device to delete", example = "{{idBlockDevice}}", required = true) @PathVariable Long idBlockDevice,
                                                            @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idBlockDevice, loginMember);
     }

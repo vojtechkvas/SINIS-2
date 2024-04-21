@@ -90,7 +90,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     @PutMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto,
-                                                          @Parameter(description = "The ID of the CreditCardPayment to delete", example = "{{idCreditCardPayment}}", required = true)        @PathVariable Long idCreditCardPayment,
+                                                          @Parameter(description = "The ID of the CreditCardPayment to delete", example = "{{idCreditCardPayment}}", required = true) @PathVariable Long idCreditCardPayment,
                                                           @AuthenticationPrincipal Member loginMember) {
 
         CreditCard existingCreditCard = this.creditCardService.getNotDeletedEntityById(idCreditCardPayment);

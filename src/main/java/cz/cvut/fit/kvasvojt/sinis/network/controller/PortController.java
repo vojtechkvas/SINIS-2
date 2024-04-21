@@ -79,7 +79,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
     @PatchMapping("/ports/{idPort}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<PortResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                    @Parameter(description = "The ID of the port to delete", example = "{{idPort}}", required = true)      @PathVariable Long idPort,
+                                                    @Parameter(description = "The ID of the port to delete", example = "{{idPort}}", required = true) @PathVariable Long idPort,
                                                     @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPort, loginMember);
     }

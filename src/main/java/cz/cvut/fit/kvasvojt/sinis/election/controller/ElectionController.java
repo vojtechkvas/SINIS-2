@@ -56,6 +56,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
 
     @Operation(summary = "Create election", description = "Create election and link it to member.")
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/elections")
     @PreAuthorize("@electionAuthorization.isChairMan(authentication)")

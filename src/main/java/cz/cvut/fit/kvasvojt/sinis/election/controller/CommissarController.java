@@ -7,7 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.business.CommissarService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Election;
-import cz.cvut.fit.kvasvojt.sinis.election.dto.CommisarCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.election.dto.CommissarCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.CommissarResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Election")
 @RestController
-public class CommissarController extends AbstractMemberController<Commissar, CommissarResponseDto, CommisarCreateDto> {
+public class CommissarController extends AbstractMemberController<Commissar, CommissarResponseDto, CommissarCreateDto> {
 
 
     private final CommissarService commissarService;
@@ -49,12 +49,13 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
 
 
     @Operation(summary = "Create commissar", description = "Create commissar and link it to member.")
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/commissars")
-    @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#commisarCreateDto.getIdElection()))")
-    public ResponseEntity<CommissarResponseDto> create(@Validated @RequestBody CommisarCreateDto commisarCreateDto, @AuthenticationPrincipal Member loginMember) {
+    @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#commissarCreateDto.getIdElection()))")
+    public ResponseEntity<CommissarResponseDto> create(@Validated @RequestBody CommissarCreateDto commissarCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        Commissar newCommissar = convertToEntity(commisarCreateDto, loginMember);
+        Commissar newCommissar = convertToEntity(commissarCreateDto, loginMember);
         newCommissar = this.commissarService.create(newCommissar);
 
         return new ResponseEntity<>(convertToDto(newCommissar), HttpStatus.CREATED);
@@ -75,11 +76,11 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
     }
 
     @Override
-    protected Commissar convertToEntity(CommisarCreateDto commisarCreateDto, Member loginMember) {
+    protected Commissar convertToEntity(CommissarCreateDto commissarCreateDto, Member loginMember) {
 
-        Election election = this.electionService.getNotDeletedEntityById(commisarCreateDto.getIdElection());
+        Election election = this.electionService.getNotDeletedEntityById(commissarCreateDto.getIdElection());
 
-        Commissar newCommissar = super.convertToEntity(commisarCreateDto, loginMember);
+        Commissar newCommissar = super.convertToEntity(commissarCreateDto, loginMember);
         newCommissar.setElection(election);
 
         return newCommissar;

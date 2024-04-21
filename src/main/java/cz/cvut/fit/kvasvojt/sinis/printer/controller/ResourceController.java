@@ -69,7 +69,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     @PatchMapping("/printer-resources/{idPrinterResource}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public ResponseEntity<ResourceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                        @Parameter(description = "The ID of the PrinterResource to delete", example = "{{idPrinterResource}}", required = true)      @PathVariable Long idPrinterResource,
+                                                        @Parameter(description = "The ID of the PrinterResource to delete", example = "{{idPrinterResource}}", required = true) @PathVariable Long idPrinterResource,
                                                         @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPrinterResource, loginMember);
     }
