@@ -12,6 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -70,6 +71,7 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     }
 
     @Operation(summary = "Create fitness card", description = "Create fitness card and add it to member.")
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\": \"Member already owns valid fitness card.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/fitness-cards")
@@ -85,10 +87,12 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     @Operation(summary = "Delete fitness card", description = "This endpoint will soft delete fitness card. In another words it will fill attribute related to deletion.")
     @Override
     @ResponseStatus(HttpStatus.OK)
-    @PatchMapping("/fitness-cards/{idFitnessCards}")
-    @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, @fitnessCardService.getEntityById(#idFitnessCards).getMember().getIdMember())")
-    public ResponseEntity<FitnessCardResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idFitnessCards, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(recordableDeleteEntityCreateDto, idFitnessCards, loginMember);
+    @PatchMapping("/fitness-cards/{idFitnessCard}")
+    @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, @fitnessCardService.getEntityById(#idFitnessCard).getMember().getIdMember())")
+    public ResponseEntity<FitnessCardResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                           @Parameter(description = "The ID of the FitnessCard to delete", example = "{{idFitnessCard}}", required = true)     @PathVariable Long idFitnessCard,
+                                                           @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idFitnessCard, loginMember);
     }
 
     @Override

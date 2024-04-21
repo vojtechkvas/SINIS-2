@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -9,6 +10,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class FitnessCardCreateDto extends MemberCreateDto {
 
+    @Schema(example = "{{randomChars}}")
     @NotBlank(message = "Card print cannot be blank.")
     private String cardPrint;
 
