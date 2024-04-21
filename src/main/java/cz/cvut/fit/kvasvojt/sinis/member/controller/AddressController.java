@@ -13,6 +13,9 @@ import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AddressResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -55,6 +58,7 @@ public class AddressController extends AbstractMemberController<Address, Address
             summary = "Create address",
             description = "Create address and add it to member."
     )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/addresses")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #addressCreateDto)")

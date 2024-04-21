@@ -13,6 +13,9 @@ import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.AssociateFacultyResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -53,6 +56,7 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
             summary = "Create associate faculty",
             description = "Create associate faculty and link it to member."
     )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/associate-faculties")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #associateFacultyCreateDto)")

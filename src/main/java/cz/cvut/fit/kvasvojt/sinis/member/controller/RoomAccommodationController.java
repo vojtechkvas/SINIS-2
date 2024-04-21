@@ -60,7 +60,7 @@ public class RoomAccommodationController extends AbstractMemberController<RoomAc
     )
     @ApiResponse(responseCode = "409", description = "Entity already deleted",
             content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n    \"message\": \"Member with id = 55 already has room.\"\n}")))
-
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/room-accommodations")
     @PreAuthorize("@memberAuthorization.isRegistrar(authentication)")
