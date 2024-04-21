@@ -10,6 +10,10 @@ import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.dto.EmailSinisAliasResponseDto
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -42,6 +46,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
     }
 
     @Operation(summary = "Create email alias", description = "Create email alias and add it to member.")
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/email-aliases")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #emailSinisAliasCreateDto.getIdMember())")
@@ -59,7 +64,9 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/email-aliases/{idEmailAlias}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @emailSinisAliasService.getEntityById(#idEmailAlias).getMember().getIdMember())")
-    public ResponseEntity<EmailSinisAliasResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idEmailAlias, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<EmailSinisAliasResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                               @Parameter(description = "The ID of the EmailAlias to delete", example = "{{idEmailAlias}}", required = true) @PathVariable Long idEmailAlias,
+                                                               @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idEmailAlias, loginMember);
     }
 
