@@ -57,14 +57,14 @@ dependencies {
         exclude group: 'commons-logging', module: 'commons-logging'
     }
 
- //   implementation 'org.springdoc:springdoc-openapi-core:1.0.0'
+    //  implementation 'org.springdoc:springdoc-openapi-core:1.0.0'
 
  implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
  //   implementation 'org.springdoc:springdoc-openapi-starter-webmvc-api:2.5.0'
   //  implementation 'org.springdoc:springdoc-openapi-webflux-ui:2.5.0'
 
-   // implementation 'org.springdoc:springdoc-openapi-core:1.6.4'
-  //  implementation 'org.springdoc:springdoc-openapi-core:1.6.5' // Use the appropriate version
+    //  implementation 'org.springdoc:springdoc-openapi-core:1.6.4'
+     implementation 'org.springdoc:springdoc-openapi-core:1.6.5' // Use the appropriate version
 
 }
 

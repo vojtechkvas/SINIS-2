@@ -90,7 +90,7 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     @PatchMapping("/fitness-cards/{idFitnessCard}")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, @fitnessCardService.getEntityById(#idFitnessCard).getMember().getIdMember())")
     public ResponseEntity<FitnessCardResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                           @Parameter(description = "The ID of the FitnessCard to delete", example = "{{idFitnessCard}}", required = true)     @PathVariable Long idFitnessCard,
+                                                           @Parameter(description = "The ID of the FitnessCard to delete", example = "{{idFitnessCard}}", required = true) @PathVariable Long idFitnessCard,
                                                            @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idFitnessCard, loginMember);
     }

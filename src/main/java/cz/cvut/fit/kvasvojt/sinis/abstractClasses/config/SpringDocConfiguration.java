@@ -13,6 +13,7 @@ import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.servers.Server;
 import io.swagger.v3.oas.models.tags.Tag;
+import org.apache.commons.lang3.StringUtils;
 import org.springdoc.core.customizers.OperationCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,9 +23,11 @@ import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.method.HandlerMethod;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
-import java.util.Arrays;
-import java.util.HashMap;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Configuration
 public class SpringDocConfiguration {
@@ -94,14 +97,27 @@ public class SpringDocConfiguration {
 
 /*
     @Bean
-    public OpenApiCustomiser sortTagsAlphabetically() {
-        return openApi -> openApi.setTags(openApi.getTags()
-                .stream()
-                .sorted(Comparator.comparing(tag -> StringUtils.stripAccents(tag.getName())))
-                .collect(Collectors.toList()));
-    }
+    public OpenApiCustomiser sort() {
+        return openApi -> {
+            // Define a predefined map for custom sorting
+            Map<String, String> pathOrderMap = new LinkedHashMap<>();
+            pathOrderMap.put("/api/path1", "Path 1 Description");
+            pathOrderMap.put("/api/path2", "Path 2 Description");
+            // Add more paths and descriptions as needed
 
+            // Reorder paths according to the predefined map
+            openApi.getPaths().keySet().retainAll(pathOrderMap.keySet());
+            openApi.getPaths().keySet().forEach(openApi.getPaths()::remove);
+            pathOrderMap.forEach((path, description) -> openApi.getPaths().put(path, new PathItem()));
+
+            // Set description for each path
+            pathOrderMap.forEach((path, description) -> {
+                openApi.getPaths().get(path).setDescription(description);
+            });
+        };
+    }
 */
+/**/
 
     private boolean shouldExcludeEndpoint(HandlerMethod handlerMethod) {
         String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();

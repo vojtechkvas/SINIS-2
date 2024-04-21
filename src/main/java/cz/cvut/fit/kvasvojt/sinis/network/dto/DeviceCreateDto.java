@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.network.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
@@ -50,7 +51,7 @@ public class DeviceCreateDto extends MemberCreateDto {
     @Schema(defaultValue = "{{$randomIPV4}}")
     private InetAddress ipv4;
 
-
+    @Hidden
     @AssertTrue(message = "IPv4 address must be valid.")
     public boolean isIPv4Valid() {
         if (ipv4 == null) {
@@ -59,6 +60,7 @@ public class DeviceCreateDto extends MemberCreateDto {
         return ipv4 instanceof Inet4Address;
     }
 
+    @Hidden
     @AssertTrue(message = "IPv6 address must be valid.")
     public boolean isIPv6Valid() {
         if (ipv6 == null) {
@@ -67,6 +69,7 @@ public class DeviceCreateDto extends MemberCreateDto {
         return ipv6 instanceof Inet6Address;
     }
 
+    @Hidden
     @AssertTrue(message = "IPv6 cannot be set if isEnableIpv6 is false.")
     public boolean isEnableIpv6CorrespondToIPv6() {
         if (ipv6 != null) {
