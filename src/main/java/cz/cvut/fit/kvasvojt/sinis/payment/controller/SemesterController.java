@@ -7,6 +7,9 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -60,6 +63,7 @@ public class SemesterController extends AbstractModelMapperController<Semester, 
             summary = "Update semester",
             description = "Update semester."
     )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/semesters/{idSemester}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")

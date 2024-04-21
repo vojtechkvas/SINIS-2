@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.List;
@@ -8,8 +9,13 @@ import java.util.List;
 @Data
 public class PaymentMappingResponseDto extends RecordableDeleteEntityResponseDto {
 
+    @Schema(example = "524")
     private Long idPaymentMapping;
+
     private PaymentResponseDto payment;
+
+    @Schema(example = "true")
     private Boolean automatic;
+
     private List<MembershipResponseDto> memberships;
 }

@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.BankTransfer;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -71,7 +72,9 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/bank-transfers/{idBankTransfer}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<BankTransferResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idBankTransfer, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<BankTransferResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                            @Parameter(description = "The ID of the BankTransfer to delete", example = "{{idBankTransfer}}", required = true)   @PathVariable Long idBankTransfer,
+                                                            @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idBankTransfer, loginMember);
     }
 

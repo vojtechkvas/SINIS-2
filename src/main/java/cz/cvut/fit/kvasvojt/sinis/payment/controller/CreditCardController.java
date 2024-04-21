@@ -11,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentStatusEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.CreditCardCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.CreditCardResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -88,7 +89,9 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto, @PathVariable Long idCreditCardPayment, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto,
+                                                          @Parameter(description = "The ID of the CreditCardPayment to delete", example = "{{idCreditCardPayment}}", required = true)        @PathVariable Long idCreditCardPayment,
+                                                          @AuthenticationPrincipal Member loginMember) {
 
         CreditCard existingCreditCard = this.creditCardService.getNotDeletedEntityById(idCreditCardPayment);
 

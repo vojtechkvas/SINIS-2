@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.payment.controller;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.MembershipType;
-import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipTypePutDto;
+import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipTypeUpdateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipTypeResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -44,20 +44,20 @@ public class MembershipTypeController extends AbstractModelMapperController<Memb
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/membership-types")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    ResponseEntity<MembershipTypeResponseDto> update(@Validated @RequestBody MembershipTypePutDto membershipTypePutDto) {
+    ResponseEntity<MembershipTypeResponseDto> update(@Validated @RequestBody MembershipTypeUpdateDto membershipTypeUpdateDto) {
 
-        MembershipType updateMembershipType = convertToEntityUpdate(membershipTypePutDto);
+        MembershipType updateMembershipType = convertToEntityUpdate(membershipTypeUpdateDto);
         this.membershipTypeService.update(updateMembershipType);
 
         return new ResponseEntity<>(convertToDto(updateMembershipType), HttpStatus.OK);
     }
 
 
-    private MembershipType convertToEntityUpdate(MembershipTypePutDto membershipTypePutDto) {
+    private MembershipType convertToEntityUpdate(MembershipTypeUpdateDto membershipTypeUpdateDto) {
 
-        MembershipType membershipType = this.membershipTypeService.getByMembershipType(membershipTypePutDto.getMembershipType());
+        MembershipType membershipType = this.membershipTypeService.getByMembershipType(membershipTypeUpdateDto.getMembershipType());
 
-        modelMapper.map(membershipTypePutDto, membershipType);
+        modelMapper.map(membershipTypeUpdateDto, membershipType);
         return membershipType;
     }
 

@@ -11,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMappingCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMappingResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -69,6 +70,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
             summary = "Create payment mapping",
             description = "Create payment mapping and link it to member."
     )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
@@ -83,10 +85,13 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
 
     @Override
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/payment-mappings/{idPaymentMapping}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<PaymentMappingResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPaymentMapping, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<PaymentMappingResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                              @Parameter(description = "The ID of the PaymentMapping to delete", example = "{{idPaymentMapping}}", required = true) @PathVariable Long idPaymentMapping,
+                                                              @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPaymentMapping, loginMember);
     }
 

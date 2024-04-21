@@ -9,6 +9,10 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentMembershipForgiveness;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMembershipForgivenessCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMembershipForgivenessResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -48,6 +52,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
             description = "Create payment membership forgivenesses and link it to member."
     )
     @Transactional
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/payment-membership-forgivenesses")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
@@ -66,7 +71,9 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/payment-membership-forgivenesses/{idPaymentMembershipForgiveness}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<PaymentMembershipForgivenessResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idPaymentMembershipForgiveness, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<PaymentMembershipForgivenessResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                                            @Parameter(description = "The ID of the PaymentMembershipForgiveness to delete", example = "{{idPaymentMembershipForgiveness}}", required = true)          @PathVariable Long idPaymentMembershipForgiveness,
+                                                                            @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPaymentMembershipForgiveness, loginMember);
     }
 

@@ -1,12 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class PaymentMembershipForgivenessResponseDto extends RecordableDeleteEntityResponseDto {
+
+    @Schema(example = "898985")
     private Long idPaymentMembershipForgiveness;
     private MembershipWithoutPaymentMembershipForgivenessResponseDto membership;
 
