@@ -12,6 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.dto.CommissarResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -66,7 +67,9 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/commissars/{idCommissar}")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @commissarService.getNotDeletedEntityById(#idCommissar).getElection())")
-    public ResponseEntity<CommissarResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCommissar, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<CommissarResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                         @Parameter(description = "The ID of the Commissar to delete", example = "{{idCommissar}}", required = true) @PathVariable Long idCommissar,
+                                                         @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idCommissar, loginMember);
     }
 

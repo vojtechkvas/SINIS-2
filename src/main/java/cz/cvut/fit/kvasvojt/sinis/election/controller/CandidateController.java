@@ -14,6 +14,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -134,7 +135,9 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping(value = "/candidates/{idCandidate}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
-    public ResponseEntity<CandidateResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCandidate, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<CandidateResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                         @Parameter(description = "The ID of the Candidate to delete", example = "{{idCandidate}}", required = true) @PathVariable Long idCandidate,
+                                                         @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idCandidate, loginMember);
     }
 

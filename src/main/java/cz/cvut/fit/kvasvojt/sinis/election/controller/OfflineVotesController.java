@@ -11,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.dto.OfflineVotesCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.OfflineVotesResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -62,10 +63,12 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     @Operation(summary = "Delete offline vote", description = "This endpoint will soft delete offline vote. In another words it will fill attribute related to deletion.")
     @Override
     @ResponseStatus(HttpStatus.OK)
-    @PatchMapping("/offline-votes/{idOfflineVotes}")
-    @PreAuthorize("@electionAuthorization.isCommissar(authentication, @offlineVotesService.getEntityById(#idOfflineVotes).getCandidate().getElection())")
-    public ResponseEntity<OfflineVotesResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idOfflineVotes, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(recordableDeleteEntityCreateDto, idOfflineVotes, loginMember);
+    @PatchMapping("/offline-votes/{idOfflineVote}")
+    @PreAuthorize("@electionAuthorization.isCommissar(authentication, @offlineVotesService.getEntityById(#idOfflineVote).getCandidate().getElection())")
+    public ResponseEntity<OfflineVotesResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                            @Parameter(description = "The ID of the OfflineVote to delete", example = "{{idOfflineVote}}", required = true) @PathVariable Long idOfflineVote,
+                                                            @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idOfflineVote, loginMember);
     }
 
     @Override

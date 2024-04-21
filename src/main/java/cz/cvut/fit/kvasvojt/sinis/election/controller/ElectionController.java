@@ -11,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -75,7 +76,9 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/elections/{idElection}")
     @PreAuthorize("@electionAuthorization.isChairMan(authentication)")
-    public ResponseEntity<ElectionResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idElection, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<ElectionResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                        @Parameter(description = "The ID of the Election to delete", example = "{{idElection}}", required = true) @PathVariable Long idElection,
+                                                        @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idElection, loginMember);
     }
 
