@@ -10,6 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.TransactionResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -72,7 +73,9 @@ public class TransactionController extends AbstractMemberController<Transaction,
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/transactions/{idTransaction}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public ResponseEntity<TransactionResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idTransaction, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<TransactionResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                           @Parameter(description = "The ID of the Transaction to delete", example = "{{idTransaction}}", required = true)      @PathVariable Long idTransaction,
+                                                           @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idTransaction, loginMember);
     }
 

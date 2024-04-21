@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.printer.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -15,15 +16,19 @@ import java.time.LocalDateTime;
 public class ResourceCreateDto extends RecordableEntityCreateDto {
 
 
+    @Schema(example = "CYAN")
     @NotNull(message = "Printer Resource cannot be blank.")
     private PrinterResourceEnum type;
 
+    @Schema(example = "1")
     @Positive(message = "Price cannot be negative.")
     private double price;
 
+    @Schema(example = "2022-02-18T18:36:06")
     @NotNull(message = "Price begin cannot be blank.")
     private LocalDateTime priceBegin;
 
+    @Schema(example = "2026-04-15T18:36:06")
     @NotNull(message = "Price end cannot be blank.")
     private LocalDateTime priceEnd;
 
@@ -32,10 +37,10 @@ public class ResourceCreateDto extends RecordableEntityCreateDto {
         return priceBegin.isBefore(priceEnd);
     }
 
-    /*
+
     @AssertTrue(message = "Price begin must be in the future.")
     public boolean isPriceBeginInFuture() {
        return priceBegin.isAfter(LocalDateTime.now());
     }
-*/
+    /**/
 }
