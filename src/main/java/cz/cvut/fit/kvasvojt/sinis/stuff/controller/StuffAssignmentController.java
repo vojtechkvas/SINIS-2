@@ -12,6 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
 import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffAssignmentCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.stuff.dto.StuffAssignmentResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -75,9 +76,11 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
-    @PatchMapping("/stuff-assignments/{stuffAssignmentsId}")
-    public ResponseEntity<StuffAssignmentResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long stuffAssignmentsId, @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(recordableDeleteEntityCreateDto, stuffAssignmentsId, loginMember);
+    @PatchMapping("/stuff-assignments/{idStuffAssignment}")
+    public ResponseEntity<StuffAssignmentResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                               @Parameter(description = "The ID of the StuffAssignment to delete", example = "{{idStuffAssignment}}", required = true)      @PathVariable Long idStuffAssignment,
+                                                               @AuthenticationPrincipal Member loginMember) {
+        return super.deletion(recordableDeleteEntityCreateDto, idStuffAssignment, loginMember);
     }
 
     @Override
