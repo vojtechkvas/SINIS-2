@@ -72,7 +72,7 @@ public class MemberAuthorization extends MyAuthorization {
 
         Member loginMember = ((Member) authentication.getPrincipal());
 
-        if (loginMember.hasRole(RoleTypeEnum.ROLE_GOD_ADMIN) && role == RoleTypeEnum.ROLE_GOD_ADMIN) {
+        if (loginMember.hasRole(RoleTypeEnum.ROLE_GOD_ADMIN)) {
             return true;
         }
 
@@ -89,6 +89,7 @@ public class MemberAuthorization extends MyAuthorization {
         if (loginMember.hasRole(RoleTypeEnum.ROLE_CHAIR_MAN) &&
                 (role == RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS
                         || role == RoleTypeEnum.ROLE_MULTI_MEDIA
+                        || role == RoleTypeEnum.ROLE_STUFF_ADMIN
                         || role == RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS
                         || role == RoleTypeEnum.ROLE_ACCOUNTANT)) {
             return true;
