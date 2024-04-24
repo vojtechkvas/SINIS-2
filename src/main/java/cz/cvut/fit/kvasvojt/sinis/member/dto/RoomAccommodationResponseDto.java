@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class RoomAccommodationResponseDto extends RecordableDeleteEntityResponseDto {
 
-    @Schema(defaultValue = "88")
+    @Schema(example = "88")
     private Long idRoomAccommodation;
     private MemberResponseDto member;
     private RoomResponseDto room;

@@ -21,10 +21,10 @@ public class GymAccessLogResponseDto extends RecordableEntityResponseDto {
     @Schema(example = "GYM")
     private FitnessReaderEnum reader;
 
-    @Schema(defaultValue = "2024-04-19T20:18:10")
+    @Schema(example = "2024-04-19T20:18:10")
     private LocalDateTime entryAt;
 
-    @Schema(defaultValue = "true")
+    @Schema(example = "true")
     private boolean isEntry;
 
     private FitnessCardResponseDto fitnessCard;

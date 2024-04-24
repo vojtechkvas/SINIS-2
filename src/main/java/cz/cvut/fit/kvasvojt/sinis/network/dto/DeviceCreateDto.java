@@ -21,34 +21,34 @@ import java.time.LocalDateTime;
 public class DeviceCreateDto extends MemberCreateDto {
 
 
-    @Schema(defaultValue = "{{$randomMACAddress}}")
+    @Schema(example = "{{$randomMACAddress}}")
     @NotBlank(message = "MAC address cannot be blank.")
     @Pattern(regexp = "^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$",
             message = "Invalid MAC address format.")
     private String macAddress;
 
-    @Schema(defaultValue = "NOTEBOOK")
+    @Schema(example = "NOTEBOOK")
     @NotNull(message = "Device type cannot be blank.")
     private DeviceTypeEnum type;
 
-    @Schema(defaultValue = "2023-08-15T18:36:06")
+    @Schema(example = "2023-08-15T18:36:06")
     private LocalDateTime entryAt;
 
-    @Schema(defaultValue = "{{$randomIPV6}}")
+    @Schema(example = "{{$randomIPV6}}")
     private InetAddress ipv6;
 
-    @Schema(defaultValue = "{{$randomDomainName}}")
+    @Schema(example = "{{$randomDomainName}}")
     private String dns;
 
-    @Schema(defaultValue = "My HP")
+    @Schema(example = "My HP")
     @NotBlank(message = "Description cannot be blank.")
     private String description;
 
-    @Schema(defaultValue = "false")
+    @Schema(example = "false")
     @NotNull(message = "Is enable IPv6 cannot be blank.")
     private boolean isEnableIpv6;
 
-    @Schema(defaultValue = "{{$randomIPV4}}")
+    @Schema(example = "{{$randomIPV4}}")
     private InetAddress ipv4;
 
     @Hidden

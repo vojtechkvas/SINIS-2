@@ -14,26 +14,26 @@ import java.net.InetAddress;
 public class DeviceResponseDto extends RecordableDeleteEntityResponseDto {
 
 
-    @Schema(defaultValue = "52")
+    @Schema(example = "52")
     private Long idDevice;
 
-    @Schema(defaultValue = "9B-31-47-FB-7E-9F")
+    @Schema(example = "9B-31-47-FB-7E-9F")
     private String macAddress;
 
-    @Schema(defaultValue = "NOTEBOOK")
+    @Schema(example = "NOTEBOOK")
     private DeviceTypeEnum type;
 
-    @Schema(defaultValue = "kacey.biz")
+    @Schema(example = "kacey.biz")
     private String dns;
 
-    @Schema(defaultValue = "My HP")
+    @Schema(example = "My HP")
     private String description;
 
-    @Schema(defaultValue = "false")
+    @Schema(example = "false")
     private boolean isEnableIp6;
 
 
-    @Schema(defaultValue = "c000:4fdb:4124:9fc8:27fb:b3ae:e04a:f901")
+    @Schema(example = "c000:4fdb:4124:9fc8:27fb:b3ae:e04a:f901")
     private InetAddress ipv6;
 
     private IPAddressResponseDto ipAddress;

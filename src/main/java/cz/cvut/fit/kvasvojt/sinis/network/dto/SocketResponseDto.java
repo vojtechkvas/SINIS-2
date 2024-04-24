@@ -9,9 +9,9 @@ import lombok.EqualsAndHashCode;
 @Data
 public class SocketResponseDto extends RecordableDeleteEntityResponseDto {
 
-    @Schema(defaultValue = "58")
+    @Schema(example = "58")
     private Long idSocket;
 
-    @Schema(defaultValue = "johnpaul.name")
+    @Schema(example = "johnpaul.name")
     private String name;
 }

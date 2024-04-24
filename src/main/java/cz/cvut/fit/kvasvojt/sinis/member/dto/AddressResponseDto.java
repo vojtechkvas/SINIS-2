@@ -9,17 +9,17 @@ import lombok.EqualsAndHashCode;
 @Data
 public class AddressResponseDto extends RecordableDeleteEntityAndMemberResponseDto {
 
-    @Schema(defaultValue = "953")
+    @Schema(example = "953")
     private Long idAddress;
     private CountryDto country;
     private MemberResponseDto member;
 
-    @Schema(defaultValue = "Kolín")
+    @Schema(example = "Kolín")
     private String city;
 
-    @Schema(defaultValue = "Pražská")
+    @Schema(example = "Pražská")
     private String street;
 
-    @Schema(defaultValue = "10")
+    @Schema(example = "10")
     private int streetNumber;
 }

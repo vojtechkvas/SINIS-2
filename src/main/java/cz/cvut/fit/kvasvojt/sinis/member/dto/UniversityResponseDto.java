@@ -7,14 +7,14 @@ import lombok.Data;
 @Data
 public class UniversityResponseDto {
 
-    @Schema(defaultValue = "66")
+    @Schema(example = "66")
     private Long idUniversity;
 
-    @Schema(defaultValue = "CVUT {{$randomCity}}")
+    @Schema(example = "CVUT {{$randomCity}}")
     @NotBlank(message = "University cannot be blank")
     private String university;
 
-    @Schema(defaultValue = "CVUT {{$randomCity}}")
+    @Schema(example = "CVUT {{$randomCity}}")
     @NotBlank(message = "University english cannot be blank")
     private String universityEn;
 

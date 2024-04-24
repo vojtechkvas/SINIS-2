@@ -7,10 +7,10 @@ import lombok.Data;
 @Data
 public class RoleDto {
 
-    @Schema(defaultValue = "ROLE_NET_ADMIN")
+    @Schema(example = "ROLE_NET_ADMIN")
     private RoleTypeEnum type;
 
-    @Schema(defaultValue = "Take cares of network.")
+    @Schema(example = "Take cares of network.")
     private String description;
 
 }

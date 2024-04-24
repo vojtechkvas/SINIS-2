@@ -12,10 +12,10 @@ import java.time.LocalDateTime;
 @Data
 public class RecordableDeleteEntityResponseDto extends RecordableEntityResponseDto {
 
-    @Schema(defaultValue = "2024-04-19T20:18:10")
+    @Schema(example = "2024-04-19T20:18:10")
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime deletedAt;
     private MemberResponseDto deletedBy;
-    @Schema(defaultValue = "Reason for deletion.")
+    @Schema(example = "Reason for deletion.")
     private String deletedComment;
 }

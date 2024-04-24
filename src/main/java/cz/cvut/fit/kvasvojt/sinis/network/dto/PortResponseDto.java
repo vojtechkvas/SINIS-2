@@ -9,9 +9,9 @@ import lombok.EqualsAndHashCode;
 @Data
 public class PortResponseDto extends RecordableDeleteEntityResponseDto {
 
-    @Schema(defaultValue = "11")
+    @Schema(example = "11")
     private Long idPort;
-    @Schema(defaultValue = "rosa.name")
+    @Schema(example = "rosa.name")
     private String name;
     private SocketResponseDto socket;
     private SwitchResponseDto switchEntity;

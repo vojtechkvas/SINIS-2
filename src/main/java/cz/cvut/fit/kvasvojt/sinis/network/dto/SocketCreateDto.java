@@ -12,12 +12,12 @@ import lombok.EqualsAndHashCode;
 @Data
 public class SocketCreateDto extends RecordableEntityCreateDto {
 
-    @Schema(defaultValue = "10")
+    @Schema(example = "10")
     @Positive(message = "idRoom cannot be negative.")
     @NotNull(message = "idRoom cannot be blank.")
     private Long idRoom;
 
-    @Schema(defaultValue = "{{$randomDomainName}}")
+    @Schema(example = "{{$randomDomainName}}")
     @NotBlank(message = "Name cannot be blank.")
     private String name;
 

@@ -21,7 +21,7 @@ public class GymAccessLogCreateDto extends RecordableEntityCreateDto {
     private FitnessReaderEnum reader;
 
 
-    @Schema(defaultValue = "2024-04-19T20:18:10")
+    @Schema(example = "2024-04-19T20:18:10")
     @NotNull(message = "Card print cannot be blank.")
     private LocalDateTime entryAt;
 

@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class AssociateFacultyResponseDto extends RecordableDeleteEntityResponseDto {
 
-    @Schema(defaultValue = "100")
+    @Schema(example = "100")
     private Long idAssociateFaculty;
     private MemberResponseDto member;
     private FacultyResponseDto faculty;

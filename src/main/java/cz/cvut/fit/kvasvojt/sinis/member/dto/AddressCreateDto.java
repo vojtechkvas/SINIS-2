@@ -12,20 +12,20 @@ import lombok.EqualsAndHashCode;
 @Data
 public class AddressCreateDto extends MemberCreateDto {
 
-    @Schema(defaultValue = "CZE")
+    @Schema(example = "CZE")
     @Size(max = 3, message = "CountryShort must be at most 3 characters long")
     @NotBlank(message = "Country cannot be blank.")
     private String countryShort;
 
-    @Schema(defaultValue = "Kolín")
+    @Schema(example = "Kolín")
     @NotBlank(message = "City cannot be blank.")
     private String city;
 
-    @Schema(defaultValue = "Pražská")
+    @Schema(example = "Pražská")
     @NotBlank(message = "Street cannot be blank.")
     private String street;
 
-    @Schema(defaultValue = "10")
+    @Schema(example = "10")
     @Positive(message = "Street number must be a positive integer.")
     private int streetNumber;
 

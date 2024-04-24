@@ -8,7 +8,7 @@ import lombok.Data;
 @Data
 public class RoleAssignmentResponseDto extends RecordableDeleteEntityAndMemberResponseDto {
 
-    @Schema(defaultValue = "222")
+    @Schema(example = "222")
     private Long idRoleAssignment;
 
     private RoleDto role;

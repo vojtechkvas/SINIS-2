@@ -10,9 +10,9 @@ import lombok.EqualsAndHashCode;
 public class SwitchResponseDto extends RecordableDeleteEntityResponseDto {
 
 
-    @Schema(defaultValue = "10")
+    @Schema(example = "10")
     private Long idSwitch;
 
-    @Schema(defaultValue = "tiffany.name")
+    @Schema(example = "tiffany.name")
     private String name;
 }

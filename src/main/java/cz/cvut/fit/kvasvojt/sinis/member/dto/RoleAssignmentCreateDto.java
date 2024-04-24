@@ -12,7 +12,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class RoleAssignmentCreateDto extends MemberCreateDto {
 
-    @Schema(defaultValue = "ROLE_NET_ADMIN")
+    @Schema(example = "ROLE_NET_ADMIN")
     @NotNull(message = "Role cannot be blank")
     private RoleTypeEnum role;
 }

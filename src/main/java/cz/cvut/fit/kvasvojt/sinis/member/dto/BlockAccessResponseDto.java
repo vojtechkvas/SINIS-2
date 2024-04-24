@@ -13,16 +13,16 @@ import java.time.LocalDateTime;
 @Data
 public class BlockAccessResponseDto extends RecordableDeleteEntityAndMemberResponseDto {
 
-    @Schema(defaultValue = "1")
+    @Schema(example = "1")
     private Long idBlockAccess;
 
-    @Schema(defaultValue = "NETWORK_ACCESS")
+    @Schema(example = "NETWORK_ACCESS")
     private BlockAccessTypeEnum blockAccessType;
 
-    @Schema(defaultValue = "You complain too much.")
+    @Schema(example = "You complain too much.")
     private String messageForBlockMember;
 
-    @Schema(defaultValue = "2026-04-06T18:36:06")
+    @Schema(example = "2026-04-06T18:36:06")
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime blockedEnd;
 }

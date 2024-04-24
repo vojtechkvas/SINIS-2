@@ -8,7 +8,7 @@ import lombok.Data;
 @Data
 public class RecordableEntityCreateDto {
 
-    @Schema(defaultValue = "Reason for creation.")
+    @Schema(example = "Reason for creation.")
     @NotBlank(message = "Create comment cannot be blank.")
     @Size(max = 256, message = "Create comment cannot exceed {max} characters.")
     private String createdComment;

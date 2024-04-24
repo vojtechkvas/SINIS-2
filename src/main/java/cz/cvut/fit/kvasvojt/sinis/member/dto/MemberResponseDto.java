@@ -9,27 +9,27 @@ import java.time.LocalDateTime;
 @Data
 public class MemberResponseDto {
 
-    @Schema(defaultValue = "111")
+    @Schema(example = "111")
     private Long idMember;
 
-    @Schema(defaultValue = "Naftenko")
+    @Schema(example = "Naftenko")
     private String firstName;
 
-    @Schema(defaultValue = "Petrolijevic")
+    @Schema(example = "Petrolijevic")
     private String middleName;
 
-    @Schema(defaultValue = "Benzinov")
+    @Schema(example = "Benzinov")
     private String lastName;
 
-    @Schema(defaultValue = "true")
+    @Schema(example = "true")
     private Boolean identityCheck;
 
-    @Schema(defaultValue = "{{$randomEmail}}")
+    @Schema(example = "{{$randomEmail}}")
     private String activeEmail;
 
-    @Schema(defaultValue = "ENG")
+    @Schema(example = "ENG")
     private String preferredLang;
 
-    @Schema(defaultValue = "null")
+    @Schema(example = "null")
     private LocalDateTime willBeDeleteAt;
 }

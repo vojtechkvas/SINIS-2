@@ -7,13 +7,13 @@ import lombok.Data;
 @Data
 public class RoomResponseDto {
 
-    @Schema(defaultValue = "99")
+    @Schema(example = "99")
     private Long idRoom;
 
-    @Schema(defaultValue = "DEJVICKA")
+    @Schema(example = "DEJVICKA")
     private DormitoryEnum dormitory;
 
-    @Schema(defaultValue = "99")
+    @Schema(example = "99")
     private String roomNumber;
 
 }

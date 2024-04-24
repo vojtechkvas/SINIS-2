@@ -14,13 +14,13 @@ import java.time.LocalDateTime;
 @Data
 public class BlockAccessCreateDto extends MemberCreateDto {
 
-    @Schema(defaultValue = "NETWORK_ACCESS")
+    @Schema(example = "NETWORK_ACCESS")
     private BlockAccessTypeEnum blockAccessType;
 
-    @Schema(defaultValue = "He complain too much.")
+    @Schema(example = "He complain too much.")
     private String messageForBlockMember;
 
-    @Schema(defaultValue = "2026-04-06T18:36:06", example = "2026-04-06T18:36:06", format = "date-time")
+    @Schema(example = "2026-04-06T18:36:06", example = "2026-04-06T18:36:06", format = "date-time")
     @NotNull(message = "Blocked end cannot be blank.")
     private LocalDateTime blockedEnd;
 

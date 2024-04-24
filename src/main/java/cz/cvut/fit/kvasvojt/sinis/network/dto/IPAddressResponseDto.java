@@ -8,6 +8,6 @@ import java.net.InetAddress;
 @Data
 public class IPAddressResponseDto {
 
-    @Schema(defaultValue = "147.32.110.4")
+    @Schema(example = "147.32.110.4")
     private InetAddress ipv4;
 }

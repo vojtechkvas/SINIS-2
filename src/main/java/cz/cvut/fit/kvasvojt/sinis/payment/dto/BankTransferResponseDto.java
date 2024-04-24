@@ -6,21 +6,21 @@ import lombok.Data;
 @Data
 public class BankTransferResponseDto extends PaymentResponseDto {
 
-    @Schema(defaultValue = "{{idMember}}")
+    @Schema(example = "{{idMember}}")
     private int variable;
 
-    @Schema(defaultValue = "1")
+    @Schema(example = "1")
     private int specific;
 
-    @Schema(defaultValue = "40")
+    @Schema(example = "40")
     private int constant;
 
-    @Schema(defaultValue = "{{randomChars}}")
+    @Schema(example = "{{randomChars}}")
     private String bankTransactionId;
 
-    @Schema(defaultValue = "{}")
+    @Schema(example = "{}")
     private String transactionInfoJson;
 
-    @Schema(defaultValue = "note ")
+    @Schema(example = "note ")
     private String note;
 }

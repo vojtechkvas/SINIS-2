@@ -6,13 +6,13 @@ import lombok.Data;
 @Data
 public class FacultyResponseDto {
 
-    @Schema(defaultValue = "51")
+    @Schema(example = "51")
     private Long idFaculty;
 
-    @Schema(defaultValue = "CVUT {{$randomCity}}")
+    @Schema(example = "CVUT {{$randomCity}}")
     private String faculty;
 
-    @Schema(defaultValue = "CVUT {{$randomCity}}")
+    @Schema(example = "CVUT {{$randomCity}}")
     private String facultyEn;
 
     private UniversityCreateDto university;

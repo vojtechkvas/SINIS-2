@@ -8,7 +8,7 @@ import lombok.Data;
 @Data
 public class PaymentCreateDto extends RecordableEntityCreateDto {
 
-    @Schema(defaultValue = "1500")
+    @Schema(example = "1500")
     @NotNull(message = "Sum cannot be blank.")
     private Integer sum;
 }
