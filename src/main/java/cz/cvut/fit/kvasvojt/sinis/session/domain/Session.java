@@ -34,9 +34,8 @@ public class Session extends RecordableEntity {
     @jakarta.validation.constraints.Pattern(regexp = "^([0-9A-F]{2}[-]){5}([0-9A-F]{2})$", message = "Invalid MAC address format")
     private String macAddress;
 
-    @Column(name = "session_id", nullable = false, unique = true)
+    @Column(name = "session_id", nullable = false)
     private Integer sessionId;
-
 
     @Column(name = "ipv4", columnDefinition = "inet", length = 256)
     private InetAddress ipv4;

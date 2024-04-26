@@ -27,7 +27,7 @@ public class SessionCreateDto extends RecordableEntityCreateDto {
     @Pattern(regexp = "^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$", message = "Invalid MAC address format.")
     private String macAddress;
 
-    @Schema(example = "8{{sessionId}}")
+    @Schema(example = "10")
     @NotNull(message = "sessionId cannot be blank.")
     @Positive(message = "sessionId must be positive.")
     private Integer sessionId;

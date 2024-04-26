@@ -13,11 +13,12 @@ import lombok.EqualsAndHashCode;
 public class EmailSinisAliasCreateDto extends MemberCreateDto {
 
 
-    @Schema(example = "Furman58@sin.cvut.cz")
+    @Schema(example = "{{$randomLastName}}@sin.cvut.cz")
     @NotBlank(message = "Email cannot be blank.")
     @Email(message = "Email has to have a valid format.")
     private String email;
 
+    @Schema(hidden = true)
     @AssertTrue(message = "Check if email has valid domain name [@sin.cvut.cz].")
     public boolean isValidDomainName() {
         return email.endsWith("@sin.cvut.cz");

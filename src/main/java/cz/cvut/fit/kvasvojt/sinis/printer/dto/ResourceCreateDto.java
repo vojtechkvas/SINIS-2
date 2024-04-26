@@ -32,15 +32,16 @@ public class ResourceCreateDto extends RecordableEntityCreateDto {
     @NotNull(message = "Price end cannot be blank.")
     private LocalDateTime priceEnd;
 
+    @Schema(hidden = true)
     @AssertTrue(message = "Start of price must be before end of price.")
     public boolean isStartOfPriceBeforeEndOfPrice() {
         return priceBegin.isBefore(priceEnd);
     }
 
-
+    @Schema(hidden = true)
     @AssertTrue(message = "Price begin must be in the future.")
     public boolean isPriceBeginInFuture() {
         return priceBegin.isAfter(LocalDateTime.now());
     }
-    /**/
+
 }

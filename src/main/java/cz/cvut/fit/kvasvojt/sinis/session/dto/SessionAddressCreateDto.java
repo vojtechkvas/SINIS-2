@@ -25,6 +25,7 @@ public class SessionAddressCreateDto {
     @NotNull(message = "address stop cannot be blank.")
     private InetAddress address;
 
+    @Schema(hidden = true)
     @AssertTrue(message = "address must be valid IPv4 or IPv6.")
     public boolean isAddressValid() {
         return address instanceof Inet4Address || address instanceof Inet6Address;

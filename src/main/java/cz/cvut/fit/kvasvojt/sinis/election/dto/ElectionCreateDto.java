@@ -4,6 +4,7 @@ package cz.cvut.fit.kvasvojt.sinis.election.dto;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -52,4 +53,24 @@ public class ElectionCreateDto extends RecordableEntityCreateDto {
     @Schema(example = "SINCOOLKA_COUNCIL")
     @NotNull(message = "validVoters cannot be blank")
     private ElectionTypeEnum validVoters;
+
+
+    @Schema(hidden = true)
+    @AssertTrue(message = "Start of candidate must be before end of  candidate.")
+    public boolean isCandidateStartBeforeCandidateStop() {
+        return candidateStart.isBefore(candidateStop);
+    }
+
+    @Schema(hidden = true)
+    @AssertTrue(message = "Stop of candidate must be before start of election.")
+    public boolean isCandidateStopBeforeElectionStart() {
+        return candidateStop.isBefore(electionStart);
+    }
+
+    @Schema(hidden = true)
+    @AssertTrue(message = "Start of election must be before end of election.")
+    public boolean isElectionStartBeforeElectionStop() {
+        return electionStart.isBefore(electionStop);
+    }
+
 }

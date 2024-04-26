@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Data
 public class GymAccessLogCreateDto extends RecordableEntityCreateDto {
 
-    @Schema(example = "{{randomChars}}")
+    @Schema(example = "{{cardPrint}}")
     private String cardPrint;
 
     @Schema(example = "GYM")

@@ -42,6 +42,7 @@ public class PrintCreateDto {
     @NotNull(message = "Both sides cannot be blank.")
     private boolean isBothSides;
 
+    @Schema(hidden = true)
     @AssertTrue(message = "Paper resource must be a paper.")
     public boolean isPaperResourceValidPaper() {
         return paperResource == PrinterResourceEnum.A3 || paperResource == PrinterResourceEnum.A4;

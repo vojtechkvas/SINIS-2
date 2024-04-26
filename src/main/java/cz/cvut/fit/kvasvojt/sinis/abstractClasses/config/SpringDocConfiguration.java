@@ -44,9 +44,9 @@ public class SpringDocConfiguration {
                         new Tag().name("Network").description("Groups all endpoints that are related to network."),
                         new Tag().name("Session").description("Groups all endpoints that are related to session."),
                         new Tag().name("Fitness").description("Groups all endpoints that are related to fitness."),
-                        new Tag().name("Stuff").description("Groups all endpoints that are related to stuff."),
                         new Tag().name("Email").description("Groups all endpoints that are related to email."),
                         new Tag().name("Payment").description("Groups all endpoints that are related to payment."),
+                        new Tag().name("Stuff").description("Groups all endpoints that are related to stuff."),
                         new Tag().name("Printer").description("Groups all endpoints that are related to printer."),
                         new Tag().name("Election").description("Groups all endpoints that are related to election.")
                 ))

@@ -22,6 +22,7 @@ import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.time.LocalDateTime;
+import java.util.Collection;
 
 @Tag(name = "Session")
 @RestController
@@ -42,13 +43,13 @@ public class SessionController extends AbstractModelMapperController<Session, Se
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/sessions")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    Iterable<SessionResponseDto> getAll(
+    public Collection<SessionResponseDto> getAll(
             @RequestParam(required = false) Long idMember,
             @RequestParam(required = false) Long deviceId,
             @RequestParam(defaultValue = "2000-01-01T00:00:00") LocalDateTime sessionStart,
             @RequestParam(defaultValue = "3000-01-01T00:00:00") LocalDateTime sessionStop,
             @RequestParam(required = false) String macAddress,
-            @RequestParam(defaultValue = "-1") @Min(-1) int radius,
+            @RequestParam(defaultValue = "-1") @Min(-1) int sessionId,
             @RequestParam(required = false) String ipv4Address,
             @RequestParam(required = false) String ipv6Address
     ) {
@@ -68,7 +69,7 @@ public class SessionController extends AbstractModelMapperController<Session, Se
                 sessionStart,
                 sessionStop,
                 macAddress,
-                radius,
+                sessionId,
                 ipv4Address,
                 ipv6Address
         );

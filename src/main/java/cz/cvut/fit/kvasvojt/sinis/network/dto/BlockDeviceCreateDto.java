@@ -28,6 +28,7 @@ public class BlockDeviceCreateDto extends RecordableEntityCreateDto {
     @NotNull(message = "Blocked end cannot be blank.")
     private LocalDateTime blockedEnd;
 
+    @Schema(hidden = true)
     @AssertTrue(message = "Blocked end must be in the future.")
     public boolean isBlockedEndInFuture() {
         return blockedEnd.isAfter(LocalDateTime.now());

@@ -10,9 +10,11 @@ import java.net.InetAddress;
 @Data
 public class IPAddressCreateDto {
 
-    @Schema(example = "147.32.110.4")
+    @Schema(example = "1.32.110.{{randomIPInteger}}")
     private InetAddress ipv4;
 
+
+    @Schema(hidden = true)
     @AssertTrue(message = "IPv4 address must be valid.")
     public boolean isIPv4Valid() {
         if (ipv4 == null) {

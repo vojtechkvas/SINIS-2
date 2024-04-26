@@ -2,7 +2,6 @@ package cz.cvut.fit.kvasvojt.sinis.network.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
-import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
@@ -14,7 +13,6 @@ import lombok.EqualsAndHashCode;
 import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetAddress;
-import java.time.LocalDateTime;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -31,11 +29,9 @@ public class DeviceCreateDto extends MemberCreateDto {
     @NotNull(message = "Device type cannot be blank.")
     private DeviceTypeEnum type;
 
-    @Schema(example = "2023-08-15T18:36:06")
-    private LocalDateTime entryAt;
+    //  @Schema(example = "2023-08-15T18:36:06")
+    //   private LocalDateTime entryAt;
 
-    @Schema(example = "{{$randomIPV6}}")
-    private InetAddress ipv6;
 
     @Schema(example = "{{$randomDomainName}}")
     private String dns;
@@ -44,14 +40,18 @@ public class DeviceCreateDto extends MemberCreateDto {
     @NotBlank(message = "Description cannot be blank.")
     private String description;
 
-    @Schema(example = "false")
+    @Schema(example = "true")
     @NotNull(message = "Is enable IPv6 cannot be blank.")
     private boolean isEnableIpv6;
 
-    @Schema(example = "{{$randomIPV4}}")
+    @Schema(example = "{{$randomIPV6}}")
+    private InetAddress ipv6;
+
+    @Schema(example = "147.32.110.{{randomIPInteger}}")
     private InetAddress ipv4;
 
-    @Hidden
+
+    @Schema(hidden = true)
     @AssertTrue(message = "IPv4 address must be valid.")
     public boolean isIPv4Valid() {
         if (ipv4 == null) {
@@ -60,7 +60,8 @@ public class DeviceCreateDto extends MemberCreateDto {
         return ipv4 instanceof Inet4Address;
     }
 
-    @Hidden
+
+    @Schema(hidden = true)
     @AssertTrue(message = "IPv6 address must be valid.")
     public boolean isIPv6Valid() {
         if (ipv6 == null) {
@@ -69,7 +70,8 @@ public class DeviceCreateDto extends MemberCreateDto {
         return ipv6 instanceof Inet6Address;
     }
 
-    @Hidden
+
+    @Schema(hidden = true)
     @AssertTrue(message = "IPv6 cannot be set if isEnableIpv6 is false.")
     public boolean isEnableIpv6CorrespondToIPv6() {
         if (ipv6 != null) {
