@@ -20,7 +20,7 @@ public class BlockAccessCreateDto extends MemberCreateDto {
     @Schema(example = "He complain too much.")
     private String messageForBlockMember;
 
-    @Schema(example = "2026-04-06T18:36:06", example = "2026-04-06T18:36:06", format = "date-time")
+    @Schema(type = "string", format = "date-time", example = "2044-04-26T15:30:00")
     @NotNull(message = "Blocked end cannot be blank.")
     private LocalDateTime blockedEnd;
 

@@ -3,7 +3,6 @@ package cz.cvut.fit.kvasvojt.sinis.stuff.business;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MemberDoesNotHaveValidMembershipException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;
@@ -26,8 +25,6 @@ public class StuffAssignmentService extends AbstractMemberService<StuffAssignmen
     protected MemberRecordJpaRepository<StuffAssignment, Long> getRepository() {
         return this.stuffAssignmentRepository;
     }
-
-
 
 
     @Override

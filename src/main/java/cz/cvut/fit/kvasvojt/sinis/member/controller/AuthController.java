@@ -34,9 +34,10 @@ public class AuthController {
 
     @Operation(
             summary = "Login member",
-            description = "This endpoint login existing member."
+            description = "This endpoint login existing member.",
+            operationId = "login"
     )
-    @ResponseStatus(HttpStatus.CREATED)
+    @ResponseStatus(HttpStatus.OK)
     @PostMapping("/login")
     public ResponseEntity<AuthResponseDto> login(@Validated @RequestBody LoginDto loginDto) {
         Authentication authentication = authenticationManager.authenticate(

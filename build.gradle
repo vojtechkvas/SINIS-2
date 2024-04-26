@@ -63,8 +63,12 @@ dependencies {
  //   implementation 'org.springdoc:springdoc-openapi-starter-webmvc-api:2.5.0'
   //  implementation 'org.springdoc:springdoc-openapi-webflux-ui:2.5.0'
 
-    //  implementation 'org.springdoc:springdoc-openapi-core:1.6.4'
-     implementation 'org.springdoc:springdoc-openapi-core:1.6.5' // Use the appropriate version
+    //   implementation 'org.springdoc:springdoc-openapi-core:1.6.4'
+   //  implementation 'org.springdoc:springdoc-openapi-core:1.6.5' // Use the appropriate version
+  //   implementation 'org.springdoc:springdoc-openapi-core:1.1.+'
+ //   implementation 'org.springdoc:springdoc-openapi-ui:1.5.12' // Or the latest version
+
+   // implementation 'org.springdoc:springdoc-openapi-common:1.8.+'
 
 }
 
