@@ -10,6 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.dto.CandidateResultResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.ElectionResultResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -40,11 +41,12 @@ public class ElectionResultController extends AbstractDeleteController<Election,
     @Operation(summary = "Get result related to election", description = "This endpoint return result related to election.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
-    @GetMapping("/elections/{electionId}/results")
-    @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#electionId))")
-    ElectionResultResponseDto getAllElectionId(@PathVariable Long electionId) {
+    @GetMapping("/elections/{idElection}/results")
+    @Parameter(name = "idElection", description = "The ID of the Election to update", example = "{{idElection}}")
+    @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#idElection))")
+    public ElectionResultResponseDto getAllElectionId(@PathVariable Long idElection) {
 
-        Election election = electionService.getNotDeletedEntityById(electionId);
+        Election election = electionService.getNotDeletedEntityById(idElection);
 
         if (LocalDateTime.now().isBefore(election.getResultPublish())) {
             throw new TimeConflictException("Results can be access only after publish date: " + election.getResultPublish());
@@ -54,7 +56,7 @@ public class ElectionResultController extends AbstractDeleteController<Election,
             throw new CandidateDoesNotHaveOfflineVotesException("Some Candidate does not have offline votes.");
         }
 
-        return convertCandidateResultManyToDTO(electionService.getCandidateResult(electionId), electionId);
+        return convertCandidateResultManyToDTO(electionService.getCandidateResult(idElection), idElection);
     }
 
 

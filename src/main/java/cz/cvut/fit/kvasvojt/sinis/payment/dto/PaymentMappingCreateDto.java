@@ -34,6 +34,7 @@ public class PaymentMappingCreateDto extends RecordableEntityCreateDto {
 
     private List<MembershipTypeEnum> membershipTypeList;
 
+    @Schema(hidden = true)
     @AssertTrue(message = "If type is equal to MEMBERSHIP than membershipType cannot be empty.")
     public boolean isValidMembershipTypeList() {
 

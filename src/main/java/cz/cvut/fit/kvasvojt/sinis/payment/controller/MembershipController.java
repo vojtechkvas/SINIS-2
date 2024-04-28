@@ -12,6 +12,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @Tag(name = "Payment")
 @RestController
 @Validated
@@ -31,7 +33,7 @@ public class MembershipController extends AbstractModelMapperController<Membersh
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/memberships")
     @PreAuthorize("@myAuthorization.canSeeAllMembersAndTheirMemberships(authentication)")
-    Iterable<MembershipResponseDto> getAll() {
+    public Collection<MembershipResponseDto> getAll() {
         return convertManyToDTO(membershipService.getAll());
     }
 
@@ -42,7 +44,7 @@ public class MembershipController extends AbstractModelMapperController<Membersh
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/memberships")
     @PreAuthorize("@myAuthorization.canSeeAllMembersAndTheirMembershipsOrIsOwner(authentication, #idMember)")
-    Iterable<MembershipResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<MembershipResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(membershipService.getByMemberId(idMember, isNotDeleted));
     }
 

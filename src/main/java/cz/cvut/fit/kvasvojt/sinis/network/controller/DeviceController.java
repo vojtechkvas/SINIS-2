@@ -104,10 +104,10 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     protected Device convertToEntity(DeviceCreateDto deviceCreateDto, Member createdBy) {
 
         IpAddress ipAddress;
-        if (deviceCreateDto.getIpv4() == null) {
+        if (deviceCreateDto.getIpAddress() == null) {
             ipAddress = this.ipAddressService.getAvailable();
         } else {
-            ipAddress = this.ipAddressService.getByIpv4(deviceCreateDto.getIpv4());
+            ipAddress = this.ipAddressService.getByIpv4(deviceCreateDto.getIpAddress());
         }
 
         Device newDevice = super.convertToEntity(deviceCreateDto, createdBy);

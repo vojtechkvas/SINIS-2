@@ -76,7 +76,9 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long idCreditCardPayment, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
+                                                          @Parameter(description = "The ID of the CreditCardPayment to delete", example = "{{idCreditCardPayment}}", required = true) @PathVariable Long idCreditCardPayment,
+                                                          @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idCreditCardPayment, loginMember);
     }
 
@@ -90,7 +92,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     @PutMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto,
-                                                          @Parameter(description = "The ID of the CreditCardPayment to delete", example = "{{idCreditCardPayment}}", required = true) @PathVariable Long idCreditCardPayment,
+                                                          @Parameter(description = "The ID of the CreditCardPayment to update", example = "{{idCreditCardPayment}}", required = true) @PathVariable Long idCreditCardPayment,
                                                           @AuthenticationPrincipal Member loginMember) {
 
         CreditCard existingCreditCard = this.creditCardService.getNotDeletedEntityById(idCreditCardPayment);

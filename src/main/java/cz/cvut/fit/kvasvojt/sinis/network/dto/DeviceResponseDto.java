@@ -34,7 +34,7 @@ public class DeviceResponseDto extends RecordableDeleteEntityResponseDto {
 
 
     @Schema(example = "c000:4fdb:4124:9fc8:27fb:b3ae:e04a:f901")
-    private InetAddress ipv6;
+    private InetAddress ipv6Address;
 
     private IPAddressResponseDto ipAddress;
 

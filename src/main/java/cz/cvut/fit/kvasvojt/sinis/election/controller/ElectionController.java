@@ -50,9 +50,10 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
     @Operation(summary = "Get election", description = "This endpoint return election by ID.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
-    @GetMapping("/elections/{electionsId}")
-    public ElectionResponseDto getValid(@PathVariable Long electionsId) {
-        return convertToDto(electionService.getEntityById(electionsId));
+    @GetMapping("/elections/{idElection}")
+    @Parameter(name = "idElection", description = "The ID of the Election to update", example = "{{idElection}}")
+    public ElectionResponseDto getValid(@PathVariable Long idElection) {
+        return convertToDto(electionService.getEntityById(idElection));
     }
 
 

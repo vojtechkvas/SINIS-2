@@ -1,13 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityAndMemberResponseDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class AssociateFacultyResponseDto extends RecordableDeleteEntityResponseDto {
+public class AssociateFacultyResponseDto extends RecordableDeleteEntityAndMemberResponseDto {
 
     @Schema(example = "100")
     private Long idAssociateFaculty;

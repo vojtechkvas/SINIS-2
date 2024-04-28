@@ -66,8 +66,8 @@ public class DeviceService extends AbstractMemberService<Device> {
             throw new AttributeOfEntityTakenException("Mac " + device.getMacAddress() + " is already taken.");
         }
 
-        if (device.getIpv6() != null && deviceRepository.existsByIpv6(device.getIpv6())) {
-            throw new AttributeOfEntityTakenException("IPv6 " + device.getIpv6().getHostAddress() + " is already taken.");
+        if (device.getIpv6Address() != null && deviceRepository.existsByIpv6(device.getIpv6Address())) {
+            throw new AttributeOfEntityTakenException("IPv6 " + device.getIpv6Address().getHostAddress() + " is already taken.");
         }
 
         if (device.getIpAddress() != null && deviceRepository.existsByIpv4(device.getIpAddress().getIpv4())) {

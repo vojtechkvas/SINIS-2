@@ -62,7 +62,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountantOrOwner(authentication, #idMember)")
-    Iterable<PaymentMappingResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
+    public Collection<PaymentMappingResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
         return convertManyToDTO(paymentMappingService.getByMemberId(idMember, isDeletionRequested));
     }
 
@@ -83,7 +83,10 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
         return new ResponseEntity<>(convertToDto(newAPaymentMapping), HttpStatus.CREATED);
     }
 
-
+    @Operation(
+            summary = "Delete payment mapping",
+            description = "This endpoint will soft delete payment mapping. In another words it will fill attribute related to deletion."
+    )
     @Override
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)

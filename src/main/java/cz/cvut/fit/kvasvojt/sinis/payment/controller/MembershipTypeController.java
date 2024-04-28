@@ -14,6 +14,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @Tag(name = "Payment")
 @RestController
 @Validated
@@ -33,7 +35,7 @@ public class MembershipTypeController extends AbstractModelMapperController<Memb
     )
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/membership-types")
-    Iterable<MembershipTypeResponseDto> getAll() {
+    public Collection<MembershipTypeResponseDto> getAll() {
         return convertManyToDTO(membershipTypeService.getAll());
     }
 

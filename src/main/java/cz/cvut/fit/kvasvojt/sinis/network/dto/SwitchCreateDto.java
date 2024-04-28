@@ -10,7 +10,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class SwitchCreateDto extends RecordableEntityCreateDto {
 
-    @Schema(example = "tiffany.name")
+    @Schema(example = "{{$randomDomainName}}")
     @NotBlank(message = "Name cannot be blank.")
     private String name;
 

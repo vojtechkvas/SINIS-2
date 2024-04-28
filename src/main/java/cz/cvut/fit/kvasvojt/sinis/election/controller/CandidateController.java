@@ -57,16 +57,18 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
     @Operation(summary = "Get all candidate related to election", description = "This endpoint return candidate related to election. Endpoint can filter out deleted candidates.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
-    @GetMapping("/elections/{electionId}/candidates")
-    public Collection<CandidateResponseDto> getAllByElection(@PathVariable Long electionId,
-                                                             @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
+    @GetMapping("/elections/{idElection}/candidates")
+    @Parameter(name = "idElection", description = "The ID of the Election to update", example = "{{idElection}}")
+    public Collection<CandidateResponseDto> getAllByElection(
+            @PathVariable Long idElection,
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
     ) {
-        Election election = this.electionService.getNotDeletedEntityById(electionId);
+        Election election = this.electionService.getNotDeletedEntityById(idElection);
         if (LocalDateTime.now().isBefore(election.getCandidatePublish())) {
             throw new TimeConflictException("Candidates can be access after publish date: " + election.getCandidatePublish());
         }
 
-        return convertManyToDTO(candidateService.getByElectionId(electionId, isNotDeleted));
+        return convertManyToDTO(candidateService.getByElectionId(idElection, isNotDeleted));
     }
 
     @Operation(summary = "Get all candidate file", description = "This endpoint return file ralated to candidate, which was created by candidate and should encourage to vote for him.")
@@ -77,9 +79,11 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
             )
     })
     @ResponseStatus(HttpStatus.OK)
+    //   @RequestMapping(produces = MediaType.APPLICATION_PDF_VALUE)
     @GetMapping("/candidates/{idCandidate}/files")
+    @Parameter(name = "idCandidate", description = "The ID of the Candidate to update", example = "{{idCandidate}}")
     public ResponseEntity<byte[]> getCandidateFile(@PathVariable Long idCandidate) {
-
+        System.out.println("     idCandidate      ");
         Candidate candidate = candidateService.getNotDeletedEntityById(idCandidate);
 
         if (LocalDateTime.now().isBefore(candidate.getElection().getCandidatePublish())) {
@@ -107,10 +111,10 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getNotDeletedEntityById(#idElection))")
     public ResponseEntity<CandidateResponseDto> create(
             @AuthenticationPrincipal Member loginMember,
-            @RequestParam(name = "file") MultipartFile file,
-            @RequestParam(name = "idElection") Long idElection,
-            @RequestParam(name = "idMember") Long idMember,
-            @RequestParam(name = "createdComment") String createdComment
+            @Parameter(description = "add PDF file", example = "{{pokus.pdf}}", required = true) @RequestParam(name = "file") MultipartFile file,
+            @Parameter(description = "The ID of the Election to create", example = "{{idElection}}", required = true) @RequestParam(name = "idElection") Long idElection,
+            @Parameter(description = "The ID of the Member to create", example = "{{idMember}}", required = true) @RequestParam(name = "idMember") Long idMember,
+            @Parameter(description = "Created comment", example = "new candidate", required = true) @RequestParam(name = "createdComment") String createdComment
 
     ) {
 

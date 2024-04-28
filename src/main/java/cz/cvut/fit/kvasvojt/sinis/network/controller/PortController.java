@@ -89,18 +89,23 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
 
         Port newPort = super.convertToEntity(portCreateDto, createdBy);
 
-        /*
-        if (portCreateDto.getSocketId() != null) {
-            newPort.setSocket(socketService.getEntityById(portCreateDto.getSocketId()));
+ /*
+        if (portCreateDto.getIdSocket() != null) {
+            newPort.setSocket(socketService.getEntityById(portCreateDto.getIdSocket()));
         }
 
         if (portCreateDto.getIdSwitch() != null) {
             newPort.setSwitchEntity(switchService.getEntityById(portCreateDto.getIdSwitch()));
         }
         */
+        System.out.println("EEEEEEEEEEEEEEEEEEEEEEEEEE");
+        System.out.println(portCreateDto.getIdSocket());
+        System.out.println(portCreateDto);
         newPort.setSocket(socketService.getNotDeletedEntityById(portCreateDto.getIdSocket()));
+        System.out.println("EEEEEEEEEEEEEEEEEEEEEEEEE1111111");
         newPort.setSwitchEntity(switchService.getNotDeletedEntityById(portCreateDto.getIdSwitch()));
 
+        System.out.println("EEEEEEEEEEEEEEEEEEEEEEEEEE2222222222");
 
         return newPort;
     }

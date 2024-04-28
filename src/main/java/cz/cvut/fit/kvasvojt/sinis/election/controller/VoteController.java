@@ -24,6 +24,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @Tag(name = "Election")
 @RestController
 public class VoteController extends AbstractModelMapperController<Vote, VoteResponseDto, VoteCreateDto> {
@@ -46,7 +48,7 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/elections/{electionId}/votes")
-    Iterable<VoteResponseDto> getAllElectionId(@PathVariable Long electionId) {
+    public Collection<VoteResponseDto> getAllElectionId(@PathVariable Long electionId) {
         return convertManyToDTO(voteService.getByElectionId(electionId));
     }
 

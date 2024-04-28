@@ -7,6 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.SemesterResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -67,7 +68,9 @@ public class SemesterController extends AbstractModelMapperController<Semester, 
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/semesters/{idSemester}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public ResponseEntity<SemesterResponseDto> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @PathVariable Long idSemester, @AuthenticationPrincipal Member loginMember) {
+    public ResponseEntity<SemesterResponseDto> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto,
+                                                      @Parameter(description = "The ID of the Semester to update", example = "{{idSemester}}") @PathVariable Long idSemester,
+                                                      @AuthenticationPrincipal Member loginMember) {
 
         Semester existingSemester = this.semesterService.getEntityById(idSemester);
 

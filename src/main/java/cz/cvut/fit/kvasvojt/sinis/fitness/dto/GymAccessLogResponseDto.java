@@ -15,9 +15,6 @@ public class GymAccessLogResponseDto extends RecordableEntityResponseDto {
     @Schema(example = "{{idGymAccessLog}}")
     private Long idGymAccessLog;
 
-    @Schema(example = "{{randomChars}}")
-    private String cardPrint;
-
     @Schema(example = "GYM")
     private FitnessReaderEnum reader;
 

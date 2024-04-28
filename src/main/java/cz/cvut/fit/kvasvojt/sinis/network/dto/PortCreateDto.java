@@ -12,13 +12,13 @@ import lombok.EqualsAndHashCode;
 @Data
 public class PortCreateDto extends RecordableEntityCreateDto {
 
-    @Schema(example = "{{idSocket}}")
+    @Schema(example = "1")
     @Positive(message = "idSocket cannot be negative.")
     @NotNull(message = "idSocket cannot be blank.")
     private Long idSocket;
 
 
-    @Schema(example = "{{idSwitch}}")
+    @Schema(example = "1")
     @Positive(message = "idSwitch cannot be negative.")
     @NotNull(message = "idSwitch cannot be blank.")
     private Long idSwitch;

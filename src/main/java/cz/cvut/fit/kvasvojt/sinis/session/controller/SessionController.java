@@ -7,6 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
 import cz.cvut.fit.kvasvojt.sinis.session.dto.SessionCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.session.dto.SessionResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Min;
 import org.modelmapper.ModelMapper;
@@ -42,10 +43,20 @@ public class SessionController extends AbstractModelMapperController<Session, Se
     )
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/sessions")
+
+    @Parameter(name = "idMember", description = "The ID of the Member to filter", example = "{{idMember}}")
+    @Parameter(name = "idDevice", description = "The ID of the Device to filter", example = "{{idDevice}}")
+    @Parameter(name = "sessionStart", description = "Session Start to filter", example = "2000-01-01T00:00:00")
+    @Parameter(name = "sessionStop", description = "Session Stop to filter", example = "3000-01-01T00:00:00")
+    @Parameter(name = "macAddress", description = "MAC address to filter", example = "9E-55-98-2F-C4-24")
+    @Parameter(name = "sessionId", description = "session Id to filter", example = "1")
+    @Parameter(name = "ipv4Address", description = "Address ipv4 filter", example = "10.1.1.1")
+    @Parameter(name = "ipv6Address", description = "Address ipv6 filter", example = "c000:4fdb:4124:9fc8:27fb:b3ae:e04a:f901")
+
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public Collection<SessionResponseDto> getAll(
             @RequestParam(required = false) Long idMember,
-            @RequestParam(required = false) Long deviceId,
+            @RequestParam(required = false) Long idDevice,
             @RequestParam(defaultValue = "2000-01-01T00:00:00") LocalDateTime sessionStart,
             @RequestParam(defaultValue = "3000-01-01T00:00:00") LocalDateTime sessionStop,
             @RequestParam(required = false) String macAddress,
@@ -65,7 +76,7 @@ public class SessionController extends AbstractModelMapperController<Session, Se
 
         Iterable<Session> sessionList = sessionService.findFiltered(
                 idMember,
-                deviceId,
+                idDevice,
                 sessionStart,
                 sessionStop,
                 macAddress,

@@ -45,36 +45,36 @@ public class DeviceCreateDto extends MemberCreateDto {
     private boolean isEnableIpv6;
 
     @Schema(example = "{{$randomIPV6}}")
-    private InetAddress ipv6;
+    private InetAddress ipv6Address;
 
     @Schema(example = "147.32.110.{{randomIPInteger}}")
-    private InetAddress ipv4;
+    private InetAddress ipAddress;
 
 
     @Schema(hidden = true)
     @AssertTrue(message = "IPv4 address must be valid.")
     public boolean isIPv4Valid() {
-        if (ipv4 == null) {
+        if (ipAddress == null) {
             return true;
         }
-        return ipv4 instanceof Inet4Address;
+        return ipAddress instanceof Inet4Address;
     }
 
 
     @Schema(hidden = true)
     @AssertTrue(message = "IPv6 address must be valid.")
     public boolean isIPv6Valid() {
-        if (ipv6 == null) {
+        if (ipv6Address == null) {
             return true;
         }
-        return ipv6 instanceof Inet6Address;
+        return ipv6Address instanceof Inet6Address;
     }
 
 
     @Schema(hidden = true)
     @AssertTrue(message = "IPv6 cannot be set if isEnableIpv6 is false.")
     public boolean isEnableIpv6CorrespondToIPv6() {
-        if (ipv6 != null) {
+        if (ipv6Address != null) {
             return isEnableIpv6;
         }
         return true;

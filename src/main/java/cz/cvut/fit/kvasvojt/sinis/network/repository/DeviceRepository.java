@@ -91,7 +91,7 @@ public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long
 
     @Query(value = "SELECT COUNT(d.idDevice) > 0 " +
             "FROM Device d " +
-            "WHERE d.ipv6 = :ipv6 " +
+            "WHERE d.ipv6Address = :ipv6 " +
             "AND d.deletedAt IS  NULL "
     )
     boolean existsByIpv6(InetAddress ipv6);

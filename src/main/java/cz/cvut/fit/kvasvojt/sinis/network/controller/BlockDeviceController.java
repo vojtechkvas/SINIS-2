@@ -61,8 +61,11 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/devices/{idDevice}/block-devices")
+    @Parameter(name = "idDevice", description = "The ID of the Device to update", example = "{{idDevice}}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#idDevice).getMember().getIdMember() )")
-    public Collection<BlockDeviceResponseDto> getAllByMemberId(@PathVariable Long idDevice, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<BlockDeviceResponseDto> getAllByMemberId(@PathVariable Long idDevice,
+
+                                                               @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(blockDeviceService.getByDeviceId(idDevice, isNotDeleted));
     }
 

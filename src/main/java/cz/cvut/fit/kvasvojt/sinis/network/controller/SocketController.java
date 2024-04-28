@@ -73,13 +73,12 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
-
-    @PatchMapping("/sockets/{isSocket}")
+    @PatchMapping("/sockets/{idSocket}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SocketResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                      @Parameter(description = "The ID of the socket to delete", example = "{{isSocket}}", required = true) @PathVariable Long isSocket,
+                                                      @Parameter(description = "The ID of the socket to delete", example = "{{idSocket}}", required = true) @PathVariable Long idSocket,
                                                       @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(recordableDeleteEntityCreateDto, isSocket, loginMember);
+        return super.deletion(recordableDeleteEntityCreateDto, idSocket, loginMember);
     }
 
     @Override

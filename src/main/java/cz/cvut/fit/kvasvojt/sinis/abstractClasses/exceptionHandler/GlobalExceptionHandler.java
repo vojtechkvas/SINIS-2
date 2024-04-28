@@ -101,7 +101,7 @@ public class GlobalExceptionHandler {
         return response;
     }
 
-    @ExceptionHandler({EntityNotFoundException.class})
+    @ExceptionHandler({EntityNotFoundException.class, MyEntityNotFoundException.class})
     @ResponseStatus(HttpStatus.NOT_FOUND)
     @ResponseBody
     public Map<String, Object> handleEntityNotFoundException(EntityNotFoundException ex) {

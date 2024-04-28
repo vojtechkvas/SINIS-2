@@ -25,6 +25,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @Tag(name = "Election")
 @RestController
 public class CommissarController extends AbstractMemberController<Commissar, CommissarResponseDto, CommissarCreateDto> {
@@ -43,8 +45,9 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/elections/{idElection}/commissars")
+    @Parameter(name = "idElection", description = "The ID of the Election to update", example = "{{idElection}}")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#idElection))")
-    Iterable<CommissarResponseDto> getAllByElectionsId(@PathVariable Long idElection, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<CommissarResponseDto> getAllByElectionsId(@PathVariable Long idElection, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(commissarService.getByElectionsId(idElection, isNotDeleted));
     }
 

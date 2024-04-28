@@ -24,6 +24,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+
 @Tag(name = "Election")
 @RestController
 public class OfflineVotesController extends AbstractDeleteController<OfflineVotes, OfflineVotesResponseDto, OfflineVotesCreateDto> {
@@ -41,8 +43,9 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/candidates/{idCandidate}/offline-votes")
+    @Parameter(name = "idCandidate", description = "The ID of the Candidate to update", example = "{{idCandidate}}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
-    Iterable<OfflineVotesResponseDto> getAllByMemberId(@PathVariable Long idCandidate, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<OfflineVotesResponseDto> getAllByMemberId(@PathVariable Long idCandidate, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(offlineVotesService.getByCandidateId(idCandidate, isNotDeleted));
     }
 

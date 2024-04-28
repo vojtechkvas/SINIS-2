@@ -15,14 +15,14 @@ import java.util.List;
 @Data
 public class VoteCreateDto extends RecordableEntityCreateDto {
 
-    @Schema(example = "[{{idCandidate}}]")
+    @Schema(example = "[11, 55]")
     private List<Long> candidates = new ArrayList<>();
 
-    @Schema(example = "{{idElection}}")
+    @Schema(example = "41")
     @Positive(message = "idElection must be a positive integer.")
     private Long idElection;
 
-    @Schema(example = "{{idMember}}")
+    @Schema(example = "41")
     @Positive(message = "idMember must be a positive integer.")
     @NotNull(message = "idMember cannot be blank.")
     private Long idMember;

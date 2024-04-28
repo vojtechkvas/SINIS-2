@@ -75,10 +75,11 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/associate-faculties/{idAssociateFaculty}")
-    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @addressService.getEntityById(#idAssociateFaculty).getMember().getIdMember() )")
+    @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @associateFacultyService.getEntityById(#idAssociateFaculty).getMember().getIdMember() )")
     public ResponseEntity<AssociateFacultyResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
                                                                 @Parameter(description = "The ID of the associate faculty to delete", example = "{{idAssociateFaculty}}", required = true) @PathVariable Long idAssociateFaculty,
                                                                 @AuthenticationPrincipal Member loginMember) {
+        System.out.println("  /associate-faculties/{idAssociateFaculty} ");
         return super.deletion(recordableDeleteEntityCreateDto, idAssociateFaculty, loginMember);
     }
 
