@@ -12,7 +12,7 @@ import lombok.EqualsAndHashCode;
 public class RoomAccommodationCreateDto extends MemberCreateDto {
 
 
-    @Schema(example = "77")
+    @Schema(example = "5")
     @Positive(message = "idRoom must be a positive integer.")
     @NotNull(message = "idRoom cannot be blank.")
     private Long idRoom;

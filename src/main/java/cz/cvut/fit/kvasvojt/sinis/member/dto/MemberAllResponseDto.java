@@ -51,6 +51,7 @@ public class MemberAllResponseDto {
     private LocalDateTime createdAt;
 
     @Schema(example = "null")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime deletionRequestAt;
     @Schema(example = "null")
     private MemberResponseDto deletionRequestBy;

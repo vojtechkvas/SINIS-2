@@ -118,7 +118,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/members/{idMember}/passwords")
     @PreAuthorize("@memberAuthorization.changePassword(authentication, #changePasswordPatchDto, #idMember)")
-    public ResponseEntity<MemberResponseDto> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto,
+    public ResponseEntity<MemberAllResponseDto> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto,
                                                             @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
                                                             @AuthenticationPrincipal Member loginMember) {
 
@@ -126,7 +126,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
 
         updateMember = this.memberService.changePassword(changePasswordPatchDto.getOldPassword(), changePasswordPatchDto.getNewPassword(), updateMember);
 
-        return new ResponseEntity<>(convertToDto(updateMember), HttpStatus.OK);
+        return new ResponseEntity<>(convertToAllDto(updateMember), HttpStatus.OK);
     }
 
     @Operation(

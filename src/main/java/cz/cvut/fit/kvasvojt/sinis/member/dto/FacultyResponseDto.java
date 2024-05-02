@@ -15,6 +15,6 @@ public class FacultyResponseDto {
     @Schema(example = "CVUT {{$randomCity}}")
     private String facultyEn;
 
-    private UniversityCreateDto university;
+    private UniversityResponseDto university;
 
 }

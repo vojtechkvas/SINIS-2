@@ -135,7 +135,7 @@ public class Member implements Identifiable, UserDetails {
     @Column(name = "birth_city", nullable = false)
     private String birthCity;
 
-    @Column(name = "created_at", nullable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @Temporal(TemporalType.TIMESTAMP)
