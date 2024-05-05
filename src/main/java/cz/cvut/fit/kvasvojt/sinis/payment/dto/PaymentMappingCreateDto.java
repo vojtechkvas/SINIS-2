@@ -16,15 +16,15 @@ import java.util.List;
 public class PaymentMappingCreateDto extends RecordableEntityCreateDto {
 
 
-    @Schema(example = "{{idMember}}")
+    @Schema(example = "10")
     @NotNull(message = "idMember cannot be blank.")
     private Long idMember;
 
-    @Schema(example = "{{idSemester}}")
+    @Schema(example = "1")
     @NotNull(message = "idSemester cannot be blank.")
     private Long idSemester;
 
-    @Schema(example = "{{idPayment}}")
+    @Schema(example = "1")
     @NotNull(message = "idPayment cannot be blank.")
     private Long idPayment;
 

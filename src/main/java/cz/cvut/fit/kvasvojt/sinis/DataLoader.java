@@ -237,12 +237,12 @@ public class DataLoader implements CommandLineRunner {
 
         List<Resource> printerResourceList = new ArrayList<>();
 
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.A4, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.A3, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.YELLOW, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.BLACK, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.CYAN, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.MAGENTA, 0.005, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.A4, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.A3, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.YELLOW, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.BLACK, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.CYAN, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.MAGENTA, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
 
 
         try {

@@ -76,9 +76,9 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<PaymentMappingResponseDto> create(@Validated @RequestBody PaymentMappingCreateDto paymentMappingCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-
         PaymentAbstract payment = this.paymentService.getEntityById(paymentMappingCreateDto.getIdPayment());
         PaymentMapping newAPaymentMapping = paymentMappingService.create(loginMember, paymentMappingCreateDto, payment);
+        newAPaymentMapping = paymentMappingService.getEntityById(newAPaymentMapping.getIdPaymentMapping());
 
         return new ResponseEntity<>(convertToDto(newAPaymentMapping), HttpStatus.CREATED);
     }

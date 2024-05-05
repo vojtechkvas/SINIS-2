@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentMappingTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.PaymentStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -26,18 +27,19 @@ public class CreditCardCreateDto extends PaymentCreateDto {
     private PaymentStatusEnum status;
 
     @NotBlank(message = "StatusDescription cannot be blank.")
-    @Schema(example = "StatusDescription cannot be blank.")
+    @Schema(example = "Status Description")
     private String statusDescription;
 
     @NotNull(message = "PaymentStart cannot be blank.")
-    @Schema(example = "3024-04-15T18:36:06")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2025-02-18T18:36:06")
     private LocalDateTime paymentStart;
 
     @NotNull(message = "mappedTo cannot be blank.")
     @Schema(example = "MEMBERSHIP")
     private PaymentMappingTypeEnum mappedTo;
 
-    @PositiveOrZero(message = "id_member cannot be negative.")
+    @PositiveOrZero(message = "idMember cannot be negative.")
     @Schema(example = "0")
     private int idMember;
 }

@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class PaymentMembershipForgivenessResponseDto extends RecordableDeleteEntityResponseDto {
 
-    @Schema(example = "898985")
+    @Schema(example = "25")
     private Long idPaymentMembershipForgiveness;
     private MembershipWithoutPaymentMembershipForgivenessResponseDto membership;
 

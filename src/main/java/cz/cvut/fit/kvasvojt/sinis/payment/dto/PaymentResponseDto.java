@@ -15,6 +15,4 @@ public class PaymentResponseDto extends RecordableDeleteEntityResponseDto {
     @Schema(example = "1500")
     private Integer sum;
 
-    @Schema(example = "note ")
-    private String note;
 }

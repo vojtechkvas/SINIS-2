@@ -83,7 +83,6 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
 
 
         Optional<Semester> semesterOptional = semesterService.getCurrentSemesterForMapping();
-
         if (semesterOptional.isEmpty()) {
             logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because semester for mapping not found.");
             return;
@@ -103,13 +102,14 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         if (newPayment.isMappedToMembership()) {
             List<Membership> membershipList = membershipService.createsFromPaymentMapping(payer, paymentMapping, newPayment.getSum(), semesterOptional.get());
             if (membershipList.isEmpty()) {
+                logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because unable to make decision if map to which membership, maybe already member owns membership.");
                 this.delete(paymentMapping);
             }
 
         } else if (newPayment.isMappedToPrinter()) {
             transactionService.createFromPaymentMapping(newPayment, payer, paymentMapping);
         } else {
-            logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because u.Recordable to make decision if map to printer or membership.");
+            logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because unable to make decision if map to printer or membership.");
 
             this.delete(paymentMapping);
         }

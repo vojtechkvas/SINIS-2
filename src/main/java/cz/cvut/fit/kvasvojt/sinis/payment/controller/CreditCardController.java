@@ -102,7 +102,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
         updateCreditCard = creditCardService.update(updateCreditCard);
         creditCardService.mappedPayment(updateCreditCard);
 
-        return new ResponseEntity<>(convertToDto(updateCreditCard), HttpStatus.CREATED);
+        return new ResponseEntity<>(convertToDto(updateCreditCard), HttpStatus.OK);
 
     }
 

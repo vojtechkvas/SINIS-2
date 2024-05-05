@@ -1,7 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberResponseDto;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -18,20 +20,28 @@ public class SemesterResponseDto {
     @Schema(example = "true")
     private Boolean isWinter;
 
-    @Schema(example = "2024-04-15T18:36:06")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "22024-04-15T18:36:06")
+    @NotNull(message = "Start of semester cannot be null.")
     private LocalDateTime startOfSemester;
 
-    @Schema(example = "2025-08-31T18:36:06")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "22025-08-31T18:36:06")
+    @NotNull(message = "End of semester cannot be null.")
     private LocalDateTime endOfSemester;
 
-
-    @Schema(example = "5024-04-21T07:49:10")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "22023-08-15T18:36:06")
+    @NotNull(message = "Start of mapping payment cannot be null.")
     private LocalDateTime startOfMappingPayment;
 
-    @Schema(example = "5024-04-21T07:50:50")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "22025-08-31T23:59:59")
+    @NotNull(message = "End of mapping payment cannot be null.")
     private LocalDateTime endOfMappingPayment;
 
-    @Schema(example = "2024-04-21T09:49:10.739143201")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2024-08-31T23:59:59")
     private LocalDateTime updatedAt;
 
     private MemberResponseDto updatedBy;

@@ -9,11 +9,11 @@ import lombok.Data;
 @Data
 public class PaymentMembershipForgivenessCreateDto extends RecordableEntityCreateDto {
 
-    @Schema(example = "{{idMember}}")
+    @Schema(example = "1")
     @NotNull(message = "idMember cannot be blank.")
     private Long idMember;
 
-    @Schema(example = "{{idSemester}}")
+    @Schema(example = "1")
     @NotNull(message = "idSemester cannot be blank.")
     private Long idSemester;
 
