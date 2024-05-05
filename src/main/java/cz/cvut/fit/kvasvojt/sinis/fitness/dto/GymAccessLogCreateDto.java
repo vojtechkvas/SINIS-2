@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.fitness.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.enums.FitnessReaderEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -21,7 +22,8 @@ public class GymAccessLogCreateDto extends RecordableEntityCreateDto {
     private FitnessReaderEnum reader;
 
 
-    @Schema(example = "2024-04-19T20:18:10")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2025-02-18T18:36:06")
     @NotNull(message = "Card print cannot be blank.")
     private LocalDateTime entryAt;
 
