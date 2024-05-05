@@ -30,8 +30,7 @@ public class DeviceResponseDto extends RecordableDeleteEntityResponseDto {
     private String description;
 
     @Schema(example = "false")
-    private boolean isEnableIp6;
-
+    private Boolean isEnableIpv6;
 
     @Schema(example = "c000:4fdb:4124:9fc8:27fb:b3ae:e04a:f901")
     private InetAddress ipv6Address;

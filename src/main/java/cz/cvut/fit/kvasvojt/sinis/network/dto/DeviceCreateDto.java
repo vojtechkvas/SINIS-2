@@ -42,7 +42,7 @@ public class DeviceCreateDto extends MemberCreateDto {
 
     @Schema(example = "true")
     @NotNull(message = "Is enable IPv6 cannot be blank.")
-    private boolean isEnableIpv6;
+    private Boolean isEnableIpv6;
 
     @Schema(example = "{{$randomIPV6}}")
     private InetAddress ipv6Address;
@@ -72,7 +72,7 @@ public class DeviceCreateDto extends MemberCreateDto {
 
 
     @Schema(hidden = true)
-    @AssertTrue(message = "IPv6 cannot be set if isEnableIpv6 is false.")
+    @AssertTrue(message = "IPv6 cannot be set to false if isEnableIpv6 is false.")
     public boolean isEnableIpv6CorrespondToIPv6() {
         if (ipv6Address != null) {
             return isEnableIpv6;

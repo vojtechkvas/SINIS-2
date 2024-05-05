@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.network.dto;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.member.dto.RoomResponseDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -14,4 +15,6 @@ public class SocketResponseDto extends RecordableDeleteEntityResponseDto {
 
     @Schema(example = "johnpaul.name")
     private String name;
+
+    private RoomResponseDto room;
 }

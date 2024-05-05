@@ -24,7 +24,7 @@ public class Device extends RecordableMember {
     private Long idDevice;
 
     @Column(name = "mac_address", nullable = false, length = 17)
-    @Pattern(regexp = "^([0-9A-F]{2}[-]){5}([0-9A-F]{2})$", message = "Invalid MAC address format")
+    @Pattern(regexp = "^([0-9a-f]{2}[:]){5}([0-9a-f]{2})$", message = "Invalid MAC address format")
     private String macAddress;
 
     @Column(name = "type", nullable = false)
@@ -42,8 +42,8 @@ public class Device extends RecordableMember {
     @Column(name = "description", nullable = false, length = 256)
     private String description;
 
-    @Column(name = "enable_ip6", nullable = false)
-    private boolean isEnableIp6;
+    @Column(name = "is_enable_ipv6", nullable = false)
+    private Boolean isEnableIpv6;
 
     @ManyToOne
     @JoinColumn(name = "id_ip_address")
@@ -74,7 +74,7 @@ public class Device extends RecordableMember {
         }
 
 
-        this.macAddress = macAddress.toUpperCase();
-        this.macAddress = macAddress.replace(":", "-");
+        this.macAddress = macAddress.toLowerCase();
+        this.macAddress = macAddress.replace("-", ":");
     }
 }
