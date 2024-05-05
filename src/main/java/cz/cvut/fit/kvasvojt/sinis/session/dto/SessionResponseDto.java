@@ -1,9 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.session.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.DeviceResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.network.dto.PortResponseDto;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -14,10 +16,12 @@ import java.util.List;
 @Data
 public class SessionResponseDto extends RecordableEntityResponseDto {
 
-    @Schema(example = "2023-08-15T18:36:06")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2025-02-18T18:36:06")
     private LocalDateTime sessionStart;
 
-    @Schema(example = "2023-08-15T18:36:06")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2026-02-18T18:36:06")
     private LocalDateTime sessionStop;
 
     @Schema(example = "9F-AC-91-10-99-F2")

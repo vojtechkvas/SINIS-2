@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.Port;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -31,7 +32,7 @@ public class Session extends RecordableEntity {
     private LocalDateTime sessionStop;
 
     @Column(name = "mac_address", nullable = false, length = 17)
-    @jakarta.validation.constraints.Pattern(regexp = "^([0-9A-F]{2}[-]){5}([0-9A-F]{2})$", message = "Invalid MAC address format")
+    @Pattern(regexp = "^([0-9a-f]{2}[:]){5}([0-9a-f]{2})$", message = "Invalid MAC address format")
     private String macAddress;
 
     @Column(name = "session_id", nullable = false)
@@ -79,7 +80,7 @@ public class Session extends RecordableEntity {
             throw new IllegalArgumentException("Invalid MAC address format: " + macAddress);
         }
 
-        this.macAddress = macAddress.toUpperCase();
-        this.macAddress = macAddress.replace(":", "-");
+        this.macAddress = macAddress.toLowerCase();
+        this.macAddress = macAddress.replace("-", ":");
     }
 }

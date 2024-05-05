@@ -1,7 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.session.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
@@ -15,11 +17,13 @@ import java.util.List;
 @Data
 public class SessionCreateDto extends RecordableEntityCreateDto {
 
-    @Schema(example = "2024-08-15T18:36:06")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2025-02-18T18:36:06")
     @NotNull(message = "Session start cannot be blank.")
     private LocalDateTime sessionStart;
 
-    @Schema(example = "2024-08-15T18:36:06")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2026-02-18T18:36:06")
     @NotNull(message = "Session stop cannot be blank.")
     private LocalDateTime sessionStop;
 
@@ -39,4 +43,10 @@ public class SessionCreateDto extends RecordableEntityCreateDto {
     private String postName;
 
     private List<SessionAddressCreateDto> addresses;
+
+    @Schema(hidden = true)
+    @AssertTrue(message = "Start of session must be before end of session.")
+    public boolean isStartBeforeEnd() {
+        return sessionStart.isBefore(sessionStop);
+    }
 }
