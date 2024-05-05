@@ -75,7 +75,7 @@ public class MemberService extends AbstractService<Member> {
     public Member changePassword(String oldPassword, String newPassword, Member updateMember) {
 
         if (oldPassword != null) {
-           // oldPassword = passwordEncoder.encode(oldPassword);
+            // oldPassword = passwordEncoder.encode(oldPassword);
 
             if (!passwordEncoder.matches(oldPassword, updateMember.getPassword())) {
                 throw new IllegalArgumentException("Old password is incorrect.");

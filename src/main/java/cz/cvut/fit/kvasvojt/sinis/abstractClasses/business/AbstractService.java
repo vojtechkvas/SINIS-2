@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyCreatedException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,7 +37,7 @@ public abstract class AbstractService<T extends Identifiable> {
 
     public T getEntityById(Long id) {
         return getRepository().findById(id)
-                .orElseThrow(() -> new MyEntityNotFoundException("Entity with id = " + id + " not found."));
+                .orElseThrow(() -> new EntityNotFoundException("Entity with id = " + id + " not found."));
     }
 
 

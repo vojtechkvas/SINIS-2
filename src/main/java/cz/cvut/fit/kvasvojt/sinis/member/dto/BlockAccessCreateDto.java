@@ -22,7 +22,7 @@ public class BlockAccessCreateDto extends MemberCreateDto {
     private String messageForBlockMember;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", format = "date-time", example = "2044-04-26T15:30:00")
+    @Schema(type = "string", example = "2026-08-15T18:36:06")
     @NotNull(message = "Blocked end cannot be blank.")
     private LocalDateTime blockedEnd;
 

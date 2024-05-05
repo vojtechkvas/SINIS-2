@@ -22,7 +22,7 @@ public class BlockAccessResponseDto extends RecordableDeleteEntityAndMemberRespo
     @Schema(example = "You complain too much.")
     private String messageForBlockMember;
 
-    @Schema(example = "2026-04-06T18:36:06")
+    @Schema(type = "string", example = "2026-08-15T18:36:06")
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime blockedEnd;
 }
