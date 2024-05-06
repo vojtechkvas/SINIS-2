@@ -53,11 +53,12 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     Object getAllFormatted(
             @RequestParam(required = false, defaultValue = "true") boolean isValid,
             @RequestParam(required = false, defaultValue = "true") boolean isForCardReader) {
+
         Iterable<FitnessCard> fitnessCardList = fitnessCardService.getAll(isValid);
-        System.out.println(isForCardReader);
         if (isForCardReader) {
             return generateCardReaderResponse(fitnessCardList);
         }
+
         return convertManyToDTO(fitnessCardList);
     }
 
