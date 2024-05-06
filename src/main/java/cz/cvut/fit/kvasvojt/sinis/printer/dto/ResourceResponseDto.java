@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -21,10 +22,12 @@ public class ResourceResponseDto extends RecordableDeleteEntityResponseDto {
     @Schema(example = "1.0")
     private double price;
 
-    @Schema(example = "2025-02-18T18:36:06")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2225-08-31T23:59:59")
     private LocalDateTime priceBegin;
 
-    @Schema(example = "2026-04-15T18:36:06")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2226-08-31T23:59:59")
     private LocalDateTime priceEnd;
 
 }

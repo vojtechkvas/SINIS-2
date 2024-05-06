@@ -66,12 +66,12 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
-    @PatchMapping("/printer-resources/{idPrinterResource}")
+    @PatchMapping("/printer-resources/{idResource}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public ResponseEntity<ResourceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                        @Parameter(description = "The ID of the PrinterResource to delete", example = "{{idPrinterResource}}", required = true) @PathVariable Long idPrinterResource,
+                                                        @Parameter(description = "The ID of the PrinterResource to delete", example = "{{idResource}}", required = true) @PathVariable Long idResource,
                                                         @AuthenticationPrincipal Member loginMember) {
-        return super.deletion(recordableDeleteEntityCreateDto, idPrinterResource, loginMember);
+        return super.deletion(recordableDeleteEntityCreateDto, idResource, loginMember);
     }
 
     @Override

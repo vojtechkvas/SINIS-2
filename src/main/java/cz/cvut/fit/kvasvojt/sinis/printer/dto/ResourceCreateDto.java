@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -24,11 +25,13 @@ public class ResourceCreateDto extends RecordableEntityCreateDto {
     @Positive(message = "Price cannot be negative.")
     private double price;
 
-    @Schema(example = "2022-02-18T18:36:06")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2226-08-31T23:59:59")
     @NotNull(message = "Price begin cannot be blank.")
     private LocalDateTime priceBegin;
 
-    @Schema(example = "2026-04-15T18:36:06")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2225-08-31T23:59:59")
     @NotNull(message = "Price end cannot be blank.")
     private LocalDateTime priceEnd;
 

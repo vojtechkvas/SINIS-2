@@ -2,14 +2,12 @@ package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MemberDoesNotHaveValidMembershipException;
-import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.exception.PrinterTransactionBalanceException;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Print;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Resource;
-import cz.cvut.fit.kvasvojt.sinis.printer.domain.ResourceUse;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.enums.PrinterResourceEnum;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.PrintCreateDto;
@@ -19,9 +17,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 @Service
 public class PrintService extends AbstractService<Print> {
@@ -30,16 +26,15 @@ public class PrintService extends AbstractService<Print> {
     private final TransactionService transactionService;
     private final ResourceService resourceService;
     private final ResourceUseService resourceUseService;
-    private final MemberService memberService;
+
     private final MembershipTypeService membershipTypeService;
 
 
-    public PrintService(PrintRepository printRepository, TransactionService transactionService, ResourceService resourceService, ResourceUseService resourceUseService, MemberService memberService, MembershipTypeService membershipTypeService) {
+    public PrintService(PrintRepository printRepository, TransactionService transactionService, ResourceService resourceService, ResourceUseService resourceUseService, MembershipTypeService membershipTypeService) {
         this.printRepository = printRepository;
         this.transactionService = transactionService;
         this.resourceService = resourceService;
         this.resourceUseService = resourceUseService;
-        this.memberService = memberService;
         this.membershipTypeService = membershipTypeService;
     }
 
@@ -56,32 +51,15 @@ public class PrintService extends AbstractService<Print> {
             throw new MemberDoesNotHaveValidMembershipException("Member has to own " + MembershipTypeEnum.BASIC_MEMBERSHIP);
         }
 
-
-        Member member = memberService.getValidEntityById(printCreateDto.getIdMember());
-
-        TransactionSums balance = transactionService.getBalanceOfMember(member);
+        TransactionSums balance = transactionService.getBalanceOfMember(loginMember);
 
         HashMap<PrinterResourceEnum, Resource> resources = getResources(printCreateDto);
 
-        double price = -calculatePrice(resources, printCreateDto);
+        double price = calculatePrice(resources, printCreateDto);
 
-        int priceInt = (int) Math.ceil(price);
+        int priceInt = -(int) Math.ceil(price);
 
-
-        if (balance.getBonusCreditSum() + balance.getCreditSum() + priceInt < 0) {
-            throw new PrinterTransactionBalanceException("Not enough credit for print.");
-        }
-
-        int bonusCredit = balance.getBonusCreditSum() + priceInt < 0 ? -balance.getBonusCreditSum() : priceInt;
-        int credit = priceInt - bonusCredit;
-
-        Transaction transaction = new Transaction(
-                loginMember,
-                "Print",
-                member,
-                credit,
-                bonusCredit
-        );
+        Transaction transaction = createTransaction(loginMember, balance, priceInt);
 
         transaction = transactionService.create(transaction);
 
@@ -89,29 +67,26 @@ public class PrintService extends AbstractService<Print> {
 
         print = this.create(print);
 
-        saveResourceUse(resources, printCreateDto, print);
+        resourceUseService.saveResourceUse(resources, printCreateDto, print);
 
         return print;
     }
 
-    public void saveResourceUse(HashMap<PrinterResourceEnum, Resource> resources, PrintCreateDto printCreateDto, Print print) {
-
-        List<ResourceUse> resourceUseList = new ArrayList<>();
-
-        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.CYAN), printCreateDto.getCoverageCyan()));
-        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.BLACK), printCreateDto.getCoverageBlack()));
-        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.MAGENTA), printCreateDto.getCoverageMagenta()));
-        resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.YELLOW), printCreateDto.getCoverageYellow()));
-
-        if (resources.containsKey(PrinterResourceEnum.A3)) {
-            resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.A3), printCreateDto.getPages()));
-        } else {
-            resourceUseList.add(new ResourceUse(print, resources.get(PrinterResourceEnum.A4), printCreateDto.getPages()));
+    private Transaction createTransaction(Member loginMember, TransactionSums balance, int priceInt) {
+        if ((balance.getBonusCreditSum() + balance.getCreditSum() + priceInt) < 0) {
+            throw new PrinterTransactionBalanceException("Not enough credit for print.");
         }
 
-        for (ResourceUse resourceUse : resourceUseList) {
-            resourceUseService.create(resourceUse);
-        }
+        int bonusCredit = balance.getBonusCreditSum() + priceInt < 0 ? -balance.getBonusCreditSum() : priceInt;
+        int credit = priceInt - bonusCredit;
+
+        return new Transaction(
+                loginMember,
+                "Print",
+                loginMember,
+                credit,
+                bonusCredit
+        );
     }
 
 

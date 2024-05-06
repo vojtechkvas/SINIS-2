@@ -15,4 +15,6 @@ public class PrintResponseDto {
     private boolean isBothSides;
 
     private List<ResourceUseResponseDto> resourceUses;
+
+    private TransactionResponseDto transaction;
 }

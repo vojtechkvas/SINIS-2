@@ -35,9 +35,8 @@ public abstract class AbstractDeleteController<Entity extends RecordableDeleteEn
     @ResponseStatus(HttpStatus.OK)
     @ExceptionHandler(MyEntityNotFoundException.class)
     public ResponseEntity<ResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto, @PathVariable Long id, @AuthenticationPrincipal Member loginMember) {
-        System.out.println("  updateEntity111 ");
+
         Entity updateEntity = getService().getEntityById(id);
-        System.out.println("  updateEntity222 ");
         updateEntity = getService().delete(loginMember, recordableDeleteEntityCreateDto.getDeletedComment(), updateEntity);
 
         return new ResponseEntity<>(convertToDto(updateEntity), HttpStatus.OK);

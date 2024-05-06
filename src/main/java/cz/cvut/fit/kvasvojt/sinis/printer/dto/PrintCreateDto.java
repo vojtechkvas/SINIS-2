@@ -9,11 +9,11 @@ import lombok.Data;
 
 @Data
 public class PrintCreateDto {
-
-    @Schema(example = "{{idMember}}")
-    @NotNull(message = "idMember cannot be blank.")
-    private Long idMember;
-
+    /*
+        @Schema(example = "10")
+        @NotNull(message = "idMember cannot be blank.")
+        private Long idMember;
+    */
     @Schema(example = "3")
     @Positive(message = "Pages must be positive.")
     private int pages;
@@ -22,19 +22,19 @@ public class PrintCreateDto {
     @NotNull(message = "Coverage cyan cannot be blank.")
     private PrinterResourceEnum paperResource;
 
-    @Schema(example = "0.1")
+    @Schema(example = "1")
     @Positive(message = "Coverage cyan cannot be blank.")
     private double coverageCyan;
 
-    @Schema(example = "0.0001")
+    @Schema(example = "1")
     @Positive(message = "Coverage magenta cannot be blank.")
     private double coverageMagenta;
 
-    @Schema(example = "0.0001")
+    @Schema(example = "1")
     @Positive(message = "Coverage yellow cannot be blank.")
     private double coverageYellow;
 
-    @Schema(example = "0.0001")
+    @Schema(example = "1")
     @Positive(message = "Coverage black cannot be blank.")
     private double coverageBlack;
 
