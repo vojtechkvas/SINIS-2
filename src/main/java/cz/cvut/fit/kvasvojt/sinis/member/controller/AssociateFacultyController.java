@@ -79,7 +79,6 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
     public ResponseEntity<AssociateFacultyResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
                                                                 @Parameter(description = "The ID of the associate faculty to delete", example = "{{idAssociateFaculty}}", required = true) @PathVariable Long idAssociateFaculty,
                                                                 @AuthenticationPrincipal Member loginMember) {
-        System.out.println("  /associate-faculties/{idAssociateFaculty} ");
         return super.deletion(recordableDeleteEntityCreateDto, idAssociateFaculty, loginMember);
     }
 
