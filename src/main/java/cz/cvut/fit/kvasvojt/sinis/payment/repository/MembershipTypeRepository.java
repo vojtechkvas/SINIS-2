@@ -71,7 +71,8 @@ public interface MembershipTypeRepository extends JpaRepository<MembershipType, 
             "AND ms.semester.startOfSemester <= CURRENT_TIMESTAMP " +
             "AND  CURRENT_TIMESTAMP <= ms.semester.endOfSemester  " +
 
-            "AND m = :member "
+            "AND m = :member " +
+            "AND m.deletionRequestAt IS NULL "
     )
     List<MembershipTypeEnum> findCurrentValidMemberships(Member member);
 }
