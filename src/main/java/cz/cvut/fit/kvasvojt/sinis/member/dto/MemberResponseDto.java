@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.member.dto;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -30,6 +31,7 @@ public class MemberResponseDto {
     @Schema(example = "ENG")
     private String preferredLang;
 
-    @Schema(example = "null")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2027-02-19T18:36:06")
     private LocalDateTime willBeDeleteAt;
 }

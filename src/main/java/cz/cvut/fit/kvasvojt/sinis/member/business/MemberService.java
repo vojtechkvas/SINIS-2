@@ -130,7 +130,9 @@ public class MemberService extends AbstractService<Member> {
     }
 
     private boolean hasMemberAllRequiredFieldsFilledOut(Member member) {
-        return !member.getAddresses().isEmpty() && !member.getActiveEmail().isEmpty() && !member.getAssociateFaculties().isEmpty() && !member.getRoomAccommodations().isEmpty() && member.getCountry() != null;
+        return member.getAddresses() != null && !member.getAddresses().isEmpty() &&
+                member.getRoomAccommodations() != null && !member.getRoomAccommodations().isEmpty();
+
     }
 
 }

@@ -31,6 +31,7 @@ public class MemberAllResponseDto {
     private MemberResponseDto identityCheckBy;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2027-02-19T18:36:06")
     private LocalDateTime identityCheckAt;
 
     @Schema(example = "Coralie_Johnson76@hotmail.com")
@@ -50,15 +51,17 @@ public class MemberAllResponseDto {
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime createdAt;
 
-    @Schema(example = "null")
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2027-02-19T18:36:06")
     private LocalDateTime deletionRequestAt;
-    @Schema(example = "null")
+
     private MemberResponseDto deletionRequestBy;
-    @Schema(example = "null")
+
+    @Schema(example = "He requested it")
     private String deletionRequestComment;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2027-02-19T18:36:06")
     private LocalDateTime willBeDeleteAt;
 
 }
