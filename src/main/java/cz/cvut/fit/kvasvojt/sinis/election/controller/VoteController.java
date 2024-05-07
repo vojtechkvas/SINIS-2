@@ -4,7 +4,6 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapper
 import cz.cvut.fit.kvasvojt.sinis.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.election.business.VoteService;
-import cz.cvut.fit.kvasvojt.sinis.election.business.exception.MemberCannotVoteException;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Vote;
 import cz.cvut.fit.kvasvojt.sinis.election.dto.VoteCreateDto;
@@ -61,12 +60,8 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
 
         Vote newVote = convertToEntity(voteCreateDto, loginMember);
 
-        if (!voteService.canVote(newVote)) {
-            throw new MemberCannotVoteException("Member cannot vote in this election");
-        }
-
         voteService.addOnlineVotes(voteCreateDto.getCandidates());
-        voteService.create(newVote);
+        newVote = voteService.create(newVote);
 
         return new ResponseEntity<>(convertToDto(newVote), HttpStatus.CREATED);
     }
@@ -75,8 +70,11 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
 
         Member member = memberService.getValidEntityById(voteCreateDto.getIdMember());
 
-        Vote newVote = convertToEntity(voteCreateDto);
+        Vote newVote = super.convertToEntity(voteCreateDto);
+
+        newVote.setCreatedBy(loginMember);
         newVote.setMember(member);
+
 
         if (!voteCreateDto.getCandidates().isEmpty()) {
             Candidate candidate = candidateService.getNotDeletedEntityById(voteCreateDto.getCandidates().getFirst());

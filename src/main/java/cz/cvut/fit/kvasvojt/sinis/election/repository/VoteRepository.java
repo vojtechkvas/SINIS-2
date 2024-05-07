@@ -28,15 +28,12 @@ public interface VoteRepository extends JpaRepository<Vote, Long> {
             "JOIN Room r ON r = ra.room " +
             "WHERE " +
 
-            "ra.deletedAt IS NULL " +
-            "AND m.deletionRequestAt IS NULL " +
-
-            "AND   r.dormitory = :livesIn " +
-
-
-            "AND m.identityCheck = true  " +
+            " m.identityCheck = true  " +
             "AND m.deletionRequestAt IS NULL  " +
 
+            "AND ra.deletedAt IS NULL  " +
+
+            "AND r.dormitory = :livesIn " +
             " AND m = :member "
     )
     boolean canMemberVote(

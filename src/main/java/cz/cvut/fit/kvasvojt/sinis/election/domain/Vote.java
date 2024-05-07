@@ -22,7 +22,7 @@ public class Vote extends RecordableEntity {
     private Election election;
 
     @ManyToOne
-    @JoinColumn(name = "id_member", referencedColumnName = "id_member")
+    @JoinColumn(name = "id_member", referencedColumnName = "id_member", nullable = false)
     private Member member;
 
 

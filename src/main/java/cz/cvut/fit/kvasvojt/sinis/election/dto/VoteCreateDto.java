@@ -27,7 +27,7 @@ public class VoteCreateDto extends RecordableEntityCreateDto {
     @NotNull(message = "idMember cannot be blank.")
     private Long idMember;
 
-
+    @Schema(hidden = true)
     @AssertTrue(message = "Vote must have idElection xor idCandidate cannot be empty.")
     public boolean isValidBody() {
 

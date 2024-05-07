@@ -43,7 +43,7 @@ public class CandidateService extends AbstractMemberService<Candidate> {
     public Candidate create(Candidate e) {
 
         if (!(e.getElection().getCandidateStart().isBefore(LocalDateTime.now()) && LocalDateTime.now().isBefore(e.getElection().getCandidateStop()))) {
-            throw new TimeConflictException("Time conflict candidate can be created between: " + e.getElection().getCandidateStart() + " " + e.getElection().getCandidateStop());
+            throw new TimeConflictException("Time conflict candidate can be created between: " + e.getElection().getCandidateStart() + " and " + e.getElection().getCandidateStop());
         }
 
         if (existsValid(e.getElection(), e.getMember())) {

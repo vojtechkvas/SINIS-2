@@ -30,9 +30,6 @@ public class Election extends RecordableDeleteEntity {
     @Column(name = "candidate_stop", nullable = false)
     private LocalDateTime candidateStop;
 
-    @Column(name = "candidate_publish", nullable = false)
-    private LocalDateTime candidatePublish;
-
     @Column(name = "election_start", nullable = false)
     private LocalDateTime electionStart;
 
@@ -46,7 +43,7 @@ public class Election extends RecordableDeleteEntity {
     private Integer votersCount;
 
     @ManyToOne
-    @JoinColumn(name = "id_election_type", referencedColumnName = "id_election_type")
+    @JoinColumn(name = "id_election_type", referencedColumnName = "id_election_type", nullable = false)
     private ElectionType electionType;
 
 

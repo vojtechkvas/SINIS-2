@@ -1,9 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.election.dto;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -20,27 +22,28 @@ public class ElectionCreateDto extends RecordableEntityCreateDto {
     @NotBlank(message = "description cannot be blank")
     private String description;
 
-    @Schema(example = "2023-12-14T12:00:00Z")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2340-02-19T18:36:06")
     @NotNull(message = "candidateStart cannot be blank")
     private LocalDateTime candidateStart;
 
-    @Schema(example = "2025-12-14T12:00:00Z")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2341-02-19T18:36:06")
     @NotNull(message = "candidateStop cannot be blank")
     private LocalDateTime candidateStop;
 
-    @Schema(example = "2023-12-14T12:00:00Z")
-    @NotNull(message = "candidatePublish cannot be blank")
-    private LocalDateTime candidatePublish;
-
-    @Schema(example = "2023-12-14T12:00:00Z")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2345-02-19T18:36:06")
     @NotNull(message = "electionStart cannot be blank")
     private LocalDateTime electionStart;
 
-    @Schema(example = "2025-12-14T12:00:00Z")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2346-02-19T18:36:06")
     @NotNull(message = "electionStop cannot be blank")
     private LocalDateTime electionStop;
 
-    @Schema(example = "2023-12-14T12:00:00Z")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2347-02-19T18:36:06")
     @NotNull(message = "resultPublish cannot be blank")
     private LocalDateTime resultPublish;
 
@@ -50,20 +53,13 @@ public class ElectionCreateDto extends RecordableEntityCreateDto {
     private Integer votersCount;
 
     @Schema(example = "SINCOOLKA_COUNCIL")
-    @NotNull(message = "validVoters cannot be blank")
-    private ElectionTypeEnum validVoters;
+    @NotNull(message = "electionType cannot be blank")
+    private ElectionTypeEnum electionType;
 
-/*
     @Schema(hidden = true)
-    @AssertTrue(message = "Start of candidate must be before end of  candidate.")
+    @AssertTrue(message = "Start of candidate must be before end of candidate.")
     public boolean isCandidateStartBeforeCandidateStop() {
         return candidateStart.isBefore(candidateStop);
-    }
-
-    @Schema(hidden = true)
-    @AssertTrue(message = "Stop of candidate must be before start of election.")
-    public boolean isCandidateStopBeforeElectionStart() {
-        return candidateStop.isBefore(electionStart);
     }
 
     @Schema(hidden = true)
@@ -71,5 +67,5 @@ public class ElectionCreateDto extends RecordableEntityCreateDto {
     public boolean isElectionStartBeforeElectionStop() {
         return electionStart.isBefore(electionStop);
     }
-*/
+
 }

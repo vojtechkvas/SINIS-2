@@ -9,6 +9,8 @@ import lombok.EqualsAndHashCode;
 @Data
 public class CommissarResponseDto extends RecordableDeleteEntityAndMemberResponseDto {
 
-    @Schema(example = "{{idCommissar}}")
+    @Schema(example = "36")
     private Long idCommissar;
+
+    private ElectionResponseDto election;
 }

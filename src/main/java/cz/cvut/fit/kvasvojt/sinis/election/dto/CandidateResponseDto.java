@@ -9,9 +9,11 @@ import lombok.EqualsAndHashCode;
 @Data
 public class CandidateResponseDto extends RecordableDeleteEntityAndMemberResponseDto {
 
-    @Schema(example = "{{idCandidate}}")
+    @Schema(example = "37")
     private Long idCandidate;
 
     @Schema(example = "200")
     private Integer onlineVoteCounter;
+
+    private ElectionResponseDto election;
 }

@@ -6,14 +6,19 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.springframework.web.multipart.MultipartFile;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class CandidateCreateDto extends MemberCreateDto {
 
-    @Schema(example = "{{idElection}}")
+    @Schema(example = "58")
     @Positive(message = "idElection must be a positive integer.")
     @NotNull(message = "idElection cannot be blank.")
     private Long idElection;
+
+    @Schema(example = "example.pdf")
+    @NotNull(message = "file cannot be blank.")
+    MultipartFile file;
 
 }

@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.election.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MemberDoesNotHaveValidMembershipException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.election.business.exception.MemberCannotVoteException;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.Candidate;
@@ -45,7 +46,7 @@ public class VoteService extends AbstractService<Vote> {
     public Vote create(Vote e) {
 
         if (!(e.getElection().getElectionStart().isBefore(LocalDateTime.now()) && LocalDateTime.now().isBefore(e.getElection().getElectionStop()))) {
-            throw new TimeConflictException("Time conflict vote can be created between: " + e.getElection().getCandidateStart() + " " + e.getElection().getCandidateStop());
+            throw new TimeConflictException("Time conflict vote can be created between: " + e.getElection().getElectionStart() + " and " + e.getElection().getElectionStop());
         }
 
         if (voteRepository.memberAlreadyVoted(e.getElection(), e.getMember())) {
@@ -62,6 +63,10 @@ public class VoteService extends AbstractService<Vote> {
 
     private boolean canMemberVote(Vote e) {
 
+        if (!membershipTypeService.getCurrentValidMembershipTypes(e.getMember()).contains(MembershipTypeEnum.BASIC_MEMBERSHIP)) {
+            throw new MemberDoesNotHaveValidMembershipException("Member has to own " + MembershipTypeEnum.BASIC_MEMBERSHIP);
+        }
+
         if (e.getElection().isDeleted()) {
             return false;
         }
@@ -77,6 +82,7 @@ public class VoteService extends AbstractService<Vote> {
         } else if (e.getElection().getElectionType().getType() == ElectionTypeEnum.SINKULEHO_REPRESENTATIVE) {
             return voteRepository.canMemberVote(e.getMember(), DormitoryEnum.SINKULE);
         }
+
         return voteRepository.isValidVoter(e.getMember());
     }
 
@@ -105,7 +111,7 @@ public class VoteService extends AbstractService<Vote> {
 
         candidatesList.forEach(Candidate::addVote);
     }
-
+/*
     public boolean canVote(Vote newVote) {
 
         if (newVote.getMember().isDeleted() || !newVote.getMember().isIdentityCheck()) {
@@ -134,5 +140,5 @@ public class VoteService extends AbstractService<Vote> {
         }
 
         return false;
-    }
+    }*/
 }

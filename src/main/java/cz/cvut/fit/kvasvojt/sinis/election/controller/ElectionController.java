@@ -86,7 +86,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
 
     protected Election convertToEntity(ElectionCreateDto electionCreateDto, Member member) {
 
-        ElectionType electionType = electionTypeService.getByType(electionCreateDto.getValidVoters());
+        ElectionType electionType = electionTypeService.getByType(electionCreateDto.getElectionType());
 
         Election entity = super.convertToEntity(electionCreateDto, member);
         entity.setElectionType(electionType);
