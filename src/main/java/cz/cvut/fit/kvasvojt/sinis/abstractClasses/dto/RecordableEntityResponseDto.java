@@ -10,10 +10,12 @@ import java.time.LocalDateTime;
 @Data
 public class RecordableEntityResponseDto {
 
-    @Schema(example = "2024-04-19T20:18:10")
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+    @Schema(type = "string", example = "2027-02-19T18:36:06")
     private LocalDateTime createdAt;
+
     private MemberResponseDto createdBy;
+
     @Schema(example = "Reason for creation.")
     private String createdComment;
 }
