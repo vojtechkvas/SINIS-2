@@ -7,6 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.fitness.dto.GymAccessLogCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.dto.GymAccessLogResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -43,6 +44,7 @@ public class GymAccessLogController extends AbstractModelMapperController<GymAcc
     @Operation(summary = "Get all gym access logs related to member", description = "This endpoint will return all gym access logs related to member.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 520 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
+    @Parameter(name = "idMember", description = "ID of the Member", example = "{{idMember}}")
     @GetMapping("/members/{idMember}/gym-access-logs")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #idMember)")
     public Collection<GymAccessLogResponseDto> getAllByMemberId(@PathVariable Long idMember) {

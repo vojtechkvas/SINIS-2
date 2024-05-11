@@ -51,8 +51,11 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     @GetMapping("/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdmin(authentication)")
     Object getAllFormatted(
-            @RequestParam(required = false, defaultValue = "true") boolean isValid,
-            @RequestParam(required = false, defaultValue = "true") boolean isForCardReader) {
+
+            @Parameter(description = "Flag to indicate if invalid cards should be filtered out", example = "false")
+            @RequestParam(required = false, defaultValue = "true", name = "isValid") boolean isValid,
+            @Parameter(description = "Flag to indicate if data is for card reader", example = "false")
+            @RequestParam(required = false, defaultValue = "true", name = "isForCardReader") boolean isForCardReader) {
 
         Iterable<FitnessCard> fitnessCardList = fitnessCardService.getAll(isValid);
         if (isForCardReader) {
@@ -121,7 +124,6 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
                                 "id_member", i.getMember().getId(),
                                 "first_name", i.getMember().getFirstName(),
                                 "last_name", i.getMember().getLastName(),
-                                //         "id_ref_member", i.getId_ref_member(),
                                 "mail", i.getMember().getActiveEmail(),
                                 "admin_gym", i.getMember().getRoles().stream()
                                         .map(Role::getType)
