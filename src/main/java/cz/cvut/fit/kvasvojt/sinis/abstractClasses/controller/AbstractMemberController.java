@@ -33,7 +33,8 @@ public abstract class AbstractMemberController<Entity extends RecordableMember, 
     public Collection<ResponseDto> getAllByMemberId(
             //    @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
             @PathVariable Long idMember,
-            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+            @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false")
+            @RequestParam(required = false, defaultValue = "true", name = "isNotDeleted") boolean isNotDeleted) {
         return convertManyToDTO(getService().getByMemberId(idMember, isNotDeleted));
     }
 

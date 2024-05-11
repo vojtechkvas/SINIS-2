@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNot
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -43,7 +44,13 @@ public abstract class AbstractDeleteController<Entity extends RecordableDeleteEn
     }
 
     @ResponseStatus(HttpStatus.OK)
-    protected Collection<ResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
+
+    protected Collection<ResponseDto> getAll(
+
+            @RequestParam(required = false, defaultValue = "true", name = "isNotDeleted") boolean isNotDeleted
+
+    ) {
         if (isNotDeleted) {
             return convertManyToDTO(getService().getByDeletedAtIsNotNull());
         } else {

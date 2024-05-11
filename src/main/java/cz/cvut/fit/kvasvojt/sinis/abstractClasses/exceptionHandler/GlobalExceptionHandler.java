@@ -23,6 +23,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpClientErrorException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -121,10 +122,10 @@ public class GlobalExceptionHandler {
         return response;
     }
 
-    @ExceptionHandler({org.springframework.security.access.AccessDeniedException.class, UsernameNotFoundException.class})
+    @ExceptionHandler({org.springframework.security.access.AccessDeniedException.class, HttpClientErrorException.Unauthorized.class, UsernameNotFoundException.class})
     @ResponseStatus(HttpStatus.FORBIDDEN)
     @ResponseBody
-    public Map<String, Object> handleAccessDeniedException(org.springframework.security.access.AccessDeniedException ex) {
+    public Map<String, Object> handleAccessDeniedException(Exception ex) {
 
         Map<String, Object> response = new HashMap<>();
         response.put("message", ex.getMessage());
