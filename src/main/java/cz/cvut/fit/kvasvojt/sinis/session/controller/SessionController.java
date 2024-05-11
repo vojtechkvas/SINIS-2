@@ -49,7 +49,7 @@ public class SessionController extends AbstractModelMapperController<Session, Se
     @Parameter(name = "sessionStart", description = "Session Start to filter", example = "2000-01-01T00:00:00")
     @Parameter(name = "sessionStop", description = "Session Stop to filter", example = "3000-01-01T00:00:00")
     @Parameter(name = "macAddress", description = "MAC address to filter", example = "9E-55-98-2F-C4-24")
-    @Parameter(name = "sessionId", description = "session Id to filter", example = "1")
+    @Parameter(name = "sessionId", description = "session ID to filter", example = "1")
     @Parameter(name = "ipv4Address", description = "Address ipv4 filter", example = "10.1.1.1")
     @Parameter(name = "ipv6Address", description = "Address ipv6 filter", example = "c000:4fdb:4124:9fc8:27fb:b3ae:e04a:f901")
 

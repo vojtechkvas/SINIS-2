@@ -27,7 +27,7 @@ public class SessionCreateDto extends RecordableEntityCreateDto {
     @NotNull(message = "Session stop cannot be blank.")
     private LocalDateTime sessionStop;
 
-    @Schema(example = "9F-AC-91-10-99-F2")
+    @Schema(example = "{{$randomMACAddress}}")
     @Pattern(regexp = "^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$", message = "Invalid MAC address format.")
     private String macAddress;
 
@@ -40,7 +40,7 @@ public class SessionCreateDto extends RecordableEntityCreateDto {
     private String switchName;
 
     @Schema(example = "port")
-    private String postName;
+    private String portName;
 
     private List<SessionAddressCreateDto> addresses;
 

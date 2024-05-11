@@ -47,8 +47,8 @@ public class Session extends RecordableEntity {
     @Column(name = "switch_name", length = 256)
     private String switchName;
 
-    @Column(name = "post_name", length = 256)
-    private String postName;
+    @Column(name = "port_name", length = 256)
+    private String portName;
 
     @ManyToOne
     @JoinColumn(name = "id_port")

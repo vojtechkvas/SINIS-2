@@ -79,7 +79,7 @@ public class SessionService extends AbstractService<Session> {
     }
 
     public Port portMapping(Session session) {
-        return portService.getPortByNameAndSwitch(session.getPostName(), session.getSwitchName());
+        return portService.getPortByNameAndSwitch(session.getPortName(), session.getSwitchName());
     }
 
     public Device deviceMapping(Session session) {

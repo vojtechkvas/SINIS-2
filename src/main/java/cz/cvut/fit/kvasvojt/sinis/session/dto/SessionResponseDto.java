@@ -33,7 +33,7 @@ public class SessionResponseDto extends RecordableEntityResponseDto {
     private String switchName;
 
     @Schema(example = "port")
-    private String postName;
+    private String portName;
 
     private DeviceResponseDto device;
 
