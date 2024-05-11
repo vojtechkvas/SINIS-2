@@ -18,7 +18,7 @@ public class FitnessCard extends RecordableMember {
     private Long idFitnessCard;
 
 
-    @Column(name = "card_print", nullable = false)
+    @Column(name = "card_print", nullable = false, length = 256)
     private String cardPrint;
 
     public FitnessCard() {

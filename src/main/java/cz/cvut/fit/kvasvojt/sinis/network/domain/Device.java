@@ -28,10 +28,10 @@ public class Device extends RecordableMember {
     @Pattern(regexp = "^([0-9a-f]{2}[:]){5}([0-9a-f]{2})$", message = "Invalid MAC address format")
     private String macAddress;
 
-    @Column(name = "type", nullable = false)
+    @Column(name = "type", nullable = false, length = 256)
     private DeviceTypeEnum type;
 
-    @Column(name = "ipv6", columnDefinition = "inet")
+    @Column(name = "ipv6", columnDefinition = "inet", length = 256)
     private InetAddress ipv6Address;
 
     @Column(name = "dns", length = 256)

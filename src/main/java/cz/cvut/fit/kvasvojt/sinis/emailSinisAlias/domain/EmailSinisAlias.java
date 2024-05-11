@@ -16,7 +16,7 @@ public class EmailSinisAlias extends RecordableMember {
     @Column(name = "id_email_sinis_alias")
     private Long idEmailSinisAlias;
 
-    @Column(name = "email", nullable = false, unique = true)
+    @Column(name = "email", nullable = false, unique = true, length = 256)
     private String email;
 
     public EmailSinisAlias() {

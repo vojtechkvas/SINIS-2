@@ -6,6 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.BlockAccessTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -19,6 +20,7 @@ public class BlockAccessCreateDto extends MemberCreateDto {
     private BlockAccessTypeEnum blockAccessType;
 
     @Schema(example = "He complain too much.")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String messageForBlockMember;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")

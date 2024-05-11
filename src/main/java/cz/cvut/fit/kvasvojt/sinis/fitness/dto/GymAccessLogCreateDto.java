@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.fitness.domain.enums.FitnessReaderEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -15,6 +16,7 @@ import java.time.LocalDateTime;
 public class GymAccessLogCreateDto extends RecordableEntityCreateDto {
 
     @Schema(example = "{{cardPrint}}")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String cardPrint;
 
     @Schema(example = "GYM")

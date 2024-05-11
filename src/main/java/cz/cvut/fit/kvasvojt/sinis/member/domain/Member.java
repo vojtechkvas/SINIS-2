@@ -100,13 +100,13 @@ public class Member implements Identifiable, UserDetails {
     @JoinColumn(name = "id_country", referencedColumnName = "id_country", nullable = false)
     private Country country;
 
-    @Column(name = "first_name", nullable = false, length = 30)
+    @Column(name = "first_name", nullable = false, length = 256)
     private String firstName;
 
-    @Column(name = "middle_name", nullable = false, length = 30)
+    @Column(name = "middle_name", nullable = false, length = 256)
     private String middleName;
 
-    @Column(name = "last_name", nullable = false, length = 30)
+    @Column(name = "last_name", nullable = false, length = 256)
     private String lastName;
 
     @Column(name = "identity_check", nullable = false)
@@ -122,7 +122,7 @@ public class Member implements Identifiable, UserDetails {
     @Column(name = "password", nullable = false, length = 256)
     private String password;
 
-    @Column(name = "active_email", nullable = false, unique = true, length = 50)
+    @Column(name = "active_email", nullable = false, unique = true, length = 256)
     private String activeEmail;
 
     @Column(name = "note", nullable = false, length = 256)
@@ -132,7 +132,7 @@ public class Member implements Identifiable, UserDetails {
     @Enumerated(EnumType.STRING)
     private PreferredLangEnum preferredLang;
 
-    @Column(name = "birth_city", nullable = false)
+    @Column(name = "birth_city", nullable = false, length = 256)
     private String birthCity;
 
     @Column(name = "created_at", nullable = false, updatable = false)

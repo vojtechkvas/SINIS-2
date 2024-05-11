@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -26,6 +27,7 @@ public class PortCreateDto extends RecordableEntityCreateDto {
 
     @Schema(example = "{{$randomDomainName}}")
     @NotBlank(message = "Name cannot be blank.")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String name;
 
 }

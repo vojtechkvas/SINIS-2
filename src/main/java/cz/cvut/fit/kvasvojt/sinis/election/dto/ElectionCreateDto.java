@@ -5,10 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.election.domain.enums.ElectionTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.AssertTrue;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -20,6 +17,7 @@ public class ElectionCreateDto extends RecordableEntityCreateDto {
 
     @Schema(example = "New election, because of resignation")
     @NotBlank(message = "description cannot be blank")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String description;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")

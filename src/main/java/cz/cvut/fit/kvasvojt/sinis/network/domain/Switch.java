@@ -13,7 +13,7 @@ public class Switch extends RecordableDeleteEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @Column(name = "id_switch")
+    @Column(name = "id_switch", length = 256)
     private Long idSwitch;
 
     @Column(name = "name", nullable = false)

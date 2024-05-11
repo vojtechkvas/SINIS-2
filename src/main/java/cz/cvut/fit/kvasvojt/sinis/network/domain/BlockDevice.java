@@ -27,7 +27,7 @@ public class BlockDevice extends RecordableDeleteEntity implements Identifiable 
     @Column(name = "blocked_end", nullable = false)
     private LocalDateTime blockedEnd;
 
-    @Column(name = "message_for_block_member", nullable = false, length = 100)
+    @Column(name = "message_for_block_member", nullable = false, length = 256)
     private String messageForBlockMember;
 
     public BlockDevice() {

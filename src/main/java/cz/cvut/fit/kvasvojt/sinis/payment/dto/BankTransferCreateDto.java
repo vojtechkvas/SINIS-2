@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.payment.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Data
@@ -22,12 +23,15 @@ public class BankTransferCreateDto extends PaymentCreateDto {
 
     @Schema(example = "{{randomChars}}")
     @NotBlank(message = "Bank transaction id cannot be blank.")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String bankTransactionId;
 
     @Schema(example = "{}")
     @NotBlank(message = "Transaction info JSON cannot be blank.")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String transactionInfoJson;
 
     @Schema(example = "note ")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String note;
 }

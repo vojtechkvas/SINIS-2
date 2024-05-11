@@ -17,10 +17,10 @@ public class University implements Identifiable {
     @Column(name = "id_university")
     private Long idUniversity;
 
-    @Column(name = "university", nullable = false, unique = true, length = 10)
+    @Column(name = "university", nullable = false, unique = true, length = 256)
     private String university;
 
-    @Column(name = "university_en", nullable = false, unique = true, length = 10)
+    @Column(name = "university_en", nullable = false, unique = true, length = 256)
     private String universityEn;
 
     public University() {

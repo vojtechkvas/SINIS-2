@@ -19,7 +19,7 @@ public class MembershipType implements Identifiable {
     @Enumerated(EnumType.STRING)
     private MembershipTypeEnum membershipType;
 
-    @Column(unique = true, nullable = false)
+    @Column(unique = true, nullable = false, length = 256)
     private String description;
 
     @Column(nullable = false)

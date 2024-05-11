@@ -15,14 +15,17 @@ public class AddressCreateDto extends MemberCreateDto {
     @Schema(example = "CZE")
     @Size(max = 3, message = "CountryShort must be at most 3 characters long")
     @NotBlank(message = "Country cannot be blank.")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String countryShort;
 
     @Schema(example = "Kolín")
     @NotBlank(message = "City cannot be blank.")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String city;
 
     @Schema(example = "Pražská")
     @NotBlank(message = "Street cannot be blank.")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String street;
 
     @Schema(example = "10")

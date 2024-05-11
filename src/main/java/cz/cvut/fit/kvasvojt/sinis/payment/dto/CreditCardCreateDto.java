@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -16,10 +17,12 @@ public class CreditCardCreateDto extends PaymentCreateDto {
 
     @NotBlank(message = "MerchantId cannot be blank.")
     @Schema(example = "{{$randomInt}}")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String merchantId;
 
     @NotBlank(message = "OrderId cannot be blank.")
     @Schema(example = "{{$randomInt}}")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String orderId;
 
     @NotNull(message = "Status cannot be blank.")
@@ -28,6 +31,7 @@ public class CreditCardCreateDto extends PaymentCreateDto {
 
     @NotBlank(message = "StatusDescription cannot be blank.")
     @Schema(example = "Status Description")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String statusDescription;
 
     @NotNull(message = "PaymentStart cannot be blank.")

@@ -18,11 +18,13 @@ public class FacultyCreateDto {
     @Schema(example = "FIT {{randomChars}}")
     @NotBlank(message = "Faculty cannot be blank")
     @Size(max = 60, message = "countryShort must be at most 60 characters long")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String faculty;
 
     @Schema(example = "FIT {{randomChars}}")
     @NotBlank(message = "Faculty english cannot be blank")
     @Size(max = 60, message = "countryShort must be at most 60 characters long")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String facultyEn;
 
 

@@ -16,5 +16,6 @@ public class CountryDto {
 
     @Schema(example = "Czech Republic {{randomChars}}")
     @NotBlank(message = "CountryLong cannot be blank.")
+    @Size(max = 35, message = "countryLong must be at most 35 characters long.")
     private String countryLong;
 }

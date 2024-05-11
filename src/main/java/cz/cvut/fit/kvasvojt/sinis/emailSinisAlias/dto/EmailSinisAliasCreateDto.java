@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -16,6 +17,7 @@ public class EmailSinisAliasCreateDto extends MemberCreateDto {
     @Schema(example = "{{$randomLastName}}{{randomChars}}@sin.cvut.cz")
     @NotBlank(message = "Email cannot be blank.")
     @Email(message = "Email has to have a valid format.")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String email;
 
     @Schema(hidden = true)

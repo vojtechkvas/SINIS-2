@@ -3,10 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.session.dto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.AssertTrue;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -29,6 +26,7 @@ public class SessionCreateDto extends RecordableEntityCreateDto {
 
     @Schema(example = "{{$randomMACAddress}}")
     @Pattern(regexp = "^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$", message = "Invalid MAC address format.")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String macAddress;
 
     @Schema(example = "10")
@@ -37,9 +35,11 @@ public class SessionCreateDto extends RecordableEntityCreateDto {
     private Integer sessionId;
 
     @Schema(example = "Switch")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String switchName;
 
     @Schema(example = "port")
+    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String portName;
 
     private List<SessionAddressCreateDto> addresses;
