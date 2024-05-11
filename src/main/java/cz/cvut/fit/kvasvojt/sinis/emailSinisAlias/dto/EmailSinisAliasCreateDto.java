@@ -13,7 +13,7 @@ import lombok.EqualsAndHashCode;
 public class EmailSinisAliasCreateDto extends MemberCreateDto {
 
 
-    @Schema(example = "{{$randomLastName}}@sin.cvut.cz")
+    @Schema(example = "{{$randomLastName}}{{randomChars}}@sin.cvut.cz")
     @NotBlank(message = "Email cannot be blank.")
     @Email(message = "Email has to have a valid format.")
     private String email;

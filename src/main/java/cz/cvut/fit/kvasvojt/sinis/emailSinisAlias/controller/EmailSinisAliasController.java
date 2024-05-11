@@ -36,7 +36,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
         this.emailSinisAliasService = emailSinisAliasService;
     }
 
-    @Operation(summary = "Get all email aliases related to election", description = "This endpoint return email aliases related to member. Endpoint can filter out deleted email aliases.")
+    @Operation(summary = "Get all email aliases related to member", description = "This endpoint return email aliases related to member. Endpoint can filter out deleted email aliases.")
     @Override
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/email-aliases")
