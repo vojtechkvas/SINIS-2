@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberResponseDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

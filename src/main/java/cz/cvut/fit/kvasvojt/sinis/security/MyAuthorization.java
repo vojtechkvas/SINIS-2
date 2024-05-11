@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.security;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.member.domain.enums.RoleTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 

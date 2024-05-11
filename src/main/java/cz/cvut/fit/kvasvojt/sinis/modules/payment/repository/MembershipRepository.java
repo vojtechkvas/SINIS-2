@@ -1,0 +1,72 @@
+package cz.cvut.fit.kvasvojt.sinis.modules.payment.repository;
+
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Membership;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.MembershipType;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Semester;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface MembershipRepository extends JpaRepository<Membership, Long> {
+    List<Membership> findByMemberId(Long idMember);
+
+
+    @Query("SELECT ms FROM Membership ms " +
+            "JOIN Member m ON ms.member = m " +
+
+
+            "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership = ms " +
+            "LEFT JOIN PaymentMapping pm ON pm = ms.paymentMapping " +
+
+            " WHERE " +
+
+            "((" +
+            "pm IS  NULL " +
+            "AND pf IS NOT NULL " +
+            "AND pf.deletedAt IS NULL " +
+
+            ") OR (" +
+            "pf IS  NULL " +
+            "AND pm  IS NOT NULL " +
+            "AND pm.deletedAt IS NULL " +
+            "))"
+    )
+    Iterable<Membership> findByMemberIdAndDeletedAtIsNull(Long idMember);
+
+
+    @Query("SELECT COUNT(ms) > 0 FROM Membership ms " +
+            "JOIN Member m ON ms.member = m " +
+            "JOIN MembershipType mt ON ms.membershipType = mt " +
+
+            "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership = ms " +
+            "LEFT JOIN PaymentMapping pm ON pm = ms.paymentMapping " +
+
+            "WHERE " +
+
+
+            "(( " +
+            "pm IS  NULL " +
+            "AND pf IS NOT NULL " +
+            "AND pf.deletedAt IS NULL " +
+
+            ") OR (" +
+            "pf IS  NULL " +
+            "AND pm  IS NOT NULL " +
+            "AND pm.deletedAt IS NULL " +
+            ")) " +
+
+
+            "AND mt = :m_membershipType " +
+            "AND ms.semester = :m_semester " +
+            "AND m = :m_member "
+    )
+    boolean existsMembership(@Param("m_semester") Semester m_semester,
+                             @Param("m_membershipType") MembershipType m_membershipType,
+                             @Param("m_member") Member m_member);
+
+}

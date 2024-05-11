@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.member.dto.MemberResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberResponseDto;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

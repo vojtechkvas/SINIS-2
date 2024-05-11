@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.abstractClasses.business;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import jakarta.persistence.EntityNotFoundException;
 
 public abstract class AbstractDeleteService<T extends RecordableDeleteEntity> extends AbstractService<T> {

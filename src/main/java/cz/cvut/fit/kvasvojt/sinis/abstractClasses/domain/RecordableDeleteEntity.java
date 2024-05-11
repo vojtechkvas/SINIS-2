@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

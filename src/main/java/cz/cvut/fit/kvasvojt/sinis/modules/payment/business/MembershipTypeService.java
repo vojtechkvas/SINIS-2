@@ -1,0 +1,86 @@
+package cz.cvut.fit.kvasvojt.sinis.modules.payment.business;
+
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.MembershipType;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Semester;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.repository.MembershipTypeRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class MembershipTypeService extends AbstractService<MembershipType> {
+    private final MembershipTypeRepository membershipTypeRepository;
+
+    public MembershipTypeService(MembershipTypeRepository membershipTypeRepository) {
+        this.membershipTypeRepository = membershipTypeRepository;
+    }
+
+    @Override
+    protected JpaRepository<MembershipType, Long> getRepository() {
+        return this.membershipTypeRepository;
+    }
+
+    public MembershipType getByMembershipType(MembershipTypeEnum type) {
+        return membershipTypeRepository.findByMembershipType(type)
+                .orElseThrow(() -> new MyEntityNotFoundException("MembershipType " + type + "not found."));
+    }
+
+    public List<MembershipType> getMembershipTypesBySum(int sum, Member member, Semester semester) {
+        List<MembershipType> membershipTypeList = new java.util.ArrayList<>(Collections.emptyList());
+        List<MembershipTypeEnum> alreadyOwnsMembershipTypeList = membershipTypeRepository.findActiveMembershipTypes(member, semester);
+
+        int spend = 0;
+        Optional<MembershipType> basicMembershipOptional = membershipTypeRepository.findByMembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP);
+        if (basicMembershipOptional.isEmpty()) {
+            return membershipTypeList;
+        }
+
+        if (!alreadyOwnsMembershipTypeList.contains(MembershipTypeEnum.BASIC_MEMBERSHIP)) {
+
+            if (basicMembershipOptional.get().getPrice() > sum) {
+                return membershipTypeList;
+
+            } else if (sum == basicMembershipOptional.get().getPrice()) {
+                membershipTypeList.add(basicMembershipOptional.get());
+
+                return membershipTypeList;
+            } else {
+
+                membershipTypeList.add(basicMembershipOptional.get());
+                spend += basicMembershipOptional.get().getPrice();
+            }
+        }
+
+
+        if (
+                !alreadyOwnsMembershipTypeList.contains(MembershipTypeEnum.SPORTS_MEMBERSHIP)
+                        && (alreadyOwnsMembershipTypeList.contains(MembershipTypeEnum.BASIC_MEMBERSHIP)
+                        || membershipTypeList.contains(basicMembershipOptional.get()))
+        ) {
+
+            Optional<MembershipType> sportMembershipOptional = membershipTypeRepository.findByMembershipType(MembershipTypeEnum.SPORTS_MEMBERSHIP);
+            if (sportMembershipOptional.isEmpty()) {
+                return null;
+            }
+
+            if (sum == spend + sportMembershipOptional.get().getPrice()) {
+
+                membershipTypeList.add(sportMembershipOptional.get());
+                return membershipTypeList;
+            }
+        }
+
+        return membershipTypeList;
+    }
+
+    public List<MembershipTypeEnum> getCurrentValidMembershipTypes(Member member) {
+        return membershipTypeRepository.findCurrentValidMemberships(member);
+    }
+}
