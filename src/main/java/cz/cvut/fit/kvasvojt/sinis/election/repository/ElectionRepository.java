@@ -12,7 +12,6 @@ public interface ElectionRepository extends RecordableDeleteEntityJpaRepository<
     @Query("SELECT new  cz.cvut.fit.kvasvojt.sinis.election.repository.CandidateResult( " +
             "c.member, " +
             "c.onlineVoteCounter, " +
-            //   "ov.voteCounter,  " +
             "COALESCE(ov.voteCounter, 0)   ,  " +
             "CASE WHEN (c.onlineVoteCounter + COALESCE(ov.voteCounter, 0)) >= (e.votersCount * et.minPercentage/100.0) THEN true ELSE false END, " +
             " ((COALESCE(c.onlineVoteCounter, 0) + COALESCE(ov.voteCounter, 0) )  / (e.votersCount / 100.0)), " +
@@ -80,34 +79,6 @@ public interface ElectionRepository extends RecordableDeleteEntityJpaRepository<
     )
     boolean isElectionFraudPresent(Long electionId);
 
-
-
-
-
-/*
-    @Query("( " +
-            "SELECT COUNT(c)  " +
-            "FROM Election e " +
-            "JOIN Candidate c ON c.election = e " +
-            "JOIN OfflineVotes ov ON c = ov.candidate " +
-            "WHERE e = :election " +
-            "AND c.deletedAt IS NULL " +
-            "AND ov.deletedAt IS NULL " +
-            ")" +
-            " <> " +
-
-            "(" +
-            "SELECT COUNT(c2) " +
-            "FROM Election e2 " +
-            "JOIN Candidate c2 ON c2.election = e2 " +
-            "WHERE e2 = :election " +
-            "AND c2.deletedAt IS NULL " +
-            " )"
-
-    )
-
-    boolean existsCandidateWithoutOfflineVotes(Election election);
-    */
 
     @Query("SELECT CASE WHEN (" +
             "SELECT COUNT(c) " +

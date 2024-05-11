@@ -41,6 +41,7 @@ public class ElectionResultController extends AbstractDeleteController<Election,
     @Operation(summary = "Get result related to election", description = "This endpoint return result related to election.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
+    @Parameter(name = "idElection", description = "ID of the Election", example = "{{idElection}}")
     @GetMapping("/elections/{idElection}/results")
     @Parameter(name = "idElection", description = "The ID of the Election to update", example = "{{idElection}}")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#idElection))")

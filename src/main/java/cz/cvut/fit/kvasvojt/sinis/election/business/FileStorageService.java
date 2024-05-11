@@ -40,8 +40,7 @@ public class FileStorageService {
             throw new FileStorageException("PDF does not have exactly 1 page.");
         }
 
-        String formattedCandidateId = String.format("%03d", candidate.getIdCandidate());
-        String fileName = "candidate-" + formattedCandidateId + ".pdf";
+        String fileName = getFileName(candidate.getIdCandidate());
 
         if (fileName.contains("..")) {
             throw new FileStorageException("Sorry! Filename contains invalid path sequence " + fileName);
@@ -65,16 +64,20 @@ public class FileStorageService {
     }
 
     public Path findFileName(Candidate candidate) {
-        String formattedCandidateId = String.format("%03d", candidate.getIdCandidate());
-        String fileName = "candidate-" + formattedCandidateId + ".pdf"; // +  "_" +  LocalDateTime.now().format(formatter) +".pdf";
+
+        String fileName = getFileName(candidate.getIdCandidate());
 
         String formattedElectionId = String.format("%03d", candidate.getElection().getIdElection());
 
         return this.fileStorageLocation.resolve("election-" + formattedElectionId).resolve(fileName);
     }
 
-    private boolean isValidNumberOfPages(MultipartFile file) {
+    public String getFileName(Long id) {
+        String formattedCandidateId = String.format("%03d", id);
+        return "candidate-" + formattedCandidateId + ".pdf";
+    }
 
+    private boolean isValidNumberOfPages(MultipartFile file) {
 
         try {
             PDDocument document = PDDocument.load(file.getInputStream());
@@ -89,15 +92,12 @@ public class FileStorageService {
 
     private boolean isValidPDF(MultipartFile file) {
 
-
         try {
             PDDocument document = PDDocument.load(file.getInputStream());
             document.close();
-
         } catch (IOException e) {
             return false;
         }
-
         return true;
     }
 }

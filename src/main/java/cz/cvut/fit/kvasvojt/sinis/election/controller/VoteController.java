@@ -11,6 +11,7 @@ import cz.cvut.fit.kvasvojt.sinis.election.dto.VoteResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -46,9 +47,10 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
 
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
-    @GetMapping("/elections/{electionId}/votes")
-    public Collection<VoteResponseDto> getAllElectionId(@PathVariable Long electionId) {
-        return convertManyToDTO(voteService.getByElectionId(electionId));
+    @Parameter(name = "idElection", description = "ID of the Election", example = "{{idElection}}")
+    @GetMapping("/elections/{idElection}/votes")
+    public Collection<VoteResponseDto> getAllElectionId(@PathVariable Long idElection) {
+        return convertManyToDTO(voteService.getByElectionId(idElection));
     }
 
     @Operation(summary = "Create vote", description = "Create vote and link it to member.")

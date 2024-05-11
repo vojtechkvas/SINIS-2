@@ -51,9 +51,11 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
         this.fileStorageService = fileStorageService;
     }
 
+
     @Operation(summary = "Get all candidate related to election", description = "This endpoint return candidate related to election. Endpoint can filter out deleted candidates.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
+    @Parameter(name = "idElection", description = "ID of the Election", example = "{{idElection}}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getEntityById(#idElection))")
     @GetMapping("/elections/{idElection}/candidates")
     @Parameter(name = "idElection", description = "The ID of the Election to update", example = "{{idElection}}")
@@ -72,6 +74,7 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
             )
     })
     @ResponseStatus(HttpStatus.OK)
+    @Parameter(name = "idCandidate", description = "ID of the Candidate", example = "{{idCandidate}}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
     @GetMapping(value = "/candidates/{idCandidate}/files", produces = MediaType.APPLICATION_PDF_VALUE)
     @Parameter(name = "idCandidate", description = "The ID of the Candidate to update", example = "{{idCandidate}}")
@@ -80,24 +83,15 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
         Candidate candidate = candidateService.getNotDeletedEntityById(idCandidate);
 
         try {
-
             byte[] pdfContent = Files.readAllBytes(fileStorageService.findFileName(candidate));
 
-            //   HttpHeaders headers = new HttpHeaders();
-            //   headers.setContentType(MediaType.APPLICATION_PDF);
-            //    headers.setContentDispositionFormData("filename", "example.pdf");
             HttpHeaders headers = new HttpHeaders();
-            headers.add(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=file.pdf");
-
-
-            //    return new ResponseEntity<>(pdfContent, headers, HttpStatus.OK);
-
+            headers.add(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=" + fileStorageService.getFileName(idCandidate));
 
             return ResponseEntity.ok()
                     .headers(headers)
                     .contentType(MediaType.APPLICATION_PDF)
                     .body(pdfContent);
-
 
         } catch (IOException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
@@ -110,15 +104,10 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/candidates")
-    @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getEntityById(#candidateCreateDto.idElection))")
-
-    // @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getNotDeletedEntityById(#candidateCreateDto.idElection))")
+    @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getNotDeletedEntityById(#candidateCreateDto.idElection))")
     public ResponseEntity<CandidateResponseDto> create(
             @AuthenticationPrincipal Member loginMember,
-            //   MultipartHttpServletRequest request,
-
             @Validated @ModelAttribute CandidateCreateDto candidateCreateDto
-            //   @Validated @RequestBody CandidateCreateDto candidateCreateDto
     ) {
 
 
@@ -132,46 +121,6 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
         return new ResponseEntity<>(convertToDto(newCandidate), HttpStatus.CREATED);
     }
 
-    /*
-        @Operation(summary = "Create candidate", description = "Create candidate and link it to member.")
-        @Transactional
-        @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
-        @ResponseStatus(HttpStatus.CREATED)
-        @PostMapping("/candidates")
-        @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getNotDeletedEntityById(#idElection))")
-        public ResponseEntity<CandidateResponseDto> create(
-                @AuthenticationPrincipal Member loginMember,
-
-              @RequestParam(name = "file") MultipartFile file,
-            @RequestParam(name = "idElection") Long idElection,
-              @RequestParam(name = "idMember") Long idMember,
-               @RequestParam(name = "createdComment") String createdComment
-
-        //     @Parameter(description = "add PDF file", example = "{{pokus.pdf}}", required = true) @RequestParam(name = "file") MultipartFile file,
-        //      @Parameter(description = "The ID of the Election to create", example = "{{idElection}}", required = true) @RequestParam(name = "idElection") Long idElection,
-        //      @Parameter(description = "The ID of the Member to create", example = "{{idMember}}", required = true) @RequestParam(name = "idMember") Long idMember,
-        //       @Parameter(description = "Created comment", example = "new candidate", required = true) @RequestParam(name = "createdComment") String createdComment
-    //RequestPart
-
-    //RequestPart
-        ) {
-
-            Election election = this.electionService.getNotDeletedEntityById(idElection);
-
-            if (LocalDateTime.now().isBefore(election.getCandidateStart())) {
-                throw new TimeConflictException("Candidate can only be created after start date: " + election.getCandidateStart());
-            }
-
-            Candidate newCandidate = convertToEntity(createdComment, loginMember, idElection, idMember);
-
-            newCandidate = candidateService.create(newCandidate);
-
-
-            fileStorageService.storeFilePDF(file, newCandidate);
-
-            return new ResponseEntity<>(convertToDto(newCandidate), HttpStatus.CREATED);
-        }
-    */
 
     @Operation(summary = "Delete candidate", description = "This endpoint will soft delete candidate. In another words it will fill attribute related to deletion.")
     @Override

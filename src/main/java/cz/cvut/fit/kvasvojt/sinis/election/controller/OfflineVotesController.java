@@ -42,10 +42,15 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     @Operation(summary = "Get all offline votes related to candidate", description = "This endpoint return offline votes related to candidate. Endpoint can filter out deleted offline votes.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
+    @Parameter(name = "idCandidate", description = "ID of the Candidate", example = "{{idCandidate}}")
+    @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
     @GetMapping("/candidates/{idCandidate}/offline-votes")
     @Parameter(name = "idCandidate", description = "The ID of the Candidate to update", example = "{{idCandidate}}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
-    public Collection<OfflineVotesResponseDto> getAllByMemberId(@PathVariable Long idCandidate, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<OfflineVotesResponseDto> getAllByMemberId(
+            @PathVariable Long idCandidate,
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
+    ) {
         return convertManyToDTO(offlineVotesService.getByCandidateId(idCandidate, isNotDeleted));
     }
 

@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class CommissarCreateDto extends MemberCreateDto {
 
-    @Schema(example = "{{idElection}}")
+    @Schema(example = "10")
     @Positive(message = "idElection must be a positive integer.")
     @NotNull(message = "idElection cannot be blank.")
     private Long idElection;
