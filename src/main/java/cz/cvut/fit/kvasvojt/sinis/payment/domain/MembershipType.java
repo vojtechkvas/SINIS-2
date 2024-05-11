@@ -7,7 +7,10 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "membership_type")
+@Table(name = "membership_type", uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"membershipType"}),
+        @UniqueConstraint(columnNames = {"description"})
+})
 public class MembershipType implements Identifiable {
 
     @Id
@@ -15,14 +18,14 @@ public class MembershipType implements Identifiable {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idMembershipType;
 
-    @Column(name = "type", unique = true, nullable = false, length = 256)
+    @Column(name = "type", nullable = false, length = 256)
     @Enumerated(EnumType.STRING)
     private MembershipTypeEnum membershipType;
 
-    @Column(unique = true, nullable = false, length = 256)
+    @Column(name = "description", nullable = false, length = 256)
     private String description;
 
-    @Column(nullable = false)
+    @Column(name = "price", nullable = false)
     private Integer price;
 
 

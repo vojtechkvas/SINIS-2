@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.PaymentAbstract;
@@ -37,6 +38,10 @@ public class TransactionService extends AbstractMemberService<Transaction> {
 
     @Override
     public Transaction create(Transaction e) {
+
+        if (e.getPaymentMapping() != null && transactionRepository.existsByPaymentMappingAndDeletedAtIsNull(e.getPaymentMapping())) {
+            throw new AttributeOfEntityTakenException("Transaction already exist with this PaymentMapping.");
+        }
 
         TransactionSums transactionSums = getBalanceOfMember(e.getMember());
 

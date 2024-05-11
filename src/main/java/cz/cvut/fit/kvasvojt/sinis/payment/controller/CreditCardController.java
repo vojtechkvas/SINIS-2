@@ -54,6 +54,9 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
             summary = "Create credit card payments",
             description = "Create credit card payments and link it to member."
     )
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\n" +
+            "    \"message\": \"Cannot create credit card because MerchantId already exist.\"\n" +
+            "}")))
     @Transactional
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/credit-card-payments")

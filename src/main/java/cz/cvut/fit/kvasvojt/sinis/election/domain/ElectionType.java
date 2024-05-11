@@ -7,7 +7,7 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "election_type")
+@Table(name = "election_type", uniqueConstraints = @UniqueConstraint(name = "unique_election_type", columnNames = "type"))
 public class ElectionType implements Identifiable {
 
     @Id
@@ -15,7 +15,7 @@ public class ElectionType implements Identifiable {
     @Column(name = "id_election_type")
     private Long idElectionType;
 
-    @Column(name = "name", length = 256, nullable = false, unique = true)
+    @Column(name = "type", length = 256, nullable = false)
     private ElectionTypeEnum type;
 
     @Column(name = "description", length = 256, nullable = false)

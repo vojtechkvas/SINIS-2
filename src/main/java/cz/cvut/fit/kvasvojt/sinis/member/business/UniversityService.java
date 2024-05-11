@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.member.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.member.domain.University;
 import cz.cvut.fit.kvasvojt.sinis.member.repository.UniversityRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -17,6 +18,21 @@ public class UniversityService extends AbstractService<University> {
     @Override
     protected JpaRepository<University, Long> getRepository() {
         return this.universityRepository;
+    }
+
+
+    @Override
+    public University create(University university) {
+
+        if (universityRepository.existsByUniversityEn(university.getUniversityEn())) {
+            throw new AttributeOfEntityTakenException("University already exist with this UniversityEn attribute.");
+        }
+
+        if (universityRepository.existsByUniversity(university.getUniversity())) {
+            throw new AttributeOfEntityTakenException("University already exist with this University attribute.");
+        }
+
+        return super.create(university);
     }
 
 }

@@ -27,8 +27,9 @@ public class BankTransferService extends PaymentAbstractService<BankTransfer> {
 
     @Override
     public BankTransfer create(BankTransfer e) {
+
         if (bankTransferRepository.existsByBankTransactionIdAndDeletedAtIsNull(e.getBankTransactionId())) {
-            throw new AttributeOfEntityTakenException("BankTransfer already exist with transaction id.");
+            throw new AttributeOfEntityTakenException("BankTransfer already exist with this bank transaction id.");
         }
 
         return super.create(e);

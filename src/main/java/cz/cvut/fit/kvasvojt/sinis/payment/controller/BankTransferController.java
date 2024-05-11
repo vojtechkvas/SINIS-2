@@ -10,6 +10,9 @@ import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.BankTransferResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -49,6 +52,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
             summary = "Create bank transfer",
             description = "Create bank transfer and try to link it to membership or translate."
     )
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"BankTransfer already exist with this bank transaction id.\"}")))
     @Transactional
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/bank-transfers")

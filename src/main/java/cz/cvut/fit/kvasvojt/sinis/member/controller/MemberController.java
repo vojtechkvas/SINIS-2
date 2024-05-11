@@ -139,6 +139,9 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
             description = "This endpoint will update member."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\n" +
+            "    \"message\": \"Member already exist with this email address.\"\n" +
+            "}")))
     @Transactional
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/members/{idMember}")

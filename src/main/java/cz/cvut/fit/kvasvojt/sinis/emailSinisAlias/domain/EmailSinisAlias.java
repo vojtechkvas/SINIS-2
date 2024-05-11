@@ -8,7 +8,8 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
-@Table(name = "email_sinis_alias")
+@Table(name = "email_sinis_alias", uniqueConstraints = @UniqueConstraint(name = "unique_email", columnNames = "email"))
+
 public class EmailSinisAlias extends RecordableMember {
 
     @Id
@@ -16,7 +17,7 @@ public class EmailSinisAlias extends RecordableMember {
     @Column(name = "id_email_sinis_alias")
     private Long idEmailSinisAlias;
 
-    @Column(name = "email", nullable = false, unique = true, length = 256)
+    @Column(name = "email", nullable = false, length = 256)
     private String email;
 
     public EmailSinisAlias() {

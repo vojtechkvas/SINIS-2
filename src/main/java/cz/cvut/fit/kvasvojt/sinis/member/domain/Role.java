@@ -22,7 +22,7 @@ public class Role implements Identifiable {
     @Enumerated(EnumType.STRING)
     private RoleTypeEnum type;
 
-    @Column(unique = true)
+    @Column(name = "description", length = 256)
     private String description;
 
     public Role(RoleTypeEnum type, String description) {

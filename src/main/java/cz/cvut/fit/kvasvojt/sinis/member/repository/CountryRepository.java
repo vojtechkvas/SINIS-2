@@ -15,4 +15,7 @@ public interface CountryRepository extends JpaRepository<Country, Long> {
     @Query("SELECT c FROM Country c ORDER BY  c.priority DESC, c.countryShort, c.countryLong")
     Iterable<Country> findAllSorted();
 
+    boolean existsByCountryShort(String countryShort);
+
+    boolean existsByCountryLong(String countryLong);
 }

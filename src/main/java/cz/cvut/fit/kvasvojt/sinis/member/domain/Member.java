@@ -122,7 +122,7 @@ public class Member implements Identifiable, UserDetails {
     @Column(name = "password", nullable = false, length = 256)
     private String password;
 
-    @Column(name = "active_email", nullable = false, unique = true, length = 256)
+    @Column(name = "active_email", nullable = false, length = 256)
     private String activeEmail;
 
     @Column(name = "note", nullable = false, length = 256)

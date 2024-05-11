@@ -20,7 +20,7 @@ public class Transaction extends RecordableMember {
     private Long idTransaction;
 
     @OneToOne
-    @JoinColumn(name = "payment_mapping_id", unique = true)
+    @JoinColumn(name = "payment_mapping_id")
     private PaymentMapping paymentMapping;
 
     @OneToOne(mappedBy = "transaction")

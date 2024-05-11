@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.member.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.emailSinisAlias.business.EmailSinisAliasService;
@@ -103,12 +104,17 @@ public class MemberService extends AbstractService<Member> {
     @Override
     public Member create(Member member) {
 
+        if (memberRepository.existsByActiveEmail(member.getActiveEmail())) {
+            throw new AttributeOfEntityTakenException("Member already exist with this email address.");
+        }
+
         member = super.create(member);
         emailSinisAliasService.create(member);
 
         if (member.isIdentityCheck() && !hasMemberAllRequiredFieldsFilledOut(member)) {
             throw new MemberCannotCheckIdentityException("Cannot check identity, some fields are not filled out.");
         }
+
 
         return member;
     }

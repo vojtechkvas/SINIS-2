@@ -50,8 +50,7 @@ public class FacultyController extends AbstractModelMapperController<Faculty, Fa
     )
     @ApiResponse(responseCode = "409", description = "Entity already deleted",
             content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n" +
-                    "    \"detail\": \"Key (id_university, faculty)=(6259, Fakulta architektury) already exists.\",\n" +
-                    "    \"message\": \"duplicate key value violates unique constraint \\\"unique_university_faculty\\\"\"\n" +
+                    "    \"message\": \"FacultyEn already exist on this University.\"\n" +
                     "}")))
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)

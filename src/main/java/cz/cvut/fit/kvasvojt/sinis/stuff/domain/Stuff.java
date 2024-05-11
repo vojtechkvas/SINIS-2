@@ -18,14 +18,14 @@ public class Stuff implements Identifiable {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idStuff;
 
-    @Column(name = "type", nullable = false, length = 256, unique = true)
+    @Column(name = "type", nullable = false, length = 256)
     @Enumerated(EnumType.STRING)
     private StuffTypeEnum type;
 
-    @Column(unique = true)
+    @Column(name = "description", length = 256)
     private String description;
 
-    @Column(unique = true)
+    @Column(name = "max_quantity_for_one_member")
     private int maxQuantityForOneMember;
 
     public Stuff(StuffTypeEnum type, String description, int maxQuantityForOneMember) {

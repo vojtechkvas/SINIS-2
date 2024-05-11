@@ -25,4 +25,6 @@ public interface TransactionRepository extends MemberRecordJpaRepository<Transac
             "AND e.deletedAt IS  NULL  "
     )
     List<Transaction> findByPaymentMappingNotDeleted(PaymentMapping paymentMapping);
+
+    boolean existsByPaymentMappingAndDeletedAtIsNull(PaymentMapping paymentMapping);
 }
