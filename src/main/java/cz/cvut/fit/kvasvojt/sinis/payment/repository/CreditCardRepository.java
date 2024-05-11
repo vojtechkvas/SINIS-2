@@ -7,4 +7,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface CreditCardRepository extends RecordableDeleteEntityJpaRepository<CreditCard, Long> {
 
+    boolean existsByMerchantIdAndDeletedAtIsNull(String merchantId);
+
+    boolean existsByOrderIdAndDeletedAtIsNull(String orderId);
+
 }

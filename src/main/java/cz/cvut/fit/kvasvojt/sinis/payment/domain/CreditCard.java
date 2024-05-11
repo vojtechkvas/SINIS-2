@@ -17,10 +17,10 @@ import java.time.LocalDateTime;
 public class CreditCard extends PaymentAbstract {
 
 
-    @Column(name = "merchant_id", length = 256)// , unique = true
+    @Column(name = "merchant_id", length = 256)
     private String merchantId;
 
-    @Column(name = "order_id", length = 256) // , unique = true
+    @Column(name = "order_id", length = 256)
     private String orderId;
 
     @Column(name = "status", length = 256)

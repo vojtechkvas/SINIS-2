@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.payment.business;
 
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.CreditCard;
@@ -22,4 +23,16 @@ public class CreditCardService extends PaymentAbstractService<CreditCard> {
         return this.creditCardRepository;
     }
 
+    @Override
+    public CreditCard create(CreditCard creditCard) {
+
+        if (creditCardRepository.existsByMerchantIdAndDeletedAtIsNull(creditCard.getMerchantId())) {
+            throw new EntityAlreadyAssignedException("Cannot create credit card because MerchantId already exist.");
+        }
+        if (creditCardRepository.existsByOrderIdAndDeletedAtIsNull(creditCard.getOrderId())) {
+            throw new EntityAlreadyAssignedException("Cannot create credit card because OrderId already exist.");
+        }
+
+        return super.create(creditCard);
+    }
 }
