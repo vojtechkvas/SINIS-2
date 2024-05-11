@@ -75,13 +75,7 @@ public class MyAuthorization {
     }
 
     public boolean isNetAdminOrAccountant(Authentication authentication) {
-    /*    return authentication.getAuthorities().stream()
-                .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_NET_ADMIN.toString()) ||
-                        authority.getAuthority().equals(RoleTypeEnum.ROLE_ACCOUNTANT.toString()));
- */
-
         return isNetAdmin(authentication) || isAccountant(authentication);
-
     }
 
 

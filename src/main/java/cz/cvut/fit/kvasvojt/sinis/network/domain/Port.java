@@ -9,14 +9,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
-@Table(
-        name = "port"
-        /*    uniqueConstraints = {
-                    @UniqueConstraint(name = "switch_already_has_this_port", columnNames = {"id_switch", "name"})
-            }
-
-         */
-)
+@Table(name = "port")
 public class Port extends RecordableDeleteEntity {
 
     @Id

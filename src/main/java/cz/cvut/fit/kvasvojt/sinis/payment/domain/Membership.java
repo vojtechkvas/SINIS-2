@@ -53,14 +53,4 @@ public class Membership implements Identifiable {
         return this.idMembership;
     }
 
-/*
-    @PrePersist
-    public void enforceCreationConstraint() {
-        if (!((paymentMapping == null && paymentMembershipForgiveness != null) ||
-                (paymentMapping != null && paymentMembershipForgiveness == null))) {
-            throw new IllegalStateException("Membership has to be link to paymentMapping or paymentMembershipForgiveness but not both at the same time.");
-        }
-    }
-    */
-
 }

@@ -357,17 +357,6 @@ public class Member implements Identifiable, UserDetails {
     @OneToMany(mappedBy = "updatedBy")
     private List<Semester> membersUpdatedBy;
 
-/*
-
-    @ToString.Exclude
-    @OneToMany(mappedBy = "createdBy")
-    private List<? extends Created> createdByList;
-
-    @ToString.Exclude
-    @OneToMany(mappedBy = "deletedBy")
-    private List<? extends RecordableDeleteEntity> createdByList;
-*/
-
 
     public Member() {
         this.createdAt = LocalDateTime.now();
@@ -449,11 +438,7 @@ public class Member implements Identifiable, UserDetails {
         setSimpleGrantedAuthority = getRoles().stream()
                 .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
                 .collect(Collectors.toSet());
-/*
-        if (this.isIdentityCheck() && !this.isDeleted()) {
-            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_MEMBER.getValue()));
-        }
-*/
+
         if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_GOD_ADMIN))) {
             setSimpleGrantedAuthority.addAll(Arrays.stream(RoleTypeEnum.values())
                     .map(role -> new SimpleGrantedAuthority(role.getValue()))

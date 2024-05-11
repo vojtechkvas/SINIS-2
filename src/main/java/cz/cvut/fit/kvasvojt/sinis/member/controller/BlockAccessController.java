@@ -86,15 +86,6 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
         return blockAccessService;
     }
 
-    /*
-    @Override
-    protected BlockAccess convertToEntity(BlockAccessCreateDto blockAccessCreateDto, Member createdBy) {
-
-        BlockAccess newBlockAccess = super.convertToEntity(blockAccessCreateDto, createdBy);
-        return newBlockAccess;
-    }
-*/
-
     @Override
     protected Class<BlockAccess> getEntityClass() {
         return BlockAccess.class;

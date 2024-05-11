@@ -111,34 +111,4 @@ public class VoteService extends AbstractService<Vote> {
 
         candidatesList.forEach(Candidate::addVote);
     }
-/*
-    public boolean canVote(Vote newVote) {
-
-        if (newVote.getMember().isDeleted() || !newVote.getMember().isIdentityCheck()) {
-            return false;
-        }
-
-
-        if (newVote.getElection().getElectionType().getType() == ElectionTypeEnum.SINKULEHO_REPRESENTATIVE) {
-            return newVote.getMember().getRoomAccommodations()
-                    .stream()
-                    .anyMatch(roomAccommodation -> !roomAccommodation.isDeleted() &&
-                            roomAccommodation.getRoom().getDormitory() == DormitoryEnum.SINKULE
-                    );
-
-        }
-        if (newVote.getElection().getElectionType().getType() == ElectionTypeEnum.DEJVICKA_REPRESENTATIVE) {
-            return newVote.getMember().getRoomAccommodations()
-                    .stream()
-                    .anyMatch(roomAccommodation -> !roomAccommodation.isDeleted() &&
-                            roomAccommodation.getRoom().getDormitory() == DormitoryEnum.DEJVICKA
-                    );
-        }
-
-        if (membershipTypeService.getCurrentValidMembershipTypes(newVote.getMember()).contains(MembershipTypeEnum.BASIC_MEMBERSHIP)) {
-            return true;
-        }
-
-        return false;
-    }*/
 }

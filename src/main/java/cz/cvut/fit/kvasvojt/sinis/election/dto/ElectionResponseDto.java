@@ -29,13 +29,6 @@ public class ElectionResponseDto extends RecordableDeleteEntityResponseDto {
     @NotNull(message = "candidateStop cannot be blank")
     private LocalDateTime candidateStop;
 
-    /*
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", example = "2342-02-19T18:36:06")
-    @NotNull(message = "candidatePublish cannot be blank")
-    private LocalDateTime candidatePublish;
-*/
-
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     @Schema(type = "string", example = "2345-02-19T18:36:06")
     @NotNull(message = "electionStart cannot be blank")
