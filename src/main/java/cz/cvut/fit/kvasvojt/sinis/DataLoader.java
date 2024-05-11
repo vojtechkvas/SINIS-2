@@ -28,6 +28,7 @@ import cz.cvut.fit.kvasvojt.sinis.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.enums.StuffTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.stuff.repository.StuffRepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.net.InetAddress;
@@ -56,8 +57,9 @@ public class DataLoader implements CommandLineRunner {
     private final SocketRepository socketRepository;
     private final PortRepository portRepository;
     private final ElectionTypeRepository electionTypeRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public DataLoader(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository, StuffRepository stuffRepository, IpAddressRepository ipAddressRepository, SwitchRepository switchRepository, SocketRepository socketRepository, PortRepository portRepository, ElectionTypeRepository electionTypeRepository) {
+    public DataLoader(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository, StuffRepository stuffRepository, IpAddressRepository ipAddressRepository, SwitchRepository switchRepository, SocketRepository socketRepository, PortRepository portRepository, ElectionTypeRepository electionTypeRepository, PasswordEncoder passwordEncoder) {
         this.semesterRepository = semesterRepository;
         this.countryRepository = countryRepository;
         this.roomRepository = roomRepository;
@@ -74,6 +76,7 @@ public class DataLoader implements CommandLineRunner {
         this.socketRepository = socketRepository;
         this.portRepository = portRepository;
         this.electionTypeRepository = electionTypeRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -109,13 +112,13 @@ public class DataLoader implements CommandLineRunner {
                 "INITIALIZATION",
                 false,
                 null,
-                "sys@sys.sys",
+                "sys@sin.cvut.cz",
                 "Something for initialization",
                 PreferredLangEnum.CZ,
                 "Praha",
                 birthCountry
         );
-        sysMember.setPassword("$2a$10$V78fkp0V.Qd0KFxVRVDqe.0m6Wdb.ogmXTFdIS2lZAVIlOK16.Hge");
+        sysMember.setPassword(passwordEncoder.encode("Aa123456"));
 
         try {
             sysMember = memberRepository.save(sysMember);
@@ -183,7 +186,7 @@ public class DataLoader implements CommandLineRunner {
                 name,
                 false,
                 null,
-                name + "@sinis.cz",
+                name + "@sin.cvut.cz",
                 "Something for testing",
                 PreferredLangEnum.CZ,
                 "Praha",
@@ -193,7 +196,7 @@ public class DataLoader implements CommandLineRunner {
         member.setIdentityCheck(true);
         member.setIdentityCheckBy(createdBy);
         member.setIdentityCheckAt(LocalDateTime.now());
-        member.setPassword("$2a$10$V78fkp0V.Qd0KFxVRVDqe.0m6Wdb.ogmXTFdIS2lZAVIlOK16.Hge");
+        member.setPassword(passwordEncoder.encode("Aa123456"));
 
 
         try {
@@ -3612,16 +3615,7 @@ public class DataLoader implements CommandLineRunner {
         } catch (UnknownHostException e) {
             //    System.out.println(e.getMessage());
         }
-        /*
-            try {
-                for (IpAddress ipAddress : ipAddressList) {
-                    ipAddressRepository.insertIpAddress(ipAddress.getIpv4());
 
-                }
-            } catch (Exception e) {
-              //    System.out.println(e.getMessage());
-            }
-        */
         try {
             ipAddressRepository.saveAll(ipAddressList);
         } catch (Exception e) {
