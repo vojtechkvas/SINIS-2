@@ -84,37 +84,11 @@ public class SpringDocConfiguration {
                                         }}))
                         )));
             }
-
-
-            //       customizeResponse(operation, HttpStatus.OK);
-            //     customizeResponse(operation, HttpStatus.CREATED);
             return operation;
         };
     }
 
-/*
-    @Bean
-    public OpenApiCustomiser sort() {
-        return openApi -> {
-            // Define a predefined map for custom sorting
-            Map<String, String> pathOrderMap = new LinkedHashMap<>();
-            pathOrderMap.put("/api/path1", "Path 1 Description");
-            pathOrderMap.put("/api/path2", "Path 2 Description");
-            // Add more paths and descriptions as needed
 
-            // Reorder paths according to the predefined map
-            openApi.getPaths().keySet().retainAll(pathOrderMap.keySet());
-            openApi.getPaths().keySet().forEach(openApi.getPaths()::remove);
-            pathOrderMap.forEach((path, description) -> openApi.getPaths().put(path, new PathItem()));
-
-            // Set description for each path
-            pathOrderMap.forEach((path, description) -> {
-                openApi.getPaths().get(path).setDescription(description);
-            });
-        };
-    }
-*/
-    /**/
 
     private boolean shouldExcludeEndpoint(HandlerMethod handlerMethod) {
         String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();
@@ -127,17 +101,4 @@ public class SpringDocConfiguration {
                 (path.equals("ElectionTypeController") && methodName.equals("getAll")) ||
                 (path.equals("MemberController") && methodName.equals("addMember"));
     }
-
-    private void customizeResponse(Operation operation, HttpStatus status) {
-        String statusCode = Integer.toString(status.value());
-        ApiResponse response = operation.getResponses().getOrDefault(statusCode, new ApiResponse());
-        response.description(status.getReasonPhrase());
-        if (response.getContent() == null) {
-            return;
-            //  response.setContent(new Content());
-        }
-        //    response.getContent().addMediaType("application/json", new MediaType());
-        operation.getResponses().put(statusCode, response);
-    }
-
 }
