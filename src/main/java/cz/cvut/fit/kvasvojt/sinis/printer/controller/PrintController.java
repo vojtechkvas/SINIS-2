@@ -7,6 +7,7 @@ import cz.cvut.fit.kvasvojt.sinis.printer.domain.Print;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.PrintCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.printer.dto.PrintResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -37,9 +38,13 @@ public class PrintController extends AbstractModelMapperController<Print, PrintR
             description = "This endpoint return prints related to member. Endpoint can filter out deleted prints."
     )
     @ResponseStatus(HttpStatus.OK)
+    @Parameter(name = "idMember", description = "ID of the Member", example = "{{idMemberLogin}}")
     @GetMapping("/members/{idMember}/prints")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember )")
-    public Collection<PrintResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<PrintResponseDto> getAllByMemberId(@PathVariable Long idMember,
+                                                         @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false")
+
+                                                         @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
         return convertManyToDTO(printService.getByMemberId(idMember, isNotDeleted));
     }
 
@@ -50,7 +55,6 @@ public class PrintController extends AbstractModelMapperController<Print, PrintR
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/prints")
-    //  @PreAuthorize("@myAuthorization.isOwner(authentication)")
     public ResponseEntity<PrintResponseDto> create(@Validated @RequestBody PrintCreateDto printCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Print newPrint = this.printService.create(loginMember, printCreateDto);

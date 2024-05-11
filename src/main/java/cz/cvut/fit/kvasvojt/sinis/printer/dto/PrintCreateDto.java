@@ -9,11 +9,7 @@ import lombok.Data;
 
 @Data
 public class PrintCreateDto {
-    /*
-        @Schema(example = "10")
-        @NotNull(message = "idMember cannot be blank.")
-        private Long idMember;
-    */
+
     @Schema(example = "3")
     @Positive(message = "Pages must be positive.")
     private int pages;

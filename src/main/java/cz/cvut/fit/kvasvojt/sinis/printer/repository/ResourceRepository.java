@@ -12,24 +12,11 @@ import java.util.Optional;
 @Repository
 public interface ResourceRepository extends RecordableDeleteEntityJpaRepository<Resource, Long> {
 
-    @Query("SELECT e FROM Resource e WHERE  " +
-            " e.deletedAt IS NOT NULL  " +
-            "   "
-
-    )
-    List<Resource> findDeleted();
-
-    @Query("SELECT e FROM Resource e WHERE  " +
-            " e.deletedAt IS  NULL  " +
-            "   "
-    )
-    List<Resource> findNotDeleted();
-
     @Query("SELECT e FROM Resource e WHERE " +
             " e.deletedAt IS  NULL  " +
-            " " +
             "AND e.type = :type " +
-            "AND e != :resource "
+            "AND e != :resource " +
+            "ORDER BY e.priceBegin "
     )
     List<Resource> findPossibleDeleteByTypeAndResource(PrinterResourceEnum type, Resource resource);
 

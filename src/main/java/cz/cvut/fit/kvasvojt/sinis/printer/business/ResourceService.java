@@ -28,13 +28,6 @@ public class ResourceService extends AbstractDeleteService<Resource> {
         return this.resourceRepository;
     }
 
-    public Iterable<Resource> getAll(Boolean isDeletionRequested) {
-        if (isDeletionRequested) {
-            return resourceRepository.findDeleted();
-        } else {
-            return resourceRepository.findNotDeleted();
-        }
-    }
 
     @Override
     public Resource delete(Member login, String comment, Resource entity) {
@@ -49,9 +42,16 @@ public class ResourceService extends AbstractDeleteService<Resource> {
     public boolean isPossibleToDelete(Resource resourceInput) {
 
         List<Resource> resourceList = resourceRepository.findPossibleDeleteByTypeAndResource(resourceInput.getType(), resourceInput);
+
+        LocalDateTime dateEnd = LocalDateTime.of(2100, 1, 1, 0, 0);
         LocalDateTime furthestCovered = LocalDateTime.now();
 
         for (Resource resource : resourceList) {
+
+            if (furthestCovered.isAfter(dateEnd)) {
+                return true;
+            }
+
             if (furthestCovered.isAfter(resource.getPriceBegin())) {
                 furthestCovered = furthestCovered.isBefore(resource.getPriceEnd()) ? resource.getPriceEnd() : furthestCovered;
             } else {
@@ -59,7 +59,7 @@ public class ResourceService extends AbstractDeleteService<Resource> {
             }
         }
 
-        if (furthestCovered.isBefore(LocalDateTime.of(2100, 1, 1, 0, 0))) {
+        if (furthestCovered.isBefore(dateEnd)) {
             return false;
         }
 

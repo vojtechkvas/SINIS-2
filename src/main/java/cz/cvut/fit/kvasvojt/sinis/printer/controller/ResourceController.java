@@ -41,7 +41,7 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/printer-resources")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public Collection<ResourceResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<ResourceResponseDto> getAll(boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 

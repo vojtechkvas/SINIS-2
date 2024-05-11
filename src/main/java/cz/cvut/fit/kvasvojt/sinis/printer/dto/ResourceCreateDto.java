@@ -26,12 +26,12 @@ public class ResourceCreateDto extends RecordableEntityCreateDto {
     private double price;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", example = "2226-08-31T23:59:59")
+    @Schema(type = "string", example = "2030-08-31T23:59:59")
     @NotNull(message = "Price begin cannot be blank.")
     private LocalDateTime priceBegin;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    @Schema(type = "string", example = "2225-08-31T23:59:59")
+    @Schema(type = "string", example = "2031-08-31T23:59:59")
     @NotNull(message = "Price end cannot be blank.")
     private LocalDateTime priceEnd;
 

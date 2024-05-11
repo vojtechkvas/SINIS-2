@@ -16,8 +16,7 @@ public interface PrintRepository extends JpaRepository<Print, Long> {
 
     @Query("SELECT e FROM Print e WHERE  " +
             " e.transaction.member.idMember = :idMember " +
-            "AND e.transaction.deletedAt IS  NULL  " +
-            "   "
+            "AND e.transaction.deletedAt IS  NULL  "
     )
     Iterable<Print> findByMemberIdAndDeletedAtIsNull(Long idMember);
 }
