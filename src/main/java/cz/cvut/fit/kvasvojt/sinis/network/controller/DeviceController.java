@@ -48,7 +48,10 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication )")
-    public Collection<DeviceResponseDto> getValid(@RequestParam(required = false, defaultValue = "true") boolean isValid) {
+    public Collection<DeviceResponseDto> getValid(
+            @Parameter(description = "Flag to indicate if invalid devices should be filtered out", example = "false")
+            @RequestParam(required = false, defaultValue = "true") boolean isValid
+    ) {
         return convertManyToDTO(deviceService.getValid(isValid));
     }
 

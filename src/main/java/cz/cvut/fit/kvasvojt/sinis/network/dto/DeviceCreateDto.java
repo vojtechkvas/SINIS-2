@@ -29,10 +29,6 @@ public class DeviceCreateDto extends MemberCreateDto {
     @NotNull(message = "Device type cannot be blank.")
     private DeviceTypeEnum type;
 
-    //  @Schema(example = "2023-08-15T18:36:06")
-    //   private LocalDateTime entryAt;
-
-
     @Schema(example = "{{$randomDomainName}}")
     private String dns;
 

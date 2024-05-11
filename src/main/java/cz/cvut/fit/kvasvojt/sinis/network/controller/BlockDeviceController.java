@@ -49,7 +49,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/block-devices")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public Collection<BlockDeviceResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<BlockDeviceResponseDto> getAll(boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 
@@ -61,6 +61,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/devices/{idDevice}/block-devices")
+    @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
     @Parameter(name = "idDevice", description = "The ID of the Device to update", example = "{{idDevice}}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#idDevice).getMember().getIdMember() )")
     public Collection<BlockDeviceResponseDto> getAllByMemberId(@PathVariable Long idDevice,

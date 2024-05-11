@@ -16,9 +16,7 @@ public class IpAddress implements Identifiable {
     @Column(name = "id_ip_address")
     private Long idIpAddress;
 
-    // @Column(name = "ipv4", nullable = false, length = 20)
-
-    @Column(name = "ipv4", columnDefinition = "inet", nullable = false)
+    @Column(name = "ipv4", columnDefinition = "inet", length = 20, nullable = false)
     private InetAddress ipv4;
 
     public IpAddress(

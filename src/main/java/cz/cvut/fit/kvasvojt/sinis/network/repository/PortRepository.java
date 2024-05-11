@@ -30,23 +30,16 @@ public interface PortRepository extends RecordableDeleteEntityJpaRepository<Port
 
     @Query("SELECT e FROM Port e WHERE  " +
             " e.deletedAt IS NULL  " +
-            "   " +
             "AND e.socket = :socket   "
     )
     Optional<Port> findByActiveSocket(Socket socket);
 
 
     @Query("SELECT p FROM Port p   " +
-            //     "JOIN FETCH p.switchEntity sw " +
 
             "WHERE p.deletedAt IS NULL  " +
-            "   " +
-
-            //     " AND sw.deletedAt IS NULL  " +
-            //     "    " +
-
             "AND p.name = :portName   " +
-            "AND  p.switchEntity.name = :switchName   "
+            "AND p.switchEntity.name = :switchName   "
     )
     Port findPortByNameAndSwitch(String portName, String switchName);
 }

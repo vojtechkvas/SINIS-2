@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.network.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
 import cz.cvut.fit.kvasvojt.sinis.network.domain.enums.DeviceTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.session.domain.Session;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
@@ -53,6 +54,9 @@ public class Device extends RecordableMember {
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "device")
     private List<BlockDevice> blockDevices;
+
+    @OneToMany(mappedBy = "device", cascade = CascadeType.ALL)
+    private List<Session> sessions;
 
     public Device() {
         super();
