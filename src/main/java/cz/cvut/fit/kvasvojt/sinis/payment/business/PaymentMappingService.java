@@ -12,6 +12,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.dto.PaymentMappingCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.payment.repository.PaymentMappingRepository;
 import cz.cvut.fit.kvasvojt.sinis.printer.business.TransactionService;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
+import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -45,13 +46,14 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         return this.paymentMappingRepository;
     }
 
+    @Transactional
     public PaymentMapping create(Member createdBy, PaymentMappingCreateDto paymentMappingCreateDto, PaymentAbstract payment) {
 
         Member member = this.memberService.getValidEntityById(paymentMappingCreateDto.getIdMember());
         Semester semester = this.semesterService.getEntityById(paymentMappingCreateDto.getIdSemester());
 
         if (payment.isDeleted()) {
-            throw new PaymentMappingException("U.Recordable to map deleted payment");
+            throw new PaymentMappingException("Unable to map deleted payment");
         }
 
         Optional<PaymentMapping> paymentMappingOptional = paymentMappingRepository.findActiveMapping(payment);

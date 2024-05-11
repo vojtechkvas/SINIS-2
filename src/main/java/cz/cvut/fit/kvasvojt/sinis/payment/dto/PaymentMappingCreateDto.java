@@ -20,7 +20,7 @@ public class PaymentMappingCreateDto extends RecordableEntityCreateDto {
     @NotNull(message = "idMember cannot be blank.")
     private Long idMember;
 
-    @Schema(example = "1")
+    @Schema(example = "2")
     @NotNull(message = "idSemester cannot be blank.")
     private Long idSemester;
 

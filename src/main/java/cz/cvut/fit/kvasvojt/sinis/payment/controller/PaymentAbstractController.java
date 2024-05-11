@@ -39,7 +39,7 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/payments")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public Collection<PaymentResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<PaymentResponseDto> getAll(boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 

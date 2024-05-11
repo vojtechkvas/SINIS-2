@@ -57,9 +57,10 @@ public interface PaymentMappingRepository extends RecordableDeleteEntityJpaRepos
     Iterable<PaymentMapping> findByMemberIdAndDeletedAtIsNull(Long idMember);
 
     @Query("SELECT pm FROM PaymentMapping pm   " +
-            "WHERE pm.payment = :payment " +
+            "JOIN PaymentAbstract pa ON pm.payment = pa " +
+            "WHERE pa = :payment " +
             "AND pm.deletedAt IS NULL  " +
-            " "
+            "AND pa.deletedAt IS NULL  "
     )
     Optional<PaymentMapping> findActiveMapping(PaymentAbstract payment);
 }

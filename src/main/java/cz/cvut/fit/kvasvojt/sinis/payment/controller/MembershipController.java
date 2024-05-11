@@ -5,6 +5,7 @@ import cz.cvut.fit.kvasvojt.sinis.payment.business.MembershipService;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.payment.dto.MembershipResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -42,6 +43,7 @@ public class MembershipController extends AbstractModelMapperController<Membersh
             description = "This endpoint return memberships related to member. Endpoint can filter out deleted memberships."
     )
     @ResponseStatus(HttpStatus.OK)
+    @Parameter(name = "idMember", description = "ID of the Member", example = "{{idMember}}")
     @GetMapping("/members/{idMember}/memberships")
     @PreAuthorize("@myAuthorization.canSeeAllMembersAndTheirMembershipsOrIsOwner(authentication, #idMember)")
     public Collection<MembershipResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

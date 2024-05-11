@@ -40,6 +40,7 @@ public class SemesterCreateDto {
     @NotNull(message = "End of mapping payment cannot be null.")
     private LocalDateTime endOfMappingPayment;
 
+    @Schema(hidden = true)
     @AssertTrue(message = "Start of semester must be before end of semester.")
     public boolean isStartOfSemesterBeforeEndOfSemester() {
         return startOfSemester.isBefore(endOfSemester);

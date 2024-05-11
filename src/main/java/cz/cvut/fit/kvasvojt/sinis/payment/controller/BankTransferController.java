@@ -41,7 +41,7 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/bank-transfers")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
-    public Collection<BankTransferResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+    public Collection<BankTransferResponseDto> getAll(boolean isNotDeleted) {
         return super.getAll(isNotDeleted);
     }
 

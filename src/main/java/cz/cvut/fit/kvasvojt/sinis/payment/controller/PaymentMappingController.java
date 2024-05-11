@@ -43,8 +43,8 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
     }
 
     @Operation(
-            summary = "Get all payment mappings related to member",
-            description = "This endpoint return payment mappings related to member. Endpoint can filter out deleted payment mappings."
+            summary = "Get all payment mappings",
+            description = "This endpoint return all payment mappings. Endpoint can filter out deleted payment mappings."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
@@ -60,9 +60,14 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
+    @Parameter(description = "Flag to indicate if deleted member should be excluded", example = "false", name = "isDeletionRequested")
+    @Parameter(name = "idMember", description = "ID of the Member", example = "{{idMember}}")
     @GetMapping("/members/{idMember}/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountantOrOwner(authentication, #idMember)")
-    public Collection<PaymentMappingResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested) {
+    public Collection<PaymentMappingResponseDto> getAllByMemberId(
+            @PathVariable Long idMember,
+            @RequestParam(required = false, defaultValue = "true", name = "isDeletionRequested") boolean isDeletionRequested
+    ) {
         return convertManyToDTO(paymentMappingService.getByMemberId(idMember, isDeletionRequested));
     }
 

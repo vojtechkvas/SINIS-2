@@ -23,7 +23,7 @@ public class Membership implements Identifiable {
     private PaymentMembershipForgiveness paymentMembershipForgiveness;
 
     @ManyToOne
-    @JoinColumn(name = "payment_mapping_id")
+    @JoinColumn(name = "id_payment_mapping")
     private PaymentMapping paymentMapping;
 
     @ManyToOne

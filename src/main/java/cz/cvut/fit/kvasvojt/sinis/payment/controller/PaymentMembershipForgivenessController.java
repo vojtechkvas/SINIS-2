@@ -43,6 +43,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
             summary = "Get all payment membership forgivenesses related to member",
             description = "This endpoint return payment membership forgivenesses related to member. Endpoint can filter out deleted payment membership forgivenesses."
     )
+    @Parameter(name = "idMember", description = "ID of the Member", example = "{{idMember}}")
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/payment-membership-forgivenesses")
     public Collection<PaymentMembershipForgivenessResponseDto> getAll(@PathVariable Long idMember) {

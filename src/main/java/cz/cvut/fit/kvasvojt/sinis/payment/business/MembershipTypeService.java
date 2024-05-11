@@ -51,8 +51,7 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
                 membershipTypeList.add(basicMembershipOptional.get());
 
                 return membershipTypeList;
-            } else // if (basicMembershipOptional.get().getPrice() < sum)
-            {
+            } else {
 
                 membershipTypeList.add(basicMembershipOptional.get());
                 spend += basicMembershipOptional.get().getPrice();
