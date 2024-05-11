@@ -50,14 +50,19 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members")
     @PreAuthorize("@memberAuthorization.canSeeAllMembersAndTheirMemberships(authentication)")
-    public Collection<MemberResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isIdentityCheck,
-                                                @RequestParam(required = false, defaultValue = "false") boolean isDeletionRequested
+    public Collection<MemberResponseDto> getAll(
+
+            @Parameter(description = "Flag to indicate how to filter members by identity check", example = "false")
+            @RequestParam(required = false, defaultValue = "true", name = "isIdentityCheck") boolean isIdentityCheck,
+
+            @Parameter(description = "Flag to indicate if members with deletion request should be excluded", example = "false")
+            @RequestParam(required = false, defaultValue = "false", name = "isDeletionRequested") boolean isDeletionRequested
     ) {
         return convertManyToDTO(memberService.getAllMembersIdentityCheckAndDeletionCheck(isIdentityCheck, isDeletionRequested));
     }
 
     @Operation(
-            summary = "Get member by Id",
+            summary = "Get member by id",
             description = "This endpoint return member selected by his ID."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
@@ -92,7 +97,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
             summary = "Delete member",
             description = "This endpoint will soft delete member. I another words it will fill attribute related to deletion."
     )
-    @ApiResponse(responseCode = "400",// description = "Entity not found",
+    @ApiResponse(responseCode = "400",
             content = @Content(schema = @Schema(example = "{\"deletedComment\": \"Delete comment cannot be blank.\"}")))
 
 

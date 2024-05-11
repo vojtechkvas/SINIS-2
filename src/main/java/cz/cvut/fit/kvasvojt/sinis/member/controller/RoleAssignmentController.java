@@ -63,7 +63,6 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/role-assignments")
     @PreAuthorize("@memberAuthorization.isRegistrarOfRole(authentication, #roleAssignmentCreateDto.getRole())")
-    //  @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember))")
     public ResponseEntity<RoleAssignmentResponseDto> create(@RequestBody @Validated RoleAssignmentCreateDto roleAssignmentCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         RoleAssignment newRoleAssignment = convertToEntity(roleAssignmentCreateDto, loginMember);

@@ -60,11 +60,8 @@ public class MemberService extends AbstractService<Member> {
             throw new EntityAlreadyDeletedException();
         }
 
-
         LocalDateTime currentDate = LocalDate.now().atStartOfDay();
         LocalDateTime willBeDeleteAt = currentDate.plusYears(1).withMonth(10).withDayOfMonth(1);
-        //      LocalDateTime willBeDeleteAt = LocalDate.now().atStartOfDay();
-
 
         member.deleteRequest(login, comment, willBeDeleteAt);
         member = memberRepository.save(member);
@@ -75,8 +72,6 @@ public class MemberService extends AbstractService<Member> {
     public Member changePassword(String oldPassword, String newPassword, Member updateMember) {
 
         if (oldPassword != null) {
-            // oldPassword = passwordEncoder.encode(oldPassword);
-
             if (!passwordEncoder.matches(oldPassword, updateMember.getPassword())) {
                 throw new IllegalArgumentException("Old password is incorrect.");
             }

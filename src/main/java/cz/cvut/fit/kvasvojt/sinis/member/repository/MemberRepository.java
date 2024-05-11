@@ -18,7 +18,7 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
 
     @Query("SELECT e FROM Member e WHERE  " +
             " e.deletionRequestAt IS NOT NULL  " +
-            "AND e.deletionRequestComment IS NOT NULL AND e.willBeDeleteAt IS NOT NULL " +
+            "AND e.willBeDeleteAt IS NOT NULL " +
             "AND e.willBeDeleteAt < CURRENT_TIMESTAMP")
     Iterable<Member> findMembersToDelete();
 
@@ -27,14 +27,14 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     @Query("SELECT e FROM Member e WHERE  " +
             " e.identityCheck = :isIdentityCheck " +
             "AND e.deletionRequestAt IS NOT NULL  " +
-            "AND e.deletionRequestComment IS NOT NULL AND e.willBeDeleteAt IS NOT NULL "
+            "AND e.willBeDeleteAt IS NOT NULL "
     )
     Iterable<Member> findAllMembersIdentityCheckAndDeleted(boolean isIdentityCheck);
 
     @Query("SELECT e FROM Member e WHERE  " +
             " e.identityCheck = :isIdentityCheck " +
             "AND e.deletionRequestAt IS  NULL  " +
-            "AND e.deletionRequestComment IS  NULL AND e.willBeDeleteAt IS NULL "
+            "AND e.willBeDeleteAt IS NULL "
     )
     Iterable<Member> findAllMembersIdentityCheckAndNotDeleted(boolean isIdentityCheck);
 

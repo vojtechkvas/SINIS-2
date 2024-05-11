@@ -10,7 +10,6 @@ import cz.cvut.fit.kvasvojt.sinis.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.printer.domain.Transaction;
 import cz.cvut.fit.kvasvojt.sinis.stuff.domain.StuffAssignment;
-import jakarta.persistence.EntityManager;
 import jakarta.persistence.PreRemove;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,20 +18,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class MemberEntityListener {
 
 
-    private EntityManager entityManager;
-
     @PreRemove
     @Transactional
     public void preRemove(Member member) {
-
-        //////////////////////////////
-
-    /*    Member existingMember = new Member();
-        existingMember.setActiveEmail("anonimizer");
-
-*/
-
-        ////////////////////////////////
 
 
         Iterable<FitnessCard> fitnessCards = member.getFitnessCards();
@@ -68,14 +56,6 @@ public class MemberEntityListener {
         Iterable<Commissar> commissars = member.getCommissars();
         commissars.forEach(candidate -> candidate.setMember(null));
 
-    /*
-        Iterable<RoleAssignment> roleAssignments = member.getRoleAssignments();
-        roleAssignments.forEach(roleAssignment -> roleAssignment.setMember(null));
-*/
-
-
-        ///////////////////////////////////////////////////////////////////////////////////
-
 
         setCreatedByToNull(member.getElectionsCreatedBy());
         setCreatedByToNull(member.getCommissarsCreated());
@@ -100,7 +80,6 @@ public class MemberEntityListener {
         setCreatedByToNull(member.getFitnessCardsCreated());
         setCreatedByToNull(member.getStuffAssignmentsCreated());
 
-        ///////////////////////////////////////////////////////////
 
         setDeletedByToNull(member.getElectionsDeletedBy());
         setDeletedByToNull(member.getCommissarsDeletedBy());
@@ -124,8 +103,6 @@ public class MemberEntityListener {
         setDeletedByToNull(member.getEmailSinisAliasDeletedBy());
         setDeletedByToNull(member.getFitnessCardsDeletedBy());
         setDeletedByToNull(member.getStuffAssignmentsDeletedBy());
-
-        ////////////////////////////////////////////////////////////////////////////////////////////////
 
 
         setCreatedByToNull(member.getVoteOnlyCreatedBy());

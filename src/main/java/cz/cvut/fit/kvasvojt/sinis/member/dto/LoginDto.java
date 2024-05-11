@@ -9,7 +9,7 @@ import lombok.Data;
 
 public class LoginDto {
 
-    @Schema(example = "Naftenko_Petrolijevic@hotmail.com")
+    @Schema(example = "sys@sin.cvut.cz")
     @NotBlank(message = "Username cannot be blank")
     private String username;
 

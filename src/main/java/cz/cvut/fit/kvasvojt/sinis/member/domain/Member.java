@@ -154,8 +154,6 @@ public class Member implements Identifiable, UserDetails {
     @Column(name = "will_be_delete_at")
     private LocalDateTime willBeDeleteAt;
 
-    /////////////////////////////////////////////////////
-
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
@@ -245,7 +243,7 @@ public class Member implements Identifiable, UserDetails {
     @OneToMany(mappedBy = "createdBy")
     private List<StuffAssignment> stuffAssignmentsCreated;
 
-    ///////////////////////////////////////////////////////////
+
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
     private List<Election> electionsDeletedBy;
@@ -333,8 +331,6 @@ public class Member implements Identifiable, UserDetails {
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
     private List<StuffAssignment> StuffAssignmentsDeletedBy;
-
-    ////////////////////////
 
 
     @ToString.Exclude
@@ -453,11 +449,11 @@ public class Member implements Identifiable, UserDetails {
         setSimpleGrantedAuthority = getRoles().stream()
                 .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
                 .collect(Collectors.toSet());
-
+/*
         if (this.isIdentityCheck() && !this.isDeleted()) {
             setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_MEMBER.getValue()));
         }
-
+*/
         if (getRoles().stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_GOD_ADMIN))) {
             setSimpleGrantedAuthority.addAll(Arrays.stream(RoleTypeEnum.values())
                     .map(role -> new SimpleGrantedAuthority(role.getValue()))
