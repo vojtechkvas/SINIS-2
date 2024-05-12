@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 @Data
 public class GymAccessLogCreateDto extends RecordableEntityCreateDto {
 
+    @NotNull(message = "cardPrint cannot be blank.")
     @Schema(example = "{{cardPrint}}")
     @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String cardPrint;

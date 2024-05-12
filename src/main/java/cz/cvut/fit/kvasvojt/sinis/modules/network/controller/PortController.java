@@ -57,6 +57,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
             description = "Create port and link it to switch and socket."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Socket already has assigned port: flavie.net\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/ports")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")

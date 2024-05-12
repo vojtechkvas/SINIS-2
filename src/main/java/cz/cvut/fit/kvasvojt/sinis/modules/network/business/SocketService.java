@@ -26,7 +26,7 @@ public class SocketService extends AbstractDeleteService<Socket> {
     public Socket create(Socket e) {
 
         if (this.socketRepository.existActiveSocket(e.getRoom(), e.getName())) {
-            throw new AttributeOfEntityTakenException("Switch already exist with name: " + e.getName());
+            throw new AttributeOfEntityTakenException("Socket already exist with name: " + e.getName());
         }
 
         return super.create(e);

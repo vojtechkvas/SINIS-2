@@ -56,6 +56,7 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
 
     @Operation(summary = "Create commissar", description = "Create commissar and link it to member.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Member is already candidate in this election.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/commissars")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#commissarCreateDto.getIdElection()))")

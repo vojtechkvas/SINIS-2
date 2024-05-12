@@ -56,8 +56,7 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
             summary = "Create role assignment",
             description = "Create role assignment and link it to member."
     )
-    @ApiResponse(responseCode = "409", description = "Entity already deleted",
-            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n    \"message\": \"Member already owns this role.\"\n}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\n    \"message\": \"Member already owns this role.\"\n}")))
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
 
     @ResponseStatus(HttpStatus.CREATED)

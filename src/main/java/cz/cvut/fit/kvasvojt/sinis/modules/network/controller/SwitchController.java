@@ -10,6 +10,9 @@ import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.SwitchCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.SwitchResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -49,6 +52,7 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
             description = "Create switch"
     )
     @ResponseStatus(HttpStatus.CREATED)
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Switch already exist with name: gretchen.name\"}")))
     @PostMapping("/switches")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SwitchResponseDto> create(@Validated @RequestBody SwitchCreateDto switchCreateDto, @AuthenticationPrincipal Member loginMember) {

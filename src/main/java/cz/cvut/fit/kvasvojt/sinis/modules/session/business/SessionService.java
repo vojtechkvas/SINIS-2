@@ -48,9 +48,7 @@ public class SessionService extends AbstractService<Session> {
             sessionAddress.setSession(session);
         }
 
-        Session newSession = super.create(session);
-
-        return newSession;
+        return super.create(session);
     }
 
     public Iterable<Session> findFiltered(

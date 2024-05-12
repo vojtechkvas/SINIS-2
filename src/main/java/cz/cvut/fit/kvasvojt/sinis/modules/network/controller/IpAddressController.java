@@ -6,6 +6,9 @@ import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.IPAddressCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.IPAddressResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
@@ -44,6 +47,7 @@ public class IpAddressController extends AbstractModelMapperController<IpAddress
             description = "Create ip address."
     )
     @ResponseStatus(HttpStatus.CREATED)
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"IpAddress already exist.\"}")))
     @PostMapping("/ip-addresses")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<IPAddressResponseDto> create(@Validated @RequestBody IPAddressCreateDto iPAddressCreateDto) {

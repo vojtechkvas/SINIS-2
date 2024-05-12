@@ -1,7 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.fitness.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.modules.fitness.business.FitnessCardService;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.business.GymAccessLogService;
+import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.dto.GymAccessLogCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.dto.GymAccessLogResponseDto;
@@ -27,10 +29,12 @@ import java.util.Collection;
 public class GymAccessLogController extends AbstractModelMapperController<GymAccessLog, GymAccessLogResponseDto, GymAccessLogCreateDto> {
 
     private final GymAccessLogService gymAccessLogService;
+    private final FitnessCardService fitnessCardService;
 
-    GymAccessLogController(ModelMapper modelMapper, GymAccessLogService gymAccessLogService) {
+    GymAccessLogController(ModelMapper modelMapper, GymAccessLogService gymAccessLogService, FitnessCardService fitnessCardService) {
         super(modelMapper);
         this.gymAccessLogService = gymAccessLogService;
+        this.fitnessCardService = fitnessCardService;
     }
 
     @Operation(summary = "Get all gym access logs", description = "This endpoint will return all gym access logs.")
@@ -57,11 +61,24 @@ public class GymAccessLogController extends AbstractModelMapperController<GymAcc
     @PreAuthorize("@myAuthorization.isGymAdmin(authentication)")
     public GymAccessLogResponseDto create(@Validated @RequestBody GymAccessLogCreateDto gymAccessLogCreateDto, @AuthenticationPrincipal Member loginMember) {
 
-        GymAccessLog newGymAccessLog = this.gymAccessLogService.create(loginMember, gymAccessLogCreateDto);
+        GymAccessLog newGymAccessLog = this.convertToEntity(gymAccessLogCreateDto, loginMember);
+
+
+        newGymAccessLog = this.gymAccessLogService.create(newGymAccessLog);
 
         return convertToDto(newGymAccessLog);
     }
 
+    protected GymAccessLog convertToEntity(GymAccessLogCreateDto gymAccessLogCreateDto, Member createdBy) {
+
+        FitnessCard fitnessCard = this.fitnessCardService.getByCardPrint(gymAccessLogCreateDto.getCardPrint());
+
+        GymAccessLog gymAccessLog = convertToEntity(gymAccessLogCreateDto);
+        gymAccessLog.setCreatedBy(createdBy);
+        gymAccessLog.setFitnessCard(fitnessCard);
+
+        return gymAccessLog;
+    }
 
     @Override
     protected Class<GymAccessLog> getEntityClass() {

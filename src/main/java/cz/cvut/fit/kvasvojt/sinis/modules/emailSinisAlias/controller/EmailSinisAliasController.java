@@ -47,6 +47,7 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
 
     @Operation(summary = "Create email alias", description = "Create email alias and add it to member.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Email is already taken.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/email-aliases")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #emailSinisAliasCreateDto.getIdMember())")

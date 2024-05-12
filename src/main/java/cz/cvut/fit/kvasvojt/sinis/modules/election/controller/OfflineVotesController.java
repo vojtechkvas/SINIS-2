@@ -56,6 +56,7 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
 
     @Operation(summary = "Create offline vote", description = "Create offline vote and link it to member.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Candidate already has offline votes, maybe try to delete them.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/offline-votes")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#offlineVotesCreateDto.getIdCandidate()).getElection())")

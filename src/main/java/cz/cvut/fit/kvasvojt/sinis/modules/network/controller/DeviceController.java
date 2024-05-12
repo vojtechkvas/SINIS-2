@@ -73,6 +73,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     )
     @ResponseStatus(HttpStatus.CREATED)
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"IPv4 147.32.110.20 is already taken.\"}")))
     @PostMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #deviceCreateDto.getIdMember() )")
     public ResponseEntity<DeviceResponseDto> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {

@@ -49,6 +49,7 @@ public class SemesterController extends AbstractModelMapperController<Semester, 
             description = "Create semester."
     )
     @ResponseStatus(HttpStatus.CREATED)
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Time conflict detected in mapping payment. Cannot create semester.\"}")))
     @PostMapping("/semesters")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<SemesterResponseDto> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto, @AuthenticationPrincipal Member loginMember) {
@@ -65,6 +66,7 @@ public class SemesterController extends AbstractModelMapperController<Semester, 
             description = "Update semester."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Time conflict detected in mapping payment. Cannot create semester.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/semesters/{idSemester}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")

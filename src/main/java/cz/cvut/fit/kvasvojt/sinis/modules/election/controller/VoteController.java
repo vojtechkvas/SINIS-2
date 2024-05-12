@@ -55,6 +55,7 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
 
     @Operation(summary = "Create member vote", description = "Create vote and link it to member.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Member id = 1 already voted.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/votes")
     @Transactional

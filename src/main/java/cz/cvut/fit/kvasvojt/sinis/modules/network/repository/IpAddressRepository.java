@@ -24,4 +24,6 @@ public interface IpAddressRepository extends JpaRepository<IpAddress, Long> {
             "LIMIT 1 "
     )
     Optional<IpAddress> findAvailable();
+
+    boolean existsByIpv4(InetAddress ipv4);
 }

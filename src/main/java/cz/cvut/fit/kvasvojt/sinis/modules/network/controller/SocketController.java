@@ -55,6 +55,7 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
             description = "Create socket"
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Socket already exist with name: gretchen.name\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/sockets")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")

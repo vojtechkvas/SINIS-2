@@ -1,13 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.enums.PrinterResourceEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.repository.ResourceRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -68,7 +68,7 @@ public class ResourceService extends AbstractDeleteService<Resource> {
 
     public Resource getCurrentType(PrinterResourceEnum type) {
         return resourceRepository.findCurrentType(type).orElseThrow(
-                () -> new MyEntityNotFoundException("Current printer resources " + type.getValue() + " does not have price.")
+                () -> new EntityNotFoundException("Current printer resources " + type.getValue() + " does not have price.")
         );
     }
 }
