@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.abstractClasses.exceptionHandler;
+package cz.cvut.fit.kvasvojt.sinis.exceptionHandler;
 
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;

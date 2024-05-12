@@ -1,4 +1,4 @@
-package cz.cvut.fit.kvasvojt.sinis.abstractClasses.config;
+package cz.cvut.fit.kvasvojt.sinis.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

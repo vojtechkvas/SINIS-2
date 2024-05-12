@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.business;
 
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.config.FileStorageProperties;
+import cz.cvut.fit.kvasvojt.sinis.config.FileStorageProperties;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.exception.FileStorageException;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Candidate;
 import org.apache.pdfbox.pdmodel.PDDocument;
