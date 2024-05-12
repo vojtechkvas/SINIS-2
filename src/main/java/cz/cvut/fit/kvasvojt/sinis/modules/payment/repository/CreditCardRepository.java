@@ -11,4 +11,8 @@ public interface CreditCardRepository extends RecordableDeleteEntityJpaRepositor
 
     boolean existsByOrderIdAndDeletedAtIsNull(String orderId);
 
+    boolean existsByMerchantIdAndIdPaymentNot(String merchantId, Long idPayment);
+
+    boolean existsByOrderIdAndIdPaymentNot(String orderId, Long idPayment);
+
 }

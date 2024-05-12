@@ -9,11 +9,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
-@Table(name = "payment", uniqueConstraints = {
-        @UniqueConstraint(name = "unique_merchant_id", columnNames = {"merchant_id"}),
-        @UniqueConstraint(name = "unique_order_id", columnNames = {"order_id"}),
-        @UniqueConstraint(name = "unique_bank_transaction_id", columnNames = {"bank_transaction_id"})
-})
+@Table(name = "payment")
 public abstract class PaymentAbstract extends RecordableDeleteEntity {
 
     @Id

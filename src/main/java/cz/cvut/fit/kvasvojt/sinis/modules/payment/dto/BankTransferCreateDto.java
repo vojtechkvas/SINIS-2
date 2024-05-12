@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class BankTransferCreateDto extends PaymentCreateDto {
 
-    @Schema(example = "{{idMember}}")
+    @Schema(example = "1")
     @PositiveOrZero(message = "Variable cannot be negative.")
     private int variable;
 

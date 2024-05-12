@@ -90,6 +90,9 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
             description = "This endpoint will update state credit card."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\n" +
+            "    \"message\": \"Cannot create credit card because MerchantId already exist.\"\n" +
+            "}")))
     @Transactional
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/credit-card-payments/{idCreditCardPayment}")
