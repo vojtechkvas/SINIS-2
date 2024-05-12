@@ -5,7 +5,9 @@ import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnu
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class PaymentMembershipForgivenessCreateDto extends RecordableEntityCreateDto {
 

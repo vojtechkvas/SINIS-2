@@ -2,7 +2,9 @@ package cz.cvut.fit.kvasvojt.sinis.modules.payment.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class BankTransferResponseDto extends PaymentResponseDto {
 
