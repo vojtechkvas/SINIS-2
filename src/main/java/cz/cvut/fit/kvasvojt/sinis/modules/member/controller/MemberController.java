@@ -52,10 +52,10 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @PreAuthorize("@memberAuthorization.canSeeAllMembersAndTheirMemberships(authentication)")
     public Collection<MemberResponseDto> getAll(
 
-            @Parameter(description = "Flag to indicate how to filter members by identity check", example = "false")
+            @Parameter(description = "Flag for filtering members by identity check", example = "false")
             @RequestParam(required = false, defaultValue = "true", name = "isIdentityCheck") boolean isIdentityCheck,
 
-            @Parameter(description = "Flag to indicate if members with deletion request should be excluded", example = "false")
+            @Parameter(description = "Flag for filtering members by deletion request", example = "false")
             @RequestParam(required = false, defaultValue = "false", name = "isDeletionRequested") boolean isDeletionRequested
     ) {
         return convertManyToDTO(memberService.getAllMembersIdentityCheckAndDeletionCheck(isIdentityCheck, isDeletionRequested));
@@ -70,7 +70,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @GetMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     ResponseEntity<MemberAllResponseDto> getById(
-            @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember
+            @Parameter(description = "The id of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember
     ) {
         Member member = this.memberService.getEntityById(idMember);
 
@@ -95,7 +95,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
 
     @Operation(
             summary = "Delete member",
-            description = "This endpoint will soft delete member. I another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete member. In another words it will fill attributes related to deletion."
     )
     @ApiResponse(responseCode = "400",
             content = @Content(schema = @Schema(example = "{\"deletedComment\": \"Delete comment cannot be blank.\"}")))
@@ -106,7 +106,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @PatchMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarAndNotOwner(authentication, #idMember)")
     public ResponseEntity<MemberAllResponseDto> deletionRequest(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                                @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
+                                                                @Parameter(description = "The id of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
                                                                 @AuthenticationPrincipal Member loginMember) {
 
         Member deleteMember = this.memberService.getEntityById(idMember);
@@ -120,11 +120,12 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
             description = "This endpoint will change password of user."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Old password is incorrect.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/members/{idMember}/passwords")
     @PreAuthorize("@memberAuthorization.changePassword(authentication, #changePasswordPatchDto, #idMember)")
     public ResponseEntity<MemberAllResponseDto> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto,
-                                                               @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
+                                                               @Parameter(description = "The id of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
                                                                @AuthenticationPrincipal Member loginMember) {
 
         Member updateMember = this.memberService.getEntityById(idMember);
@@ -147,7 +148,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @PutMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.updateMember(authentication, #updateMemberDto, @memberService.getEntityById(#idMember))")
     public ResponseEntity<MemberAllResponseDto> update(@Validated @RequestBody MemberUpdateDto updateMemberDto,
-                                                       @Parameter(description = "The ID of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
+                                                       @Parameter(description = "The id of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
                                                        @AuthenticationPrincipal Member loginMember) {
 
         Member member = this.memberService.getEntityById(idMember);

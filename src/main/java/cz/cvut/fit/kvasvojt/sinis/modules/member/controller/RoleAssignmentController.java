@@ -58,7 +58,6 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
     )
     @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\n    \"message\": \"Member already owns this role.\"\n}")))
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
-
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/role-assignments")
     @PreAuthorize("@memberAuthorization.isRegistrarOfRole(authentication, #roleAssignmentCreateDto.getRole())")
@@ -73,14 +72,14 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
 
     @Operation(
             summary = "Delete role assignment",
-            description = "This endpoint will soft delete role assignment. I another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete role assignment. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/role-assignments/{idRoleAssignment}")
     @PreAuthorize("@memberAuthorization.isRegistrarOfRoleOrOwner(authentication, @roleAssignmentService.getEntityById(#idRoleAssignment).getMember().getIdMember() )")
     public ResponseEntity<RoleAssignmentResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                              @Parameter(description = "The ID of the role assignment to delete", example = "{{idRoleAssignment}}", required = true) @PathVariable Long idRoleAssignment,
+                                                              @Parameter(description = "The id of the role assignment to delete", example = "{{idRoleAssignment}}", required = true) @PathVariable Long idRoleAssignment,
                                                               @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idRoleAssignment, loginMember);
     }

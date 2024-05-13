@@ -69,14 +69,14 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
 
     @Operation(
             summary = "Delete block access",
-            description = "This endpoint will soft delete block access. I another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete block access. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/block-accesses/{idBlockAccess}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @blockAccessService.getEntityById(#idBlockAccess).getMember().getIdMember() )")
     public ResponseEntity<BlockAccessResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                           @Parameter(description = "The ID of the block membership to delete", example = "{{idBlockAccess}}", required = true) @PathVariable Long idBlockAccess,
+                                                           @Parameter(description = "The id of the block membership to delete", example = "{{idBlockAccess}}", required = true) @PathVariable Long idBlockAccess,
                                                            @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idBlockAccess, loginMember);
     }

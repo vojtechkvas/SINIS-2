@@ -70,14 +70,14 @@ public class AssociateFacultyController extends AbstractMemberController<Associa
 
     @Operation(
             summary = "Delete associate faculty",
-            description = "This endpoint will soft delete associate faculty. I another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete associate faculty. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/associate-faculties/{idAssociateFaculty}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, @associateFacultyService.getEntityById(#idAssociateFaculty).getMember().getIdMember() )")
     public ResponseEntity<AssociateFacultyResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                                @Parameter(description = "The ID of the associate faculty to delete", example = "{{idAssociateFaculty}}", required = true) @PathVariable Long idAssociateFaculty,
+                                                                @Parameter(description = "The id of the associate faculty to delete", example = "{{idAssociateFaculty}}", required = true) @PathVariable Long idAssociateFaculty,
                                                                 @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idAssociateFaculty, loginMember);
     }

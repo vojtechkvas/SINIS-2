@@ -25,11 +25,11 @@ public class UniversityService extends AbstractService<University> {
     public University create(University university) {
 
         if (universityRepository.existsByUniversityEn(university.getUniversityEn())) {
-            throw new AttributeOfEntityTakenException("University already exist with this UniversityEn attribute.");
+            throw new AttributeOfEntityTakenException("University already exist with this universityEn attribute.");
         }
 
         if (universityRepository.existsByUniversity(university.getUniversity())) {
-            throw new AttributeOfEntityTakenException("University already exist with this University attribute.");
+            throw new AttributeOfEntityTakenException("University already exist with this university attribute.");
         }
 
         return super.create(university);

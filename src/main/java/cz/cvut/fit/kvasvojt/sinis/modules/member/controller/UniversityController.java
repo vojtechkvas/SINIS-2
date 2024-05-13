@@ -48,7 +48,7 @@ public class UniversityController extends AbstractModelMapperController<Universi
     @PostMapping("/universities")
     @ApiResponse(responseCode = "409", description = "Entity already deleted",
             content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n" +
-                    "    \"message\": \"University already exist with this UniversityEn attribute.\"\n" +
+                    "    \"message\": \"University already exist with this universityEn attribute.\"\n" +
                     "}")))
 
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR')")
