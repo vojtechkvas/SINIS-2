@@ -38,7 +38,7 @@ public class PrintController extends AbstractModelMapperController<Print, PrintR
             description = "This endpoint return prints related to member. Endpoint can filter out deleted prints."
     )
     @ResponseStatus(HttpStatus.OK)
-    @Parameter(name = "idMember", description = "ID of the Member", example = "{{idMemberLogin}}")
+    @Parameter(name = "idMember", description = "The id of the Member", example = "{{idMemberLogin}}")
     @GetMapping("/members/{idMember}/prints")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember )")
     public Collection<PrintResponseDto> getAllByMemberId(@PathVariable Long idMember,

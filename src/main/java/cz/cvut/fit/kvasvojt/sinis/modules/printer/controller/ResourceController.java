@@ -62,14 +62,14 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
 
     @Operation(
             summary = "Delete printer resource",
-            description = "This endpoint will soft delete printer resource. In another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete printer resource. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/printer-resources/{idResource}")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
     public ResponseEntity<ResourceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                        @Parameter(description = "The ID of the PrinterResource to delete", example = "{{idResource}}", required = true) @PathVariable Long idResource,
+                                                        @Parameter(description = "The id of the PrinterResource to delete", example = "{{idResource}}", required = true) @PathVariable Long idResource,
                                                         @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idResource, loginMember);
     }
