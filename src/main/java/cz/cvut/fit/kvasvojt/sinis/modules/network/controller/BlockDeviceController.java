@@ -62,7 +62,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/devices/{idDevice}/block-devices")
     @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
-    @Parameter(name = "idDevice", description = "The ID of the Device to update", example = "{{idDevice}}")
+    @Parameter(name = "idDevice", description = "The id of the Device", example = "{{idDevice}}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#idDevice).getMember().getIdMember() )")
     public Collection<BlockDeviceResponseDto> getAllByMemberId(@PathVariable Long idDevice,
 
@@ -89,15 +89,14 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
 
     @Operation(
             summary = "Delete block device",
-            description = "This endpoint will soft delete block device. I another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete block device. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
-
     @PatchMapping("/block-devices/{idBlockDevice}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<BlockDeviceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                           @Parameter(description = "The ID of the block device to delete", example = "{{idBlockDevice}}", required = true) @PathVariable Long idBlockDevice,
+                                                           @Parameter(description = "The id of the block device to delete", example = "{{idBlockDevice}}", required = true) @PathVariable Long idBlockDevice,
                                                            @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idBlockDevice, loginMember);
     }

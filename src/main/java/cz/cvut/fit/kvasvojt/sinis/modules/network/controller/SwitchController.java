@@ -65,14 +65,14 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
 
     @Operation(
             summary = "Delete switch",
-            description = "This endpoint will soft delete switch. I another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete switch. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/switches/{idSwitch}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SwitchResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                      @Parameter(description = "The ID of the switch to delete", example = "{{idSwitch}}", required = true) @PathVariable Long idSwitch,
+                                                      @Parameter(description = "The id of the switch to delete", example = "{{idSwitch}}", required = true) @PathVariable Long idSwitch,
                                                       @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idSwitch, loginMember);
     }

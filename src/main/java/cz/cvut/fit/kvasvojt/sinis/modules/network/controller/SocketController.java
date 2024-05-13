@@ -70,14 +70,14 @@ public class SocketController extends AbstractDeleteController<Socket, SocketRes
 
     @Operation(
             summary = "Delete socket",
-            description = "This endpoint will soft delete socket. I another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete socket. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/sockets/{idSocket}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<SocketResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                      @Parameter(description = "The ID of the socket to delete", example = "{{idSocket}}", required = true) @PathVariable Long idSocket,
+                                                      @Parameter(description = "The id of the socket to delete", example = "{{idSocket}}", required = true) @PathVariable Long idSocket,
                                                       @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idSocket, loginMember);
     }

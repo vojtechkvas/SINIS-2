@@ -72,7 +72,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
 
     @Operation(
             summary = "Delete port",
-            description = "This endpoint will soft delete port. I another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete port. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
@@ -80,7 +80,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
     @PatchMapping("/ports/{idPort}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<PortResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                    @Parameter(description = "The ID of the port to delete", example = "{{idPort}}", required = true) @PathVariable Long idPort,
+                                                    @Parameter(description = "The id of the port to delete", example = "{{idPort}}", required = true) @PathVariable Long idPort,
                                                     @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPort, loginMember);
     }
