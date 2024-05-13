@@ -27,7 +27,7 @@ public abstract class AbstractMemberController<Entity extends RecordableMember, 
         this.memberService = memberService;
     }
 
-    @Parameter(name = "idMember", description = "ID of the Member", example = "{{idMember}}")
+    @Parameter(name = "idMember", description = "The id of the Member", example = "{{idMember}}")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 520 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     public Collection<ResponseDto> getAllByMemberId(
