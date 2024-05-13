@@ -43,7 +43,7 @@ public class MembershipController extends AbstractModelMapperController<Membersh
             description = "This endpoint return memberships related to member. Endpoint can filter out deleted memberships."
     )
     @ResponseStatus(HttpStatus.OK)
-    @Parameter(name = "idMember", description = "ID of the Member", example = "{{idMember}}")
+    @Parameter(name = "idMember", description = "The id of the Member", example = "{{idMember}}")
     @GetMapping("/members/{idMember}/memberships")
     @PreAuthorize("@myAuthorization.canSeeAllMembersAndTheirMembershipsOrIsOwner(authentication, #idMember)")
     public Collection<MembershipResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {

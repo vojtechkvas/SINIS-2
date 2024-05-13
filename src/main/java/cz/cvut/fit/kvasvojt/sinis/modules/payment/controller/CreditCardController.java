@@ -55,7 +55,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
             description = "Create credit card payments and link it to member."
     )
     @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\n" +
-            "    \"message\": \"Cannot create credit card because MerchantId already exist.\"\n" +
+            "    \"message\": \"Cannot create credit card because merchantId already exist.\"\n" +
             "}")))
     @Transactional
     @ResponseStatus(HttpStatus.CREATED)
@@ -73,14 +73,14 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
 
     @Operation(
             summary = "Delete credit card payment",
-            description = "This endpoint will soft delete credit card payment. I another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete credit card payment. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                          @Parameter(description = "The ID of the CreditCardPayment to delete", example = "{{idCreditCardPayment}}", required = true) @PathVariable Long idCreditCardPayment,
+                                                          @Parameter(description = "The id of the CreditCardPayment to delete", example = "{{idCreditCardPayment}}", required = true) @PathVariable Long idCreditCardPayment,
                                                           @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idCreditCardPayment, loginMember);
     }
@@ -91,14 +91,14 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\n" +
-            "    \"message\": \"Cannot create credit card because MerchantId already exist.\"\n" +
+            "    \"message\": \"Cannot create credit card because merchantId already exist.\"\n" +
             "}")))
     @Transactional
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/credit-card-payments/{idCreditCardPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<CreditCardResponseDto> deletion(@Validated @RequestBody CreditCardCreateDto creditCardCreateDto,
-                                                          @Parameter(description = "The ID of the CreditCardPayment to update", example = "{{idCreditCardPayment}}", required = true) @PathVariable Long idCreditCardPayment,
+                                                          @Parameter(description = "The id of the CreditCardPayment to update", example = "{{idCreditCardPayment}}", required = true) @PathVariable Long idCreditCardPayment,
                                                           @AuthenticationPrincipal Member loginMember) {
 
         CreditCard existingCreditCard = this.creditCardService.getNotDeletedEntityById(idCreditCardPayment);

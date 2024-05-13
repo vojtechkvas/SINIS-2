@@ -45,14 +45,14 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
 
     @Operation(
             summary = "Delete payment",
-            description = "This endpoint will soft delete payment. In another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete payment. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/payments/{idPayment}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<PaymentResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                       @Parameter(description = "The ID of the Payment to delete", example = "{{idPayment}}", required = true) @PathVariable Long idPayment,
+                                                       @Parameter(description = "The id of the Payment to delete", example = "{{idPayment}}", required = true) @PathVariable Long idPayment,
                                                        @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPayment, loginMember);
     }

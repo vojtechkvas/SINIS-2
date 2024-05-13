@@ -43,7 +43,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
             summary = "Get all payment membership forgivenesses related to member",
             description = "This endpoint return payment membership forgivenesses related to member. Endpoint can filter out deleted payment membership forgivenesses."
     )
-    @Parameter(name = "idMember", description = "ID of the Member", example = "{{idMember}}")
+    @Parameter(name = "idMember", description = "The id of the Member", example = "{{idMember}}")
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/payment-membership-forgivenesses")
     public Collection<PaymentMembershipForgivenessResponseDto> getAll(@PathVariable Long idMember) {
@@ -68,14 +68,14 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
 
     @Operation(
             summary = "Delete payment membership forgivenesses",
-            description = "This endpoint will soft delete payment membership forgivenesses. In another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete payment membership forgivenesses. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/payment-membership-forgivenesses/{idPaymentMembershipForgiveness}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<PaymentMembershipForgivenessResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                                            @Parameter(description = "The ID of the PaymentMembershipForgiveness to delete", example = "{{idPaymentMembershipForgiveness}}", required = true) @PathVariable Long idPaymentMembershipForgiveness,
+                                                                            @Parameter(description = "The id of the PaymentMembershipForgiveness to delete", example = "{{idPaymentMembershipForgiveness}}", required = true) @PathVariable Long idPaymentMembershipForgiveness,
                                                                             @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPaymentMembershipForgiveness, loginMember);
     }

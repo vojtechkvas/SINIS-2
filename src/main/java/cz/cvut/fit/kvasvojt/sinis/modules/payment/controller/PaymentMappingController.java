@@ -61,7 +61,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @Parameter(description = "Flag to indicate if deleted member should be excluded", example = "false", name = "isDeletionRequested")
-    @Parameter(name = "idMember", description = "ID of the Member", example = "{{idMember}}")
+    @Parameter(name = "idMember", description = "The id of the Member", example = "{{idMember}}")
     @GetMapping("/members/{idMember}/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountantOrOwner(authentication, #idMember)")
     public Collection<PaymentMappingResponseDto> getAllByMemberId(
@@ -76,6 +76,11 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
             description = "Create payment mapping and link it to member."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\n" +
+            "    \"message\": \"Unable to map deleted payment\"\n" +
+            "}")))
+
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/payment-mappings")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
@@ -90,7 +95,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
 
     @Operation(
             summary = "Delete payment mapping",
-            description = "This endpoint will soft delete payment mapping. In another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete payment mapping. In another words it will fill attributes related to deletion."
     )
     @Override
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
@@ -98,7 +103,7 @@ public class PaymentMappingController extends AbstractDeleteController<PaymentMa
     @PatchMapping("/payment-mappings/{idPaymentMapping}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<PaymentMappingResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                              @Parameter(description = "The ID of the PaymentMapping to delete", example = "{{idPaymentMapping}}", required = true) @PathVariable Long idPaymentMapping,
+                                                              @Parameter(description = "The id of the PaymentMapping to delete", example = "{{idPaymentMapping}}", required = true) @PathVariable Long idPaymentMapping,
                                                               @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idPaymentMapping, loginMember);
     }

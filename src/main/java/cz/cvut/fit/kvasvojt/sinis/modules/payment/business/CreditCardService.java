@@ -27,10 +27,10 @@ public class CreditCardService extends PaymentAbstractService<CreditCard> {
     public CreditCard create(CreditCard creditCard) {
 
         if (creditCardRepository.existsByMerchantIdAndDeletedAtIsNull(creditCard.getMerchantId())) {
-            throw new EntityAlreadyAssignedException("Cannot create credit card because payment with MerchantId already exist.");
+            throw new EntityAlreadyAssignedException("Cannot create credit card because payment with merchantId already exist.");
         }
         if (creditCardRepository.existsByOrderIdAndDeletedAtIsNull(creditCard.getOrderId())) {
-            throw new EntityAlreadyAssignedException("Cannot create credit card because payment with OrderId already exist.");
+            throw new EntityAlreadyAssignedException("Cannot create credit card because payment with orderId already exist.");
         }
 
         return super.create(creditCard);
@@ -40,11 +40,11 @@ public class CreditCardService extends PaymentAbstractService<CreditCard> {
     public CreditCard update(CreditCard creditCard) {
 
         if (creditCardRepository.existsByMerchantIdAndIdPaymentNot(creditCard.getMerchantId(), creditCard.getIdPayment())) {
-            throw new EntityAlreadyAssignedException("Cannot create credit card because payment with MerchantId already exist.");
+            throw new EntityAlreadyAssignedException("Cannot create credit card because payment with merchantId already exist.");
         }
 
         if (creditCardRepository.existsByOrderIdAndIdPaymentNot(creditCard.getOrderId(), creditCard.getIdPayment())) {
-            throw new EntityAlreadyAssignedException("Cannot create credit card because payment with OrderId already exist.");
+            throw new EntityAlreadyAssignedException("Cannot create credit card because payment with orderId already exist.");
         }
 
         return super.update(creditCard);

@@ -71,7 +71,7 @@ public class SemesterController extends AbstractModelMapperController<Semester, 
     @PutMapping("/semesters/{idSemester}")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<SemesterResponseDto> create(@Validated @RequestBody SemesterCreateDto semesterCreateDto,
-                                                      @Parameter(description = "The ID of the Semester to update", example = "{{idSemester}}") @PathVariable Long idSemester,
+                                                      @Parameter(description = "The id of the Semester to update", example = "{{idSemester}}") @PathVariable Long idSemester,
                                                       @AuthenticationPrincipal Member loginMember) {
 
         Semester existingSemester = this.semesterService.getEntityById(idSemester);
