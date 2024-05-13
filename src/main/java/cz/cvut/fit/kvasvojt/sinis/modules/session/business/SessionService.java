@@ -57,9 +57,7 @@ public class SessionService extends AbstractService<Session> {
             LocalDateTime sessionStart,
             LocalDateTime sessionStop,
             String macAddress,
-            int sessionId,
-            String ipv4Address,
-            String ipv6Address
+            int sessionId
 
     ) {
 
@@ -69,9 +67,7 @@ public class SessionService extends AbstractService<Session> {
                 sessionStart,
                 sessionStop,
                 macAddress,
-                sessionId,
-                ipv4Address,
-                ipv6Address
+                sessionId
         );
 
     }

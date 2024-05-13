@@ -29,9 +29,7 @@ public interface SessionRepository extends JpaRepository<Session, Long> {
             "AND (:sessionStart = '' OR s.session_start >= :sessionStart) " +
             "AND (s.session_stop <= :sessionStop) " +
             "AND (:macAddress IS NULL OR s.mac_address = :macAddress ) " +
-            "AND (:sessionId = -1 OR s.session_id = :sessionId) " +
-            "AND (:ipv4Address IS NULL OR s.ipv4 = CAST(:ipv4Address AS inet) ) " +
-            "AND (:ipv6Address IS NULL OR s.ipv6 = CAST(:ipv6Address AS inet) ) "
+            "AND (:sessionId = -1 OR s.session_id = :sessionId) "
 
             , nativeQuery = true
     )
@@ -41,9 +39,7 @@ public interface SessionRepository extends JpaRepository<Session, Long> {
             @Param("sessionStart") LocalDateTime sessionStart,
             @Param("sessionStop") LocalDateTime sessionStop,
             @Param("macAddress") String macAddress,
-            @Param("sessionId") int sessionId,
-            @Param("ipv4Address") String ipv4Address,
-            @Param("ipv6Address") String ipv6Address
+            @Param("sessionId") int sessionId
 
     );
 }

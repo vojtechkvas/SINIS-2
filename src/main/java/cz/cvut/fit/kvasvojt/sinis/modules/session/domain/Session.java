@@ -8,7 +8,6 @@ import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.net.InetAddress;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,12 +36,6 @@ public class Session extends RecordableEntity {
 
     @Column(name = "session_id", nullable = false)
     private Integer sessionId;
-
-    @Column(name = "ipv4", columnDefinition = "inet", length = 256)
-    private InetAddress ipv4;
-
-    @Column(name = "ipv6", columnDefinition = "inet", length = 256)
-    private InetAddress ipv6;
 
     @Column(name = "switch_name", length = 256)
     private String switchName;
