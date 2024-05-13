@@ -45,9 +45,8 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @Parameter(name = "isNotDeleted", description = "Flag to indicate if deleted items should be excluded", example = "false")
-    @Parameter(name = "idElection", description = "ID of the Election", example = "{{idElection}}")
+    @Parameter(name = "idElection", description = "The id of the Election", example = "{{idElection}}")
     @GetMapping("/elections/{idElection}/commissars")
-    @Parameter(name = "idElection", description = "The ID of the Election to update", example = "{{idElection}}")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @electionService.getNotDeletedEntityById(#idElection))")
     public Collection<CommissarResponseDto> getAllByElectionsId(@PathVariable Long idElection, @RequestParam(required = false, defaultValue = "true", name = "isNotDeleted") boolean isNotDeleted) {
         return convertManyToDTO(commissarService.getByElectionsId(idElection, isNotDeleted));
@@ -68,13 +67,13 @@ public class CommissarController extends AbstractMemberController<Commissar, Com
         return new ResponseEntity<>(convertToDto(newCommissar), HttpStatus.CREATED);
     }
 
-    @Operation(summary = "Delete commissar", description = "This endpoint will soft delete commissar. In another words it will fill attribute related to deletion.")
+    @Operation(summary = "Delete commissar", description = "This endpoint will soft delete commissar. In another words it will fill attributes related to deletion.")
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/commissars/{idCommissar}")
     @PreAuthorize("@electionAuthorization.isCommissarOrChairMan(authentication, @commissarService.getNotDeletedEntityById(#idCommissar).getElection())")
     public ResponseEntity<CommissarResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                         @Parameter(description = "The ID of the Commissar to delete", example = "{{idCommissar}}", required = true) @PathVariable Long idCommissar,
+                                                         @Parameter(description = "The id of the Commissar to delete", example = "{{idCommissar}}", required = true) @PathVariable Long idCommissar,
                                                          @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idCommissar, loginMember);
     }

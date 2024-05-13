@@ -13,9 +13,7 @@ public class VoteResponseDto extends RecordableEntityResponseDto {
     @Schema(example = "false")
     private Boolean isOnline;
 
-    @Schema(example = "1")
     private MemberResponseDto member;
 
-    @Schema(example = "1")
     private ElectionResponseDto election;
 }

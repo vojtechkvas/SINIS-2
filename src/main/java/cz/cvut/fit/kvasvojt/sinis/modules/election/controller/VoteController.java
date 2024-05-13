@@ -47,13 +47,13 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
 
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
-    @Parameter(name = "idElection", description = "ID of the Election", example = "{{idElection}}")
+    @Parameter(name = "idElection", description = "The id of the Election", example = "{{idElection}}")
     @GetMapping("/elections/{idElection}/votes")
     public Collection<VoteResponseDto> getAllElectionId(@PathVariable Long idElection) {
         return convertManyToDTO(voteService.getByElectionId(idElection));
     }
 
-    @Operation(summary = "Create member vote", description = "Create vote and link it to member.")
+    @Operation(summary = "Create member vote", description = "Create vote and link it to member. For offline vote leave candidate empty, for online leave election empty.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Member id = 1 already voted.\"}")))
     @ResponseStatus(HttpStatus.CREATED)

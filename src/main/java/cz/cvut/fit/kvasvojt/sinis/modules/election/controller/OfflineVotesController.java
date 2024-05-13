@@ -42,10 +42,9 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
     @Operation(summary = "Get all offline votes related to candidate", description = "This endpoint return offline votes related to candidate. Endpoint can filter out deleted offline votes.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
-    @Parameter(name = "idCandidate", description = "ID of the Candidate", example = "{{idCandidate}}")
+    @Parameter(name = "idCandidate", description = "The id of the Candidate", example = "{{idCandidate}}")
     @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
     @GetMapping("/candidates/{idCandidate}/offline-votes")
-    @Parameter(name = "idCandidate", description = "The ID of the Candidate to update", example = "{{idCandidate}}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
     public Collection<OfflineVotesResponseDto> getAllByMemberId(
             @PathVariable Long idCandidate,
@@ -54,7 +53,7 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
         return convertManyToDTO(offlineVotesService.getByCandidateId(idCandidate, isNotDeleted));
     }
 
-    @Operation(summary = "Create offline vote", description = "Create offline vote and link it to member.")
+    @Operation(summary = "Create offline votes", description = "Create offline votes and link it to candidate.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Candidate already has offline votes, maybe try to delete them.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
@@ -69,13 +68,13 @@ public class OfflineVotesController extends AbstractDeleteController<OfflineVote
         return new ResponseEntity<>(convertToDto(newOfflineVotes), HttpStatus.CREATED);
     }
 
-    @Operation(summary = "Delete offline vote", description = "This endpoint will soft delete offline vote. In another words it will fill attribute related to deletion.")
+    @Operation(summary = "Delete offline votes", description = "This endpoint will soft delete offline votes. In another words it will fill attributes related to deletion.")
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/offline-votes/{idOfflineVotes}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @offlineVotesService.getEntityById(#idOfflineVotes).getCandidate().getElection())")
     public ResponseEntity<OfflineVotesResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                            @Parameter(description = "The ID of the OfflineVotes to delete", example = "{{idOfflineVotes}}", required = true) @PathVariable Long idOfflineVotes,
+                                                            @Parameter(description = "The id of the OfflineVotes to delete", example = "{{idOfflineVotes}}", required = true) @PathVariable Long idOfflineVotes,
                                                             @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idOfflineVotes, loginMember);
     }

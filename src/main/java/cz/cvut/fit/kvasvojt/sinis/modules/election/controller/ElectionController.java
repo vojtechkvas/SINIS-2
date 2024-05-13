@@ -47,13 +47,14 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
         return super.getAll(isNotDeleted);
     }
 
-    @Operation(summary = "Get election", description = "This endpoint return election by ID.")
+    @Operation(summary = "Get election", description = "This endpoint return election by id.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/elections/{idElection}")
-    @Parameter(name = "idElection", description = "The ID of the Election to update", example = "{{idElection}}")
-    public ElectionResponseDto getValid(@PathVariable Long idElection) {
-        return convertToDto(electionService.getEntityById(idElection));
+    @Parameter(name = "idElection", description = "The id of the Election", example = "{{idElection}}")
+    public ResponseEntity<ElectionResponseDto> getElection(@PathVariable Long idElection) {
+        return new ResponseEntity<>(convertToDto(electionService.getEntityById(idElection)), HttpStatus.OK);
+
     }
 
 
@@ -62,23 +63,23 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/elections")
     @PreAuthorize("@electionAuthorization.isChairMan(authentication)")
-    public ResponseEntity<ElectionResponseDto> create(@RequestBody @Validated ElectionCreateDto electionCreateDto, @AuthenticationPrincipal Member loginMember) {
+    public ElectionResponseDto create(@RequestBody @Validated ElectionCreateDto electionCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Election newElection = this.convertToEntity(electionCreateDto, loginMember);
 
         newElection = this.electionService.create(newElection);
 
-        return new ResponseEntity<>(convertToDto(newElection), HttpStatus.CREATED);
+        return convertToDto(newElection);
 
     }
 
-    @Operation(summary = "Delete election", description = "This endpoint will soft delete election. In another words it will fill attribute related to deletion.")
+    @Operation(summary = "Delete election", description = "This endpoint will soft delete election. In another words it will fill attributes related to deletion.")
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/elections/{idElection}")
     @PreAuthorize("@electionAuthorization.isChairMan(authentication)")
     public ResponseEntity<ElectionResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                        @Parameter(description = "The ID of the Election to delete", example = "{{idElection}}", required = true) @PathVariable Long idElection,
+                                                        @Parameter(description = "The id of the Election to delete", example = "{{idElection}}", required = true) @PathVariable Long idElection,
                                                         @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idElection, loginMember);
     }

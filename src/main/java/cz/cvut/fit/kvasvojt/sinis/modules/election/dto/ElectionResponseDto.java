@@ -13,10 +13,10 @@ import java.time.LocalDateTime;
 @Data
 public class ElectionResponseDto extends RecordableDeleteEntityResponseDto {
 
-    @Schema(example = "1")
+    @Schema(example = "35")
     private Long idElection;
 
-    @Schema(example = "New election, because of resignation")
+    @Schema(example = "New election, because of resignation.")
     private String description;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")

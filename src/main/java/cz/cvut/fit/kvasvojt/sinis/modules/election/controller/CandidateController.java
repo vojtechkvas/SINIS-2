@@ -55,10 +55,9 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
     @Operation(summary = "Get all candidate related to election", description = "This endpoint return candidate related to election. Endpoint can filter out deleted candidates.")
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
-    @Parameter(name = "idElection", description = "ID of the Election", example = "{{idElection}}")
+    @Parameter(name = "idElection", description = "The id of the Election", example = "{{idElection}}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @electionService.getEntityById(#idElection))")
     @GetMapping("/elections/{idElection}/candidates")
-    @Parameter(name = "idElection", description = "The ID of the Election to update", example = "{{idElection}}")
     public Collection<CandidateResponseDto> getAllByElection(
             @PathVariable Long idElection,
             @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted
@@ -68,16 +67,17 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
 
     @Operation(summary = "Get candidate file", description = "This endpoint return file related to candidate, which was created by candidate and should encourage to vote for him.")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}"))),
-            @ApiResponse(responseCode = "200", description = "PDF file retrieved",
-                    content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/pdf")
+            @ApiResponse(responseCode = "404",
+                    content = @Content(mediaType = "application/json", schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}"))),
+            @ApiResponse(responseCode = "200",
+                    description = "PDF file retrieved",
+                    content = @Content(mediaType = "application/pdf")
             )
     })
     @ResponseStatus(HttpStatus.OK)
-    @Parameter(name = "idCandidate", description = "ID of the Candidate", example = "{{idCandidate}}")
+    @Parameter(name = "idCandidate", description = "The id of the Candidate", example = "{{idCandidate}}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
     @GetMapping(value = "/candidates/{idCandidate}/files", produces = MediaType.APPLICATION_PDF_VALUE)
-    @Parameter(name = "idCandidate", description = "The ID of the Candidate to update", example = "{{idCandidate}}")
     public ResponseEntity<byte[]> getCandidateFile(@PathVariable Long idCandidate) {
 
         Candidate candidate = candidateService.getNotDeletedEntityById(idCandidate);
@@ -110,12 +110,8 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
             @AuthenticationPrincipal Member loginMember,
             @Validated @ModelAttribute CandidateCreateDto candidateCreateDto
     ) {
-
-
         Candidate newCandidate = convertToEntity(candidateCreateDto, loginMember);
-
         newCandidate = candidateService.create(newCandidate);
-
 
         fileStorageService.storeFilePDF(candidateCreateDto.getFile(), newCandidate);
 
@@ -123,13 +119,13 @@ public class CandidateController extends AbstractMemberController<Candidate, Can
     }
 
 
-    @Operation(summary = "Delete candidate", description = "This endpoint will soft delete candidate. In another words it will fill attribute related to deletion.")
+    @Operation(summary = "Delete candidate", description = "This endpoint will soft delete candidate. In another words it will fill attributes related to deletion.")
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping(value = "/candidates/{idCandidate}")
     @PreAuthorize("@electionAuthorization.isCommissar(authentication, @candidateService.getEntityById(#idCandidate).getElection())")
     public ResponseEntity<CandidateResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                         @Parameter(description = "The ID of the Candidate to delete", example = "{{idCandidate}}", required = true) @PathVariable Long idCandidate,
+                                                         @Parameter(description = "The id of the Candidate to delete", example = "{{idCandidate}}", required = true) @PathVariable Long idCandidate,
                                                          @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idCandidate, loginMember);
     }

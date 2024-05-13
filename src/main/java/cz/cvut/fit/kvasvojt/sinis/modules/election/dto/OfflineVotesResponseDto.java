@@ -11,9 +11,12 @@ public class OfflineVotesResponseDto extends RecordableDeleteEntityResponseDto {
 
     @Schema(example = "1")
     private Long idOfflineVotes;
+
     private CandidateResponseDto candidate;
+
     @Schema(example = "1")
     private Integer voteCounter;
+
     @Schema(example = "1")
     private Integer priorityForResultOrder;
 }
