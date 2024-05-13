@@ -88,13 +88,13 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
         return new ResponseEntity<>(convertToDto(newFitnessCard), HttpStatus.CREATED);
     }
 
-    @Operation(summary = "Delete fitness card", description = "This endpoint will soft delete fitness card. In another words it will fill attribute related to deletion.")
+    @Operation(summary = "Delete fitness card", description = "This endpoint will soft delete fitness card. In another words it will fill attributes related to deletion.")
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/fitness-cards/{idFitnessCard}")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, @fitnessCardService.getEntityById(#idFitnessCard).getMember().getIdMember())")
     public ResponseEntity<FitnessCardResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                           @Parameter(description = "The ID of the FitnessCard to delete", example = "{{idFitnessCard}}", required = true) @PathVariable Long idFitnessCard,
+                                                           @Parameter(description = "The id of the FitnessCard to delete", example = "{{idFitnessCard}}", required = true) @PathVariable Long idFitnessCard,
                                                            @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idFitnessCard, loginMember);
     }
