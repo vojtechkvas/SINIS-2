@@ -14,7 +14,6 @@ public class StuffAssignmentResponseDto extends RecordableDeleteEntityResponseDt
     @Schema(example = "151515")
     private Long idStuffAssignment;
 
-    @Schema(example = "CUP")
     private StuffDto stuff;
 
     private MemberResponseDto member;

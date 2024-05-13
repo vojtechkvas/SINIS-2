@@ -72,13 +72,13 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
 
     @Operation(
             summary = "Delete stuff assignments",
-            description = "This endpoint will soft delete stuff assignments. In another words it will fill attribute related to deletion."
+            description = "This endpoint will soft delete stuff assignments. In another words it will fill attributes related to deletion."
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/stuff-assignments/{idStuffAssignment}")
     public ResponseEntity<StuffAssignmentResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
-                                                               @Parameter(description = "The ID of the StuffAssignment to delete", example = "{{idStuffAssignment}}", required = true) @PathVariable Long idStuffAssignment,
+                                                               @Parameter(description = "The id of the StuffAssignment to delete", example = "{{idStuffAssignment}}", required = true) @PathVariable Long idStuffAssignment,
                                                                @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idStuffAssignment, loginMember);
     }
