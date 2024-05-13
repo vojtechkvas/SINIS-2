@@ -66,6 +66,10 @@ public class SpringDocConfiguration {
                 operation.addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
             }
 
+            if (isLogin(handlerMethod)) {
+                operation.getResponses().addApiResponse("401", new ApiResponse().description("Unauthorized"));
+            }
+
 
             if (handlerMethod.getMethod().isAnnotationPresent(PostMapping.class) ||
                     handlerMethod.getMethod().isAnnotationPresent(PutMapping.class) ||
@@ -86,12 +90,20 @@ public class SpringDocConfiguration {
         };
     }
 
+    private boolean isLogin(HandlerMethod handlerMethod) {
+        String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();
+        String methodName = handlerMethod.getMethod().getName();
+        return path.equals("AuthController") && methodName.equals("login");
+    }
+
 
     private boolean shouldExcludeEndpoint(HandlerMethod handlerMethod) {
         String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();
         String methodName = handlerMethod.getMethod().getName();
         return (path.equals("RoomController") && methodName.equals("getAll")) ||
                 (path.equals("FacultyController") && methodName.equals("getAll")) ||
+                (path.equals("RoleController") && methodName.equals("getAll")) ||
+                (path.equals("MembershipTypeController") && methodName.equals("getAll")) ||
                 (path.equals("UniversityController") && methodName.equals("getAll")) ||
                 (path.equals("CountryController") && methodName.equals("getAll")) ||
                 (path.equals("AuthController") && methodName.equals("login")) ||
