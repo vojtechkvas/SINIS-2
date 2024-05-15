@@ -57,8 +57,11 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/block-accesses")
-    @PreAuthorize("@memberAuthorization.canBlockAccess(authentication, #blockAccessCreateDto)")
-    public ResponseEntity<BlockAccessResponseDto> create(@Validated @RequestBody BlockAccessCreateDto blockAccessCreateDto, @AuthenticationPrincipal Member loginMember) {
+    @PreAuthorize("@memberAuthorization.canBlockAccess(#loginMember, #blockAccessCreateDto)")
+    public ResponseEntity<BlockAccessResponseDto> create(
+            @Validated @RequestBody BlockAccessCreateDto blockAccessCreateDto,
+            @AuthenticationPrincipal Member loginMember
+    ) {
 
         BlockAccess newBlockAccess = convertToEntity(blockAccessCreateDto, loginMember);
 

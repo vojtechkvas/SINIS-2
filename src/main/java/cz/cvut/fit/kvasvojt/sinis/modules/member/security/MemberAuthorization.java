@@ -111,9 +111,7 @@ public class MemberAuthorization extends MyAuthorization {
     }
 
 
-    public boolean canBlockAccess(Authentication authentication, BlockAccessCreateDto blockAccessCreateDto) {
-
-        Member loginMember = ((Member) authentication.getPrincipal());
+    public boolean canBlockAccess(Member loginMember, BlockAccessCreateDto blockAccessCreateDto) {
 
         if (loginMember.hasRole(RoleTypeEnum.ROLE_NET_ADMIN) && blockAccessCreateDto.getBlockAccessType() == BlockAccessTypeEnum.NETWORK_ACCESS) {
             return true;
