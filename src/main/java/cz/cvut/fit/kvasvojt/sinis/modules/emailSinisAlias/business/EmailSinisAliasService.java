@@ -65,6 +65,7 @@ public class EmailSinisAliasService extends AbstractMemberService<EmailSinisAlia
         EmailSinisAlias emailSinisAlias = new EmailSinisAlias();
         emailSinisAlias.setEmail(createEmail(member, counter));
         emailSinisAlias.setMember(member);
+        emailSinisAlias.setCreatedComment("Default created by system");
         return create(emailSinisAlias);
     }
 
@@ -75,6 +76,6 @@ public class EmailSinisAliasService extends AbstractMemberService<EmailSinisAlia
             stringNumber = "";
         }
 
-        return member.getFirstName() + "." + member.getLastName() + stringNumber + "@sin.cvut.cz";
+        return (member.getFirstName() + "." + member.getLastName() + stringNumber + "@sin.cvut.cz").replace(" ", "_");
     }
 }
