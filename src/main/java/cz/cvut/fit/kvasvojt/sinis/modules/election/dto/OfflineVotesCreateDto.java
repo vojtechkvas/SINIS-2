@@ -22,7 +22,7 @@ public class OfflineVotesCreateDto extends RecordableEntityCreateDto {
     @PositiveOrZero(message = "priorityForResultOrder cannot be negative")
     private Integer priorityForResultOrder;
 
-    @Schema(example = "{{idCandidate}}")
+    @Schema(example = "1")
     @Positive(message = "idCandidate must be a positive integer.")
     @NotNull(message = "idCandidate cannot be blank.")
     private Long idCandidate;
