@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Data
 public class GymAccessLogResponseDto extends RecordableEntityResponseDto {
 
-    @Schema(example = "{{idGymAccessLog}}")
+    @Schema(example = "2")
     private Long idGymAccessLog;
 
     @Schema(example = "GYM")

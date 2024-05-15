@@ -10,7 +10,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class FitnessCardResponseDto extends RecordableDeleteEntityResponseDto {
 
-    @Schema(example = "{{idFitnessCard}}")
+    @Schema(example = "2")
     private Long idFitnessCard;
 
     @Schema(example = "{{randomChars}}")
