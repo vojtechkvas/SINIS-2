@@ -8,7 +8,7 @@ import lombok.EqualsAndHashCode;
 @Data
 public class BankTransferResponseDto extends PaymentResponseDto {
 
-    @Schema(example = "{{idMember}}")
+    @Schema(example = "1")
     private int variable;
 
     @Schema(example = "1")
