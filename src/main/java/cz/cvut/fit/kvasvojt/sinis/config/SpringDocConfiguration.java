@@ -60,14 +60,15 @@ public class SpringDocConfiguration {
         return (operation, handlerMethod) -> {
 
 
-            if (!shouldExcludeEndpoint(handlerMethod)) {
+            if (!notUnauthorizedAndForbidden(handlerMethod)) {
                 operation.getResponses().addApiResponse("401", new ApiResponse().description("Unauthorized"));
                 operation.getResponses().addApiResponse("403", new ApiResponse().description("Forbidden"));
                 operation.addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
             }
 
-            if (isLogin(handlerMethod)) {
+            if (!notUnauthorized(handlerMethod)) {
                 operation.getResponses().addApiResponse("401", new ApiResponse().description("Unauthorized"));
+                operation.addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
             }
 
 
@@ -90,14 +91,8 @@ public class SpringDocConfiguration {
         };
     }
 
-    private boolean isLogin(HandlerMethod handlerMethod) {
-        String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();
-        String methodName = handlerMethod.getMethod().getName();
-        return path.equals("AuthController") && methodName.equals("login");
-    }
 
-
-    private boolean shouldExcludeEndpoint(HandlerMethod handlerMethod) {
+    private boolean notUnauthorizedAndForbidden(HandlerMethod handlerMethod) {
         String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();
         String methodName = handlerMethod.getMethod().getName();
         return (path.equals("RoomController") && methodName.equals("getAll")) ||
@@ -108,6 +103,18 @@ public class SpringDocConfiguration {
                 (path.equals("CountryController") && methodName.equals("getAll")) ||
                 (path.equals("AuthController") && methodName.equals("login")) ||
                 (path.equals("ElectionTypeController") && methodName.equals("getAll")) ||
+                (path.equals("StuffController") && methodName.equals("getAll")) ||
+                (path.equals("MemberController") && methodName.equals("addMember"));
+    }
+
+    private boolean notUnauthorized(HandlerMethod handlerMethod) {
+        String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();
+        String methodName = handlerMethod.getMethod().getName();
+        return (path.equals("RoomController") && methodName.equals("getAll")) ||
+                (path.equals("FacultyController") && methodName.equals("getAll")) ||
+                (path.equals("MembershipTypeController") && methodName.equals("getAll")) ||
+                (path.equals("UniversityController") && methodName.equals("getAll")) ||
+                (path.equals("CountryController") && methodName.equals("getAll")) ||
                 (path.equals("MemberController") && methodName.equals("addMember"));
     }
 }
