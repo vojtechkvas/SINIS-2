@@ -60,13 +60,11 @@ public class SpringDocConfiguration {
         return (operation, handlerMethod) -> {
 
 
-            if (!notUnauthorizedAndForbidden(handlerMethod)) {
+            if (!notUnauthorizedAndForbidden(handlerMethod)  && !notUnauthorized(handlerMethod) ) {
                 operation.getResponses().addApiResponse("401", new ApiResponse().description("Unauthorized"));
                 operation.getResponses().addApiResponse("403", new ApiResponse().description("Forbidden"));
                 operation.addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
-            }
-
-            if (!notUnauthorized(handlerMethod)) {
+            } else if (notUnauthorized(handlerMethod)) {
                 operation.getResponses().addApiResponse("401", new ApiResponse().description("Unauthorized"));
                 operation.addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
             }
@@ -97,24 +95,18 @@ public class SpringDocConfiguration {
         String methodName = handlerMethod.getMethod().getName();
         return (path.equals("RoomController") && methodName.equals("getAll")) ||
                 (path.equals("FacultyController") && methodName.equals("getAll")) ||
-                (path.equals("RoleController") && methodName.equals("getAll")) ||
                 (path.equals("MembershipTypeController") && methodName.equals("getAll")) ||
                 (path.equals("UniversityController") && methodName.equals("getAll")) ||
-                (path.equals("CountryController") && methodName.equals("getAll")) ||
-                (path.equals("AuthController") && methodName.equals("login")) ||
-                (path.equals("ElectionTypeController") && methodName.equals("getAll")) ||
-                (path.equals("StuffController") && methodName.equals("getAll")) ||
-                (path.equals("MemberController") && methodName.equals("addMember"));
+                (path.equals("CountryController") && methodName.equals("getAll"));
     }
 
     private boolean notUnauthorized(HandlerMethod handlerMethod) {
         String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();
         String methodName = handlerMethod.getMethod().getName();
-        return (path.equals("RoomController") && methodName.equals("getAll")) ||
-                (path.equals("FacultyController") && methodName.equals("getAll")) ||
-                (path.equals("MembershipTypeController") && methodName.equals("getAll")) ||
-                (path.equals("UniversityController") && methodName.equals("getAll")) ||
-                (path.equals("CountryController") && methodName.equals("getAll")) ||
+        return (path.equals("RoleController") && methodName.equals("getAll")) ||
+                (path.equals("AuthController") && methodName.equals("login")) ||
+                (path.equals("ElectionTypeController") && methodName.equals("getAll")) ||
+                (path.equals("StuffController") && methodName.equals("getAll")) ||
                 (path.equals("MemberController") && methodName.equals("addMember"));
     }
 }
