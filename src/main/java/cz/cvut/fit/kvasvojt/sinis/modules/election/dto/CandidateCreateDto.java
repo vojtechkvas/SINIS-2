@@ -12,13 +12,12 @@ import org.springframework.web.multipart.MultipartFile;
 @Data
 public class CandidateCreateDto extends MemberCreateDto {
 
-    @Schema(example = "58")
-    @Positive(message = "idElection must be a positive integer.")
-    @NotNull(message = "idElection cannot be blank.")
-    private Long idElection;
-
     @Schema(example = "example.pdf")
     @NotNull(message = "file cannot be blank.")
     MultipartFile file;
 
+    @Schema(example = "58")
+    @Positive(message = "idElection must be a positive integer.")
+    @NotNull(message = "idElection cannot be blank.")
+    private Long idElection;
 }

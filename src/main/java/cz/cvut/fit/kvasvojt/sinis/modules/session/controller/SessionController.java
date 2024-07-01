@@ -37,6 +37,24 @@ public class SessionController extends AbstractModelMapperController<Session, Se
         this.sessionService = sessionService;
     }
 
+    public static boolean isIPv4(String input) {
+        try {
+            InetAddress inetAddress = InetAddress.getByName(input);
+            return (inetAddress instanceof Inet4Address) && inetAddress.getHostAddress().equals(input);
+        } catch (UnknownHostException ex) {
+            return false;
+        }
+    }
+
+    public static boolean isIPv6(String input) {
+        try {
+            InetAddress inetAddress = InetAddress.getByName(input);
+            return (inetAddress instanceof Inet6Address);
+        } catch (UnknownHostException ex) {
+            return false;
+        }
+    }
+
     @Operation(
             summary = "Get all sessions",
             description = "This endpoint return all sessions."
@@ -86,25 +104,6 @@ public class SessionController extends AbstractModelMapperController<Session, Se
         newSession = this.sessionService.create(newSession);
 
         return new ResponseEntity<>(convertToDto(newSession), HttpStatus.CREATED);
-    }
-
-
-    public static boolean isIPv4(String input) {
-        try {
-            InetAddress inetAddress = InetAddress.getByName(input);
-            return (inetAddress instanceof Inet4Address) && inetAddress.getHostAddress().equals(input);
-        } catch (UnknownHostException ex) {
-            return false;
-        }
-    }
-
-    public static boolean isIPv6(String input) {
-        try {
-            InetAddress inetAddress = InetAddress.getByName(input);
-            return (inetAddress instanceof Inet6Address);
-        } catch (UnknownHostException ex) {
-            return false;
-        }
     }
 
     @Override

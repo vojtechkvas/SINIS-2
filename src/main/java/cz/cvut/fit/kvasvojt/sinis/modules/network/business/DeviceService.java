@@ -16,16 +16,14 @@ import java.net.InetAddress;
 @Service
 public class DeviceService extends AbstractMemberService<Device> {
 
+    private final DeviceRepository deviceRepository;
+
     @Value("${network.number_of_active_devices_per_user}")
     private int numberOfActiveDevicesPerUser;
-
     @Value("${network.free_internet_access_after_pre_registration}")
     private int freeAccessAfterPreRegistration;
-
     @Value("${network.free_internet_access_after_identity_check}")
     private int freeAccessAfterIdentityCheck;
-
-    private final DeviceRepository deviceRepository;
 
     public DeviceService(DeviceRepository deviceRepository) {
         this.deviceRepository = deviceRepository;

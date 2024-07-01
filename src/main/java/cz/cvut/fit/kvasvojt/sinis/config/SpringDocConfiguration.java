@@ -60,7 +60,7 @@ public class SpringDocConfiguration {
         return (operation, handlerMethod) -> {
 
 
-            if (!notUnauthorizedAndForbidden(handlerMethod)  && !notUnauthorized(handlerMethod) ) {
+            if (!notUnauthorizedAndForbidden(handlerMethod) && !notUnauthorized(handlerMethod)) {
                 operation.getResponses().addApiResponse("401", new ApiResponse().description("Unauthorized"));
                 operation.getResponses().addApiResponse("403", new ApiResponse().description("Forbidden"));
                 operation.addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
