@@ -13,8 +13,8 @@ import java.util.Optional;
 public interface IpAddressRepository extends JpaRepository<IpAddress, Long> {
 
 
-    @Query(value = "SELECT * FROM ip_address " +
-            "WHERE ipv4 = :ipv4", nativeQuery = true)
+    @Query("SELECT ipAll FROM IpAddress ipAll " +
+            "WHERE ipAll.ipv4 = :ipv4")
     Optional<IpAddress> findByIPv4(@Param("ipv4") InetAddress ipv4);
 
     @Query("SELECT ipAll FROM IpAddress ipAll " +

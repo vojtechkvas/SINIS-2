@@ -60,7 +60,8 @@ public class SessionService extends AbstractService<Session> {
             int sessionId
 
     ) {
-
+        System.out.println("sessionStart");
+        System.out.println(sessionStart);
         return sessionRepository.findFiltered(
                 idMember,
                 deviceId,

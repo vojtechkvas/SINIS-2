@@ -64,27 +64,21 @@ public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long
     );
 
 
-    @Query(value = "SELECT COUNT(d.id_device) > 0 " +
-            "FROM device d " +
-            "WHERE d.mac_address = ?   " +
-            "AND d.deleted_at IS  NULL AND d.deleted_by IS  NULL " +
-            "AND d.deleted_comment IS  NULL "
-            , nativeQuery = true)
+    @Query("SELECT COUNT(d.idDevice) > 0 " +
+            "FROM Device d " +
+            "WHERE d.macAddress = :macAddress " +
+            "AND d.deletedAt IS NULL"
+    )
     boolean existsMacAddress(String macAddress);
 
 
-    @Query(value = "SELECT d.id_device " +
-
-            "FROM device d " +
-            " JOIN ip_address ip ON d.id_ip_address = ip.id_ip_address " +
-
-            "WHERE d.mac_address = ?1 " +
-
-            "AND ip.ipv4 = ?2  " +
-            "AND d.ipv6 = ?3  " +
-
-            "AND d.deleted_at IS NULL AND d.deleted_by IS NULL " +
-            "AND d.deleted_comment IS NULL ", nativeQuery = true)
+    @Query("SELECT d.idDevice " +
+            "FROM Device d " +
+            " JOIN IpAddress ip ON d.ipAddress.idIpAddress = ip.idIpAddress " +
+            "WHERE d.macAddress = :macAddress " +
+            "AND ip.ipv4 = :ipv4  " +
+            "AND d.ipv6Address = :ipv6  " +
+            "AND d.deletedAt IS NULL ")
     Long findDeviceByMacAndIpv4AndIpv6(@Param("macAddress") String macAddress, @Param("ipv4") InetAddress ipv4, @Param("ipv6") InetAddress ipv6);
 
     Iterable<Device> findByMemberIdAndDeletedAtIsNull(Long idMember);

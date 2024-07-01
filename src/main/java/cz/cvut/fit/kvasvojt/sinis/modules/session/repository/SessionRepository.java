@@ -7,7 +7,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
-import java.util.Collection;
 
 @Repository
 public interface SessionRepository extends JpaRepository<Session, Long> {
@@ -20,20 +19,19 @@ public interface SessionRepository extends JpaRepository<Session, Long> {
 
     Iterable<Session> findByDeviceId(Long idMember);
 
-    @Query(value = "SELECT s.* FROM session s " +
-            "LEFT JOIN device d ON s.id_device = d.id_device " +
-            "LEFT JOIN member m ON d.id_member = m.id_member " +
-            "WHERE " +
-            "(:idMember IS NULL OR (m.id_member = :idMember)) " +
-            "AND (:deviceId IS NULL OR d.id_device = :deviceId) " +
-            "AND (:sessionStart = '' OR s.session_start >= :sessionStart) " +
-            "AND (s.session_stop <= :sessionStop) " +
-            "AND (:macAddress IS NULL OR s.mac_address = :macAddress ) " +
-            "AND (:sessionId = -1 OR s.session_id = :sessionId) "
 
-            , nativeQuery = true
+    @Query("SELECT s FROM Session s " +
+            "LEFT JOIN s.device d ON s.device.idDevice = d.idDevice " +
+            "LEFT JOIN d.member m ON d.member.idMember = m.idMember " +
+            "WHERE " +
+            "(:idMember IS NULL OR m.idMember = :idMember) " +
+            "AND (:deviceId IS NULL OR d.idDevice = :deviceId) " +
+            "AND ( s.sessionStart >= :sessionStart) " +
+            "AND ( s.sessionStop <= :sessionStop) " +
+            "AND (:macAddress IS NULL OR s.macAddress = :macAddress) " +
+            "AND (:sessionId = -1 OR s.idSession = :sessionId)"
     )
-    Collection<Session> findFiltered(
+    Iterable<Session> findFiltered(
             @Param("idMember") Long idMember,
             @Param("deviceId") Long deviceId,
             @Param("sessionStart") LocalDateTime sessionStart,
