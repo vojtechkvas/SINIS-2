@@ -13,8 +13,6 @@ services:
 
 
   spring-app:
-    image: openjdk:21-jdk-slim
-
     build:
       context: .
       dockerfile: Dockerfile

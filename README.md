@@ -22,6 +22,17 @@ Run without build the Spring application:
 
 `sudo docker-compose up -d`
 
+
+If you want you can check logs:
+
+`sudo docker-compose logs -f`
+
+Check log file
+
+1. login to docker  `sudo docker exec -it sinis-spring-app-1 /bin/bash`
+2. display to docker `cat logs/sinis.log`
+ 
+
 ---
 
 ## How to test

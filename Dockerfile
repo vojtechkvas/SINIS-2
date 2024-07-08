@@ -2,6 +2,7 @@ FROM openjdk:21-jdk-slim AS build
 
 WORKDIR /app
 
+# Copy Gradle files
 COPY gradlew .
 COPY gradle ./gradle
 COPY build.gradle .
@@ -9,11 +10,15 @@ COPY settings.gradle .
 
 COPY src ./src
 
-RUN ./gradlew clean build
+
+
+RUN ./gradlew clean
+RUN ./gradlew test
+RUN ./gradlew build --no-daemon
 
 
 # runtime image
-FROM openjdk:21-jdk-slim
+FROM openjdk:21-jdk-slim AS run
 
 WORKDIR /app
 

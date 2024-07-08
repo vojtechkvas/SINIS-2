@@ -10,6 +10,7 @@ import cz.cvut.fit.kvasvojt.sinis.modules.payment.repository.MembershipTypeRepos
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -33,13 +34,13 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
     }
 
     public List<MembershipType> getMembershipTypesBySum(int sum, Member member, Semester semester) {
-        List<MembershipType> membershipTypeList = new java.util.ArrayList<>(Collections.emptyList());
+        List<MembershipType> membershipTypeList = new ArrayList<>(Collections.emptyList());
         List<MembershipTypeEnum> alreadyOwnsMembershipTypeList = membershipTypeRepository.findActiveMembershipTypes(member, semester);
 
         int spend = 0;
         Optional<MembershipType> basicMembershipOptional = membershipTypeRepository.findByMembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP);
         if (basicMembershipOptional.isEmpty()) {
-            return membershipTypeList;
+            return new ArrayList<>(Collections.emptyList());
         }
 
         if (!alreadyOwnsMembershipTypeList.contains(MembershipTypeEnum.BASIC_MEMBERSHIP)) {
@@ -67,7 +68,7 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
 
             Optional<MembershipType> sportMembershipOptional = membershipTypeRepository.findByMembershipType(MembershipTypeEnum.SPORTS_MEMBERSHIP);
             if (sportMembershipOptional.isEmpty()) {
-                return null;
+                return new ArrayList<>(Collections.emptyList());
             }
 
             if (sum == spend + sportMembershipOptional.get().getPrice()) {
@@ -75,6 +76,7 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
                 membershipTypeList.add(sportMembershipOptional.get());
                 return membershipTypeList;
             }
+            return new ArrayList<>(Collections.emptyList());
         }
 
         return membershipTypeList;
