@@ -513,7 +513,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"activeEmail\": \"{{$randomEmail}}\",\n  \"birthCity\": \"Praha\",\n  \"countryShort\": \"CZE\",\n  \"firstName\": \"Naftenko\",\n  \"identityCheck\": false,\n  \"lastName\": \"Benzinov\",\n  \"middleName\": \"Petrolijevic\",\n  \"note\": \"Did not find country\",\n  \"password\": \"Aa123456\",\n  \"preferredLang\": \"CZ\"\n}",
+							"raw": "{\n  \"activeEmail\": \"{{$randomEmail}}\",\n  \"birthCity\": \"Praha\",\n  \"countryShort\": \"CZE\",\n  \"firstName\": \"Naftenko\",\n  \"identityCheck\": false,\n  \"lastName\": \"Benzinov\",\n  \"middleName\": \"Petrolijevic\",\n  \"note\": \"Did not find country\",\n  \"password\": \"Aa123456\"\n}",
 							"options": {
 								"raw": {
 									"headerFamily": "json",
@@ -1590,6 +1590,906 @@
 								"members",
 								":idMember",
 								"addresses"
+							],
+							"query": [
+								{
+									"key": "isNotDeleted",
+									"value": "false",
+									"description": "Flag to indicate if deleted items should be excluded"
+								}
+							],
+							"variable": [
+								{
+									"key": "idMember",
+									"value": "{{idMember}}",
+									"description": "(Required) ID of the Member"
+								}
+							]
+						},
+						"description": "This endpoint return addresses related to member. Endpoint can filter out deleted addresses."
+					},
+					"response": [
+						{
+							"name": "OK",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/members/:idMember/addresses?isNotDeleted=false",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"members",
+										":idMember",
+										"addresses"
+									],
+									"query": [
+										{
+											"key": "isNotDeleted",
+											"value": "false",
+											"description": "Flag to indicate if deleted items should be excluded"
+										}
+									],
+									"variable": [
+										{
+											"key": "idMember"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"city\": \"Kolín\",\n    \"country\": {\n      \"countryLong\": \"Czech Republic {{randomChars}}\",\n      \"countryShort\": \"{{countryShort3Chars}}\"\n    },\n    \"createdAt\": \"2027-02-19T18:36:06\",\n    \"createdBy\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"createdComment\": \"Reason for creation.\",\n    \"deletedAt\": \"2027-02-19T18:36:06\",\n    \"deletedBy\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"deletedComment\": \"Reason for deletion.\",\n    \"idAddress\": 953,\n    \"member\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"street\": \"Pražská\",\n    \"streetNumber\": 10\n  },\n  {\n    \"city\": \"Kolín\",\n    \"country\": {\n      \"countryLong\": \"Czech Republic {{randomChars}}\",\n      \"countryShort\": \"{{countryShort3Chars}}\"\n    },\n    \"createdAt\": \"2027-02-19T18:36:06\",\n    \"createdBy\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"createdComment\": \"Reason for creation.\",\n    \"deletedAt\": \"2027-02-19T18:36:06\",\n    \"deletedBy\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"deletedComment\": \"Reason for deletion.\",\n    \"idAddress\": 953,\n    \"member\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"street\": \"Pražská\",\n    \"streetNumber\": 10\n  }\n]"
+						},
+						{
+							"name": "Unauthorized",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/members/:idMember/addresses?isNotDeleted=false",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"members",
+										":idMember",
+										"addresses"
+									],
+									"query": [
+										{
+											"key": "isNotDeleted",
+											"value": "false",
+											"description": "Flag to indicate if deleted items should be excluded"
+										}
+									],
+									"variable": [
+										{
+											"key": "idMember"
+										}
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "text",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "Forbidden",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/members/:idMember/addresses?isNotDeleted=false",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"members",
+										":idMember",
+										"addresses"
+									],
+									"query": [
+										{
+											"key": "isNotDeleted",
+											"value": "false",
+											"description": "Flag to indicate if deleted items should be excluded"
+										}
+									],
+									"variable": [
+										{
+											"key": "idMember"
+										}
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "text",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/members/:idMember/addresses?isNotDeleted=false",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"members",
+										":idMember",
+										"addresses"
+									],
+									"query": [
+										{
+											"key": "isNotDeleted",
+											"value": "false",
+											"description": "Flag to indicate if deleted items should be excluded"
+										}
+									],
+									"variable": [
+										{
+											"key": "idMember"
+										}
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"message\": \"Entity with id = 520 not found.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Create language",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"preferredLanguage\": \"CZ\",\n  \"createdComment\": \"Reason for creation.\",\n  \"idMember\": 7227\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/languages",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"languages"
+							]
+						},
+						"description": "Create address and add it to member."
+					},
+					"response": [
+						{
+							"name": "Created",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"city\": \"Kolín\",\n  \"countryShort\": \"CZE\",\n  \"createdComment\": \"Reason for creation.\",\n  \"idMember\": 7227,\n  \"street\": \"Pražská\",\n  \"streetNumber\": 10\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/addresses",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"addresses"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"city\": \"Kolín\",\n  \"country\": {\n    \"countryLong\": \"Czech Republic {{randomChars}}\",\n    \"countryShort\": \"{{countryShort3Chars}}\"\n  },\n  \"createdAt\": \"2027-02-19T18:36:06\",\n  \"createdBy\": {\n    \"activeEmail\": \"{{$randomEmail}}\",\n    \"firstName\": \"Naftenko\",\n    \"idMember\": 111,\n    \"identityCheck\": true,\n    \"lastName\": \"Benzinov\",\n    \"middleName\": \"Petrolijevic\",\n    \"preferredLang\": \"ENG\",\n    \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n  },\n  \"createdComment\": \"Reason for creation.\",\n  \"deletedAt\": \"2027-02-19T18:36:06\",\n  \"deletedBy\": {\n    \"activeEmail\": \"{{$randomEmail}}\",\n    \"firstName\": \"Naftenko\",\n    \"idMember\": 111,\n    \"identityCheck\": true,\n    \"lastName\": \"Benzinov\",\n    \"middleName\": \"Petrolijevic\",\n    \"preferredLang\": \"ENG\",\n    \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n  },\n  \"deletedComment\": \"Reason for deletion.\",\n  \"idAddress\": 953,\n  \"member\": {\n    \"activeEmail\": \"{{$randomEmail}}\",\n    \"firstName\": \"Naftenko\",\n    \"idMember\": 111,\n    \"identityCheck\": true,\n    \"lastName\": \"Benzinov\",\n    \"middleName\": \"Petrolijevic\",\n    \"preferredLang\": \"ENG\",\n    \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n  },\n  \"street\": \"Pražská\",\n  \"streetNumber\": 10\n}"
+						},
+						{
+							"name": "Bad Request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"city\": \"Kolín\",\n  \"countryShort\": \"CZE\",\n  \"createdComment\": \"Reason for creation.\",\n  \"idMember\": 7227,\n  \"street\": \"Pražská\",\n  \"streetNumber\": 10\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/addresses",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"addresses"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"key\": \"Reason why request body is invalid.\"\n}"
+						},
+						{
+							"name": "Unauthorized",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"city\": \"Kolín\",\n  \"countryShort\": \"CZE\",\n  \"createdComment\": \"Reason for creation.\",\n  \"idMember\": 7227,\n  \"street\": \"Pražská\",\n  \"streetNumber\": 10\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/addresses",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"addresses"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "text",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "Forbidden",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"city\": \"Kolín\",\n  \"countryShort\": \"CZE\",\n  \"createdComment\": \"Reason for creation.\",\n  \"idMember\": 7227,\n  \"street\": \"Pražská\",\n  \"streetNumber\": 10\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/addresses",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"addresses"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "text",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"city\": \"Kolín\",\n  \"countryShort\": \"CZE\",\n  \"createdComment\": \"Reason for creation.\",\n  \"idMember\": 7227,\n  \"street\": \"Pražská\",\n  \"streetNumber\": 10\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/addresses",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"addresses"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"message\": \"Entity with id = 1 not found.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete language",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"deletedComment\": \"Reason for deletion.\"\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/languages/:idLanguage",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"languages",
+								":idLanguage"
+							],
+							"variable": [
+								{
+									"key": "idLanguage",
+									"value": "{{idLanguage}}"
+								}
+							]
+						},
+						"description": "This endpoint will soft delete address. I another words it will fill attribute related to deletion."
+					},
+					"response": [
+						{
+							"name": "OK",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"deletedComment\": \"Reason for deletion.\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/addresses/:idAddress",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"addresses",
+										":idAddress"
+									],
+									"variable": [
+										{
+											"key": "idAddress"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"city\": \"Kolín\",\n  \"country\": {\n    \"countryLong\": \"Czech Republic {{randomChars}}\",\n    \"countryShort\": \"{{countryShort3Chars}}\"\n  },\n  \"createdAt\": \"2027-02-19T18:36:06\",\n  \"createdBy\": {\n    \"activeEmail\": \"{{$randomEmail}}\",\n    \"firstName\": \"Naftenko\",\n    \"idMember\": 111,\n    \"identityCheck\": true,\n    \"lastName\": \"Benzinov\",\n    \"middleName\": \"Petrolijevic\",\n    \"preferredLang\": \"ENG\",\n    \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n  },\n  \"createdComment\": \"Reason for creation.\",\n  \"deletedAt\": \"2027-02-19T18:36:06\",\n  \"deletedBy\": {\n    \"activeEmail\": \"{{$randomEmail}}\",\n    \"firstName\": \"Naftenko\",\n    \"idMember\": 111,\n    \"identityCheck\": true,\n    \"lastName\": \"Benzinov\",\n    \"middleName\": \"Petrolijevic\",\n    \"preferredLang\": \"ENG\",\n    \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n  },\n  \"deletedComment\": \"Reason for deletion.\",\n  \"idAddress\": 953,\n  \"member\": {\n    \"activeEmail\": \"{{$randomEmail}}\",\n    \"firstName\": \"Naftenko\",\n    \"idMember\": 111,\n    \"identityCheck\": true,\n    \"lastName\": \"Benzinov\",\n    \"middleName\": \"Petrolijevic\",\n    \"preferredLang\": \"ENG\",\n    \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n  },\n  \"street\": \"Pražská\",\n  \"streetNumber\": 10\n}"
+						},
+						{
+							"name": "Bad Request",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"deletedComment\": \"Reason for deletion.\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/addresses/:idAddress",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"addresses",
+										":idAddress"
+									],
+									"variable": [
+										{
+											"key": "idAddress"
+										}
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"key\": \"Reason why request body is invalid.\"\n}"
+						},
+						{
+							"name": "Unauthorized",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"deletedComment\": \"Reason for deletion.\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/addresses/:idAddress",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"addresses",
+										":idAddress"
+									],
+									"variable": [
+										{
+											"key": "idAddress"
+										}
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "text",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "Forbidden",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"deletedComment\": \"Reason for deletion.\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/addresses/:idAddress",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"addresses",
+										":idAddress"
+									],
+									"variable": [
+										{
+											"key": "idAddress"
+										}
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "text",
+							"header": [],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "Not Found",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"deletedComment\": \"Reason for deletion.\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/addresses/:idAddress",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"addresses",
+										":idAddress"
+									],
+									"variable": [
+										{
+											"key": "idAddress"
+										}
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"message\": \"Entity with id = 520 not found.\"\n}"
+						},
+						{
+							"name": "Entity already deleted",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"deletedComment\": \"Reason for deletion.\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/addresses/:idAddress",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"addresses",
+										":idAddress"
+									],
+									"variable": [
+										{
+											"key": "idAddress"
+										}
+									]
+								}
+							},
+							"status": "Conflict",
+							"code": 409,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"message\": \"The entity has already been deleted.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get all language related to member Copy",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{bearerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/members/:idMember/languages?isNotDeleted=false",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"members",
+								":idMember",
+								"languages"
 							],
 							"query": [
 								{
@@ -10047,7 +10947,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"activeEmail\": \"{{$randomEmail}}\",\n  \"birthCity\": \"Praha\",\n  \"countryShort\": \"CZE\",\n  \"firstName\": \"Naftenko\",\n  \"identityCheck\": false,\n  \"lastName\": \"Benzinov\",\n  \"middleName\": \"Petrolijevic\",\n  \"note\": \"Did not find country\",\n  \"preferredLang\": \"CZ\",\n  \"password\": \"Aa123456\"\n}",
+							"raw": "{\n  \"activeEmail\": \"{{$randomEmail}}\",\n  \"birthCity\": \"Praha\",\n  \"countryShort\": \"CZE\",\n  \"firstName\": \"Naftenko\",\n  \"identityCheck\": false,\n  \"lastName\": \"Benzinov\",\n  \"middleName\": \"Petrolijevic\",\n  \"note\": \"Did not find country\",\n  \"password\": \"Aa123456\"\n}",
 							"options": {
 								"raw": {
 									"headerFamily": "json",
@@ -34252,6 +35152,7 @@
 					"    requestChange[\"deletionRequestBy\"] = null;",
 					"    requestChange[\"deletionRequestComment\"] = null;",
 					"    requestChange[\"willBeDeleteAt\"] = null;",
+					"    requestChange[\"preferredLanguage\"] = responseChange[\"preferredLanguage\"];",
 					"",
 					"    if (!checkDateIsInPastAndNotOLD(responseChange[\"createdAt\"]) && !isChangePassword()) {",
 					"        return false;",
@@ -34284,7 +35185,8 @@
 					"    if (!createCheckTransform(requestChange, responseChange)) {",
 					"        return false;",
 					"    }",
-					"",
+					"console.log( requestChange )",
+					"console.log( responseChange )",
 					"    return deepCompare(requestChange, responseChange);",
 					"}",
 					"",
@@ -34982,6 +35884,350 @@
 		{
 			"key": "baseUrl",
 			"value": "localhost:8080"
+		},
+		{
+			"key": "idUniversity",
+			"value": ""
+		},
+		{
+			"key": "idFaculty",
+			"value": ""
+		},
+		{
+			"key": "idRoom",
+			"value": ""
+		},
+		{
+			"key": "countryShort3Chars",
+			"value": ""
+		},
+		{
+			"key": "randomChars",
+			"value": ""
+		},
+		{
+			"key": "randomIPInteger",
+			"value": ""
+		},
+		{
+			"key": "idMemberLogin",
+			"value": ""
+		},
+		{
+			"key": "randomInt",
+			"value": ""
+		},
+		{
+			"key": "login",
+			"value": ""
+		},
+		{
+			"key": "bearerToken",
+			"value": ""
+		},
+		{
+			"key": "addresses",
+			"value": ""
+		},
+		{
+			"key": "idMember",
+			"value": ""
+		},
+		{
+			"key": "languages",
+			"value": ""
+		},
+		{
+			"key": "members",
+			"value": ""
+		},
+		{
+			"key": "shortMember",
+			"value": ""
+		},
+		{
+			"key": "activeEmail",
+			"value": ""
+		},
+		{
+			"key": "idLanguage",
+			"value": ""
+		},
+		{
+			"key": "idAddress",
+			"value": ""
+		},
+		{
+			"key": "associate-faculties",
+			"value": ""
+		},
+		{
+			"key": "idAssociateFaculty",
+			"value": ""
+		},
+		{
+			"key": "block-accesses",
+			"value": ""
+		},
+		{
+			"key": "idBlockAccess",
+			"value": ""
+		},
+		{
+			"key": "countries",
+			"value": ""
+		},
+		{
+			"key": "faculties",
+			"value": ""
+		},
+		{
+			"key": "identityCheckBy",
+			"value": ""
+		},
+		{
+			"key": "identityCheckAt",
+			"value": ""
+		},
+		{
+			"key": "role-assignments",
+			"value": ""
+		},
+		{
+			"key": "idRoleAssignment",
+			"value": ""
+		},
+		{
+			"key": "room-accommodations",
+			"value": ""
+		},
+		{
+			"key": "idRoomAccommodation",
+			"value": ""
+		},
+		{
+			"key": "universities",
+			"value": ""
+		},
+		{
+			"key": "block-devices",
+			"value": ""
+		},
+		{
+			"key": "idDevice",
+			"value": ""
+		},
+		{
+			"key": "macAddress",
+			"value": ""
+		},
+		{
+			"key": "devices",
+			"value": ""
+		},
+		{
+			"key": "idBlockDevice",
+			"value": ""
+		},
+		{
+			"key": "ip-addresses",
+			"value": ""
+		},
+		{
+			"key": "ports",
+			"value": ""
+		},
+		{
+			"key": "idSwitch",
+			"value": ""
+		},
+		{
+			"key": "switchName",
+			"value": ""
+		},
+		{
+			"key": "switches",
+			"value": ""
+		},
+		{
+			"key": "idSocket",
+			"value": ""
+		},
+		{
+			"key": "sockets",
+			"value": ""
+		},
+		{
+			"key": "idPort",
+			"value": ""
+		},
+		{
+			"key": "sessions",
+			"value": ""
+		},
+		{
+			"key": "portName",
+			"value": ""
+		},
+		{
+			"key": "fitness-cards",
+			"value": ""
+		},
+		{
+			"key": "idFitnessCard",
+			"value": ""
+		},
+		{
+			"key": "cardPrint",
+			"value": ""
+		},
+		{
+			"key": "gym-access-logs",
+			"value": ""
+		},
+		{
+			"key": "idGymAccessLog",
+			"value": ""
+		},
+		{
+			"key": "email-aliases",
+			"value": ""
+		},
+		{
+			"key": "idEmailSinisAlias",
+			"value": ""
+		},
+		{
+			"key": "bank-transfers",
+			"value": ""
+		},
+		{
+			"key": "idPayment",
+			"value": ""
+		},
+		{
+			"key": "idBankTransfer",
+			"value": ""
+		},
+		{
+			"key": "payments",
+			"value": ""
+		},
+		{
+			"key": "credit-card-payments",
+			"value": ""
+		},
+		{
+			"key": "merchantId",
+			"value": ""
+		},
+		{
+			"key": "orderId",
+			"value": ""
+		},
+		{
+			"key": "idCreditCardPayment",
+			"value": ""
+		},
+		{
+			"key": "membership-types",
+			"value": ""
+		},
+		{
+			"key": "payment-mappings",
+			"value": ""
+		},
+		{
+			"key": "idPaymentMapping",
+			"value": ""
+		},
+		{
+			"key": "payment-membership-forgivenesses",
+			"value": ""
+		},
+		{
+			"key": "idPaymentMembershipForgiveness",
+			"value": ""
+		},
+		{
+			"key": "semesters",
+			"value": ""
+		},
+		{
+			"key": "idSemester",
+			"value": ""
+		},
+		{
+			"key": "stuff-assignments",
+			"value": ""
+		},
+		{
+			"key": "idStuffAssignment",
+			"value": ""
+		},
+		{
+			"key": "printer-resources",
+			"value": ""
+		},
+		{
+			"key": "idResource",
+			"value": ""
+		},
+		{
+			"key": "prints",
+			"value": ""
+		},
+		{
+			"key": "idTransaction",
+			"value": ""
+		},
+		{
+			"key": "transactions",
+			"value": ""
+		},
+		{
+			"key": "idPrint",
+			"value": ""
+		},
+		{
+			"key": "elections",
+			"value": ""
+		},
+		{
+			"key": "idElection",
+			"value": ""
+		},
+		{
+			"key": "commissars",
+			"value": ""
+		},
+		{
+			"key": "idCommissar",
+			"value": ""
+		},
+		{
+			"key": "candidates",
+			"value": ""
+		},
+		{
+			"key": "idCandidate",
+			"value": ""
+		},
+		{
+			"key": "shortCandidate",
+			"value": ""
+		},
+		{
+			"key": "offline-votes",
+			"value": ""
+		},
+		{
+			"key": "idOfflineVotes",
+			"value": ""
+		},
+		{
+			"key": "votes",
+			"value": ""
 		}
 	]
 }

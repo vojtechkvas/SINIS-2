@@ -1,0 +1,32 @@
+package cz.cvut.fit.kvasvojt.sinis.modules.member.domain;
+
+import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.PreferredLangEnum;
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+@EqualsAndHashCode(callSuper = true)
+@Data
+@Entity
+@Table(name = "language")
+public class Language extends RecordableMember {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id_language")
+    private Long idLanguage;
+
+    @Column(name = "preferred_language", nullable = false, length = 256)
+    @Enumerated(EnumType.STRING)
+    private PreferredLangEnum preferredLanguage = PreferredLangEnum.CZ;
+
+    public Language() {
+    }
+
+    @Override
+    public Long getId() {
+        return this.idLanguage;
+    }
+
+}

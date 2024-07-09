@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.modules.member.dto;
 
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.PreferredLangEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -29,7 +30,7 @@ public class MemberResponseDto {
     private String activeEmail;
 
     @Schema(example = "ENG")
-    private String preferredLang;
+    private PreferredLangEnum preferredLanguage;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     @Schema(type = "string", example = "2027-02-19T18:36:06")

@@ -5,7 +5,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.enums.ElectionTypeEnum
 import cz.cvut.fit.kvasvojt.sinis.modules.election.repository.ElectionTypeRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.DormitoryEnum;
-import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.PreferredLangEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.*;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.IpAddress;
@@ -114,7 +113,6 @@ public class DataLoader implements CommandLineRunner {
                 null,
                 "sys@sin.cvut.cz",
                 "Something for initialization",
-                PreferredLangEnum.CZ,
                 "Praha",
                 birthCountry
         );
@@ -188,7 +186,6 @@ public class DataLoader implements CommandLineRunner {
                 null,
                 name + "@sin.cvut.cz",
                 "Something for testing",
-                PreferredLangEnum.CZ,
                 "Praha",
                 birthCountry
         );

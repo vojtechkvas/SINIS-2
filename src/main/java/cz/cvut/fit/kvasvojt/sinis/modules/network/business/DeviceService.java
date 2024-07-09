@@ -43,15 +43,6 @@ public class DeviceService extends AbstractMemberService<Device> {
         }
     }
 
-    public Iterable<Device> getByMemberId(Long idMember, Boolean isNotDeleted) {
-        if (isNotDeleted) {
-            return deviceRepository.findByMemberIdAndDeletedAtIsNull(idMember);
-        } else {
-            return deviceRepository.findByMemberId(idMember);
-        }
-    }
-
-
     @Override
     public Device create(Device device) {
 

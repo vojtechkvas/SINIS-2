@@ -7,9 +7,9 @@ public abstract class AbstractMemberService<T extends RecordableMember> extends 
 
     public Iterable<T> getByMemberId(Long idMember, Boolean isNotDeleted) {
         if (isNotDeleted) {
-            return getRepository().findByMemberIdAndDeletedAtIsNull(idMember);
+            return getRepository().findByMemberIdAndDeletedAtIsNullOrderByCreatedAt(idMember);
         } else {
-            return getRepository().findByMemberId(idMember);
+            return getRepository().findByMemberIdOrderByCreatedAt(idMember);
         }
     }
 

@@ -29,11 +29,6 @@ public class CandidateService extends AbstractMemberService<Candidate> {
         return this.candidateRepository;
     }
 
-    public Iterable<Candidate> getByMemberId(Long idMember) {
-        return candidateRepository.findByMemberId(idMember);
-    }
-
-
     public void addVoteTo(Candidate candidate) {
         candidate.addVote();
         this.update(candidate);

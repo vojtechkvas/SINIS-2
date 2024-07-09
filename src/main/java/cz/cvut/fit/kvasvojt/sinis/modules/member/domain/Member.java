@@ -66,6 +66,10 @@ public class Member implements Identifiable, UserDetails {
     private List<RoleAssignment> roleAssignments;
 
     @ToString.Exclude
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.EAGER)
+    private List<Language> languages;
+
+    @ToString.Exclude
     @OneToMany(mappedBy = "member")
     private List<Transaction> transactions;
 
@@ -128,9 +132,6 @@ public class Member implements Identifiable, UserDetails {
     @Column(name = "note", nullable = false, length = 256)
     private String note;
 
-    @Column(name = "preferred_lang", nullable = false, length = 256)
-    @Enumerated(EnumType.STRING)
-    private PreferredLangEnum preferredLang;
 
     @Column(name = "birth_city", nullable = false, length = 256)
     private String birthCity;
@@ -369,7 +370,6 @@ public class Member implements Identifiable, UserDetails {
                   Member identityCheckBy,
                   String activeEmail,
                   String note,
-                  PreferredLangEnum preferredLang,
                   String birthCity,
                   Country country
     ) {
@@ -380,7 +380,6 @@ public class Member implements Identifiable, UserDetails {
         this.identityCheckBy = identityCheckBy;
         this.activeEmail = activeEmail;
         this.note = note;
-        this.preferredLang = preferredLang;
         this.birthCity = birthCity;
         this.country = country;
 
@@ -425,6 +424,20 @@ public class Member implements Identifiable, UserDetails {
                 .map(RoleAssignment::getRole)
                 .collect(Collectors.toSet());
     }
+
+    public PreferredLangEnum getPreferredLanguage() {
+
+        if (getLanguages() == null) {
+            return PreferredLangEnum.CZ;
+        }
+
+        Optional<Language> maxCreatedAtLanguage = getLanguages().stream()
+                .filter(language -> language.getDeletedAt() == null)
+                .max(Comparator.comparing(Language::getCreatedAt));
+
+        return maxCreatedAtLanguage.map(Language::getPreferredLanguage).orElse(PreferredLangEnum.CZ);
+    }
+
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

@@ -41,7 +41,7 @@ public class MemberAllResponseDto {
     private String note;
 
     @Schema(example = "CZ")
-    private PreferredLangEnum preferredLang;
+    private PreferredLangEnum preferredLanguage;
 
     @Schema(example = "Praha")
     private String birthCity;

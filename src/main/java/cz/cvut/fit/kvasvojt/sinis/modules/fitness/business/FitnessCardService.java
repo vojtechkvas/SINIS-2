@@ -38,15 +38,6 @@ public class FitnessCardService extends AbstractMemberService<FitnessCard> {
         }
     }
 
-    public Iterable<FitnessCard> getByMemberId(Long idMember, Boolean isNotDeleted) {
-        if (isNotDeleted) {
-            return fitnessCardRepository.findByMemberIdAndDeletedAtIsNull(idMember);
-        } else {
-            return fitnessCardRepository.findByMemberId(idMember);
-        }
-    }
-
-
     public FitnessCard create(FitnessCard e) {
 
         if (fitnessCardRepository.existsByCardPrint(e.getCardPrint())) {

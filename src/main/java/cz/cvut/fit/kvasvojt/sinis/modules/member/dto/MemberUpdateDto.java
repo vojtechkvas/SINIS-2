@@ -1,6 +1,5 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.PreferredLangEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 import lombok.Data;
@@ -37,10 +36,6 @@ public class MemberUpdateDto {
     @Schema(example = "Did not find country")
     @NotBlank(message = "Note cannot be blank")
     private String note;
-
-    @Schema(example = "CZ")
-    @NotNull(message = "Preferred lang cannot be blank")
-    private PreferredLangEnum preferredLang;
 
     @Schema(example = "CZE")
     @Size(max = 3, message = "CountryShort must be at most 3 characters long")

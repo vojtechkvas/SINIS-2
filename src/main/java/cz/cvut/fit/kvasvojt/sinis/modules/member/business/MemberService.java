@@ -22,12 +22,14 @@ public class MemberService extends AbstractService<Member> {
 
     private final MemberRepository memberRepository;
     private final EmailSinisAliasService emailSinisAliasService;
+    private final LanguageService languageService;
 
     private final PasswordEncoder passwordEncoder;
 
-    public MemberService(MemberRepository memberRepository, EmailSinisAliasService emailSinisAliasService, PasswordEncoder passwordEncoder) {
+    public MemberService(MemberRepository memberRepository, EmailSinisAliasService emailSinisAliasService, LanguageService languageService, PasswordEncoder passwordEncoder) {
         this.memberRepository = memberRepository;
         this.emailSinisAliasService = emailSinisAliasService;
+        this.languageService = languageService;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -109,12 +111,13 @@ public class MemberService extends AbstractService<Member> {
         }
 
         member = super.create(member);
-        emailSinisAliasService.create(member);
+        emailSinisAliasService.createDefault(member);
 
         if (member.isIdentityCheck() && !hasMemberAllRequiredFieldsFilledOut(member)) {
             throw new MemberCannotCheckIdentityException("Cannot check identity, some fields are not filled out.");
         }
 
+        languageService.createDefault(member);
 
         return member;
     }

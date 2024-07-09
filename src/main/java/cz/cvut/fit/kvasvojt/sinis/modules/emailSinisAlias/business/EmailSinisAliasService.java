@@ -25,15 +25,6 @@ public class EmailSinisAliasService extends AbstractMemberService<EmailSinisAlia
         return this.emailSinisAliasRepository;
     }
 
-    public Iterable<EmailSinisAlias> getByMemberId(Long idMember, Boolean isNotDeleted) {
-        if (isNotDeleted) {
-            return emailSinisAliasRepository.findByMemberIdAndDeletedAtIsNull(idMember);
-        } else {
-            return emailSinisAliasRepository.findByMemberId(idMember);
-        }
-    }
-
-
     public EmailSinisAlias create(EmailSinisAlias e) {
         if (emailSinisAliasRepository.existsByEmail(e.getEmail())) {
             throw new AttributeOfEntityTakenException("Email is already taken.");
@@ -56,7 +47,7 @@ public class EmailSinisAliasService extends AbstractMemberService<EmailSinisAlia
         return super.delete(login, comment, entity);
     }
 
-    public EmailSinisAlias create(Member member) {
+    public EmailSinisAlias createDefault(Member member) {
 
         int counter = 1;
         while (emailSinisAliasRepository.existsByEmail(createEmail(member, counter))) {
@@ -65,7 +56,7 @@ public class EmailSinisAliasService extends AbstractMemberService<EmailSinisAlia
         EmailSinisAlias emailSinisAlias = new EmailSinisAlias();
         emailSinisAlias.setEmail(createEmail(member, counter));
         emailSinisAlias.setMember(member);
-        emailSinisAlias.setCreatedComment("Default created by system");
+        emailSinisAlias.setCreatedComment("Default created by system.");
         return create(emailSinisAlias);
     }
 
