@@ -11,7 +11,6 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Service
 public class ResourceService extends AbstractDeleteService<Resource> {
@@ -41,7 +40,7 @@ public class ResourceService extends AbstractDeleteService<Resource> {
 
     public boolean isPossibleToDelete(Resource resourceInput) {
 
-        List<Resource> resourceList = resourceRepository.findPossibleDeleteByTypeAndResource(resourceInput.getType(), resourceInput);
+        Iterable<Resource> resourceList = resourceRepository.findPossibleDeleteByTypeAndResource(resourceInput.getType(), resourceInput);
 
         LocalDateTime dateEnd = LocalDateTime.of(2100, 1, 1, 0, 0);
         LocalDateTime furthestCovered = LocalDateTime.now();

@@ -12,8 +12,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.printer.repository.TransactionReposito
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.repository.TransactionSums;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 public class TransactionService extends AbstractMemberService<Transaction> {
 
@@ -73,7 +71,7 @@ public class TransactionService extends AbstractMemberService<Transaction> {
         return newTransaction;
     }
 
-    public List<Transaction> getByPaymentMappingNotDeleted(PaymentMapping paymentMapping) {
+    public Iterable<Transaction> getByPaymentMappingNotDeleted(PaymentMapping paymentMapping) {
         return transactionRepository.findByPaymentMappingNotDeleted(paymentMapping);
     }
 }

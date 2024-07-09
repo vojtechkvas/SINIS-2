@@ -35,8 +35,8 @@ public class PaymentMembershipForgivenessService extends AbstractDeleteService<P
     }
 
 
-    public Iterable<PaymentMembershipForgiveness> getByMembership_Member_Id(Long idMember) {
-        return paymentMembershipForgivenessRepository.findByMembership_Member_Id(idMember);
+    public Iterable<PaymentMembershipForgiveness> getByMembershipMemberId(Long idMember) {
+        return paymentMembershipForgivenessRepository.findByMembershipMemberId(idMember);
     }
 
     public PaymentMembershipForgiveness create(PaymentMembershipForgivenessCreateDto paymentMembershipForgivenessCreateDto, Member loginMember) {

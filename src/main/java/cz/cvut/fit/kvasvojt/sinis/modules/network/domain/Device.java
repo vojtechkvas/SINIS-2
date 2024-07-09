@@ -11,7 +11,7 @@ import lombok.ToString;
 
 import java.net.InetAddress;
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Collection;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -53,10 +53,10 @@ public class Device extends RecordableMember {
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "device")
-    private List<BlockDevice> blockDevices;
+    private Collection<BlockDevice> blockDevices;
 
     @OneToMany(mappedBy = "device", cascade = CascadeType.ALL)
-    private List<Session> sessions;
+    private Collection<Session> sessions;
 
     public Device() {
         super();

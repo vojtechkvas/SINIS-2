@@ -7,7 +7,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.util.List;
+import java.util.Collection;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -28,7 +28,7 @@ public class PaymentMapping extends RecordableDeleteEntity {
     private Boolean automatic;
 
     @OneToMany(fetch = FetchType.EAGER, mappedBy = "paymentMapping", cascade = CascadeType.REMOVE)
-    private List<Membership> memberships;
+    private Collection<Membership> memberships;
 
     @OneToOne(mappedBy = "paymentMapping")
     private Transaction transaction;

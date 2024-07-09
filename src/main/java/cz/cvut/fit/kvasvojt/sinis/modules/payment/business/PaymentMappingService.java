@@ -117,8 +117,8 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         }
     }
 
-    public List<PaymentMapping> getByPaymentNotDeleted(PaymentAbstract payment) {
-        return paymentMappingRepository.findByPaymentNotDeleted(payment);
+    public Iterable<PaymentMapping> getByPaymentNotDeleted(PaymentAbstract payment) {
+        return paymentMappingRepository.findByPaymentAndDeletedAtIsNull(payment);
     }
 
 

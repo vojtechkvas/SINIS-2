@@ -9,7 +9,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Collection;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -39,5 +39,5 @@ public class SessionResponseDto extends RecordableEntityResponseDto {
 
     private PortResponseDto port;
 
-    private List<SessionAddressResponseDto> addresses;
+    private Collection<SessionAddressResponseDto> addresses;
 }

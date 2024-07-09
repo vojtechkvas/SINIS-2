@@ -9,11 +9,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
 @Repository
 public interface MembershipRepository extends JpaRepository<Membership, Long> {
-    List<Membership> findByMemberId(Long idMember);
+    Iterable<Membership> findByMemberId(Long idMember);
 
 
     @Query("SELECT ms FROM Membership ms " +

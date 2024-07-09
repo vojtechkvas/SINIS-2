@@ -6,7 +6,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.enums.PrinterResourceEn
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -18,7 +17,7 @@ public interface ResourceRepository extends RecordableDeleteEntityJpaRepository<
             "AND e != :resource " +
             "ORDER BY e.priceBegin "
     )
-    List<Resource> findPossibleDeleteByTypeAndResource(PrinterResourceEnum type, Resource resource);
+    Iterable<Resource> findPossibleDeleteByTypeAndResource(PrinterResourceEnum type, Resource resource);
 
     @Query(" SELECT e FROM Resource e WHERE " +
             " e.deletedAt IS  NULL  " +

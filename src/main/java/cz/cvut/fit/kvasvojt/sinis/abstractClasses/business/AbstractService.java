@@ -7,8 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Collections;
 
 @Service
 public abstract class AbstractService<T extends Identifiable> {
@@ -27,7 +26,8 @@ public abstract class AbstractService<T extends Identifiable> {
 
     @Transactional
     public Iterable<T> createAll(Iterable<T> entities) {
-        List<T> createdEntities = new ArrayList<>();
+        Iterable<T> createdEntities = Collections.emptyList();
+
         for (T entity : entities) {
             this.create(entity);
         }

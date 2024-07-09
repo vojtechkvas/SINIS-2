@@ -4,7 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.util.List;
+import java.util.Collection;
 
 @Data
 @Entity
@@ -20,7 +20,7 @@ public class Print implements Identifiable {
     private boolean isBothSides;
 
     @OneToMany(mappedBy = "print", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private List<ResourceUse> resourceUses;
+    private Collection<ResourceUse> resourceUses;
 
     @OneToOne
     @JoinColumn(name = "transaction_id", nullable = false)

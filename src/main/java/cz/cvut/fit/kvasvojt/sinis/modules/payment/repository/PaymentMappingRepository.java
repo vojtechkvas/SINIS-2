@@ -6,31 +6,13 @@ import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.PaymentMapping;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.Optional;
 
 @Repository
 public interface PaymentMappingRepository extends RecordableDeleteEntityJpaRepository<PaymentMapping, Long> {
-    @Query("SELECT e FROM PaymentMapping e WHERE  " +
-            " e.deletedAt IS NOT NULL  " +
-            "   "
 
-    )
-    List<PaymentMapping> findDeleted();
 
-    @Query("SELECT e FROM PaymentMapping e WHERE  " +
-            " e.deletedAt IS NULL  " +
-            "   "
-    )
-    List<PaymentMapping> findNotDeleted();
-
-    @Query("SELECT e FROM PaymentMapping e WHERE  " +
-            " e.payment = :payment " +
-
-            "AND e.deletedAt IS NULL  " +
-            "   "
-    )
-    List<PaymentMapping> findByPaymentNotDeleted(PaymentAbstract payment);
+    Iterable<PaymentMapping> findByPaymentAndDeletedAtIsNull(PaymentAbstract payment);
 
 
     @Query("SELECT pm FROM PaymentMapping pm   " +

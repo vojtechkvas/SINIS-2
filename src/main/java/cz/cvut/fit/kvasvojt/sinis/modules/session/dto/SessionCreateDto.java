@@ -8,7 +8,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Collection;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -42,7 +42,7 @@ public class SessionCreateDto extends RecordableEntityCreateDto {
     @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String portName;
 
-    private List<SessionAddressCreateDto> addresses;
+    private Collection<SessionAddressCreateDto> addresses;
 
     @Schema(hidden = true)
     @AssertTrue(message = "Start of session must be before end of session.")

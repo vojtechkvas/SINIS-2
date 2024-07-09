@@ -7,8 +7,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Collection;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -48,7 +47,7 @@ public class Election extends RecordableDeleteEntity {
 
 
     @OneToMany(mappedBy = "election", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Candidate> candidates = new ArrayList<>();
+    private Collection<Candidate> candidates;
 
     public Election(
             Member createdBy,

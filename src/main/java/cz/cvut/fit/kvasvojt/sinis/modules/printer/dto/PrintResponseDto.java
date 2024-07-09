@@ -3,7 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.modules.printer.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import java.util.List;
+import java.util.Collection;
 
 @Data
 public class PrintResponseDto {
@@ -14,7 +14,7 @@ public class PrintResponseDto {
     @Schema(example = "true")
     private boolean isBothSides;
 
-    private List<ResourceUseResponseDto> resourceUses;
+    private Collection<ResourceUseResponseDto> resourceUses;
 
     private TransactionResponseDto transaction;
 }

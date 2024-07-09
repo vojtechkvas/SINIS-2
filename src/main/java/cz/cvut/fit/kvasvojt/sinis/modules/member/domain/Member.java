@@ -38,66 +38,66 @@ public class Member implements Identifiable, UserDetails {
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private List<Address> addresses;
+    private Collection<Address> addresses;
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private List<BlockAccess> blockAccesses;
+    private Collection<BlockAccess> blockAccesses;
 
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private List<RoomAccommodation> roomAccommodations;
+    private Collection<RoomAccommodation> roomAccommodations;
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "member")
-    private List<EmailSinisAlias> emailSinisAliases;
+    private Collection<EmailSinisAlias> emailSinisAliases;
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private List<AssociateFaculty> associateFaculties;
+    private Collection<AssociateFaculty> associateFaculties;
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private List<Device> devices;
+    private Collection<Device> devices;
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.EAGER)
-    private List<RoleAssignment> roleAssignments;
+    private Collection<RoleAssignment> roleAssignments;
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.EAGER)
-    private List<Language> languages;
+    private Collection<Language> languages;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "member")
-    private List<Transaction> transactions;
-
-
-    @ToString.Exclude
-    @OneToMany(mappedBy = "member")
-    private List<FitnessCard> fitnessCards;
-
-    @ToString.Exclude
-    @OneToMany(mappedBy = "member")
-    private List<Vote> votes;
-
-    @ToString.Exclude
-    @OneToMany(mappedBy = "member")
-    private List<Candidate> candidates;
-
-    @ToString.Exclude
-    @OneToMany(mappedBy = "member")
-    private List<Commissar> commissars;
+    private Collection<Transaction> transactions;
 
 
     @ToString.Exclude
     @OneToMany(mappedBy = "member")
-    private List<StuffAssignment> stuffAssignments;
+    private Collection<FitnessCard> fitnessCards;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "member")
-    private List<Membership> memberships;
+    private Collection<Vote> votes;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "member")
+    private Collection<Candidate> candidates;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "member")
+    private Collection<Commissar> commissars;
+
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "member")
+    private Collection<StuffAssignment> stuffAssignments;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "member")
+    private Collection<Membership> memberships;
 
 
     @ManyToOne
@@ -158,205 +158,205 @@ public class Member implements Identifiable, UserDetails {
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Election> electionsCreatedBy;
+    private Collection<Election> electionsCreatedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Commissar> commissarsCreated;
+    private Collection<Commissar> commissarsCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<OfflineVotes> offlineVotesCreated;
+    private Collection<OfflineVotes> offlineVotesCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Candidate> candidatesCreated;
+    private Collection<Candidate> candidatesCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<BlockDevice> blockDevicesCreated;
+    private Collection<BlockDevice> blockDevicesCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Switch> switchesCreated;
+    private Collection<Switch> switchesCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Port> portsCreated;
+    private Collection<Port> portsCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Socket> socketsCreated;
+    private Collection<Socket> socketsCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Device> deviceCreated;
+    private Collection<Device> deviceCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Resource> resourceCreated;
+    private Collection<Resource> resourceCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Transaction> transactionsCreated;
+    private Collection<Transaction> transactionsCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<PaymentAbstract> paymentAbstractsCreated;
+    private Collection<PaymentAbstract> paymentAbstractsCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<PaymentMapping> paymentMappingsCreated;
+    private Collection<PaymentMapping> paymentMappingsCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<PaymentMembershipForgiveness> paymentMembershipForgivenessesCreated;
+    private Collection<PaymentMembershipForgiveness> paymentMembershipForgivenessesCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<RoleAssignment> roleAssignmentsCreated;
+    private Collection<RoleAssignment> roleAssignmentsCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<RoomAccommodation> roomAccommodationsCreated;
+    private Collection<RoomAccommodation> roomAccommodationsCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Address> addressesCreated;
+    private Collection<Address> addressesCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<BlockAccess> blockMembershipsCreated;
+    private Collection<BlockAccess> blockMembershipsCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<AssociateFaculty> associateFacultiesCreated;
+    private Collection<AssociateFaculty> associateFacultiesCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<EmailSinisAlias> emailSinisAliasesCreated;
+    private Collection<EmailSinisAlias> emailSinisAliasesCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<FitnessCard> fitnessCardsCreated;
+    private Collection<FitnessCard> fitnessCardsCreated;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<StuffAssignment> stuffAssignmentsCreated;
+    private Collection<StuffAssignment> stuffAssignmentsCreated;
 
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<Election> electionsDeletedBy;
+    private Collection<Election> electionsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<Commissar> commissarsDeletedBy;
+    private Collection<Commissar> commissarsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<OfflineVotes> offlineVotesDeletedBy;
+    private Collection<OfflineVotes> offlineVotesDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<Candidate> candidatesDeletedBy;
+    private Collection<Candidate> candidatesDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<BlockDevice> blockDevicesDeletedBy;
+    private Collection<BlockDevice> blockDevicesDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<Switch> switchesDeletedBy;
+    private Collection<Switch> switchesDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<Port> portsDeletedBy;
+    private Collection<Port> portsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<Socket> socketsDeletedBy;
+    private Collection<Socket> socketsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<Device> deviceDeletedBy;
+    private Collection<Device> deviceDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<Resource> resourceDeletedBy;
+    private Collection<Resource> resourceDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<Transaction> transactionsDeletedBy;
+    private Collection<Transaction> transactionsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<PaymentAbstract> paymentAbstractsDeletedBy;
+    private Collection<PaymentAbstract> paymentAbstractsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<PaymentMapping> paymentMappingsDeletedBy;
+    private Collection<PaymentMapping> paymentMappingsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<PaymentMembershipForgiveness> paymentMembershipForgivenessesDeletedBy;
+    private Collection<PaymentMembershipForgiveness> paymentMembershipForgivenessesDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<RoleAssignment> roleAssignmentsDeletedBy;
+    private Collection<RoleAssignment> roleAssignmentsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<RoomAccommodation> roomAccommodationsDeletedBy;
+    private Collection<RoomAccommodation> roomAccommodationsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<Address> addressesDeletedBy;
+    private Collection<Address> addressesDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<BlockAccess> blockMembershipsDeletedBy;
+    private Collection<BlockAccess> blockMembershipsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<AssociateFaculty> associateFacultiesDeletedBy;
+    private Collection<AssociateFaculty> associateFacultiesDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<EmailSinisAlias> emailSinisAliasDeletedBy;
+    private Collection<EmailSinisAlias> emailSinisAliasDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<FitnessCard> fitnessCardsDeletedBy;
+    private Collection<FitnessCard> fitnessCardsDeletedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private List<StuffAssignment> StuffAssignmentsDeletedBy;
+    private Collection<StuffAssignment> StuffAssignmentsDeletedBy;
 
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Vote> voteOnlyCreatedBy;
+    private Collection<Vote> voteOnlyCreatedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<Session> sessionOnlyCreatedBy;
+    private Collection<Session> sessionOnlyCreatedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private List<GymAccessLog> gymAccessLogOnlyCreatedBy;
+    private Collection<GymAccessLog> gymAccessLogOnlyCreatedBy;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "identityCheckBy")
-    private List<Member> membersIdentityCheck;
+    private Collection<Member> membersIdentityCheck;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "deletionRequestBy")
-    private List<Member> membersDeletionRequest;
+    private Collection<Member> membersDeletionRequest;
 
     @ToString.Exclude
     @OneToMany(mappedBy = "updatedBy")
-    private List<Semester> membersUpdatedBy;
+    private Collection<Semester> membersUpdatedBy;
 
 
     public Member() {

@@ -47,7 +47,7 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/payment-membership-forgivenesses")
     public Collection<PaymentMembershipForgivenessResponseDto> getAll(@PathVariable Long idMember) {
-        return convertManyToDTO(paymentMembershipForgivenessService.getByMembership_Member_Id(idMember));
+        return convertManyToDTO(paymentMembershipForgivenessService.getByMembershipMemberId(idMember));
     }
 
     @Operation(

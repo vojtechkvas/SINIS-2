@@ -9,8 +9,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Collection;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -52,7 +51,7 @@ public class Session extends RecordableEntity {
     private Device device;
 
     @OneToMany(mappedBy = "session", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private List<SessionAddress> addresses = new ArrayList<>();
+    private Collection<SessionAddress> addresses;
 
     public Session() {
         super();
