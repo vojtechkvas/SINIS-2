@@ -1,0 +1,4424 @@
+{
+  "entities": [
+    {
+      "name": "Address",
+      "parent": null,
+      "attr": [
+        {
+          "name": "city",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(100)"
+        },
+        {
+          "name": "street",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(100)"
+        },
+        {
+          "name": "street_number",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(20)"
+        },
+        {
+          "name": "type",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 145.71039136466328,
+        "y": 44.30474430475684,
+        "width": 206.24999999999994,
+        "height": 179.15193194422164
+      }
+    },
+    {
+      "name": "Bank_transfer",
+      "parent": "Payment",
+      "attr": [
+        {
+          "name": "variable",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "specific",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "constant",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "bank_transaction_id",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(256)"
+        },
+        {
+          "name": "transaction_info_json",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "note",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 24.646575646559995,
+        "y": 287.8940503940379,
+        "width": 230.17787686172494,
+        "height": 124.78939917266814
+      }
+    },
+    {
+      "name": "Block_access",
+      "parent": null,
+      "attr": [
+        {
+          "name": "message_for_block_member",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "blocked_end",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "block_access_type",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -534.5538375969775,
+        "y": 181.6999601999569,
+        "width": 254.7079561150798,
+        "height": 158.1666259765625
+      }
+    },
+    {
+      "name": "Block_device",
+      "parent": null,
+      "attr": [
+        {
+          "name": "message_for_block_member",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "blocked_end",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -129.9385004641798,
+        "y": 863.7863849445289,
+        "width": 258.57776143530566,
+        "height": 146.28343200683594
+      }
+    },
+    {
+      "name": "Candidate",
+      "parent": null,
+      "attr": [
+        {
+          "name": "online_vote_counter",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "varchar(256)"
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 716.934314426462,
+        "y": 747.9551993293412,
+        "width": 225.25,
+        "height": 144.14996337890625
+      }
+    },
+    {
+      "name": "Commisar",
+      "parent": null,
+      "attr": [
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 1731.2274375004515,
+        "y": 747.3030376780331,
+        "width": 234.302984069589,
+        "height": 125.97012580111891
+      }
+    },
+    {
+      "name": "Country",
+      "parent": null,
+      "attr": [
+        {
+          "name": "country_short",
+          "primary": false,
+          "unique": true,
+          "nullable": false,
+          "type": "varchar(3)"
+        },
+        {
+          "name": "country_long",
+          "primary": false,
+          "unique": true,
+          "nullable": false,
+          "type": "varchar(35)"
+        }
+      ],
+      "transform": {
+        "x": 435.8105421598618,
+        "y": 43.883510041655676,
+        "width": 173.65971854938437,
+        "height": 60.05003356933594
+      }
+    },
+    {
+      "name": "Credit_card",
+      "parent": "Payment",
+      "attr": [
+        {
+          "name": "merchant_id",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(16)"
+        },
+        {
+          "name": "order_id",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(16)"
+        },
+        {
+          "name": "status",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "status_description",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "payment_start",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "id_member",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "mapped_to",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "varchar(256)"
+        }
+      ],
+      "transform": {
+        "x": 26.61544011542435,
+        "y": 143.68926536178128,
+        "width": 225.1320893159375,
+        "height": 137.93145002648043
+      }
+    },
+    {
+      "name": "Device",
+      "parent": null,
+      "attr": [
+        {
+          "name": "mac_address",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "type",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(256)"
+        },
+        {
+          "name": "ipv6",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(256)"
+        },
+        {
+          "name": "dns",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "varchar(30)"
+        },
+        {
+          "name": "last_activity",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "description",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "is_enable_ipv6",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -505.8328185146653,
+        "y": 767.6569472891916,
+        "width": 226.29899377396805,
+        "height": 224.7087486574917
+      }
+    },
+    {
+      "name": "Election",
+      "parent": null,
+      "attr": [
+        {
+          "name": "description",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "candidate_start",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "candidate_stop",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "candidate_publish",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "election_start",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "election_stop",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "result_publish",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "voters_count",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 1367.5547722193915,
+        "y": 721.6323555064989,
+        "width": 202.41869213005089,
+        "height": 230.7165985107422
+      }
+    },
+    {
+      "name": "Election_type",
+      "parent": null,
+      "attr": [
+        {
+          "name": "type",
+          "primary": false,
+          "unique": true,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "description",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(256)"
+        },
+        {
+          "name": "min_percentage_of_all_votes",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "double"
+        }
+      ],
+      "transform": {
+        "x": 1046.5635538540455,
+        "y": 851.6006208138751,
+        "width": 222.20788458012612,
+        "height": 75.08334350585938
+      }
+    },
+    {
+      "name": "Email_sinis_alias",
+      "parent": null,
+      "attr": [
+        {
+          "name": "email",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(128)"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 1794.7258852258801,
+        "y": 194.82911782736318,
+        "width": 215.93497342861406,
+        "height": 132.26675415039062
+      }
+    },
+    {
+      "name": "Entity_1",
+      "parent": null,
+      "attr": [],
+      "transform": {
+        "x": 1533.8034797932432,
+        "y": -172.14326753088397,
+        "width": 73.83334350585938,
+        "height": 36.98333740234375
+      }
+    },
+    {
+      "name": "Faculty",
+      "parent": null,
+      "attr": [
+        {
+          "name": "faculty_en",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(60)"
+        },
+        {
+          "name": "faculty",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(60)"
+        }
+      ],
+      "transform": {
+        "x": 56.660309910165324,
+        "y": 259.7663870545609,
+        "width": 177.31257154434581,
+        "height": 60.04998779296875
+      }
+    },
+    {
+      "name": "Faculty_associate",
+      "parent": null,
+      "attr": [
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 305.60276968463927,
+        "y": 234.2502628385169,
+        "width": 243.48473239845407,
+        "height": 115.61663818359375
+      }
+    },
+    {
+      "name": "Fitness_access_log",
+      "parent": null,
+      "attr": [
+        {
+          "name": "entry",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "name": "entry_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "reader",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 1465.1259636664586,
+        "y": 312.6194277481785,
+        "width": 211.5500030517578,
+        "height": 159.183349609375
+      }
+    },
+    {
+      "name": "Fitness_card",
+      "parent": null,
+      "attr": [
+        {
+          "name": "card_id",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(128)"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(128)"
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 1094.978169516914,
+        "y": 341.7019937460042,
+        "width": 224.98333740234375,
+        "height": 130.13330078125
+      }
+    },
+    {
+      "name": "Ip_adress",
+      "parent": null,
+      "attr": [
+        {
+          "name": "ipv4",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(20)"
+        }
+      ],
+      "transform": {
+        "x": -730.161985202624,
+        "y": 675.9172120019601,
+        "width": 169.14999389648438,
+        "height": 51.96452487451188
+      }
+    },
+    {
+      "name": "Language",
+      "parent": null,
+      "attr": [
+        {
+          "name": "preferred_language",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 461.91076724263587,
+        "y": -144.04533605059953,
+        "width": 183.33333333333337,
+        "height": 164.50003051757812
+      }
+    },
+    {
+      "name": "Member",
+      "parent": null,
+      "attr": [
+        {
+          "name": "first_name",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(30)"
+        },
+        {
+          "name": "middle_name",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(30)"
+        },
+        {
+          "name": "last_name",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(30)"
+        },
+        {
+          "name": "identity_check",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "name": "identity_check_by",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "name": "password",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "active_email",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(50)"
+        },
+        {
+          "name": "note",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(256)"
+        },
+        {
+          "name": "birth_city",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deletion_request_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "deletion_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "deletion_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "will_be_delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 660.764705882353,
+        "y": 208.79803616392837,
+        "width": 217.66992475179381,
+        "height": 264.7530107582687
+      }
+    },
+    {
+      "name": "Membership",
+      "parent": null,
+      "attr": [
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        }
+      ],
+      "transform": {
+        "x": 588.9766483516485,
+        "y": -451.8927991445539,
+        "width": 297.7833251953125,
+        "height": 60.05907582761165
+      }
+    },
+    {
+      "name": "Membership_type",
+      "parent": null,
+      "attr": [
+        {
+          "name": "type",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "description",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 970.321068637231,
+        "y": -510.37948160005624,
+        "width": 156.4945375160861,
+        "height": 60.04998779296875
+      }
+    },
+    {
+      "name": "Offline_votes",
+      "parent": null,
+      "attr": [
+        {
+          "name": "vote_counter",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "name": "priority_for_result_order",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 715.9841185834384,
+        "y": 959.305685088831,
+        "width": 226.83923227953198,
+        "height": 151.24994592278847
+      }
+    },
+    {
+      "name": "Payment",
+      "parent": null,
+      "attr": [
+        {
+          "name": "sum",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "varchar(256)"
+        }
+      ],
+      "transform": {
+        "x": 78.73133637937107,
+        "y": -779.159541409548,
+        "width": 279.43983712366946,
+        "height": 431.57233845559495
+      }
+    },
+    {
+      "name": "Payment_forgiveness",
+      "parent": null,
+      "attr": [
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 383.14953102453086,
+        "y": -671.2904431671981,
+        "width": 202.21665954589844,
+        "height": 117.87500989354078
+      }
+    },
+    {
+      "name": "Payment_mapping",
+      "parent": null,
+      "attr": [
+        {
+          "name": "is_automatic",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 607.3607975701537,
+        "y": -778.9507533660096,
+        "width": 250.11666870117188,
+        "height": 143.47518964394953
+      }
+    },
+    {
+      "name": "Port",
+      "parent": null,
+      "attr": [
+        {
+          "name": "name",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(256)"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -1014.3418273849575,
+        "y": 588.8480293515328,
+        "width": 197.12466320741316,
+        "height": 133.70240299402417
+      }
+    },
+    {
+      "name": "Print",
+      "parent": null,
+      "attr": [
+        {
+          "name": "both_sides",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "boolean"
+        }
+      ],
+      "transform": {
+        "x": 1584.5470779220768,
+        "y": -418.5520263055343,
+        "width": 204.5621534381346,
+        "height": 50.71404232399266
+      }
+    },
+    {
+      "name": "Resource",
+      "parent": null,
+      "attr": [
+        {
+          "name": "type",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(256)"
+        },
+        {
+          "name": "price",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "name": "price_begin",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "price_end",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 1887.8277833277834,
+        "y": -779.4156071691158,
+        "width": 239.93754645236595,
+        "height": 182.149879244668
+      }
+    },
+    {
+      "name": "Resource_use",
+      "parent": null,
+      "attr": [
+        {
+          "name": "amount",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "double"
+        }
+      ],
+      "transform": {
+        "x": 1917.3173556078511,
+        "y": -506.57759744884675,
+        "width": 183.10000610351562,
+        "height": 54.58331298828125
+      }
+    },
+    {
+      "name": "Role_assignment",
+      "parent": null,
+      "attr": [
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -162.88843101343093,
+        "y": 117.99883699708263,
+        "width": 252.5500030517578,
+        "height": 122.74409898522566
+      }
+    },
+    {
+      "name": "Roles",
+      "parent": null,
+      "attr": [
+        {
+          "name": "name",
+          "primary": false,
+          "unique": true,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "description",
+          "primary": false,
+          "unique": true,
+          "nullable": false,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -434.5593295593303,
+        "y": 79.30719530544098,
+        "width": 206,
+        "height": 62.183319091796875
+      }
+    },
+    {
+      "name": "Room",
+      "parent": null,
+      "attr": [
+        {
+          "name": "dormitory",
+          "primary": false,
+          "unique": true,
+          "nullable": false,
+          "type": "varchar(3)"
+        },
+        {
+          "name": "room",
+          "primary": false,
+          "unique": true,
+          "nullable": false,
+          "type": "varchar(4)"
+        }
+      ],
+      "transform": {
+        "x": 53.751553633762285,
+        "y": 380.8764746793546,
+        "width": 153.0534825941137,
+        "height": 61.0999755859375
+      }
+    },
+    {
+      "name": "Room_accommodation",
+      "parent": null,
+      "attr": [
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 321.41397237084124,
+        "y": 357.7963556346084,
+        "width": 210.252497502498,
+        "height": 116.93309468309542
+      }
+    },
+    {
+      "name": "Semestr",
+      "parent": null,
+      "attr": [
+        {
+          "name": "year",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "name": "is_winter",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "name": "start_of_semester",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "end_of_semester",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "start_of_mapping_payment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "end_of_mapping_payment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "updated_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "updated_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        }
+      ],
+      "transform": {
+        "x": 948.9329004329006,
+        "y": -714.9302339319885,
+        "width": 172.96265393697422,
+        "height": 146.28329467773438
+      }
+    },
+    {
+      "name": "Session",
+      "parent": null,
+      "attr": [
+        {
+          "name": "session_start",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "session_stop",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "mac_address",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "radius",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -1033.7516317773097,
+        "y": 803.6334822916257,
+        "width": 242.7333221435547,
+        "height": 131.77206410865597
+      }
+    },
+    {
+      "name": "Session_address",
+      "parent": null,
+      "attr": [
+        {
+          "name": "adress",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "start_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "end_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -1403.4795417947557,
+        "y": 754.5501558057409,
+        "width": 200.64999389648438,
+        "height": 74.066650390625
+      }
+    },
+    {
+      "name": "Socket",
+      "parent": null,
+      "attr": [
+        {
+          "name": "name",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -472.43634972698976,
+        "y": 592.187996772744,
+        "width": 206.3217496520091,
+        "height": 135
+      }
+    },
+    {
+      "name": "Stuff",
+      "parent": null,
+      "attr": [
+        {
+          "name": "type",
+          "primary": false,
+          "unique": true,
+          "nullable": false,
+          "type": "varchar(256)"
+        },
+        {
+          "name": "price",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "description",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 1412.238027869895,
+        "y": 87.36039952131208,
+        "width": 182.79502241315095,
+        "height": 75.06666564941406
+      }
+    },
+    {
+      "name": "Stuff_assignment",
+      "parent": null,
+      "attr": [
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 1104.2150785969461,
+        "y": 69.7921098803614,
+        "width": 202.2456527270433,
+        "height": 118.26669311523438
+      }
+    },
+    {
+      "name": "Switch",
+      "parent": null,
+      "attr": [
+        {
+          "name": "name",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "varchar(6)"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -1423.5138359319667,
+        "y": 591.5946242647491,
+        "width": 207.04404937679965,
+        "height": 130.13330078125
+      }
+    },
+    {
+      "name": "Transaction",
+      "parent": null,
+      "attr": [
+        {
+          "name": "credit",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "name": "bonus_credit",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "timestamp"
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "varchar(256)"
+        }
+      ],
+      "transform": {
+        "x": 1579.887445887444,
+        "y": -773.633916637425,
+        "width": 209.04090099777136,
+        "height": 160.29995727539062
+      }
+    },
+    {
+      "name": "University",
+      "parent": null,
+      "attr": [
+        {
+          "name": "university",
+          "primary": false,
+          "unique": true,
+          "nullable": false,
+          "type": "varchar(10)"
+        },
+        {
+          "name": "university_en",
+          "primary": false,
+          "unique": true,
+          "nullable": false,
+          "type": "varchar(10)"
+        }
+      ],
+      "transform": {
+        "x": -252.71005165295588,
+        "y": 258.07586610511913,
+        "width": 180.51666259765625,
+        "height": 62.18336486816406
+      }
+    },
+    {
+      "name": "Vote",
+      "parent": null,
+      "attr": [
+        {
+          "name": "is_online",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": "timestamp"
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": 1062.206320198467,
+        "y": 711.7456033697453,
+        "width": 224.0000000000001,
+        "height": 88.08331298828125
+      }
+    }
+  ],
+  "relations": [
+    [
+      {
+        "entity": "Address",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "live or accept mails",
+        "transform": {
+          "anchor": {
+            "x": 351.9603913646632,
+            "y": 120.1122870710345,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 506.36254862350813,
+              "y": 170.00355838142372
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 219.89482969181296,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 506.36254862350813,
+              "y": 170.00355838142372
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Address",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 351.9603913646632,
+            "y": 74.93861963977952,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 393.8854667622625,
+              "y": 74.42357323305157
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Country",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "is in",
+        "transform": {
+          "anchor": {
+            "x": 435.8105421598618,
+            "y": 73.90852682632362,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 393.8854667622625,
+              "y": 74.42357323305157
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Block_access",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has block",
+        "transform": {
+          "anchor": {
+            "x": -408.230774366791,
+            "y": 339.8665861765195,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 120.76696575778101,
+              "y": 352.7566782450301
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 354.64677031354074,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 120.76696575778101,
+              "y": 352.7566782450301
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Block_device",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "is block",
+        "transform": {
+          "anchor": {
+            "x": -129.9385004641798,
+            "y": 950.5649203447532,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -204.73616260243853,
+              "y": 950.5648898271751
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Device",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -279.53382474069724,
+            "y": 950.564859309597,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -204.73616260243853,
+              "y": 950.5648898271751
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Candidate",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 829.559314426462,
+            "y": 892.1051627082475,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 829.4815245748332,
+              "y": 925.7054238985393
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Offline_votes",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": 829.4037347232045,
+            "y": 959.305685088831,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 829.4815245748332,
+              "y": 925.7054238985393
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Candidate",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": 942.184314426462,
+            "y": 817.8642025685751,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1154.8695433229268,
+              "y": 816.9673141404865
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Election",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "belongs to",
+        "transform": {
+          "anchor": {
+            "x": 1367.5547722193915,
+            "y": 816.0704257123979,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1154.8695433229268,
+              "y": 816.9673141404865
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Candidate",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member is",
+        "transform": {
+          "anchor": {
+            "x": 828.0725889365592,
+            "y": 747.9551993293412,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 765.5858680215847,
+              "y": 610.7531231257692
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "candidate",
+        "transform": {
+          "anchor": {
+            "x": 703.0991471066101,
+            "y": 473.55104692219714,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 765.5858680215847,
+              "y": 610.7531231257692
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Commisar",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": 1731.2274375004515,
+            "y": 836.7806320288723,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1650.600450924947,
+              "y": 836.8856433953712
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Election",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "takes care of",
+        "transform": {
+          "anchor": {
+            "x": 1569.9734643494423,
+            "y": 836.99065476187,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1650.600450924947,
+              "y": 836.8856433953712
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Commisar",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member is",
+        "transform": {
+          "anchor": {
+            "x": 1846.7918002807705,
+            "y": 747.3030376780331,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 1357.3783741265906,
+              "y": 610.4270423001151
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "commisar",
+        "transform": {
+          "anchor": {
+            "x": 867.9649479724105,
+            "y": 473.55104692219714,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 1357.3783741265906,
+              "y": 610.4270423001151
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Country",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "born in",
+        "transform": {
+          "anchor": {
+            "x": 609.4702607092462,
+            "y": 73.90852682632365,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 659.0561206697411,
+              "y": 135.853281495126
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 697.6419806302359,
+            "y": 208.79803616392837,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 659.0561206697411,
+              "y": 135.853281495126
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Device",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "belongs to",
+        "transform": {
+          "anchor": {
+            "x": -505.8328185146653,
+            "y": 798.324663795955,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -533.4224049104025,
+              "y": 754.6209378989575
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Ip_adress",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": -561.0119913061396,
+            "y": 710.9172120019601,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -533.4224049104025,
+              "y": 754.6209378989575
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Device",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member owns",
+        "transform": {
+          "anchor": {
+            "x": -279.53382474069724,
+            "y": 901.8709298730191,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 190.6154405708279,
+              "y": 678.2238505354718
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "device belongs to",
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 454.5767711979244,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 190.6154405708279,
+              "y": 678.2238505354718
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Device",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "relates",
+        "transform": {
+          "anchor": {
+            "x": -505.8328185146653,
+            "y": 881.1436416383766,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -648.4255640742101,
+              "y": 879.5370723179402
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Session",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": -791.018309633755,
+            "y": 877.9305029975038,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -648.4255640742101,
+              "y": 879.5370723179402
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Election",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "belongs to",
+        "transform": {
+          "anchor": {
+            "x": 1367.5547722193915,
+            "y": 756.1352521520253,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1326.8805462089294,
+              "y": 756.708168818692
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Vote",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 1286.2063201984672,
+            "y": 757.2810854853586,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1326.8805462089294,
+              "y": 756.708168818692
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Election",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 1367.5547722193915,
+            "y": 889.6265140060823,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1318.1631053267815,
+              "y": 889.3844032864436
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Election_type",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "is",
+        "transform": {
+          "anchor": {
+            "x": 1268.7714384341716,
+            "y": 889.1422925668048,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1318.1631053267815,
+              "y": 889.3844032864436
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Email_sinis_alias",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": "owns",
+        "transform": {
+          "anchor": {
+            "x": 1794.7258852258801,
+            "y": 259.89576821798823,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1336.5802579300134,
+              "y": 261.8976767415886
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "belongs to",
+        "transform": {
+          "anchor": {
+            "x": 878.4346306341469,
+            "y": 263.899585265189,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1336.5802579300134,
+              "y": 261.8976767415886
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Faculty_associate",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "studies or works",
+        "transform": {
+          "anchor": {
+            "x": 549.0875020830933,
+            "y": 294.7958264630638,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 604.9261039827231,
+              "y": 295.28051129245483
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 295.76519612184586,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 604.9261039827231,
+              "y": 295.28051129245483
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Faculty",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 56.660309910165324,
+            "y": 289.79138095104526,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -7.766539572567154,
+              "y": 289.4794647451232
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "University",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -72.19338905529963,
+            "y": 289.16754853920116,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -7.766539572567154,
+              "y": 289.4794647451232
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Faculty",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 233.97288145451114,
+            "y": 291.0213773449249,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 269.7878255695752,
+              "y": 290.67589065153715
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Faculty_associate",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 305.60276968463927,
+            "y": 290.3304039581494,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 269.7878255695752,
+              "y": 290.67589065153715
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Fitness_access_log",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": 1465.1259636664586,
+            "y": 407.41001090457996,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1392.5437352928582,
+              "y": 407.40838655416303
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Fitness_card",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "relates",
+        "transform": {
+          "anchor": {
+            "x": 1319.9615069192578,
+            "y": 407.40676220374615,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1392.5437352928582,
+              "y": 407.40838655416303
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Fitness_card",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "owns",
+        "transform": {
+          "anchor": {
+            "x": 1094.978169516914,
+            "y": 418.10053686732243,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 986.7064000755304,
+              "y": 417.4487883485044
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "belongs to",
+        "transform": {
+          "anchor": {
+            "x": 878.4346306341469,
+            "y": 416.79703982968636,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 986.7064000755304,
+              "y": 417.4487883485044
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Language",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 645.2441005759692,
+            "y": -73.21200271726615,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 687.8274339093024,
+              "y": 62.293016723331114
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 719.4107672426355,
+            "y": 208.79803616392837,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 687.8274339093024,
+              "y": 62.293016723331114
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "vote belongs to",
+        "transform": {
+          "anchor": {
+            "x": 785.5320475395104,
+            "y": 473.5510469221971,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 918.3691838689887,
+              "y": 620.1691533930415
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Vote",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member makes",
+        "transform": {
+          "anchor": {
+            "x": 1062.206320198467,
+            "y": 755.7872598638859,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 918.3691838689887,
+              "y": 620.1691533930415
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 229.3549345379473,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 375.21313896033996,
+              "y": 228.66373174564154
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Role_assignment",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": 89.66157203832688,
+            "y": 227.97252895333583,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 375.21313896033996,
+              "y": 228.66373174564154
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 417.67901097047184,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 596.2155878778461,
+              "y": 417.2271518321193
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Room_accommodation",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 531.6664698733392,
+            "y": 416.7752926937668,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 596.2155878778461,
+              "y": 417.2271518321193
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 878.4346306341469,
+            "y": 238.4779608438467,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 991.3248546155464,
+              "y": 183.13583772559716
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Stuff_assignment",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "owns",
+        "transform": {
+          "anchor": {
+            "x": 1104.2150785969461,
+            "y": 127.79371460734762,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 991.3248546155464,
+              "y": 183.13583772559716
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "membership belongs to",
+        "transform": {
+          "anchor": {
+            "x": 738.4927257501893,
+            "y": 208.79803616392837,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 738.5737955448567,
+              "y": -91.51784357650695
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Membership",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member owns",
+        "transform": {
+          "anchor": {
+            "x": 738.6548653395241,
+            "y": -391.83372331694227,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 738.5737955448567,
+              "y": -91.51784357650695
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "transaction belongs to",
+        "transform": {
+          "anchor": {
+            "x": 866.349868607332,
+            "y": 208.79803616392837,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 1236.0186562301349,
+              "y": -202.26796159905302
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Transaction",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member owns",
+        "transform": {
+          "anchor": {
+            "x": 1605.6874438529378,
+            "y": -613.3339593620344,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 1236.0186562301349,
+              "y": -202.26796159905302
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Membership",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "create",
+        "transform": {
+          "anchor": {
+            "x": 588.9766483516485,
+            "y": -421.8632612307481,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 531.1172545745643,
+              "y": -482.1393472522027
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Payment_forgiveness",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "could be related",
+        "transform": {
+          "anchor": {
+            "x": 484.25786079748013,
+            "y": -553.4154332736573,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 531.1172545745643,
+              "y": -482.1393472522027
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Membership",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "could be mapped to",
+        "transform": {
+          "anchor": {
+            "x": 735.3811440880098,
+            "y": -451.8927991445539,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 733.9001380043748,
+              "y": -543.684181433307
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Payment_mapping",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "could be related",
+        "transform": {
+          "anchor": {
+            "x": 732.4191319207397,
+            "y": -635.4755637220601,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 733.9001380043748,
+              "y": -543.684181433307
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Membership",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": 845.0881534374728,
+            "y": -451.8927991445539,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 891.5105269351867,
+              "y": -556.2500413763563
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Semestr",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "relates to",
+        "transform": {
+          "anchor": {
+            "x": 948.9329004329006,
+            "y": -649.6072836081587,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 891.5105269351867,
+              "y": -556.2500413763563
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Membership",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 886.759973546961,
+            "y": -431.878030187651,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 928.540521092096,
+              "y": -456.11625894561143
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Membership_type",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": 970.321068637231,
+            "y": -480.35448770357186,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 928.540521092096,
+              "y": -456.11625894561143
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Payment_mapping",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "transaction could be related",
+        "transform": {
+          "anchor": {
+            "x": 857.4774662713256,
+            "y": -754.5400725232968,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1218.6824560793848,
+              "y": -752.6783780112117
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Transaction",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "payment mapping could be mapped to",
+        "transform": {
+          "anchor": {
+            "x": 1579.887445887444,
+            "y": -750.8166834991267,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1218.6824560793848,
+              "y": -752.6783780112117
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Payment",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 358.1711735030405,
+            "y": -749.959544461306,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 482.7659855365971,
+              "y": -751.0079126648254
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Payment_mapping",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "can be mapped",
+        "transform": {
+          "anchor": {
+            "x": 607.3607975701537,
+            "y": -752.0562808683449,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 482.7659855365971,
+              "y": -751.0079126648254
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Port",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": -1014.3418273849575,
+            "y": 655.6992308485449,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -1115.4058069700623,
+              "y": 656.1246348106558
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Switch",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -1216.469786555167,
+            "y": 656.5500387727667,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -1115.4058069700623,
+              "y": 656.1246348106558
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Port",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "relates",
+        "transform": {
+          "anchor": {
+            "x": -914.2448383481251,
+            "y": 722.5504323455568,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": -913.3149045268294,
+              "y": 763.0919573185913
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Session",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -912.3849707055336,
+            "y": 803.6334822916257,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": -913.3149045268294,
+              "y": 763.0919573185913
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Port",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -817.2171641775445,
+            "y": 655.6992308485449,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -644.8267569522671,
+              "y": 657.6936138106444
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Socket",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": "in connected to",
+        "transform": {
+          "anchor": {
+            "x": -472.43634972698976,
+            "y": 659.687996772744,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -644.8267569522671,
+              "y": 657.6936138106444
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Print",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "which print used resource",
+        "transform": {
+          "anchor": {
+            "x": 1789.1092313602114,
+            "y": -393.195005143538,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1853.2132934840313,
+              "y": -436.2404730491221
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Resource_use",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": "which resource were used",
+        "transform": {
+          "anchor": {
+            "x": 1917.3173556078511,
+            "y": -479.2859409547062,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1853.2132934840313,
+              "y": -436.2404730491221
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Print",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "could be related",
+        "transform": {
+          "anchor": {
+            "x": 1686.304371043379,
+            "y": -418.5520263055343,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 1684.9014584178126,
+              "y": -515.9429928337844
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Transaction",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "create",
+        "transform": {
+          "anchor": {
+            "x": 1683.498545792246,
+            "y": -613.3339593620344,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 1684.9014584178126,
+              "y": -515.9429928337844
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Resource",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "which",
+        "transform": {
+          "anchor": {
+            "x": 2007.7965565539664,
+            "y": -597.2657279244478,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 2008.3319576067877,
+              "y": -551.9216626866473
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Resource_use",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "how much is used",
+        "transform": {
+          "anchor": {
+            "x": 2008.867358659609,
+            "y": -506.57759744884675,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 2008.3319576067877,
+              "y": -551.9216626866473
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Role_assignment",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -162.88843101343093,
+            "y": 179.37088648969547,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -195.72388028638056,
+              "y": 144.88487067051744
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Roles",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -228.5593295593302,
+            "y": 110.39885485133942,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -195.72388028638056,
+              "y": 144.88487067051744
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Room",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 206.80503622787597,
+            "y": 411.42646247232346,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 264.1095042993586,
+              "y": 411.1760429489725
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Room_accommodation",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 321.41397237084124,
+            "y": 410.9256234256215,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 264.1095042993586,
+              "y": 411.1760429489725
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Room",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "in",
+        "transform": {
+          "anchor": {
+            "x": 53.751553633762285,
+            "y": 411.42646247232346,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -106.1815232206092,
+              "y": 510.7687923191126
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Socket",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": "room has",
+        "transform": {
+          "anchor": {
+            "x": -266.1146000749807,
+            "y": 610.1111221659017,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -106.1815232206092,
+              "y": 510.7687923191126
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Session",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -1033.7516317773097,
+            "y": 884.5547890106101,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -1118.2905898377905,
+              "y": 838.0691350058318
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Session_address",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": -1202.8295478982714,
+            "y": 791.5834810010534,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -1118.2905898377905,
+              "y": 838.0691350058318
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Stuff",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 1412.238027869895,
+            "y": 126.08808088506483,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1359.349379596942,
+              "y": 126.22661203192044
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Stuff_assignment",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 1306.4607313239894,
+            "y": 126.36514317877607,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1359.349379596942,
+              "y": 126.22661203192044
+            }
+          ],
+          "manual": false
+        }
+      }
+    ]
+  ],
+  "notes": []
+}
