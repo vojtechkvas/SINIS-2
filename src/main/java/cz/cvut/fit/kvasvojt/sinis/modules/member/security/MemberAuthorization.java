@@ -28,12 +28,12 @@ public class MemberAuthorization extends MyAuthorization {
                 .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString()));
     }
 
-    public boolean changePassword(Authentication authentication, ChangePasswordPatchDto changePasswordPatchDto, Long idMember) {
+    public boolean changePassword(Authentication authentication, ChangePasswordPatchDto changePasswordPatchDto) {
 
         if (changePasswordPatchDto.getOldPassword() == null) {
             return isGodAdmin(authentication);
         }
-        return isGodAdminOrOwner(authentication, idMember);
+        return isGodAdminOrOwner(authentication, changePasswordPatchDto.getIdMember());
     }
 
     public boolean updateMember(Authentication authentication, MemberUpdateDto memberUpdateDto, Member member) {

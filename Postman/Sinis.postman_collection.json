@@ -6783,7 +6783,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"newPassword\": \"Aa1234567\",\n  \"oldPassword\": \"Aa123456\"\n}",
+							"raw": "{\n  \"idMember\": \"{{idMember}}\",\n  \"newPassword\": \"Aa1234567\",\n  \"oldPassword\": \"Aa123456\"\n}",
 							"options": {
 								"raw": {
 									"headerFamily": "json",
@@ -6792,21 +6792,12 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/members/:idMember/passwords",
+							"raw": "{{baseUrl}}/passwords",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
-								"members",
-								":idMember",
 								"passwords"
-							],
-							"variable": [
-								{
-									"key": "idMember",
-									"value": "{{idMember}}",
-									"description": "(Required) The ID of the member to delete"
-								}
 							]
 						},
 						"description": "This endpoint will change password of user."
@@ -35687,11 +35678,11 @@
 					"}",
 					"",
 					"function isChangePassword() {",
-					"    return pm.request.url.path[2] == \"passwords\"",
+					"    return pm.request.url.path[0] == \"passwords\" && pm.request.url.path.length == 1",
 					"}",
 					"",
 					"function isDeleteMember() {",
-					"    return pm.request.url.path[0] == \"members\" && !isChangePassword()",
+					"    return pm.request.url.path[0] == \"members\" && pm.request.url.path.length == 2",
 					"}",
 					"",
 					"",
@@ -36227,6 +36218,10 @@
 		},
 		{
 			"key": "votes",
+			"value": ""
+		},
+		{
+			"key": "passwords",
 			"value": ""
 		}
 	]

@@ -122,13 +122,11 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"Old password is incorrect.\"}")))
     @ResponseStatus(HttpStatus.OK)
-    @PatchMapping("/members/{idMember}/passwords")
-    @PreAuthorize("@memberAuthorization.changePassword(authentication, #changePasswordPatchDto, #idMember)")
-    public ResponseEntity<MemberAllResponseDto> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto,
-                                                               @Parameter(description = "The id of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember,
-                                                               @AuthenticationPrincipal Member loginMember) {
+    @PatchMapping("/passwords")
+    @PreAuthorize("@memberAuthorization.changePassword(authentication, #changePasswordPatchDto)")
+    public ResponseEntity<MemberAllResponseDto> changePassword(@Validated @RequestBody ChangePasswordPatchDto changePasswordPatchDto) {
 
-        Member updateMember = this.memberService.getEntityById(idMember);
+        Member updateMember = this.memberService.getEntityById(changePasswordPatchDto.getIdMember());
 
         updateMember = this.memberService.changePassword(changePasswordPatchDto.getOldPassword(), changePasswordPatchDto.getNewPassword(), updateMember);
 
