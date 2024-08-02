@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sinis_db
+    username: sinis
+    password: sinis
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+springdoc:
+  override-with-generic-response: false
+  writer-with-order-by-keys: true
