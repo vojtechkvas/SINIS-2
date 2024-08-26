@@ -26,6 +26,8 @@ import cz.cvut.fit.kvasvojt.sinis.modules.printer.repository.ResourceRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.domain.enums.StuffTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.repository.StuffRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -36,9 +38,12 @@ import java.time.LocalDateTime;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Component
 public class DataLoader implements CommandLineRunner {
+
+    private static final Logger logger = LoggerFactory.getLogger(DataLoader.class);
 
     private final SemesterRepository semesterRepository;
     private final CountryRepository countryRepository;
@@ -112,31 +117,36 @@ public class DataLoader implements CommandLineRunner {
                 false,
                 null,
                 "sys@sin.cvut.cz",
-                "Something for initialization",
-                "Praha",
-                birthCountry
+                "Something for initialization"
         );
+
+        sysMember.setCountry(birthCountry);
+        sysMember.setBirthCity("Praha");
         sysMember.setPassword(passwordEncoder.encode("Aa123456"));
 
         try {
             sysMember = memberRepository.save(sysMember);
         } catch (Exception e) {
-            //      System.out.println(e.getMessage());
+            logger.error("Failed to save sysMember", e);
         }
 
 
         try {
+            Optional<Role> godAdmin = roleRepository.findByType(RoleTypeEnum.ROLE_GOD_ADMIN);
 
+            if (godAdmin.isEmpty()) {
+                throw new ExceptionInInitializerError("ROLE_GOD_ADMIN doi not exist");
+            }
 
             RoleAssignment roleAssignment1 = new RoleAssignment();
             roleAssignment1.setCreatedComment("sysMember");
             roleAssignment1.setCreatedBy(sysMember);
-            roleAssignment1.setRole(roleRepository.findByType(RoleTypeEnum.ROLE_GOD_ADMIN).get());
+            roleAssignment1.setRole(godAdmin.get());
             roleAssignment1.setMember(sysMember);
             roleAssignmentRepository.save(roleAssignment1);
 
         } catch (Exception e) {
-            //      System.out.println(e.getMessage());
+            logger.error("Failed to save roleAssignment", e);
         }
 
         createUser("netAdmin", RoleTypeEnum.ROLE_NET_ADMIN, sysMember, birthCountry);
@@ -170,7 +180,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             roleRepository.saveAll(roleList);
         } catch (Exception e) {
-            //      System.out.println(e.getMessage());
+            logger.error("Failed to save roleList", e);
         }
 
     }
@@ -185,11 +195,11 @@ public class DataLoader implements CommandLineRunner {
                 false,
                 null,
                 name + "@sin.cvut.cz",
-                "Something for testing",
-                "Praha",
-                birthCountry
+                "Something for testing"
         );
 
+        member.setBirthCity("Praha");
+        member.setCountry(birthCountry);
         member.setIdentityCheck(true);
         member.setIdentityCheckBy(createdBy);
         member.setIdentityCheckAt(LocalDateTime.now());
@@ -199,21 +209,26 @@ public class DataLoader implements CommandLineRunner {
         try {
             member = memberRepository.save(member);
         } catch (Exception e) {
-            //      System.out.println(e.getMessage());
+            logger.error("Failed to save member list", e);
         }
 
         try {
 
+            Optional<Role> roleOptional = roleRepository.findByType(role);
+            if (!roleOptional.isPresent()) {
+                throw new ExceptionInInitializerError("ROLE_GOD_ADMIN doi not exist");
+            }
+
             RoleAssignment roleAssignment1 = new RoleAssignment();
             roleAssignment1.setCreatedComment("sysMember");
             roleAssignment1.setCreatedBy(createdBy);
-            roleAssignment1.setRole(roleRepository.findByType(role).get());
+            roleAssignment1.setRole(roleOptional.get());
             roleAssignment1.setMember(member);
             roleAssignmentRepository.save(roleAssignment1);
 
 
         } catch (Exception e) {
-            //      System.out.println(e.getMessage());
+            logger.error("Failed to save roleAssignment", e);
         }
 
 
@@ -229,26 +244,28 @@ public class DataLoader implements CommandLineRunner {
         try {
             stuffRepository.saveAll(stuffList);
         } catch (Exception e) {
-            //      System.out.println(e.getMessage());
+            logger.error("Failed to save stuffList", e);
         }
     }
 
     public void printerResource(Member sysMember) {
 
         List<Resource> printerResourceList = new ArrayList<>();
+        String createdComment = "default";
 
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.A4, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.A3, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.YELLOW, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.BLACK, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.CYAN, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
-        printerResourceList.add(new Resource(sysMember, "default", PrinterResourceEnum.MAGENTA, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+
+        printerResourceList.add(new Resource(sysMember, createdComment, PrinterResourceEnum.A4, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, createdComment, PrinterResourceEnum.A3, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, createdComment, PrinterResourceEnum.YELLOW, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, createdComment, PrinterResourceEnum.BLACK, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, createdComment, PrinterResourceEnum.CYAN, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
+        printerResourceList.add(new Resource(sysMember, createdComment, PrinterResourceEnum.MAGENTA, 0.5, LocalDateTime.of(2023, 1, 1, 0, 0), LocalDateTime.of(2222, 1, 1, 0, 0)));
 
 
         try {
             resourceRepository.saveAll(printerResourceList);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save printerResourceList", e);
         }
     }
 
@@ -257,7 +274,6 @@ public class DataLoader implements CommandLineRunner {
 
         List<Country> countryList = new ArrayList<>();
 
-        //  countryList.add(new Country("SYS", "System", ));
         countryList.add(new Country("CZE", "Czech Republic", 500));
         countryList.add(new Country("SK", "Slovakia", 500));
         countryList.add(new Country("FG", "Afghanistan"));
@@ -467,7 +483,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             countryRepository.saveAll(countryList);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save country list", e);
         }
 
     }
@@ -477,117 +493,117 @@ public class DataLoader implements CommandLineRunner {
         List<University> universityList = new ArrayList<>();
 
 
-        University CTU = new University(
+        University ctu = new University(
                 "ČVUT",
                 "CTU"
         );
 
-        University ICT = new University(
+        University ict = new University(
                 "VŠCHT",
                 "ICT"
         );
 
-        University CU = new University(
+        University cu = new University(
                 "UK",
                 "CU"
         );
 
-        University UE = new University(
+        University ue = new University(
                 "VŠE",
                 "UE"
         );
 
 
-        University CULS = new University(
+        University culs = new University(
                 "ČZU",
                 "CULS"
         );
 
 
-        University SUZ = new University(
+        University suz = new University(
                 "SUZ",
                 "SUZ"
         );
 
-        University Other = new University(
+        University other = new University(
                 "Jiná",
                 "Other"
         );
 
 
-        universityList.add(CTU);
-        universityList.add(ICT);
-        universityList.add(CU);
-        universityList.add(UE);
-        universityList.add(CULS);
-        universityList.add(SUZ);
-        universityList.add(Other);
+        universityList.add(ctu);
+        universityList.add(ict);
+        universityList.add(cu);
+        universityList.add(ue);
+        universityList.add(culs);
+        universityList.add(suz);
+        universityList.add(other);
 
 
         List<Faculty> facultyList = new ArrayList<>();
 
-        facultyList.add(new Faculty("Fakulta architektury", "Faculty of Architecture", CTU));
-        facultyList.add(new Faculty("Fakulta biomedicínského inženýrství", "Faculty of Biomedical Engineering", CTU));
-        facultyList.add(new Faculty("Fakulta dopravní", "Faculty of Transportation Sciences", CTU));
-        facultyList.add(new Faculty("Fakulta elektrotechnická", "Faculty of Electrical Engineering", CTU));
-        facultyList.add(new Faculty("Fakulta informačních technologií", "Faculty of Information Technology", CTU));
-        facultyList.add(new Faculty("Fakulta jaderná a fyzikálně inženýrská", "Faculty of Nuclear Sciences and Physical Engineering", CTU));
-        facultyList.add(new Faculty("Fakulta stavební", "Faculty of Civil Engineering", CTU));
-        facultyList.add(new Faculty("Fakulta strojní", "Faculty of Mechanical Engineering", CTU));
-        facultyList.add(new Faculty("Masarykův ústav vyšších studií", "Masaryk Institute of Advanced Studies", CTU));
+        facultyList.add(new Faculty("Fakulta architektury", "Faculty of Architecture", ctu));
+        facultyList.add(new Faculty("Fakulta biomedicínského inženýrství", "Faculty of Biomedical Engineering", ctu));
+        facultyList.add(new Faculty("Fakulta dopravní", "Faculty of Transportation Sciences", ctu));
+        facultyList.add(new Faculty("Fakulta elektrotechnická", "Faculty of Electrical Engineering", ctu));
+        facultyList.add(new Faculty("Fakulta informačních technologií", "Faculty of Information Technology", ctu));
+        facultyList.add(new Faculty("Fakulta jaderná a fyzikálně inženýrská", "Faculty of Nuclear Sciences and Physical Engineering", ctu));
+        facultyList.add(new Faculty("Fakulta stavební", "Faculty of Civil Engineering", ctu));
+        facultyList.add(new Faculty("Fakulta strojní", "Faculty of Mechanical Engineering", ctu));
+        facultyList.add(new Faculty("Masarykův ústav vyšších studií", "Masaryk Institute of Advanced Studies", ctu));
 
 
-        facultyList.add(new Faculty("Fakulta chemicko-inženýrská", "Faculty of Chemical Engineering", ICT));
-        facultyList.add(new Faculty("Fakulta chemické technologie", "Faculty of Chemical Technology", ICT));
-        facultyList.add(new Faculty("Fakulta potravinářské a biochemické technologie", "Faculty of Food and Biochemical Technology", ICT));
-        facultyList.add(new Faculty("Fakulta technologie ochrany prostředí", "Faculty of Environmental Technology", ICT));
+        facultyList.add(new Faculty("Fakulta chemicko-inženýrská", "Faculty of Chemical Engineering", ict));
+        facultyList.add(new Faculty("Fakulta chemické technologie", "Faculty of Chemical Technology", ict));
+        facultyList.add(new Faculty("Fakulta potravinářské a biochemické technologie", "Faculty of Food and Biochemical Technology", ict));
+        facultyList.add(new Faculty("Fakulta technologie ochrany prostředí", "Faculty of Environmental Technology", ict));
 
-        facultyList.add(new Faculty("1. lékařská fakulta", "1st Faculty of Medicine", CU));
-        facultyList.add(new Faculty("2. lékařská fakulta", "2nd Medical School", CU));
-        facultyList.add(new Faculty("3. lékařská fakulta", "3rd Faculty of Medicine", CU));
-        facultyList.add(new Faculty("Evangelická teologická fakulta", "Protestant Theological Faculty", CU));
-        facultyList.add(new Faculty("Fakulta humanitních studií", "Faculty of Humanities", CU));
-        facultyList.add(new Faculty("Fakulta sociálních věd", "Faculty of Social Sciences", CU));
-        facultyList.add(new Faculty("Fakulta tělesné výchovy a sportu", "Faculty of Physical Education and Sport", CU));
-        facultyList.add(new Faculty("Farmaceutická fakulta v Hradci Králové", "Faculty of Pharmacy in Hradec Králové", CU));
-        facultyList.add(new Faculty("Filozofická fakulta", "Faculty of Arts", CU));
-        facultyList.add(new Faculty("Husitská teologická fakulta", "Hussite Theological Faculty", CU));
-        facultyList.add(new Faculty("Katolická teologická fakulta", "Catholic Theological Faculty", CU));
-        facultyList.add(new Faculty("Lékařská fakulta v Hradci Králové", "Faculty of Medicine in Hradec Králové", CU));
-        facultyList.add(new Faculty("Lékařská fakulta v Plzni", "Faculty of Medicine in Pilsen", CU));
-        facultyList.add(new Faculty("Matematicko-fyzikální fakulta", "Faculty of Mathematics and Physics", CU));
-        facultyList.add(new Faculty("Pedagogická fakulta", "Faculty of Education", CU));
-        facultyList.add(new Faculty("Právnická fakulta", "Faculty of Law", CU));
-        facultyList.add(new Faculty("Přírodovědecká fakulta", "Faculty of Science", CU));
+        facultyList.add(new Faculty("1. lékařská fakulta", "1st Faculty of Medicine", cu));
+        facultyList.add(new Faculty("2. lékařská fakulta", "2nd Medical School", cu));
+        facultyList.add(new Faculty("3. lékařská fakulta", "3rd Faculty of Medicine", cu));
+        facultyList.add(new Faculty("Evangelická teologická fakulta", "Protestant Theological Faculty", cu));
+        facultyList.add(new Faculty("Fakulta humanitních studií", "Faculty of Humanities", cu));
+        facultyList.add(new Faculty("Fakulta sociálních věd", "Faculty of Social Sciences", cu));
+        facultyList.add(new Faculty("Fakulta tělesné výchovy a sportu", "Faculty of Physical Education and Sport", cu));
+        facultyList.add(new Faculty("Farmaceutická fakulta v Hradci Králové", "Faculty of Pharmacy in Hradec Králové", cu));
+        facultyList.add(new Faculty("Filozofická fakulta", "Faculty of Arts", cu));
+        facultyList.add(new Faculty("Husitská teologická fakulta", "Hussite Theological Faculty", cu));
+        facultyList.add(new Faculty("Katolická teologická fakulta", "Catholic Theological Faculty", cu));
+        facultyList.add(new Faculty("Lékařská fakulta v Hradci Králové", "Faculty of Medicine in Hradec Králové", cu));
+        facultyList.add(new Faculty("Lékařská fakulta v Plzni", "Faculty of Medicine in Pilsen", cu));
+        facultyList.add(new Faculty("Matematicko-fyzikální fakulta", "Faculty of Mathematics and Physics", cu));
+        facultyList.add(new Faculty("Pedagogická fakulta", "Faculty of Education", cu));
+        facultyList.add(new Faculty("Právnická fakulta", "Faculty of Law", cu));
+        facultyList.add(new Faculty("Přírodovědecká fakulta", "Faculty of Science", cu));
 
 
-        facultyList.add(new Faculty("Fakulta financí a účetnictví", "Faculty of Finance and Accounting", UE));
-        facultyList.add(new Faculty("Fakulta informatiky a statistiky", "Faculty of Informatics and Statistics", UE));
-        facultyList.add(new Faculty("Fakulta managementu", "Faculty of Management", UE));
-        facultyList.add(new Faculty("Fakulta mezinárodních vztahů", "Faculty of International Relations", UE));
-        facultyList.add(new Faculty("Fakulta podnikohospodářská", "Faculty of Business Administration", UE));
-        facultyList.add(new Faculty("Fárodohospodářská fakulta", "Faculty of Economics", UE));
+        facultyList.add(new Faculty("Fakulta financí a účetnictví", "Faculty of Finance and Accounting", ue));
+        facultyList.add(new Faculty("Fakulta informatiky a statistiky", "Faculty of Informatics and Statistics", ue));
+        facultyList.add(new Faculty("Fakulta managementu", "Faculty of Management", ue));
+        facultyList.add(new Faculty("Fakulta mezinárodních vztahů", "Faculty of International Relations", ue));
+        facultyList.add(new Faculty("Fakulta podnikohospodářská", "Faculty of Business Administration", ue));
+        facultyList.add(new Faculty("Fárodohospodářská fakulta", "Faculty of Economics", ue));
 
-        facultyList.add(new Faculty("Fakulta agrobiologie, potravinových a přírodních zdrojů", "Faculty of Agrobiology, Food and Natural Resources", CULS));
-        facultyList.add(new Faculty("Fakulta lesnická a dřevařská", "Faculty of Forestry, Wildlife and Wood Sciences", CULS));
-        facultyList.add(new Faculty("Fakulta životního prostředí", "Faculty of Environmental Science", CULS));
-        facultyList.add(new Faculty("Provozně ekonomická fakulta", "Faculty of Economics and Management", CULS));
-        facultyList.add(new Faculty("Technická fakulta", "Faculty of Engineeri", CULS));
+        facultyList.add(new Faculty("Fakulta agrobiologie, potravinových a přírodních zdrojů", "Faculty of Agrobiology, Food and Natural Resources", culs));
+        facultyList.add(new Faculty("Fakulta lesnická a dřevařská", "Faculty of Forestry, Wildlife and Wood Sciences", culs));
+        facultyList.add(new Faculty("Fakulta životního prostředí", "Faculty of Environmental Science", culs));
+        facultyList.add(new Faculty("Provozně ekonomická fakulta", "Faculty of Economics and Management", culs));
+        facultyList.add(new Faculty("Technická fakulta", "Faculty of Engineeri", culs));
 
-        facultyList.add(new Faculty("Jiná univerzita", "Other University", Other));
-        facultyList.add(new Faculty("Správa účelových zařízení", "Správa účelových zařízení", SUZ));
+        facultyList.add(new Faculty("Jiná univerzita", "Other University", other));
+        facultyList.add(new Faculty("Správa účelových zařízení", "Správa účelových zařízení", suz));
 
 
         try {
             universityRepository.saveAll(universityList);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save universityList", e);
         }
 
         try {
             facultyRepository.saveAll(facultyList);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save facultyList", e);
         }
     }
 
@@ -678,7 +694,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             roomList = roomRepository.saveAll(roomList);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save roomList", e);
         }
         switchAndPort(sysMember, roomList);
     }
@@ -698,7 +714,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             switchList = switchRepository.saveAll(switchList);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save switchList", e);
         }
 
         List<Socket> socketList = new ArrayList<>();
@@ -719,7 +735,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             socketList = socketRepository.saveAll(socketList);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save socketList", e);
         }
 
 
@@ -732,7 +748,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             portRepository.save(port);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save port", e);
         }
     }
 
@@ -749,7 +765,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             membershipTypeRepository.saveAll(membershipTypeList);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save membershipTypeList", e);
         }
     }
 
@@ -757,23 +773,27 @@ public class DataLoader implements CommandLineRunner {
 
         List<Semester> semesterTypeList = new ArrayList<>();
 
-
+/*
         semesterTypeList.add(new Semester(sysMember, 1, true,
                 LocalDateTime.of(1, Month.SEPTEMBER, 1, 0, 0)
                 , LocalDateTime.of(4025, Month.FEBRUARY, 28, 0, 0),
                 LocalDateTime.of(1, Month.SEPTEMBER, 1, 0, 0),
                 LocalDateTime.of(2024, Month.JULY, 28, 0, 0)));
+*/
 
+        semesterTypeList.add(new Semester(sysMember, 2023, true, LocalDateTime.of(2023, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2024, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2023, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2024, Month.FEBRUARY, 28, 0, 0)));
+        semesterTypeList.add(new Semester(sysMember, 2023, false, LocalDateTime.of(2024, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2024, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2024, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2024, Month.SEPTEMBER, 1, 0, 0)));
 
         semesterTypeList.add(new Semester(sysMember, 2024, true, LocalDateTime.of(2024, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2025, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2024, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2025, Month.FEBRUARY, 28, 0, 0)));
         semesterTypeList.add(new Semester(sysMember, 2024, false, LocalDateTime.of(2025, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2025, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2025, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2025, Month.SEPTEMBER, 1, 0, 0)));
+
         semesterTypeList.add(new Semester(sysMember, 2025, true, LocalDateTime.of(2025, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2025, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0)));
         semesterTypeList.add(new Semester(sysMember, 2025, false, LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2026, Month.SEPTEMBER, 1, 0, 0), LocalDateTime.of(2026, Month.FEBRUARY, 28, 0, 0), LocalDateTime.of(2026, Month.SEPTEMBER, 1, 0, 0)));
 
         try {
             semesterRepository.saveAll(semesterTypeList);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save semesterTypeList", e);
         }
     }
 
@@ -789,7 +809,7 @@ public class DataLoader implements CommandLineRunner {
         try {
             electionTypeRepository.saveAll(electionTypeList);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save electionTypeList", e);
         }
 
     }
@@ -3610,13 +3630,13 @@ public class DataLoader implements CommandLineRunner {
             ipAddressList.add(new IpAddress(InetAddress.getByName("10.50.108.0")));
 
         } catch (UnknownHostException e) {
-            //    System.out.println(e.getMessage());
+            logger.error("IpAddress UnknownHostException", e);
         }
 
         try {
             ipAddressRepository.saveAll(ipAddressList);
         } catch (Exception e) {
-            //    System.out.println(e.getMessage());
+            logger.error("Failed to save ipAddressList", e);
         }
     }
 }

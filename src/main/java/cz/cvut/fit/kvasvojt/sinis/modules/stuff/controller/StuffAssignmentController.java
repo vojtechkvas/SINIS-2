@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.stuff.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.business.StuffAssignmentService;
@@ -88,7 +88,7 @@ public class StuffAssignmentController extends AbstractMemberController<StuffAss
 
         Stuff stuff = this.stuffService.getByType(dto.getStuff());
         Member member = this.memberService.getValidEntityById(dto.getIdMember());
-
+        dto.setIdMember(member.getIdMember());
         StuffAssignment newStuffAssignment = super.convertToEntity(dto, loginMember);
 
         newStuffAssignment.setStuff(stuff);

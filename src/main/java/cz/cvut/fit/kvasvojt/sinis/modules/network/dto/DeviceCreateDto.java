@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.network.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.enums.DeviceTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
@@ -38,7 +38,7 @@ public class DeviceCreateDto extends MemberCreateDto {
 
     @Schema(example = "true")
     @NotNull(message = "Is enable IPv6 cannot be blank.")
-    private Boolean isEnableIpv6;
+    private boolean isEnableIpv6;
 
     @Schema(example = "{{$randomIPV6}}")
     private InetAddress ipv6Address;

@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.printer.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.Print;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.ResourceUse;
@@ -11,8 +11,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class ResourceUseService extends AbstractService<ResourceUse> {
@@ -23,7 +23,7 @@ public class ResourceUseService extends AbstractService<ResourceUse> {
         this.resourceUseRepository = resourceUseRepository;
     }
 
-    public void saveResourceUse(HashMap<PrinterResourceEnum, Resource> resources, PrintCreateDto printCreateDto, Print print) {
+    public void saveResourceUse(Map<PrinterResourceEnum, Resource> resources, PrintCreateDto printCreateDto, Print print) {
 
         List<ResourceUse> resourceUseList = new ArrayList<>();
 

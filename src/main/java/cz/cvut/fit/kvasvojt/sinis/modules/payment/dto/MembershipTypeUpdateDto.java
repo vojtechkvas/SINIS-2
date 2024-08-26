@@ -11,8 +11,8 @@ import lombok.Data;
 public class MembershipTypeUpdateDto {
 
     @Schema(example = "BASIC_MEMBERSHIP")
-    @NotNull(message = "Membership type cannot be blank")
-    private MembershipTypeEnum membershipType;
+    @NotNull(message = "membershipTypeEnum type cannot be blank")
+    private MembershipTypeEnum membershipTypeEnum;
 
     @Schema(example = "Členství v klubu Sincoolka. Možnost volit a být volen do Představenstva. Možnost půjčovat si majetek klubu k tomu určený. Připojení do akademické sítě. Možnost využití kolejní tiskárny.")
     @NotBlank(message = "Description cannot be blank")

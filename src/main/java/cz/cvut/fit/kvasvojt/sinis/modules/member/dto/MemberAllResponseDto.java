@@ -26,7 +26,7 @@ public class MemberAllResponseDto {
     private CountryDto country;
 
     @Schema(example = "false")
-    private Boolean identityCheck;
+    private boolean identityCheck;
 
     private MemberResponseDto identityCheckBy;
 

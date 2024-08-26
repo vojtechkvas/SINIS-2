@@ -1,9 +1,11 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.Identifiable;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
 import jakarta.persistence.*;
 import lombok.Data;
+
+import java.io.Serializable;
 
 @Data
 @Entity
@@ -11,7 +13,9 @@ import lombok.Data;
         @UniqueConstraint(name = "role_type", columnNames = {"type"}),
         @UniqueConstraint(name = "role_description", columnNames = {"description"})
 })
-public class Role implements Identifiable {
+public class Role implements Identifiable, Serializable {
+
+    private static final long serialVersionUID = 4L;
 
     @Id
     @Column(name = "id_role")

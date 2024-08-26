@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.RoleAssignmentRepository;
 import org.springframework.stereotype.Service;

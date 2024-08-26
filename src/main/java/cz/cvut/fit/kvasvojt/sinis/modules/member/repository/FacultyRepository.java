@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface FacultyRepository extends JpaRepository<Faculty, Long> {
-    boolean existsByFacultyEnAndUniversity(String facultyEn, University university);
+    boolean existsByNameEnAndUniversity(String nameEN, University university);
 
-    boolean existsByFacultyAndUniversity(String faculty, University university);
+    boolean existsByNameAndUniversity(String name, University university);
 }

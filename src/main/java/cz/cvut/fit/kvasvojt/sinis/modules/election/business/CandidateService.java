@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.repository.CandidateRepository;

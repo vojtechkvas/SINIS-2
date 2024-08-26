@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.FacultyService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.UniversityService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Faculty;
@@ -49,9 +49,7 @@ public class FacultyController extends AbstractModelMapperController<Faculty, Fa
             description = "Create faculty link to university"
     )
     @ApiResponse(responseCode = "409", description = "Entity already deleted",
-            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n" +
-                    "    \"message\": \"FacultyEn already exist on this university.\"\n" +
-                    "}")))
+            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\"message\": \"FacultyEn already exist on this university.\"}")))
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/faculties")

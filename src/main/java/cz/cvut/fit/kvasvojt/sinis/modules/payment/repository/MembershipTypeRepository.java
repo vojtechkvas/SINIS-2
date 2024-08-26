@@ -15,9 +15,9 @@ import java.util.Optional;
 
 @Repository
 public interface MembershipTypeRepository extends JpaRepository<MembershipType, Long> {
-    Optional<MembershipType> findByMembershipType(MembershipTypeEnum type);
+    Optional<MembershipType> findByMembershipTypeEnum(MembershipTypeEnum type);
 
-    @Query("SELECT mt.membershipType FROM MembershipType mt " +
+    @Query("SELECT mt.membershipTypeEnum FROM MembershipType mt " +
             "JOIN  Membership m ON    m.membershipType = mt " +
             "LEFT JOIN  PaymentMembershipForgiveness pf  ON    pf.membership = m " +
             "LEFT JOIN  PaymentMapping pm  ON    pm = m.paymentMapping " +
@@ -37,15 +37,15 @@ public interface MembershipTypeRepository extends JpaRepository<MembershipType, 
             "))" +
 
 
-            "AND m.semester = :m_semester " +
-            "AND m.member = :m_member "
+            "AND m.semester = :semester " +
+            "AND m.member = :member "
     )
     List<MembershipTypeEnum> findActiveMembershipTypes(
-            @Param("m_member") Member m_member,
-            @Param("m_semester") Semester m_semester
+            @Param("member") Member member,
+            @Param("semester") Semester semester
     );
 
-    @Query("SELECT DISTINCT mt.membershipType FROM MembershipType mt " +
+    @Query("SELECT DISTINCT mt.membershipTypeEnum FROM MembershipType mt " +
             "JOIN Membership ms ON ms.membershipType = mt " +
             "JOIN Member m ON ms.member = m " +
 

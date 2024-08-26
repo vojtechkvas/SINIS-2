@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.BlockAccess;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import org.springframework.data.jpa.repository.Query;

@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableEntity;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.enums.FitnessReaderEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import jakarta.persistence.*;

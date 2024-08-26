@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;

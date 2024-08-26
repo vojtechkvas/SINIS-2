@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableDeleteEntity;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.Transaction;
 import jakarta.persistence.*;
@@ -25,7 +25,7 @@ public class PaymentMapping extends RecordableDeleteEntity {
     private PaymentAbstract payment;
 
     @Column(name = "is_automatic", nullable = false)
-    private Boolean automatic;
+    private boolean automatic;
 
     @OneToMany(fetch = FetchType.EAGER, mappedBy = "paymentMapping", cascade = CascadeType.REMOVE)
     private Collection<Membership> memberships;
@@ -41,7 +41,7 @@ public class PaymentMapping extends RecordableDeleteEntity {
             Member createdBy,
             String createdComment,
             PaymentAbstract payment,
-            Boolean automatic
+            boolean automatic
     ) {
         super(createdBy, createdComment);
 

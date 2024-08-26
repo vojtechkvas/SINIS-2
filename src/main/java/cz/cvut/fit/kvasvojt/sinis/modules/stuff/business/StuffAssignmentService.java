@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.stuff.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MemberDoesNotHaveValidMembershipException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MemberDoesNotHaveValidMembershipException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.business.exception.NumberOfStuffAssigmentExceededMaximumException;

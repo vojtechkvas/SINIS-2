@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.stuff.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.domain.enums.StuffTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.repository.StuffRepository;

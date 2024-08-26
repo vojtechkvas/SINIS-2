@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.OfflineVotes;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.repository.OfflineVotesRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,11 +35,7 @@ public class OfflineVotesService extends AbstractDeleteService<OfflineVotes> {
     }
 
     public boolean isTimeOfPublish(OfflineVotes e) {
-
-        if (e.getCandidate().getElection().getResultPublish().isBefore(LocalDateTime.now())) {
-            return true;
-        }
-        return false;
+        return e.getCandidate().getElection().getResultPublish().isBefore(LocalDateTime.now());
     }
 
     @Override

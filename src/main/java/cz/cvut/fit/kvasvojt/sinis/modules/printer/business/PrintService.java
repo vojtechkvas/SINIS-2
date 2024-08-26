@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.printer.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MemberDoesNotHaveValidMembershipException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MemberDoesNotHaveValidMembershipException;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
@@ -17,7 +17,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.HashMap;
+import java.util.EnumMap;
+import java.util.Map;
 
 @Service
 public class PrintService extends AbstractService<Print> {
@@ -53,7 +54,7 @@ public class PrintService extends AbstractService<Print> {
 
         TransactionSums balance = transactionService.getBalanceOfMember(loginMember);
 
-        HashMap<PrinterResourceEnum, Resource> resources = getResources(printCreateDto);
+        Map<PrinterResourceEnum, Resource> resources = getResources(printCreateDto);
 
         double price = calculatePrice(resources, printCreateDto);
 
@@ -90,7 +91,7 @@ public class PrintService extends AbstractService<Print> {
     }
 
 
-    public double calculatePrice(HashMap<PrinterResourceEnum, Resource> resource, PrintCreateDto printCreateDto) {
+    public double calculatePrice(Map<PrinterResourceEnum, Resource> resource, PrintCreateDto printCreateDto) {
 
         double price = 0;
 
@@ -109,7 +110,7 @@ public class PrintService extends AbstractService<Print> {
     }
 
 
-    public HashMap<PrinterResourceEnum, Resource> getResources(PrintCreateDto printCreateDto) {
+    public Map<PrinterResourceEnum, Resource> getResources(PrintCreateDto printCreateDto) {
 
         Resource cyan = resourceService.getCurrentType(PrinterResourceEnum.CYAN);
         Resource black = resourceService.getCurrentType(PrinterResourceEnum.BLACK);
@@ -119,23 +120,23 @@ public class PrintService extends AbstractService<Print> {
         Resource a4 = resourceService.getCurrentType(PrinterResourceEnum.A4);
 
 
-        HashMap<PrinterResourceEnum, Resource> hashMap = new HashMap<>();
+        Map<PrinterResourceEnum, Resource> enumMap = new EnumMap<>(PrinterResourceEnum.class);
 
-        hashMap.put(PrinterResourceEnum.CYAN, cyan);
-        hashMap.put(PrinterResourceEnum.BLACK, black);
-        hashMap.put(PrinterResourceEnum.MAGENTA, magenta);
-        hashMap.put(PrinterResourceEnum.YELLOW, yellow);
+        enumMap.put(PrinterResourceEnum.CYAN, cyan);
+        enumMap.put(PrinterResourceEnum.BLACK, black);
+        enumMap.put(PrinterResourceEnum.MAGENTA, magenta);
+        enumMap.put(PrinterResourceEnum.YELLOW, yellow);
 
         if (printCreateDto.getPaperResource() == PrinterResourceEnum.A3) {
-            hashMap.put(PrinterResourceEnum.A3, a3);
+            enumMap.put(PrinterResourceEnum.A3, a3);
         } else {
-            hashMap.put(PrinterResourceEnum.A4, a4);
+            enumMap.put(PrinterResourceEnum.A4, a4);
         }
 
-        return hashMap;
+        return enumMap;
     }
 
-    public Iterable<Print> getByMemberId(Long idMember, Boolean isNotDeleted) {
+    public Iterable<Print> getByMemberId(Long idMember, boolean isNotDeleted) {
         if (isNotDeleted) {
             return printRepository.findByMemberIdAndDeletedAtIsNull(idMember);
         } else {

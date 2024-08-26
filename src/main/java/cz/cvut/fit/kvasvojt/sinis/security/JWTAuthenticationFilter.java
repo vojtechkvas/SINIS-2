@@ -1,7 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.security;
 
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -14,10 +13,15 @@ import java.io.IOException;
 
 public class JWTAuthenticationFilter extends OncePerRequestFilter {
 
-    @Autowired
-    private JWTGenerator tokenGenerator;
-    @Autowired
-    private CustomUserDetailsService customUserDetailsService;
+
+    private final JWTGenerator tokenGenerator;
+
+    private final CustomUserDetailsService customUserDetailsService;
+
+    public JWTAuthenticationFilter(JWTGenerator tokenGenerator, CustomUserDetailsService customUserDetailsService) {
+        this.tokenGenerator = tokenGenerator;
+        this.customUserDetailsService = customUserDetailsService;
+    }
 
 
     private String getJWTFromRequest(jakarta.servlet.http.HttpServletRequest request) {

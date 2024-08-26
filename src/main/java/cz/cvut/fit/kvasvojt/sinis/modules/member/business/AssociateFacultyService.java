@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.AssociateFaculty;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.AssociateFacultyRepository;
 import org.springframework.beans.factory.annotation.Autowired;

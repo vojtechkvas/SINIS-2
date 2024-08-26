@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.repository.CandidateRepository;
@@ -51,7 +51,7 @@ public class CommissarService extends AbstractMemberService<Commissar> {
         return commissarRepository.existsValid(election, member);
     }
 
-    public boolean isCommissar(Election election, Member Member) {
-        return commissarRepository.existsCommissar(election, Member);
+    public boolean isCommissar(Election election, Member member) {
+        return commissarRepository.existsCommissar(election, member);
     }
 }

@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.fitness.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.repository.GymAccessLogRepository;
 import org.springframework.data.jpa.repository.JpaRepository;

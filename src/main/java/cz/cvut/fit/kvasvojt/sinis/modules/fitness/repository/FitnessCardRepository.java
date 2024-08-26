@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.fitness.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
@@ -25,7 +25,7 @@ public interface FitnessCardRepository extends MemberRecordJpaRepository<Fitness
 
             " WHERE ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
             "AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
-            "AND ms.membershipType.membershipType = :membershipType " +
+            "AND ms.membershipType.membershipTypeEnum = :membershipType " +
 
             "AND  " +
             "m.identityCheck = true " +
@@ -53,15 +53,14 @@ public interface FitnessCardRepository extends MemberRecordJpaRepository<Fitness
 
 
             "AND card.deletedAt IS NULL  " +
-            "AND mt.membershipType = :membershipType "
+            "AND mt.membershipTypeEnum = :membershipType "
     )
-    Iterable<FitnessCard> findValidCard(@Param("membershipType") MembershipTypeEnum membershipType, @Param("blockAccessTypeEnum") BlockAccessTypeEnum blockAccessTypeEnum);
+    Iterable<FitnessCard> findValidCard(@Param("membershipType") MembershipTypeEnum membershipTypeEnum, @Param("blockAccessTypeEnum") BlockAccessTypeEnum blockAccessTypeEnum);
 
 
     @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +
             " e.cardPrint = :cardPrint " +
-            "AND e.deletedAt IS  NULL  " +
-            "   "
+            "AND e.deletedAt IS  NULL"
     )
     boolean existsByCardPrint(String cardPrint);
 

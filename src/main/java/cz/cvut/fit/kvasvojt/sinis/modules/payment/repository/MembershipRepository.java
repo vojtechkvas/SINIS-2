@@ -59,12 +59,12 @@ public interface MembershipRepository extends JpaRepository<Membership, Long> {
             ")) " +
 
 
-            "AND mt = :m_membershipType " +
-            "AND ms.semester = :m_semester " +
-            "AND m = :m_member "
+            "AND mt = :membershipType " +
+            "AND ms.semester = :semester " +
+            "AND m = :member "
     )
-    boolean existsMembership(@Param("m_semester") Semester m_semester,
-                             @Param("m_membershipType") MembershipType m_membershipType,
-                             @Param("m_member") Member m_member);
+    boolean existsMembership(@Param("semester") Semester semester,
+                             @Param("membershipType") MembershipType membershipType,
+                             @Param("member") Member member);
 
 }

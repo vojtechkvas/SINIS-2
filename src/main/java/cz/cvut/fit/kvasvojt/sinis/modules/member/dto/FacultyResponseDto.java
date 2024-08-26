@@ -10,10 +10,10 @@ public class FacultyResponseDto {
     private Long idFaculty;
 
     @Schema(example = "CVUT {{$randomCity}}")
-    private String faculty;
+    private String name;
 
     @Schema(example = "CVUT {{$randomCity}}")
-    private String facultyEn;
+    private String nameEn;
 
     private UniversityResponseDto university;
 

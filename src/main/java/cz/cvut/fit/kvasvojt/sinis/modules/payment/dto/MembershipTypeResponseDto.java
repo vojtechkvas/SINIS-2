@@ -8,7 +8,7 @@ import lombok.Data;
 public class MembershipTypeResponseDto {
 
     @Schema(example = "BASIC_MEMBERSHIP")
-    private MembershipTypeEnum membershipType;
+    private MembershipTypeEnum membershipTypeEnum;
 
     @Schema(example = "Členství v klubu Sincoolka. Možnost volit a být volen do Představenstva. Možnost půjčovat si majetek klubu k tomu určený. Připojení do akademické sítě. Možnost využití kolejní tiskárny.")
     private String description;

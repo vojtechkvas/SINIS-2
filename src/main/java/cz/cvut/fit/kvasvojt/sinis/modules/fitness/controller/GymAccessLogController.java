@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.fitness.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.business.FitnessCardService;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.business.GymAccessLogService;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.FitnessCard;

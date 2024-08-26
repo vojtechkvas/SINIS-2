@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.printer.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.enums.PrinterResourceEnum;
 import org.springframework.data.jpa.repository.Query;

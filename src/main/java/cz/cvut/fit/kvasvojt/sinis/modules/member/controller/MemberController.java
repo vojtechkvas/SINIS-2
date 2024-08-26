@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.AttributeOfEntityTakenException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Country;
@@ -138,9 +138,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
             description = "This endpoint will update member."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
-    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\n" +
-            "    \"message\": \"Member already exist with this email address.\"\n" +
-            "}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\": \"Member already exist with this email address.\"}")))
     @Transactional
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/members/{idMember}")
@@ -166,7 +164,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
 
         Member member = convertToEntity(memberCreateDto);
 
-        if (memberCreateDto.getIdentityCheck()) {
+        if (memberCreateDto.isIdentityCheck()) {
             member.setIdentityCheckBy(identityCheckBy);
             member.setIdentityCheck(true);
             member.setIdentityCheckAt(LocalDateTime.now());
@@ -195,7 +193,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     private Member convertToEntityUpdate(Member member, MemberUpdateDto memberUpdateDto, Member identityCheckBy) {
         Member newMember = convertToEntityUpdate(member, memberUpdateDto);
 
-        if (memberUpdateDto.getIdentityCheck()) {
+        if (memberUpdateDto.isIdentityCheck()) {
             newMember.setIdentityCheckBy(identityCheckBy);
             newMember.setIdentityCheck(true);
             newMember.setIdentityCheckAt(LocalDateTime.now());

@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.printer.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.enums.PrinterResourceEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;

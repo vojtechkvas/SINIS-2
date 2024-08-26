@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.exception.PaymentMappingException;
@@ -37,7 +37,6 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         this.transactionService = transactionService;
         this.semesterService = semesterService;
         this.membershipTypeService = membershipTypeService;
-
         this.memberService = memberService;
     }
 
@@ -86,7 +85,7 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
 
         Optional<Semester> semesterOptional = semesterService.getCurrentSemesterForMapping();
         if (semesterOptional.isEmpty()) {
-            logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because semester for mapping not found.");
+            logger.info("Payment with id = {} is not mapped, because semester for mapping not found.", newPayment.getId());
             return;
         }
 
@@ -104,14 +103,14 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
         if (newPayment.isMappedToMembership()) {
             List<Membership> membershipList = membershipService.createsFromPaymentMapping(payer, paymentMapping, newPayment.getSum(), semesterOptional.get());
             if (membershipList.isEmpty()) {
-                logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because unable to make decision if map to which membership, maybe already member owns membership.");
+                logger.info("Payment with id = {} is not mapped, because unable to make decision if map to which membership, maybe already member owns membership.", newPayment.getId());
                 this.delete(paymentMapping);
             }
 
         } else if (newPayment.isMappedToPrinter()) {
             transactionService.createFromPaymentMapping(newPayment, payer, paymentMapping);
         } else {
-            logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because unable to make decision if map to printer or membership.");
+            logger.info("Payment with id = {} is not mapped, because unable to make decision if map to printer or membership.", newPayment.getId());
 
             this.delete(paymentMapping);
         }
@@ -125,7 +124,8 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
     @Override
     public PaymentMapping delete(Member login, String comment, PaymentMapping paymentMapping) {
 
-        logger.info("PaymentMapping with id = " + paymentMapping.getIdPaymentMapping() + " delete.");
+        logger.info("PaymentMapping with id = {} delete.", paymentMapping.getIdPaymentMapping());
+
         for (Transaction transaction : transactionService.getByPaymentMappingNotDeleted(paymentMapping)) {
             transactionService.delete(login, "Cascade delete from paymentMapping: " + comment, transaction);
         }
@@ -133,7 +133,7 @@ public class PaymentMappingService extends AbstractDeleteService<PaymentMapping>
     }
 
 
-    public Iterable<PaymentMapping> getByMemberId(Long idMember, Boolean isNotDeleted) {
+    public Iterable<PaymentMapping> getByMemberId(Long idMember, boolean isNotDeleted) {
         if (isNotDeleted) {
             return paymentMappingRepository.findByMemberIdAndDeletedAtIsNull(idMember);
         } else {

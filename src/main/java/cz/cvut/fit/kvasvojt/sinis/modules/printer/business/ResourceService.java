@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.printer.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.business.exception.PriceForPrinterResourceHasGapException;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.Resource;
@@ -58,11 +58,7 @@ public class ResourceService extends AbstractDeleteService<Resource> {
             }
         }
 
-        if (furthestCovered.isBefore(dateEnd)) {
-            return false;
-        }
-
-        return true;
+        return !furthestCovered.isBefore(dateEnd);
     }
 
     public Resource getCurrentType(PrinterResourceEnum type) {

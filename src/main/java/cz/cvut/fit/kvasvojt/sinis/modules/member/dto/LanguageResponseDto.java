@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityAndMemberResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityAndMemberResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.PreferredLangEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;

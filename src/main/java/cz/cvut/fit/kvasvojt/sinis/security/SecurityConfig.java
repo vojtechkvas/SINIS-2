@@ -1,6 +1,5 @@
 package cz.cvut.fit.kvasvojt.sinis.security;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -25,10 +24,14 @@ import static org.springframework.security.config.Customizer.withDefaults;
 public class SecurityConfig {
 
     private final JwtAuthEntryPoint authEntryPoint;
+    private final JWTGenerator jwtGenerator;
+    private final CustomUserDetailsService customUserDetailsService;
 
-    @Autowired
-    public SecurityConfig(JwtAuthEntryPoint authEntryPoint) {
+
+    public SecurityConfig(JwtAuthEntryPoint authEntryPoint, JWTGenerator jwtGenerator, CustomUserDetailsService customUserDetailsService) {
         this.authEntryPoint = authEntryPoint;
+        this.jwtGenerator = jwtGenerator;
+        this.customUserDetailsService = customUserDetailsService;
     }
 
     @Bean
@@ -77,6 +80,6 @@ public class SecurityConfig {
 
     @Bean
     public JWTAuthenticationFilter jwtAuthenticationFilter() {
-        return new JWTAuthenticationFilter();
+        return new JWTAuthenticationFilter(jwtGenerator, customUserDetailsService);
     }
 }

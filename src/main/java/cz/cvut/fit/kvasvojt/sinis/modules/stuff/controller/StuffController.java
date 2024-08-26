@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.stuff.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.business.StuffService;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.domain.Stuff;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.dto.StuffDto;

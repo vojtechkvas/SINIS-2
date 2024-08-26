@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.VoteService;

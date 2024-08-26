@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.Identifiable;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -17,11 +17,11 @@ public class Faculty implements Identifiable {
     @Column(name = "id_faculty")
     private Long idFaculty;
 
-    @Column(name = "faculty", nullable = false, length = 60)
-    private String faculty;
+    @Column(name = "name", nullable = false, length = 60)
+    private String name;
 
-    @Column(name = "faculty_en", nullable = false, length = 60)
-    private String facultyEn;
+    @Column(name = "name_en", nullable = false, length = 60)
+    private String nameEn;
 
     @ManyToOne
     @JoinColumn(name = "id_university", nullable = false)
@@ -30,9 +30,9 @@ public class Faculty implements Identifiable {
     public Faculty() {
     }
 
-    public Faculty(String faculty, String facultyEn, University university) {
-        this.faculty = faculty;
-        this.facultyEn = facultyEn;
+    public Faculty(String name, String nameEn, University university) {
+        this.name = name;
+        this.nameEn = nameEn;
         this.university = university;
     }
 

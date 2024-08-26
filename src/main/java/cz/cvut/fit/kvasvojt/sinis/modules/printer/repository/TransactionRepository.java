@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.printer.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.Transaction;

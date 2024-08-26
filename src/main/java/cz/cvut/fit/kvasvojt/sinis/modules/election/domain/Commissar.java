@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableMember;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -24,6 +24,7 @@ public class Commissar extends RecordableMember {
         super();
     }
 
+    @Override
     public Long getId() {
         return idCommissar;
     }

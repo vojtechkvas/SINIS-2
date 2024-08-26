@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.exception.CandidateDoesNotHaveOfflineVotesException;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Election;

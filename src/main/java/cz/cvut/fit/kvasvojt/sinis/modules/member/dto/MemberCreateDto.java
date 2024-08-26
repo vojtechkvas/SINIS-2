@@ -23,11 +23,11 @@ public class MemberCreateDto {
 
     @Schema(example = "false")
     @NotNull(message = "Identity check cannot be blank")
-    private Boolean identityCheck;
+    private boolean identityCheck;
 
     @Schema(example = "Aa123456")
     @NotBlank(message = "Password cannot be blank")
-    @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=\\S+$).{8,}$",
+    @Pattern(regexp = "^(?=.*[\\d])(?=.*[a-z])(?=.*[A-Z])(?=\\S+$).{8,}$",
             message = "Password must contain at least one digit, one lowercase letter, one uppercase letter, and be at least 8 characters long.")
     @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String password;

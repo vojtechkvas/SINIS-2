@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.network.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.PortService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.SocketService;
@@ -41,6 +41,7 @@ public class PortController extends AbstractDeleteController<Port, PortResponseD
         this.switchService = switchService;
     }
 
+    @Override
     @Operation(
             summary = "Get all ports",
             description = "This endpoint return all ports."

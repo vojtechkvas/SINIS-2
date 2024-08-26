@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.MembershipService;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.dto.MembershipResponseDto;

@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.stuff.dto;
 
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberResponseDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;

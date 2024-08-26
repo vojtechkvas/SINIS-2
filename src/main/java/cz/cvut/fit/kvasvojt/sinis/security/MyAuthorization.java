@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.security;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
 import org.springframework.security.core.Authentication;
@@ -101,7 +101,9 @@ public class MyAuthorization {
                         || authority.getAuthority().equals(RoleTypeEnum.ROLE_CHAIR_MAN.toString())
                         || authority.getAuthority().equals(RoleTypeEnum.ROLE_ACCOUNTANT.toString())
                         || authority.getAuthority().equals(RoleTypeEnum.ROLE_STUFF_ADMIN.toString())
-                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_STUFF_ADMIN.toString())
+                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS.toString())
+                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS.toString())
+                        || authority.getAuthority().equals(RoleTypeEnum.ROLE_GOD_ADMIN.toString())
                 );
     }
 

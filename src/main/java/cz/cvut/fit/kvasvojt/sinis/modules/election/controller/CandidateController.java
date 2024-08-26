@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.FileStorageService;

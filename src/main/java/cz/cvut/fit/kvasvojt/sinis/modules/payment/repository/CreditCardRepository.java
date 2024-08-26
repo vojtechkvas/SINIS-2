@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.CreditCard;
 import org.springframework.stereotype.Repository;
 

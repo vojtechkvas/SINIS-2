@@ -1,12 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyDeletedException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
-import cz.cvut.fit.kvasvojt.sinis.modules.emailSinisAlias.business.EmailSinisAliasService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.AttributeOfEntityTakenException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyDeletedException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MyEntityNotFoundException;
+import cz.cvut.fit.kvasvojt.sinis.modules.email_sinis_alias.business.EmailSinisAliasService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.exception.MemberCannotCheckIdentityException;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Address;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.RoomAccommodation;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.MemberRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,13 +25,17 @@ public class MemberService extends AbstractService<Member> {
     private final MemberRepository memberRepository;
     private final EmailSinisAliasService emailSinisAliasService;
     private final LanguageService languageService;
+    private final AddressService addressService;
+    private final RoomAccommodationService roomAccommodationService;
 
     private final PasswordEncoder passwordEncoder;
 
-    public MemberService(MemberRepository memberRepository, EmailSinisAliasService emailSinisAliasService, LanguageService languageService, PasswordEncoder passwordEncoder) {
+    public MemberService(MemberRepository memberRepository, EmailSinisAliasService emailSinisAliasService, LanguageService languageService, AddressService addressService, RoomAccommodationService roomAccommodationService, PasswordEncoder passwordEncoder) {
         this.memberRepository = memberRepository;
         this.emailSinisAliasService = emailSinisAliasService;
         this.languageService = languageService;
+        this.addressService = addressService;
+        this.roomAccommodationService = roomAccommodationService;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -74,11 +80,10 @@ public class MemberService extends AbstractService<Member> {
 
     public Member changePassword(String oldPassword, String newPassword, Member updateMember) {
 
-        if (oldPassword != null) {
-            if (!passwordEncoder.matches(oldPassword, updateMember.getPassword())) {
-                throw new IllegalArgumentException("Old password is incorrect.");
-            }
+        if (oldPassword != null && !passwordEncoder.matches(oldPassword, updateMember.getPassword())) {
+            throw new IllegalArgumentException("Old password is incorrect.");
         }
+
         newPassword = passwordEncoder.encode(newPassword);
         updateMember.setPassword(newPassword);
         updateMember = memberRepository.save(updateMember);
@@ -134,8 +139,12 @@ public class MemberService extends AbstractService<Member> {
     }
 
     private boolean hasMemberAllRequiredFieldsFilledOut(Member member) {
-        return member.getAddresses() != null && !member.getAddresses().isEmpty() &&
-                member.getRoomAccommodations() != null && !member.getRoomAccommodations().isEmpty();
+
+        Iterable<Address> addressList = addressService.getByMemberId(member.getIdMember(), false);
+        Iterable<RoomAccommodation> roomAccommodationList = roomAccommodationService.getByMemberId(member.getIdMember(), false);
+
+        return addressList != null && addressList.iterator().hasNext() &&
+                roomAccommodationList != null && roomAccommodationList.iterator().hasNext();
 
     }
 

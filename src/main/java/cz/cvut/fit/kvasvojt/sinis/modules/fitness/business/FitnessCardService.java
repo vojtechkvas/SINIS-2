@@ -1,10 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.fitness.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.AttributeOfEntityTakenException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MyEntityNotFoundException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.repository.FitnessCardRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
@@ -29,8 +29,8 @@ public class FitnessCardService extends AbstractMemberService<FitnessCard> {
         return this.fitnessCardRepository;
     }
 
-
-    public Iterable<FitnessCard> getAll(Boolean isValid) {
+    @Override
+    public Iterable<FitnessCard> getAll(boolean isValid) {
         if (isValid) {
             return fitnessCardRepository.findValidCard(MembershipTypeEnum.SPORTS_MEMBERSHIP, BlockAccessTypeEnum.GYM_ACCESS);
         } else {
@@ -38,6 +38,7 @@ public class FitnessCardService extends AbstractMemberService<FitnessCard> {
         }
     }
 
+    @Override
     public FitnessCard create(FitnessCard e) {
 
         if (fitnessCardRepository.existsByCardPrint(e.getCardPrint())) {

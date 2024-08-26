@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractMemberService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractMemberController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractMemberController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.RoleAssignmentService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.RoleService;
@@ -84,7 +84,7 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
         return super.deletion(recordableDeleteEntityCreateDto, idRoleAssignment, loginMember);
     }
 
-
+    @Override
     protected RoleAssignment convertToEntity(RoleAssignmentCreateDto roleAssignmentCreateDto, Member loginMember) {
 
         Role role = this.roleService.getByType(roleAssignmentCreateDto.getRole());

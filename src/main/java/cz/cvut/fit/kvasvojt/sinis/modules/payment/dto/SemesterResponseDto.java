@@ -18,7 +18,7 @@ public class SemesterResponseDto {
     private Integer year;
 
     @Schema(example = "true")
-    private Boolean isWinter;
+    private boolean isWinter;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     @Schema(type = "string", example = "22024-04-15T18:36:06")

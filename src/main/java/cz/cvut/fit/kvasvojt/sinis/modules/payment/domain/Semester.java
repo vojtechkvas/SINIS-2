@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.Identifiable;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -21,7 +21,7 @@ public class Semester implements Identifiable {
     private Integer year;
 
     @Column(name = "is_winter", nullable = false)
-    private Boolean isWinter;
+    private boolean isWinter;
 
     @Column(name = "start_of_semester", nullable = false)
     private LocalDateTime startOfSemester;
@@ -50,7 +50,7 @@ public class Semester implements Identifiable {
     public Semester(
             Member updatedBy,
             Integer year,
-            Boolean isWinter,
+            boolean isWinter,
             LocalDateTime startOfSemester,
             LocalDateTime endOfSemester,
             LocalDateTime startOfMappingPayment,

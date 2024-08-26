@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableDeleteEntity;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableEntity;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableDeleteEntity;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Commissar;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Vote;

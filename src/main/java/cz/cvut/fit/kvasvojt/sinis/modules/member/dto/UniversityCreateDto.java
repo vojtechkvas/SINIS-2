@@ -10,13 +10,13 @@ public class UniversityCreateDto {
 
 
     @Schema(example = "CVUT {{countryShort3Chars}}")
-    @NotBlank(message = "University cannot be blank")
+    @NotBlank(message = "name cannot be blank")
     @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
-    private String university;
+    private String name;
 
 
     @Schema(example = "CVUT {{countryShort3Chars}}")
-    @NotBlank(message = "University english cannot be blank")
+    @NotBlank(message = "nameEn english cannot be blank")
     @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
-    private String universityEn;
+    private String nameEn;
 }

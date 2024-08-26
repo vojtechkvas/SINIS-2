@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Election;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

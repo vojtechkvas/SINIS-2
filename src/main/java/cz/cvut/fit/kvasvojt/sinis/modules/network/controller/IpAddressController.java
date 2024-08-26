@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.network.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.IpAddressService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.IPAddressCreateDto;

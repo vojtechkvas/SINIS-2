@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.session.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.PortService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
@@ -60,8 +60,6 @@ public class SessionService extends AbstractService<Session> {
             int sessionId
 
     ) {
-        System.out.println("sessionStart");
-        System.out.println(sessionStart);
         return sessionRepository.findFiltered(
                 idMember,
                 deviceId,
@@ -78,7 +76,6 @@ public class SessionService extends AbstractService<Session> {
     }
 
     public Device deviceMapping(Session session) {
-        //    return deviceService.getByMacAddressAndIpv6AndIpv4(session.getMacAddress(), session.getIpv4(), session.getIpv6());
         return deviceService.getByMacAddress(session.getMacAddress());
     }
 }

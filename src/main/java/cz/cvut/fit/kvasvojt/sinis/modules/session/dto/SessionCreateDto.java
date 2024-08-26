@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.session.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableEntityCreateDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 import lombok.Data;

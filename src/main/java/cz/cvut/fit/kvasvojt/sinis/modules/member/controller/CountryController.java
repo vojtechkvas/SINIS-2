@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.CountryService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.CountryDto;
@@ -46,9 +46,7 @@ public class CountryController extends AbstractModelMapperController<Country, Co
             description = "Create country for address creation and birth country."
     )
     @ApiResponse(responseCode = "409", description = "Entity already deleted",
-            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n" +
-                    "    \"message\": \"Country already exist with this country_short attribute.\"\n" +
-                    "}")))
+            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\"message\": \"Country already exist with this country_short attribute.\"}")))
 
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/countries")

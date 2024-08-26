@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.RoomService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.RoomResponseDto;

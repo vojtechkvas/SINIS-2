@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Semester;
@@ -29,7 +29,7 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
     }
 
     public MembershipType getByMembershipType(MembershipTypeEnum type) {
-        return membershipTypeRepository.findByMembershipType(type)
+        return membershipTypeRepository.findByMembershipTypeEnum(type)
                 .orElseThrow(() -> new MyEntityNotFoundException("MembershipType " + type + "not found."));
     }
 
@@ -38,7 +38,7 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
         List<MembershipTypeEnum> alreadyOwnsMembershipTypeList = membershipTypeRepository.findActiveMembershipTypes(member, semester);
 
         int spend = 0;
-        Optional<MembershipType> basicMembershipOptional = membershipTypeRepository.findByMembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP);
+        Optional<MembershipType> basicMembershipOptional = membershipTypeRepository.findByMembershipTypeEnum(MembershipTypeEnum.BASIC_MEMBERSHIP);
         if (basicMembershipOptional.isEmpty()) {
             return new ArrayList<>(Collections.emptyList());
         }
@@ -66,7 +66,7 @@ public class MembershipTypeService extends AbstractService<MembershipType> {
                         || membershipTypeList.contains(basicMembershipOptional.get()))
         ) {
 
-            Optional<MembershipType> sportMembershipOptional = membershipTypeRepository.findByMembershipType(MembershipTypeEnum.SPORTS_MEMBERSHIP);
+            Optional<MembershipType> sportMembershipOptional = membershipTypeRepository.findByMembershipTypeEnum(MembershipTypeEnum.SPORTS_MEMBERSHIP);
             if (sportMembershipOptional.isEmpty()) {
                 return new ArrayList<>(Collections.emptyList());
             }

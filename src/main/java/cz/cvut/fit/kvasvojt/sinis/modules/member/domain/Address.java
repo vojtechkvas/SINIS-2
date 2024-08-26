@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableMember;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -34,6 +34,7 @@ public class Address extends RecordableMember {
         super();
     }
 
+    @Override
     public Long getId() {
         return idAddress;
     }

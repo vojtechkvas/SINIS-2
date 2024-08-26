@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.session.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableEntity;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Port;
 import jakarta.persistence.*;
@@ -30,7 +30,7 @@ public class Session extends RecordableEntity {
     private LocalDateTime sessionStop;
 
     @Column(name = "mac_address", nullable = false, length = 17)
-    @Pattern(regexp = "^([0-9a-f]{2}[:]){5}([0-9a-f]{2})$", message = "Invalid MAC address format")
+    @Pattern(regexp = "^([0-9a-f]{2}:){5}([0-9a-f]{2})$", message = "Invalid MAC address format")
     private String macAddress;
 
     @Column(name = "session_id", nullable = false)

@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.MemberCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;

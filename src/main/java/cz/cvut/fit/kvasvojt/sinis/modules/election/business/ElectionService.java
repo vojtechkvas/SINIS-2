@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.repository.CandidateResult;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.repository.ElectionRepository;

@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MemberDoesNotHaveValidMembershipException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MemberDoesNotHaveValidMembershipException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.exception.MemberCannotVoteException;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Candidate;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Vote;
@@ -102,7 +102,7 @@ public class VoteService extends AbstractService<Vote> {
             Candidate candidate = (candidateService.getNotDeletedEntityById(candidateId)
             );
 
-            if (electionId != candidate.getElection().getIdElection()) {
+            if (!electionId.equals(candidate.getElection().getIdElection())) {
                 throw new MemberCannotVoteException("Candidates do not belong into same elections. Problem with candidates " + candidates.getFirst() + " and " + candidateId);
             }
 

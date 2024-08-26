@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableEntityCreateDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotNull;
@@ -31,9 +31,6 @@ public class VoteCreateDto extends RecordableEntityCreateDto {
     @AssertTrue(message = "Vote must have idElection xor idCandidate cannot be empty.")
     public boolean isValidBody() {
 
-        if ((candidates.isEmpty() && idElection == null) || (!candidates.isEmpty() && idElection != null)) {
-            return false;
-        }
-        return true;
+        return !((candidates.isEmpty() && idElection == null) || (!candidates.isEmpty() && idElection != null));
     }
 }

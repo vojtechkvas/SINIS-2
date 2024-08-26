@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.network.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.BlockDeviceService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.DeviceService;
@@ -116,6 +116,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
         return BlockDeviceResponseDto.class;
     }
 
+    @Override
     protected BlockDevice convertToEntity(BlockDeviceCreateDto deviceCreateDto, Member createdBy) {
 
         Device device = this.deviceService.getEntityById(deviceCreateDto.getIdDevice());

@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.PaymentAbstract;
@@ -19,7 +19,7 @@ public abstract class PaymentAbstractService<T extends PaymentAbstract> extends 
     protected final MemberService memberService;
 
 
-    public PaymentAbstractService(PaymentMappingService paymentMappingService, MemberService memberService) {
+    protected PaymentAbstractService(PaymentMappingService paymentMappingService, MemberService memberService) {
         this.paymentMappingService = paymentMappingService;
         this.memberService = memberService;
     }
@@ -33,12 +33,12 @@ public abstract class PaymentAbstractService<T extends PaymentAbstract> extends 
         try {
             payer = memberService.getValidEntityById(newPayment.getPayerId());
         } catch (NumberFormatException | EntityNotFoundException e) {
-            logger.info("Payment with id = " + newPayment.getId() + " is not mapped, because it cannot be mapped to user.");
+            logger.info("Payment11 with id = {} is not mapped, because it cannot be mapped to user.", newPayment.getId());
             return;
         }
 
         if (!newPayment.isReadyToBeMapped()) {
-            logger.info("Payment with id = " + newPayment.getId() + " is not ready to be mapped.");
+            logger.info("Payment with id = {} is not ready to be mapped.", newPayment.getId());
             return;
 
         }

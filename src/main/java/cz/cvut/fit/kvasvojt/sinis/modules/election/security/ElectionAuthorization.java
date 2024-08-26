@@ -24,7 +24,7 @@ public class ElectionAuthorization extends MyAuthorization {
     }
 
     public boolean isCommissarOrChairMan(Authentication authentication, Election election) {
-        Member loginMember = ((Member) authentication.getPrincipal());
-        return commissarService.isCommissar(election, loginMember) || isGodAdmin(authentication);
+        return isCommissar(authentication, election) || isChairMan(authentication);
+
     }
 }

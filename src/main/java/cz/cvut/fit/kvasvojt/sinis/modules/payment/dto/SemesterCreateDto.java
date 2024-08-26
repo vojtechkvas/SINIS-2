@@ -18,7 +18,7 @@ public class SemesterCreateDto {
 
     @Schema(example = "true")
     @NotNull(message = "Boolean is winter cannot be null.")
-    private Boolean isWinter;
+    private boolean isWinter;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     @Schema(type = "string", example = "2224-04-15T18:36:06")
@@ -43,6 +43,9 @@ public class SemesterCreateDto {
     @Schema(hidden = true)
     @AssertTrue(message = "Start of semester must be before end of semester.")
     public boolean isStartOfSemesterBeforeEndOfSemester() {
+        if (startOfSemester == null || endOfSemester == null) {
+            return false;
+        }
         return startOfSemester.isBefore(endOfSemester);
     }
 
@@ -50,6 +53,9 @@ public class SemesterCreateDto {
     @Schema(hidden = true)
     @AssertTrue(message = "Start of mapping payment must be before end of mapping payment.")
     public boolean isStartOfMappingPaymentBeforeEndOfMappingPayment() {
+        if (startOfMappingPayment == null || endOfMappingPayment == null) {
+            return false;
+        }
         return startOfMappingPayment.isBefore(endOfMappingPayment);
     }
 }

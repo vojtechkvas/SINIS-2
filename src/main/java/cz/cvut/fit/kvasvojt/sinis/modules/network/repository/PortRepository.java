@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.network.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Socket;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Switch;

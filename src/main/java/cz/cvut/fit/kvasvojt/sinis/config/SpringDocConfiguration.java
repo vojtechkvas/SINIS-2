@@ -22,11 +22,15 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.method.HandlerMethod;
 
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.Map;
 
 @Configuration
 public class SpringDocConfiguration {
 
+
+    public static final String BEARER_AUTH = "bearerAuth";
+
+    private static final String GET_ALL_METHOD = "getAll";
 
     @Bean
     public OpenAPI customOpenAPI() {
@@ -48,9 +52,9 @@ public class SpringDocConfiguration {
                         new Tag().name("Printer").description("Groups all endpoints that are related to printer."),
                         new Tag().name("Election").description("Groups all endpoints that are related to election.")
                 ))
-                .components(new Components().addSecuritySchemes("bearerAuth",
+                .components(new Components().addSecuritySchemes(BEARER_AUTH,
                         new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")))
-                .addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
+                .addSecurityItem(new SecurityRequirement().addList(BEARER_AUTH));
 
 
     }
@@ -63,10 +67,10 @@ public class SpringDocConfiguration {
             if (!notUnauthorizedAndForbidden(handlerMethod) && !notUnauthorized(handlerMethod)) {
                 operation.getResponses().addApiResponse("401", new ApiResponse().description("Unauthorized"));
                 operation.getResponses().addApiResponse("403", new ApiResponse().description("Forbidden"));
-                operation.addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
+                operation.addSecurityItem(new SecurityRequirement().addList(BEARER_AUTH));
             } else if (notUnauthorized(handlerMethod)) {
                 operation.getResponses().addApiResponse("401", new ApiResponse().description("Unauthorized"));
-                operation.addSecurityItem(new SecurityRequirement().addList("bearerAuth"));
+                operation.addSecurityItem(new SecurityRequirement().addList(BEARER_AUTH));
             }
 
 
@@ -80,9 +84,7 @@ public class SpringDocConfiguration {
                         .content(new Content().addMediaType(
                                 MediaType.APPLICATION_JSON_VALUE,
                                 new io.swagger.v3.oas.models.media.MediaType()
-                                        .schema(new MapSchema().example(new HashMap<String, String>() {{
-                                            put("key", "Reason why request body is invalid.");
-                                        }}))
+                                        .schema(new MapSchema().example(Map.of("key", "Reason why request body is invalid.")))
                         )));
             }
             return operation;
@@ -93,20 +95,20 @@ public class SpringDocConfiguration {
     private boolean notUnauthorizedAndForbidden(HandlerMethod handlerMethod) {
         String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();
         String methodName = handlerMethod.getMethod().getName();
-        return (path.equals("RoomController") && methodName.equals("getAll")) ||
-                (path.equals("FacultyController") && methodName.equals("getAll")) ||
-                (path.equals("MembershipTypeController") && methodName.equals("getAll")) ||
-                (path.equals("UniversityController") && methodName.equals("getAll")) ||
-                (path.equals("CountryController") && methodName.equals("getAll"));
+        return (path.equals("RoomController") && methodName.equals(GET_ALL_METHOD)) ||
+                (path.equals("FacultyController") && methodName.equals(GET_ALL_METHOD)) ||
+                (path.equals("MembershipTypeController") && methodName.equals(GET_ALL_METHOD)) ||
+                (path.equals("UniversityController") && methodName.equals(GET_ALL_METHOD)) ||
+                (path.equals("CountryController") && methodName.equals(GET_ALL_METHOD));
     }
 
     private boolean notUnauthorized(HandlerMethod handlerMethod) {
         String path = handlerMethod.getMethod().getDeclaringClass().getSimpleName();
         String methodName = handlerMethod.getMethod().getName();
-        return (path.equals("RoleController") && methodName.equals("getAll")) ||
+        return (path.equals("RoleController") && methodName.equals(GET_ALL_METHOD)) ||
                 (path.equals("AuthController") && methodName.equals("login")) ||
-                (path.equals("ElectionTypeController") && methodName.equals("getAll")) ||
-                (path.equals("StuffController") && methodName.equals("getAll")) ||
+                (path.equals("ElectionTypeController") && methodName.equals(GET_ALL_METHOD)) ||
+                (path.equals("StuffController") && methodName.equals(GET_ALL_METHOD)) ||
                 (path.equals("MemberController") && methodName.equals("addMember"));
     }
 }

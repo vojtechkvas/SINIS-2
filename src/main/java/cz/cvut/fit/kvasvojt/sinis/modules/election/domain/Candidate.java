@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableMember;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;

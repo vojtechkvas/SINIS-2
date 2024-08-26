@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableEntity;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -27,7 +27,7 @@ public class Vote extends RecordableEntity {
 
 
     @Column(name = "is_online", nullable = false)
-    private Boolean isOnline;
+    private boolean isOnline;
 
     public Vote(
             Member createdBy,
@@ -39,6 +39,11 @@ public class Vote extends RecordableEntity {
     public Vote() {
 
     }
+
+    public void setIsOnline(boolean isOnline) {
+        this.isOnline = isOnline;
+    }
+
 
     @Override
     public Long getId() {

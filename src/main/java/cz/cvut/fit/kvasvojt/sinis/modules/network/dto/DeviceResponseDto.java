@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.network.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.enums.DeviceTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -30,7 +30,7 @@ public class DeviceResponseDto extends RecordableDeleteEntityResponseDto {
     private String description;
 
     @Schema(example = "false")
-    private Boolean isEnableIpv6;
+    private boolean isEnableIpv6;
 
     @Schema(example = "c000:4fdb:4124:9fc8:27fb:b3ae:e04a:f901")
     private InetAddress ipv6Address;

@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.network.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.RecordableMember;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableMember;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.enums.DeviceTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.Session;
 import jakarta.persistence.*;
@@ -25,7 +25,7 @@ public class Device extends RecordableMember {
     private Long idDevice;
 
     @Column(name = "mac_address", nullable = false, length = 17)
-    @Pattern(regexp = "^([0-9a-f]{2}[:]){5}([0-9a-f]{2})$", message = "Invalid MAC address format")
+    @Pattern(regexp = "^([0-9a-f]{2}:){5}([0-9a-f]{2})$", message = "Invalid MAC address format")
     private String macAddress;
 
     @Column(name = "type", nullable = false, length = 256)
@@ -44,7 +44,7 @@ public class Device extends RecordableMember {
     private String description;
 
     @Column(name = "is_enable_ipv6", nullable = false)
-    private Boolean isEnableIpv6;
+    private boolean isEnableIpv6;
 
     @ManyToOne
     @JoinColumn(name = "id_ip_address")
@@ -62,6 +62,7 @@ public class Device extends RecordableMember {
         super();
     }
 
+    @Override
     public Long getId() {
         return idDevice;
     }

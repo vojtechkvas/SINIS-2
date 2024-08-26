@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.CreditCardService;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.exception.CannotUpdateCreditCardPaymentException;
@@ -54,9 +54,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
             summary = "Create credit card payments",
             description = "Create credit card payments and link it to member."
     )
-    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\n" +
-            "    \"message\": \"Cannot create credit card because merchantId already exist.\"\n" +
-            "}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\": \"Cannot create credit card because merchantId already exist.\"}")))
     @Transactional
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/credit-card-payments")
@@ -90,9 +88,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
             description = "This endpoint will update state credit card."
     )
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
-    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\n" +
-            "    \"message\": \"Cannot create credit card because merchantId already exist.\"\n" +
-            "}")))
+    @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\": \"Cannot create credit card because merchantId already exist.\"}")))
     @Transactional
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/credit-card-payments/{idCreditCardPayment}")
@@ -103,7 +99,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
 
         CreditCard existingCreditCard = this.creditCardService.getNotDeletedEntityById(idCreditCardPayment);
 
-        CreditCard updateCreditCard = updateEntity(creditCardCreateDto, existingCreditCard, loginMember);
+        CreditCard updateCreditCard = updateEntity(creditCardCreateDto, existingCreditCard);
 
         updateCreditCard = creditCardService.update(updateCreditCard);
         creditCardService.mappedPayment(updateCreditCard);
@@ -112,7 +108,7 @@ public class CreditCardController extends AbstractDeleteController<CreditCard, C
 
     }
 
-    private CreditCard updateEntity(CreditCardCreateDto updateCreditCard, CreditCard existingCreditCard, Member loginMember) {
+    private CreditCard updateEntity(CreditCardCreateDto updateCreditCard, CreditCard existingCreditCard) {
 
         if (existingCreditCard.getStatus() != PaymentStatusEnum.PENDING) {
             throw new CannotUpdateCreditCardPaymentException("Cannot update credit card payment, because already has final status.");

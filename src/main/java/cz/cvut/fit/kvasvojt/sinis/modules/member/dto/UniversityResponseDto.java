@@ -11,11 +11,11 @@ public class UniversityResponseDto {
     private Long idUniversity;
 
     @Schema(example = "CVUT {{$randomCity}}")
-    @NotBlank(message = "University cannot be blank")
-    private String university;
+    @NotBlank(message = "name cannot be blank")
+    private String name;
 
     @Schema(example = "CVUT {{$randomCity}}")
-    @NotBlank(message = "University english cannot be blank")
-    private String universityEn;
+    @NotBlank(message = "nameEn cannot be blank")
+    private String nameEn;
 
 }

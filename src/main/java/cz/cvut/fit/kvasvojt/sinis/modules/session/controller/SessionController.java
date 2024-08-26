@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.session.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.business.SessionService;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.Session;

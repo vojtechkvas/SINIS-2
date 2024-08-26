@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.Identifiable;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.DormitoryEnum;
 import jakarta.persistence.*;
 import lombok.Data;

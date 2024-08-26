@@ -16,7 +16,7 @@ public class CandidateResultResponseDto {
     private Integer offlineVoteCounter;
 
     @Schema(example = "false")
-    private Boolean isElected;
+    private boolean isElected;
 
     @Schema(example = "4.878048780487805")
     private Double percentage;

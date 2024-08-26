@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.network.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.RecordableDeleteEntityJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.BlockDevice;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.repository.BlockDeviceRepository;
 import org.springframework.stereotype.Service;
@@ -24,7 +24,7 @@ public class BlockDeviceService extends AbstractDeleteService<BlockDevice> {
         return blockMembershipRepository.findByMemberId(idMember);
     }
 
-    public Iterable<BlockDevice> getByDeviceId(Long idMember, Boolean isNotDeleted) {
+    public Iterable<BlockDevice> getByDeviceId(Long idMember, boolean isNotDeleted) {
         if (isNotDeleted) {
             return blockMembershipRepository.findByDeviceIdAndDeletedAtIsNull(idMember);
         } else {

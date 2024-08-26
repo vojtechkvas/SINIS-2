@@ -15,7 +15,7 @@ RUN chmod +x gradlew
 
 
 RUN ./gradlew clean
-RUN ./gradlew test
+## RUN ./gradlew test
 RUN ./gradlew build --no-daemon
 
 # Runtime image

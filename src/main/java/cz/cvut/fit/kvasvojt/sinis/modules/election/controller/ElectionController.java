@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractDeleteService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractDeleteController;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableDeleteEntityCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractDeleteController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.ElectionTypeService;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Election;
@@ -84,7 +84,7 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
         return super.deletion(recordableDeleteEntityCreateDto, idElection, loginMember);
     }
 
-
+    @Override
     protected Election convertToEntity(ElectionCreateDto electionCreateDto, Member member) {
 
         ElectionType electionType = electionTypeService.getByType(electionCreateDto.getElectionType());

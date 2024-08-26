@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.session.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.SessionAddress;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.repository.SessionAddressRepository;
 import org.springframework.data.jpa.repository.JpaRepository;

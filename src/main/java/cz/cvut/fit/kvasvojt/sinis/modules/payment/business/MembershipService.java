@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.BlockAccessService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Membership;
@@ -36,7 +36,7 @@ public class MembershipService extends AbstractService<Membership> {
         return membershipRepository.findByMemberId(idMember);
     }
 
-    public Iterable<Membership> getByMemberId(Long idMember, Boolean isNotDeleted) {
+    public Iterable<Membership> getByMemberId(Long idMember, boolean isNotDeleted) {
         if (isNotDeleted) {
             return membershipRepository.findByMemberIdAndDeletedAtIsNull(idMember);
         } else {

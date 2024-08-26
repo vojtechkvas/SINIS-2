@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.dto.MembershipTypeResponseDto;
@@ -57,7 +57,7 @@ public class MembershipTypeController extends AbstractModelMapperController<Memb
 
     private MembershipType convertToEntityUpdate(MembershipTypeUpdateDto membershipTypeUpdateDto) {
 
-        MembershipType membershipType = this.membershipTypeService.getByMembershipType(membershipTypeUpdateDto.getMembershipType());
+        MembershipType membershipType = this.membershipTypeService.getByMembershipType(membershipTypeUpdateDto.getMembershipTypeEnum());
 
         modelMapper.map(membershipTypeUpdateDto, membershipType);
         return membershipType;

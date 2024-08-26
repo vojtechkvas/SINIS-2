@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.AttributeOfEntityTakenException;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.MyEntityNotFoundException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.AttributeOfEntityTakenException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.CountryRepository;
 import org.springframework.data.jpa.repository.JpaRepository;

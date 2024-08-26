@@ -23,7 +23,7 @@ import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-public class MembershipTypeServiceTest {
+class MembershipTypeServiceTest {
 
     private static final int BASIC_MEMBERSHIP_PRICE = 1000;
     private static final int SPORTS_MEMBERSHIP_PRICE = 500;
@@ -40,17 +40,17 @@ public class MembershipTypeServiceTest {
         semester = new Semester();
 
         MembershipType basicMembership = new MembershipType();
-        basicMembership.setMembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP);
+        basicMembership.setMembershipTypeEnum(MembershipTypeEnum.BASIC_MEMBERSHIP);
         basicMembership.setPrice(BASIC_MEMBERSHIP_PRICE);
 
         MembershipType sportsMembership = new MembershipType();
-        sportsMembership.setMembershipType(MembershipTypeEnum.SPORTS_MEMBERSHIP);
+        sportsMembership.setMembershipTypeEnum(MembershipTypeEnum.SPORTS_MEMBERSHIP);
         sportsMembership.setPrice(SPORTS_MEMBERSHIP_PRICE);
 
-        when(membershipTypeRepository.findByMembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP))
+        when(membershipTypeRepository.findByMembershipTypeEnum(MembershipTypeEnum.BASIC_MEMBERSHIP))
                 .thenReturn(Optional.of(basicMembership));
 
-        lenient().when(membershipTypeRepository.findByMembershipType(MembershipTypeEnum.SPORTS_MEMBERSHIP))
+        lenient().when(membershipTypeRepository.findByMembershipTypeEnum(MembershipTypeEnum.SPORTS_MEMBERSHIP))
                 .thenReturn(Optional.of(sportsMembership));
 
         when(membershipTypeRepository.findActiveMembershipTypes(member, semester))
@@ -59,19 +59,19 @@ public class MembershipTypeServiceTest {
 
 
     @Test
-    public void testGetMembershipTypesBySumWithoutPreOwned() {
+    void testGetMembershipTypesBySumWithoutPreOwned() {
         int sum = 1500;
 
         List<MembershipType> result = membershipTypeService.getMembershipTypesBySum(sum, member, semester);
 
         assertEquals(2, result.size());
-        assertEquals(MembershipTypeEnum.BASIC_MEMBERSHIP, result.get(0).getMembershipType());
-        assertEquals(MembershipTypeEnum.SPORTS_MEMBERSHIP, result.get(1).getMembershipType());
+        assertEquals(MembershipTypeEnum.BASIC_MEMBERSHIP, result.get(0).getMembershipTypeEnum());
+        assertEquals(MembershipTypeEnum.SPORTS_MEMBERSHIP, result.get(1).getMembershipTypeEnum());
     }
 
 
     @Test
-    public void testGetMembershipTypesBySumWithAlreadyOwnedBasicMembership() {
+    void testGetMembershipTypesBySumWithAlreadyOwnedBasicMembership() {
         int sum = 500;
 
         when(membershipTypeRepository.findActiveMembershipTypes(member, semester))
@@ -80,17 +80,17 @@ public class MembershipTypeServiceTest {
         List<MembershipType> result = membershipTypeService.getMembershipTypesBySum(sum, member, semester);
 
         assertEquals(1, result.size());
-        assertEquals(MembershipTypeEnum.SPORTS_MEMBERSHIP, result.getFirst().getMembershipType());
+        assertEquals(MembershipTypeEnum.SPORTS_MEMBERSHIP, result.getFirst().getMembershipTypeEnum());
     }
 
     @Test
-    public void testGetMembershipTypesBySumOnlyBasic() {
+    void testGetMembershipTypesBySumOnlyBasic() {
         int sum = 1000;
 
         List<MembershipType> result = membershipTypeService.getMembershipTypesBySum(sum, member, semester);
 
         assertEquals(1, result.size());
-        assertEquals(MembershipTypeEnum.BASIC_MEMBERSHIP, result.getFirst().getMembershipType());
+        assertEquals(MembershipTypeEnum.BASIC_MEMBERSHIP, result.getFirst().getMembershipTypeEnum());
     }
 
 
@@ -107,8 +107,7 @@ public class MembershipTypeServiceTest {
                     SPORTS_MEMBERSHIP_PRICE
             }
     )
-
-    public void testGetMembershipTypesBySumMappingFail(int sum) {
+    void testGetMembershipTypesBySumMappingFail(int sum) {
 
         List<MembershipType> result = membershipTypeService.getMembershipTypesBySum(sum, member, semester);
 

@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.session.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableEntityResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.DeviceResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.PortResponseDto;
 import io.swagger.v3.oas.annotations.media.Schema;

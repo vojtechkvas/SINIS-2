@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.Identifiable;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -20,7 +20,7 @@ public class MembershipType implements Identifiable {
 
     @Column(name = "type", nullable = false, length = 256)
     @Enumerated(EnumType.STRING)
-    private MembershipTypeEnum membershipType;
+    private MembershipTypeEnum membershipTypeEnum;
 
     @Column(name = "description", nullable = false, length = 256)
     private String description;
@@ -29,8 +29,8 @@ public class MembershipType implements Identifiable {
     private Integer price;
 
 
-    public MembershipType(MembershipTypeEnum membershipType, String description, Integer price) {
-        this.membershipType = membershipType;
+    public MembershipType(MembershipTypeEnum membershipTypeEnum, String description, Integer price) {
+        this.membershipTypeEnum = membershipTypeEnum;
         this.description = description;
         this.price = price;
     }

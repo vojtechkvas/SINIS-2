@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.Identifiable;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -17,18 +17,18 @@ public class University implements Identifiable {
     @Column(name = "id_university")
     private Long idUniversity;
 
-    @Column(name = "university", nullable = false, length = 256)
-    private String university;
+    @Column(name = "name", nullable = false, length = 256)
+    private String name;
 
-    @Column(name = "university_en", nullable = false, length = 256)
-    private String universityEn;
+    @Column(name = "name_en", nullable = false, length = 256)
+    private String nameEn;
 
     public University() {
     }
 
-    public University(String university, String universityEn) {
-        this.university = university;
-        this.universityEn = universityEn;
+    public University(String name, String nameEn) {
+        this.name = name;
+        this.nameEn = nameEn;
     }
 
     @Override

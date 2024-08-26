@@ -20,7 +20,7 @@ public class MemberAuthorization extends MyAuthorization {
 
     public boolean createMember(Authentication authentication, MemberCreateDto memberCreateDto) {
 
-        if (!memberCreateDto.getIdentityCheck()) {
+        if (memberCreateDto.isIdentityCheck()) {
             return true;
         }
 
@@ -38,12 +38,12 @@ public class MemberAuthorization extends MyAuthorization {
 
     public boolean updateMember(Authentication authentication, MemberUpdateDto memberUpdateDto, Member member) {
 
-        if (!memberUpdateDto.getIdentityCheck() && !member.getIdentityCheck()) {
+        if (!memberUpdateDto.isIdentityCheck() && !member.isIdentityCheck()) {
             return isRegistrarOrOwner(authentication, member.getIdMember());
         }
 
 
-        if (memberUpdateDto.getIdentityCheck() && !member.getIdentityCheck()) {
+        if (memberUpdateDto.isIdentityCheck() && !member.isIdentityCheck()) {
             return authentication.getAuthorities().stream()
                     .anyMatch(authority -> authority.getAuthority().equals(RoleTypeEnum.ROLE_REGISTRAR.toString()));
         }
@@ -86,17 +86,18 @@ public class MemberAuthorization extends MyAuthorization {
             return true;
         }
 
-        if (loginMember.hasRole(RoleTypeEnum.ROLE_CHAIR_MAN) &&
-                (role == RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS
-                        || role == RoleTypeEnum.ROLE_MULTI_MEDIA
-                        || role == RoleTypeEnum.ROLE_STUFF_ADMIN
-                        || role == RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS
-                        || role == RoleTypeEnum.ROLE_ACCOUNTANT)) {
-            return true;
-        }
+        return
+                (loginMember.hasRole(RoleTypeEnum.ROLE_CHAIR_MAN)
+                        &&
+                        (
 
-
-        return false;
+                                role == RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS ||
+                                        role == RoleTypeEnum.ROLE_MULTI_MEDIA ||
+                                        role == RoleTypeEnum.ROLE_STUFF_ADMIN ||
+                                        role == RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS ||
+                                        role == RoleTypeEnum.ROLE_ACCOUNTANT
+                        )
+                );
     }
 
 
@@ -117,9 +118,6 @@ public class MemberAuthorization extends MyAuthorization {
             return true;
         }
 
-        if (loginMember.hasRole(RoleTypeEnum.ROLE_GYM_ADMIN) && blockAccessCreateDto.getBlockAccessType() == BlockAccessTypeEnum.GYM_ACCESS) {
-            return true;
-        }
-        return false;
+        return (loginMember.hasRole(RoleTypeEnum.ROLE_GYM_ADMIN) && blockAccessCreateDto.getBlockAccessType() == BlockAccessTypeEnum.GYM_ACCESS);
     }
 }

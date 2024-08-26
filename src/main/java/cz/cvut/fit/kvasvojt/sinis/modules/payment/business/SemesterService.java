@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.AbstractService;
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.TimeConflictException;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.repository.SemesterRepository;
 import org.springframework.data.jpa.repository.JpaRepository;

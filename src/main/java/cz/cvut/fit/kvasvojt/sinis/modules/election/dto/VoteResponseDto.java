@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.dto;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.dto.RecordableEntityResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableEntityResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberResponseDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
 public class VoteResponseDto extends RecordableEntityResponseDto {
 
     @Schema(example = "false")
-    private Boolean isOnline;
+    private boolean isOnline;
 
     private MemberResponseDto member;
 

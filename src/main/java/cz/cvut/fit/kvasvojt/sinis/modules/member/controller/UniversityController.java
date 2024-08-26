@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.UniversityService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.University;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.UniversityCreateDto;
@@ -47,9 +47,7 @@ public class UniversityController extends AbstractModelMapperController<Universi
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/universities")
     @ApiResponse(responseCode = "409", description = "Entity already deleted",
-            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\n" +
-                    "    \"message\": \"University already exist with this universityEn attribute.\"\n" +
-                    "}")))
+            content = @Content(mediaType = "application/json", schema = @Schema(example = "{\"message\": \"University already exist with this universityEn attribute.\"}")))
 
     @PreAuthorize("hasRole('ROLE_NET_ADMIN') or hasRole('ROLE_REGISTRAR')")
     public ResponseEntity<UniversityResponseDto> create(@Validated @RequestBody UniversityCreateDto universityCreateDto) {

@@ -24,7 +24,7 @@ public class MemberResponseDto {
     private String lastName;
 
     @Schema(example = "true")
-    private Boolean identityCheck;
+    private boolean identityCheck;
 
     @Schema(example = "{{$randomEmail}}")
     private String activeEmail;

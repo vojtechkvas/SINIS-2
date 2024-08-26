@@ -9,7 +9,7 @@ public class CandidateResult {
     private Member member;
     private Integer onlineVoteCounter;
     private Integer offlineVoteCounter;
-    private Boolean isElected;
+    private boolean isElected;
     private Double percentage;
     private Integer priorityForResultOrder;
 
@@ -17,7 +17,7 @@ public class CandidateResult {
     public CandidateResult(Member member,
                            Integer onlineVoteCounter,
                            Integer offlineVoteCounter,
-                           Boolean isElected,
+                           boolean isElected,
                            Double percentage,
                            Integer priorityForResultOrder
     ) {

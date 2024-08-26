@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.domain;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.domain.Identifiable;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.Identifiable;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.*;
-import cz.cvut.fit.kvasvojt.sinis.modules.emailSinisAlias.domain.EmailSinisAlias;
+import cz.cvut.fit.kvasvojt.sinis.modules.email_sinis_alias.domain.EmailSinisAlias;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.PreferredLangEnum;
@@ -16,7 +16,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.Session;
 import cz.cvut.fit.kvasvojt.sinis.modules.stuff.domain.StuffAssignment;
 import jakarta.persistence.*;
 import lombok.Data;
-import lombok.ToString;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -36,68 +35,50 @@ public class Member implements Identifiable, UserDetails {
     @Column(name = "id_member")
     private Long idMember;
 
-    @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private Collection<Address> addresses;
+    private transient Collection<Address> addresses;
 
-    @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private Collection<BlockAccess> blockAccesses;
+    private transient Collection<BlockAccess> blockAccesses;
 
-
-    @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private Collection<RoomAccommodation> roomAccommodations;
+    private transient Collection<RoomAccommodation> roomAccommodations;
 
-    @ToString.Exclude
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "member")
-    private Collection<EmailSinisAlias> emailSinisAliases;
+    private transient Collection<EmailSinisAlias> emailSinisAliases;
 
-    @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private Collection<AssociateFaculty> associateFaculties;
+    private transient Collection<AssociateFaculty> associateFaculties;
 
-    @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private Collection<Device> devices;
+    private transient Collection<Device> devices;
 
-    @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.EAGER)
     private Collection<RoleAssignment> roleAssignments;
 
-    @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.EAGER)
     private Collection<Language> languages;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "member")
-    private Collection<Transaction> transactions;
+    private transient Collection<Transaction> transactions;
 
-
-    @ToString.Exclude
     @OneToMany(mappedBy = "member")
-    private Collection<FitnessCard> fitnessCards;
+    private transient Collection<FitnessCard> fitnessCards;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "member")
-    private Collection<Vote> votes;
+    private transient Collection<Vote> votes;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "member")
-    private Collection<Candidate> candidates;
+    private transient Collection<Candidate> candidates;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "member")
-    private Collection<Commissar> commissars;
+    private transient Collection<Commissar> commissars;
 
-
-    @ToString.Exclude
     @OneToMany(mappedBy = "member")
-    private Collection<StuffAssignment> stuffAssignments;
+    private transient Collection<StuffAssignment> stuffAssignments;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "member")
-    private Collection<Membership> memberships;
+    private transient Collection<Membership> memberships;
 
 
     @ManyToOne
@@ -114,7 +95,7 @@ public class Member implements Identifiable, UserDetails {
     private String lastName;
 
     @Column(name = "identity_check", nullable = false)
-    private Boolean identityCheck;
+    private boolean identityCheck = false;
 
     @ManyToOne
     @JoinColumn(name = "identity_check_by", referencedColumnName = "id_member")
@@ -144,7 +125,6 @@ public class Member implements Identifiable, UserDetails {
     private LocalDateTime deletionRequestAt;
 
     @ManyToOne
-    @ToString.Exclude
     @JoinColumn(name = "deletion_request_by", referencedColumnName = "id_member")
     private Member deletionRequestBy;
 
@@ -155,208 +135,155 @@ public class Member implements Identifiable, UserDetails {
     @Column(name = "will_be_delete_at")
     private LocalDateTime willBeDeleteAt;
 
-
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Election> electionsCreatedBy;
+    private transient Collection<Election> electionsCreatedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Commissar> commissarsCreated;
+    private transient Collection<Commissar> commissarsCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<OfflineVotes> offlineVotesCreated;
+    private transient Collection<OfflineVotes> offlineVotesCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Candidate> candidatesCreated;
+    private transient Collection<Candidate> candidatesCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<BlockDevice> blockDevicesCreated;
+    private transient Collection<BlockDevice> blockDevicesCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Switch> switchesCreated;
+    private transient Collection<Switch> switchesCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Port> portsCreated;
+    private transient Collection<Port> portsCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Socket> socketsCreated;
+    private transient Collection<Socket> socketsCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Device> deviceCreated;
+    private transient Collection<Device> deviceCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Resource> resourceCreated;
+    private transient Collection<Resource> resourceCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Transaction> transactionsCreated;
+    private transient Collection<Transaction> transactionsCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<PaymentAbstract> paymentAbstractsCreated;
+    private transient Collection<PaymentAbstract> paymentAbstractsCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<PaymentMapping> paymentMappingsCreated;
+    private transient Collection<PaymentMapping> paymentMappingsCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<PaymentMembershipForgiveness> paymentMembershipForgivenessesCreated;
+    private transient Collection<PaymentMembershipForgiveness> paymentMembershipForgivenessesCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<RoleAssignment> roleAssignmentsCreated;
+    private transient Collection<RoleAssignment> roleAssignmentsCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<RoomAccommodation> roomAccommodationsCreated;
+    private transient Collection<RoomAccommodation> roomAccommodationsCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Address> addressesCreated;
+    private transient Collection<Address> addressesCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<BlockAccess> blockMembershipsCreated;
+    private transient Collection<BlockAccess> blockMembershipsCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<AssociateFaculty> associateFacultiesCreated;
+    private transient Collection<AssociateFaculty> associateFacultiesCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<EmailSinisAlias> emailSinisAliasesCreated;
+    private transient Collection<EmailSinisAlias> emailSinisAliasesCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<FitnessCard> fitnessCardsCreated;
+    private transient Collection<FitnessCard> fitnessCardsCreated;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<StuffAssignment> stuffAssignmentsCreated;
+    private transient Collection<StuffAssignment> stuffAssignmentsCreated;
 
-
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<Election> electionsDeletedBy;
+    private transient Collection<Election> electionsDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<Commissar> commissarsDeletedBy;
+    private transient Collection<Commissar> commissarsDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<OfflineVotes> offlineVotesDeletedBy;
+    private transient Collection<OfflineVotes> offlineVotesDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<Candidate> candidatesDeletedBy;
+    private transient Collection<Candidate> candidatesDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<BlockDevice> blockDevicesDeletedBy;
+    private transient Collection<BlockDevice> blockDevicesDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<Switch> switchesDeletedBy;
+    private transient Collection<Switch> switchesDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<Port> portsDeletedBy;
+    private transient Collection<Port> portsDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<Socket> socketsDeletedBy;
+    private transient Collection<Socket> socketsDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<Device> deviceDeletedBy;
+    private transient Collection<Device> deviceDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<Resource> resourceDeletedBy;
+    private transient Collection<Resource> resourceDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<Transaction> transactionsDeletedBy;
+    private transient Collection<Transaction> transactionsDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<PaymentAbstract> paymentAbstractsDeletedBy;
+    private transient Collection<PaymentAbstract> paymentAbstractsDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<PaymentMapping> paymentMappingsDeletedBy;
+    private transient Collection<PaymentMapping> paymentMappingsDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<PaymentMembershipForgiveness> paymentMembershipForgivenessesDeletedBy;
+    private transient Collection<PaymentMembershipForgiveness> paymentMembershipForgivenessesDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<RoleAssignment> roleAssignmentsDeletedBy;
+    private transient Collection<RoleAssignment> roleAssignmentsDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<RoomAccommodation> roomAccommodationsDeletedBy;
+    private transient Collection<RoomAccommodation> roomAccommodationsDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<Address> addressesDeletedBy;
+    private transient Collection<Address> addressesDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<BlockAccess> blockMembershipsDeletedBy;
+    private transient Collection<BlockAccess> blockMembershipsDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<AssociateFaculty> associateFacultiesDeletedBy;
+    private transient Collection<AssociateFaculty> associateFacultiesDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<EmailSinisAlias> emailSinisAliasDeletedBy;
+    private transient Collection<EmailSinisAlias> emailSinisAliasDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<FitnessCard> fitnessCardsDeletedBy;
+    private transient Collection<FitnessCard> fitnessCardsDeletedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletedBy")
-    private Collection<StuffAssignment> StuffAssignmentsDeletedBy;
+    private transient Collection<StuffAssignment> stuffAssignmentsDeletedBy;
 
-
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Vote> voteOnlyCreatedBy;
+    private transient Collection<Vote> voteOnlyCreatedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<Session> sessionOnlyCreatedBy;
+    private transient Collection<Session> sessionOnlyCreatedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "createdBy")
-    private Collection<GymAccessLog> gymAccessLogOnlyCreatedBy;
+    private transient Collection<GymAccessLog> gymAccessLogOnlyCreatedBy;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "identityCheckBy")
-    private Collection<Member> membersIdentityCheck;
+    private transient Collection<Member> membersIdentityCheck;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "deletionRequestBy")
-    private Collection<Member> membersDeletionRequest;
+    private transient Collection<Member> membersDeletionRequest;
 
-    @ToString.Exclude
     @OneToMany(mappedBy = "updatedBy")
-    private Collection<Semester> membersUpdatedBy;
+    private transient Collection<Semester> membersUpdatedBy;
 
 
     public Member() {
@@ -366,12 +293,10 @@ public class Member implements Identifiable, UserDetails {
     public Member(String firstName,
                   String middleName,
                   String lastName,
-                  Boolean identityCheck,
+                  boolean identityCheck,
                   Member identityCheckBy,
                   String activeEmail,
-                  String note,
-                  String birthCity,
-                  Country country
+                  String note
     ) {
         this.firstName = firstName;
         this.middleName = middleName;
@@ -380,8 +305,6 @@ public class Member implements Identifiable, UserDetails {
         this.identityCheckBy = identityCheckBy;
         this.activeEmail = activeEmail;
         this.note = note;
-        this.birthCity = birthCity;
-        this.country = country;
 
         this.createdAt = LocalDateTime.now();
     }
@@ -401,10 +324,6 @@ public class Member implements Identifiable, UserDetails {
         return this.deletionRequestAt != null || this.willBeDeleteAt != null;
     }
 
-    public boolean isIdentityCheck() {
-        return this.identityCheck;
-    }
-
     public boolean hasRole(RoleTypeEnum roleTypeEnum) {
 
         return getAuthorities().parallelStream()
@@ -418,6 +337,10 @@ public class Member implements Identifiable, UserDetails {
     }
 
     public Set<Role> getRoles() {
+
+        if (getRoleAssignments() == null) {
+            return new HashSet<>();
+        }
 
         return getRoleAssignments().stream()
                 .filter(roleAssignment -> roleAssignment.getDeletedAt() == null)
@@ -470,7 +393,6 @@ public class Member implements Identifiable, UserDetails {
             setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_REGISTRAR.getValue()));
         }
 
-        System.out.println(setSimpleGrantedAuthority);
         return setSimpleGrantedAuthority;
     }
 
@@ -507,8 +429,8 @@ public class Member implements Identifiable, UserDetails {
             throw new IllegalStateException("Invalid delete state: Either all delete fields should be null or all should have values.");
         }
 
-        if (!((identityCheck == false && identityCheckBy == null && identityCheckAt == null) ||
-                (identityCheck == true && identityCheckAt != null))) {
+        if (!((!identityCheck && identityCheckBy == null && identityCheckAt == null) ||
+                (identityCheck && identityCheckAt != null))) {
             throw new IllegalStateException("Invalid identity check state: Either all identityCheck fields should be null or all should have values.");
         }
     }

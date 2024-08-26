@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.network.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstractClasses.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
@@ -35,7 +35,7 @@ public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long
             " OR ( " +
             "  ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
             "  AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
-            "  AND ms.membershipType.membershipType = :membershipType " +
+            "  AND ms.membershipType.membershipTypeEnum = :membershipType " +
             "  AND " +
             "   (( " +
             "    pm IS  NULL " +
@@ -58,7 +58,7 @@ public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long
     )
     Iterable<Device> findValid(
             @Param("membershipType") MembershipTypeEnum membershipType,
-            @Param("blockAccessTypeEnum") BlockAccessTypeEnum BlockAccessTypeEnum,
+            @Param("blockAccessTypeEnum") BlockAccessTypeEnum blockAccessTypeEnum,
             @Param("freePreRegistration") Integer freeInternetAccessAfterPreRegistration,
             @Param("freeIdentityCheck") Integer freeInternetAccessIdentityCheck
     );
