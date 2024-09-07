@@ -26,9 +26,9 @@ public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long
             // free internet
             "WHERE " +
             "((( member.identityCheck = true AND " +
-            " (DATEDIFF(day, member.identityCheckAt, CURRENT_DATE())" +
+            " (DATEDIFF(day, member.identityCheckAt, CURRENT_TIMESTAMP)" +
             "   < :freeIdentityCheck)) " +
-            " OR (DATEDIFF(day, member.createdAt, CURRENT_DATE())" +
+            " OR (DATEDIFF(day, member.createdAt, CURRENT_TIMESTAMP)" +
             "   < :freePreRegistration)) " +
 
             // has valid membership and payment is not deleted
