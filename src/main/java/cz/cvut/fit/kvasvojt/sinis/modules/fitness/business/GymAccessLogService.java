@@ -1,13 +1,15 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.fitness.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractRecordableEntityService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.repository.GymAccessLogRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
-public class GymAccessLogService extends AbstractService<GymAccessLog> {
+public class GymAccessLogService extends AbstractRecordableEntityService<GymAccessLog> {
 
     private final GymAccessLogRepository gymAccessLogRepository;
 
@@ -18,12 +20,13 @@ public class GymAccessLogService extends AbstractService<GymAccessLog> {
 
 
     @Override
-    protected JpaRepository<GymAccessLog, Long> getRepository() {
+    protected RecordableEntityJpaRepository<GymAccessLog, Long> getRepository() {
         return this.gymAccessLogRepository;
     }
 
 
-    public Iterable<GymAccessLog> getByMemberId(Long idMember) {
-        return gymAccessLogRepository.findByMemberId(idMember);
+    public Page<GymAccessLog> getByMemberId(Long idMember, Pageable pageable) {
+        return gymAccessLogRepository.findGymAccessLogsByMemberId(idMember, pageable);
+        //     return gymAccessLogRepository.findAll(    pageable);
     }
 }

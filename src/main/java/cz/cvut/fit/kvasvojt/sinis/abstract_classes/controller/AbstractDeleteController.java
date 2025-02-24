@@ -45,7 +45,6 @@ public abstract class AbstractDeleteController<E extends RecordableDeleteEntity,
 
     @ResponseStatus(HttpStatus.OK)
     @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
-
     protected Collection<R> getAll(
             @RequestParam(required = false, defaultValue = "true", name = "isNotDeleted") boolean isNotDeleted
     ) {

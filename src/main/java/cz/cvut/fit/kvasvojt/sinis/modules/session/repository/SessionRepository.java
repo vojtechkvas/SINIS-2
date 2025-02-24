@@ -1,7 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.session.repository;
 
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.Session;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 
 @Repository
-public interface SessionRepository extends JpaRepository<Session, Long> {
+public interface SessionRepository extends RecordableEntityJpaRepository<Session, Long> {
 
     @Query("SELECT e FROM Session e WHERE  " +
             " e.device.member.idMember = :idMember "

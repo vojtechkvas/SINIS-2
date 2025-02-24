@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.session.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractRecordableEntityService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractRecordableEntityController;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.business.SessionService;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.Session;
@@ -11,6 +12,9 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Min;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -27,7 +31,7 @@ import java.util.Collection;
 
 @Tag(name = "Session")
 @RestController
-public class SessionController extends AbstractModelMapperController<Session, SessionResponseDto, SessionCreateDto> {
+public class SessionController extends AbstractRecordableEntityController<Session, SessionResponseDto, SessionCreateDto> {
 
 
     private final SessionService sessionService;
@@ -70,13 +74,16 @@ public class SessionController extends AbstractModelMapperController<Session, Se
     @Parameter(name = "sessionId", description = "session ID to filter", example = "1")
 
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    public Collection<SessionResponseDto> getAll(
+    protected Collection<SessionResponseDto> getAll(
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            Pageable pageable,
             @RequestParam(required = false) Long idMember,
             @RequestParam(required = false) Long idDevice,
             @RequestParam(defaultValue = "2000-01-01T00:00:00") LocalDateTime sessionStart,
             @RequestParam(defaultValue = "3000-01-01T00:00:00") LocalDateTime sessionStop,
             @RequestParam(required = false) String macAddress,
             @RequestParam(defaultValue = "-1") @Min(-1) int sessionId
+
     ) {
 
         Iterable<Session> sessionList = sessionService.findFiltered(
@@ -122,5 +129,10 @@ public class SessionController extends AbstractModelMapperController<Session, Se
         newSession.setDevice(sessionService.deviceMapping(newSession));
         newSession.setPort(sessionService.portMapping(newSession));
         return newSession;
+    }
+
+    @Override
+    protected AbstractRecordableEntityService<Session> getService() {
+        return sessionService;
     }
 }

@@ -1,16 +1,16 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.repository;
 
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Vote;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.DormitoryEnum;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface VoteRepository extends JpaRepository<Vote, Long> {
+public interface VoteRepository extends RecordableEntityJpaRepository<Vote, Long> {
     Iterable<Vote> findByElectionId(Long electionsId);
 
 

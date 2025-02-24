@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.session.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractRecordableEntityService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.PortService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
@@ -8,13 +9,12 @@ import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.Session;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.SessionAddress;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.repository.SessionRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
 @Service
-public class SessionService extends AbstractService<Session> {
+public class SessionService extends AbstractRecordableEntityService<Session> {
     private final SessionRepository sessionRepository;
     private final PortService portService;
     private final DeviceService deviceService;
@@ -27,7 +27,7 @@ public class SessionService extends AbstractService<Session> {
     }
 
     @Override
-    protected JpaRepository<Session, Long> getRepository() {
+    protected RecordableEntityJpaRepository<Session, Long> getRepository() {
         return this.sessionRepository;
     }
 

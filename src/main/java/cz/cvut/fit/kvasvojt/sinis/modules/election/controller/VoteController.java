@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractRecordableEntityService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractRecordableEntityController;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.CandidateService;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.ElectionService;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.VoteService;
@@ -17,8 +18,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -28,7 +34,7 @@ import java.util.Collection;
 
 @Tag(name = "Election")
 @RestController
-public class VoteController extends AbstractModelMapperController<Vote, VoteResponseDto, VoteCreateDto> {
+public class VoteController extends AbstractRecordableEntityController<Vote, VoteResponseDto, VoteCreateDto> {
 
     private final VoteService voteService;
     private final MemberService memberService;
@@ -41,6 +47,18 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
         this.memberService = memberService;
         this.electionService = electionService;
         this.candidateService = candidateService;
+    }
+
+
+    @Operation(summary = "Get all votes", description = "This endpoint will return all votes.")
+    @ResponseStatus(HttpStatus.OK)
+    @GetMapping(value = "/votes")
+    @PreAuthorize("@myAuthorization.isGodAdmin(authentication)")
+    protected ResponseEntity<Page<VoteResponseDto>> getAll(
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            Pageable pageable
+    ) {
+        return ResponseEntity.ok((voteService.getAll(pageable).map(this::convertToDto)));
     }
 
     @Operation(summary = "Get all votes related to election", description = "This endpoint return votes related to election. Endpoint can filter out deleted votes.")
@@ -91,6 +109,11 @@ public class VoteController extends AbstractModelMapperController<Vote, VoteResp
         newVote.setCreatedBy(loginMember);
 
         return newVote;
+    }
+
+    @Override
+    protected AbstractRecordableEntityService<Vote> getService() {
+        return voteService;
     }
 
     @Override

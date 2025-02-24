@@ -1,8 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.election.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractRecordableEntityService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MemberDoesNotHaveValidMembershipException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.exception.MaximumVotesPerUserExceeded;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.exception.MemberCannotVoteException;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Candidate;
@@ -13,7 +14,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.election.repository.VoteRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.DormitoryEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,7 +22,7 @@ import java.util.List;
 
 
 @Service
-public class VoteService extends AbstractService<Vote> {
+public class VoteService extends AbstractRecordableEntityService<Vote> {
     private final VoteRepository voteRepository;
     private final CandidateService candidateService;
     private final MembershipTypeService membershipTypeService;
@@ -34,10 +34,9 @@ public class VoteService extends AbstractService<Vote> {
     }
 
     @Override
-    protected JpaRepository<Vote, Long> getRepository() {
+    protected RecordableEntityJpaRepository<Vote, Long> getRepository() {
         return this.voteRepository;
     }
-
 
     public Iterable<Vote> getByElectionId(Long electionsId) {
         return voteRepository.findByElectionId(electionsId);
