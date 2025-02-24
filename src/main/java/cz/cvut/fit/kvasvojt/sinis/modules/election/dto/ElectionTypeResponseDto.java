@@ -16,4 +16,7 @@ public class ElectionTypeResponseDto {
     @Schema(example = "5.0")
     private Double minPercentage;
 
+    @Schema(example = "1")
+    private Double maxVotesPerUser;
+
 }

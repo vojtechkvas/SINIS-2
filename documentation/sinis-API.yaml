@@ -3588,7 +3588,7 @@ paths:
               schema:
                 type: string
                 example:
-                  message: Entity with id = 520 not found.
+                  message: Entity with id = 1 not found.
           description: Not Found
         "409":
           content:
@@ -6147,6 +6147,10 @@ components:
         description:
           type: string
           example: Election of sinkuleho representative
+        maxVotesPerUser:
+          type: number
+          format: double
+          example: 1
         minPercentage:
           type: number
           format: double
@@ -6210,33 +6214,33 @@ components:
     FacultyCreateDto:
       type: object
       properties:
-        faculty:
-          type: string
-          example: "FIT {{randomChars}}"
-        facultyEn:
-          type: string
-          example: "FIT {{randomChars}}"
         idUniversity:
           type: integer
           format: int64
           example: 1
+        name:
+          type: string
+          example: "FIT {{randomChars}}"
+        nameEn:
+          type: string
+          example: "FIT {{randomChars}}"
       required:
-        - faculty
-        - facultyEn
         - idUniversity
+        - name
+        - nameEn
     FacultyResponseDto:
       type: object
       properties:
-        faculty:
-          type: string
-          example: "CVUT {{$randomCity}}"
-        facultyEn:
-          type: string
-          example: "CVUT {{$randomCity}}"
         idFaculty:
           type: integer
           format: int64
           example: 51
+        name:
+          type: string
+          example: "CVUT {{$randomCity}}"
+        nameEn:
+          type: string
+          example: "CVUT {{$randomCity}}"
         university:
           $ref: '#/components/schemas/UniversityResponseDto'
     FitnessCardCreateDto:
@@ -6687,7 +6691,7 @@ components:
           example: Členství v klubu Sincoolka. Možnost volit a být volen do Představenstva.
             Možnost půjčovat si majetek klubu k tomu určený. Připojení do akademické
             sítě. Možnost využití kolejní tiskárny.
-        membershipType:
+        membershipTypeEnum:
           type: string
           enum:
             - SPORTS_MEMBERSHIP
@@ -6705,7 +6709,7 @@ components:
           example: Členství v klubu Sincoolka. Možnost volit a být volen do Představenstva.
             Možnost půjčovat si majetek klubu k tomu určený. Připojení do akademické
             sítě. Možnost využití kolejní tiskárny.
-        membershipType:
+        membershipTypeEnum:
           type: string
           enum:
             - SPORTS_MEMBERSHIP
@@ -6717,7 +6721,7 @@ components:
           example: 1000
       required:
         - description
-        - membershipType
+        - membershipTypeEnum
     MembershipWithoutPaymentMembershipForgivenessResponseDto:
       type: object
       properties:
@@ -7743,19 +7747,19 @@ components:
     UniversityCreateDto:
       type: object
       properties:
-        university:
+        name:
           type: string
           example: "CVUT {{countryShort3Chars}}"
           maxLength: 256
           minLength: 0
-        universityEn:
+        nameEn:
           type: string
           example: "CVUT {{countryShort3Chars}}"
           maxLength: 256
           minLength: 0
       required:
-        - university
-        - universityEn
+        - name
+        - nameEn
     UniversityResponseDto:
       type: object
       properties:
@@ -7763,15 +7767,15 @@ components:
           type: integer
           format: int64
           example: 66
-        university:
+        name:
           type: string
           example: "CVUT {{$randomCity}}"
-        universityEn:
+        nameEn:
           type: string
           example: "CVUT {{$randomCity}}"
       required:
-        - university
-        - universityEn
+        - name
+        - nameEn
     VoteCreateDto:
       type: object
       properties:

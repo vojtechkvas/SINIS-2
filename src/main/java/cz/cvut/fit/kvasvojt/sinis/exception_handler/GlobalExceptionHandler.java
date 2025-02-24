@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.*;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.exception.CandidateDoesNotHaveOfflineVotesException;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.exception.FileStorageException;
+import cz.cvut.fit.kvasvojt.sinis.modules.election.business.exception.MaximumVotesPerUserExceeded;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.exception.MemberCannotVoteException;
 import cz.cvut.fit.kvasvojt.sinis.modules.email_sinis_alias.business.exception.MemberNeedsActiveEmailAliasException;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.exception.MemberCannotCheckIdentityException;
@@ -78,7 +79,7 @@ public class GlobalExceptionHandler {
     }
 
 
-    @ExceptionHandler({MemberDoesNotHaveValidMembershipException.class, MemberCannotCheckIdentityException.class, CannotUpdateCreditCardPaymentException.class, MemberNeedsActiveEmailAliasException.class, NumberOfActiveDevicesExceededException.class, CandidateDoesNotHaveOfflineVotesException.class, FileStorageException.class, MemberCannotVoteException.class, EntityAlreadyAssignedException.class, EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class, PriceForPrinterResourceHasGapException.class, PrinterTransactionBalanceException.class, NumberOfStuffAssigmentExceededMaximumException.class, EntityAlreadyCreatedException.class, IllegalArgumentException.class, PaymentMappingException.class})
+    @ExceptionHandler({MaximumVotesPerUserExceeded.class, MemberDoesNotHaveValidMembershipException.class, MemberCannotCheckIdentityException.class, CannotUpdateCreditCardPaymentException.class, MemberNeedsActiveEmailAliasException.class, NumberOfActiveDevicesExceededException.class, CandidateDoesNotHaveOfflineVotesException.class, FileStorageException.class, MemberCannotVoteException.class, EntityAlreadyAssignedException.class, EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class, PriceForPrinterResourceHasGapException.class, PrinterTransactionBalanceException.class, NumberOfStuffAssigmentExceededMaximumException.class, EntityAlreadyCreatedException.class, IllegalArgumentException.class, PaymentMappingException.class})
     @ResponseStatus(HttpStatus.CONFLICT)
     public Map<String, Object> handleEntityAlreadyDeletedException(Exception ex) {
         Map<String, Object> response = new HashMap<>();

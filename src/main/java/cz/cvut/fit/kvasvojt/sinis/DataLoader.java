@@ -801,9 +801,9 @@ public class DataLoader implements CommandLineRunner {
     public void electionType() {
         List<ElectionType> electionTypeList = new ArrayList<>();
 
-        electionTypeList.add(new ElectionType(ElectionTypeEnum.DEJVICKA_REPRESENTATIVE, "Election of dejvicka representative", 5.0));
-        electionTypeList.add(new ElectionType(ElectionTypeEnum.SINKULEHO_REPRESENTATIVE, "Election of sinkuleho representative", 5.0));
-        electionTypeList.add(new ElectionType(ElectionTypeEnum.SINCOOLKA_COUNCIL, "Election of sincoolka council", 5.0));
+        electionTypeList.add(new ElectionType(ElectionTypeEnum.DEJVICKA_REPRESENTATIVE, "Election of dejvicka representative", 5.0, 1));
+        electionTypeList.add(new ElectionType(ElectionTypeEnum.SINKULEHO_REPRESENTATIVE, "Election of sinkuleho representative", 5.0, 1));
+        electionTypeList.add(new ElectionType(ElectionTypeEnum.SINCOOLKA_COUNCIL, "Election of sincoolka council", 5.0, 5));
 
 
         try {

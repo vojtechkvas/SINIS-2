@@ -3,8 +3,10 @@ package cz.cvut.fit.kvasvojt.sinis.modules.election.business;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MemberDoesNotHaveValidMembershipException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.modules.election.business.exception.MaximumVotesPerUserExceeded;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.business.exception.MemberCannotVoteException;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Candidate;
+import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Election;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.Vote;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.enums.ElectionTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.repository.VoteRepository;
@@ -13,9 +15,9 @@ import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.MembershipTypeService
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 
@@ -86,29 +88,32 @@ public class VoteService extends AbstractService<Vote> {
         return voteRepository.isValidVoter(e.getMember());
     }
 
-
+    @Transactional
     public void addOnlineVotes(List<Long> candidates) {
 
         if (candidates.isEmpty()) {
             return;
         }
 
-        List<Candidate> candidatesList = new ArrayList<>();
+
+        Election election = candidateService.getNotDeletedEntityById(candidates.getFirst()).getElection();
+        Long electionId = election.getIdElection();
+
+        if (candidates.size() > election.getElectionType().getMaxVotesPerUser()) {
+            throw new MaximumVotesPerUserExceeded("Maximum vote count per user exceeded. Allowed " + election.getElectionType().getMaxVotesPerUser() + ", given " + candidates.size());
+        }
 
 
-        Long electionId = candidateService.getNotDeletedEntityById(candidates.getFirst()).getElection().getIdElection();
         for (Long candidateId : candidates) {
 
-            Candidate candidate = (candidateService.getNotDeletedEntityById(candidateId)
-            );
+            Candidate candidate = (candidateService.getNotDeletedEntityById(candidateId));
 
             if (!electionId.equals(candidate.getElection().getIdElection())) {
                 throw new MemberCannotVoteException("Candidates do not belong into same elections. Problem with candidates " + candidates.getFirst() + " and " + candidateId);
             }
 
-            candidatesList.add(candidate);
+            candidateService.addVoteTo(candidate);
         }
 
-        candidatesList.forEach(Candidate::addVote);
     }
 }

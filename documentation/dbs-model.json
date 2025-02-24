@@ -718,13 +718,20 @@
           "unique": false,
           "nullable": false,
           "type": "double"
+        },
+        {
+          "name": "max_votes_per_user",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
         }
       ],
       "transform": {
         "x": 1046.5635538540455,
         "y": 851.6006208138751,
         "width": 222.20788458012612,
-        "height": 75.08334350585938
+        "height": 102.53334045410156
       }
     },
     {
@@ -804,14 +811,14 @@
       "parent": null,
       "attr": [
         {
-          "name": "faculty_en",
+          "name": "name",
           "primary": false,
           "unique": false,
           "nullable": false,
           "type": "varchar(60)"
         },
         {
-          "name": "faculty",
+          "name": "name_en",
           "primary": false,
           "unique": false,
           "nullable": false,
@@ -2286,14 +2293,14 @@
       "parent": null,
       "attr": [
         {
-          "name": "university",
+          "name": "name",
           "primary": false,
           "unique": true,
           "nullable": false,
           "type": "varchar(10)"
         },
         {
-          "name": "university_en",
+          "name": "name_en",
           "primary": false,
           "unique": true,
           "nullable": false,
