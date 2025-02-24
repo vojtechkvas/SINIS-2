@@ -50,8 +50,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -179,8 +179,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "delete_at",
@@ -247,8 +247,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "delete_at",
@@ -308,8 +308,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -362,8 +362,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -552,8 +552,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "delete_at",
@@ -662,8 +662,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -763,8 +763,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -854,8 +854,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -929,8 +929,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -990,7 +990,7 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
+          "nullable": true,
           "type": "varchar(128)"
         },
         {
@@ -1070,8 +1070,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -1117,7 +1117,7 @@
           "name": "middle_name",
           "primary": false,
           "unique": false,
-          "nullable": false,
+          "nullable": true,
           "type": "varchar(30)"
         },
         {
@@ -1180,8 +1180,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deletion_request_at",
@@ -1300,8 +1300,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -1361,8 +1361,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "delete_at",
@@ -1415,8 +1415,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "delete_at",
@@ -1476,8 +1476,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "delete_at",
@@ -1537,8 +1537,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "delete_at",
@@ -1638,8 +1638,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -1697,8 +1697,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "created_at",
@@ -1817,8 +1817,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -1967,8 +1967,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         }
       ],
       "transform": {
@@ -2040,8 +2040,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "delete_at",
@@ -2113,8 +2113,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "created_at",
@@ -2188,8 +2188,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "delete_at",
@@ -2256,8 +2256,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         },
         {
           "name": "deleted_at",
@@ -2343,8 +2343,8 @@
           "name": "created_comment",
           "primary": false,
           "unique": false,
-          "nullable": false,
-          "type": null
+          "nullable": true,
+          "type": "varchar(128)"
         }
       ],
       "transform": {

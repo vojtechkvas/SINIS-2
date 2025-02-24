@@ -88,7 +88,7 @@ public class Member implements Identifiable, UserDetails {
     @Column(name = "first_name", nullable = false, length = 256)
     private String firstName;
 
-    @Column(name = "middle_name", nullable = false, length = 256)
+    @Column(name = "middle_name", length = 256)
     private String middleName;
 
     @Column(name = "last_name", nullable = false, length = 256)

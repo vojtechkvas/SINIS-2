@@ -12,7 +12,6 @@ public class MemberCreateDto {
     private String firstName;
 
     @Schema(example = "Petrolijevic")
-    @NotBlank(message = "Middle name cannot be blank")
     @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String middleName;
 

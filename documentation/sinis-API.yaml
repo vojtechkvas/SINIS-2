@@ -5250,7 +5250,6 @@ components:
       required:
         - city
         - countryShort
-        - createdComment
         - idMember
         - street
     AddressResponseDto:
@@ -5307,7 +5306,6 @@ components:
           format: int64
           example: 7227
       required:
-        - createdComment
         - idFaculty
         - idMember
     AssociateFacultyResponseDto:
@@ -5387,7 +5385,6 @@ components:
           example: 1
       required:
         - bankTransactionId
-        - createdComment
         - sum
         - transactionInfoJson
     BankTransferResponseDto:
@@ -5466,7 +5463,6 @@ components:
           minLength: 0
       required:
         - blockedEnd
-        - createdComment
         - idMember
     BlockAccessResponseDto:
       type: object
@@ -5527,7 +5523,6 @@ components:
           minLength: 0
       required:
         - blockedEnd
-        - createdComment
         - idDevice
         - messageForBlockMember
     BlockDeviceResponseDto:
@@ -5581,7 +5576,6 @@ components:
           format: int64
           example: 7227
       required:
-        - createdComment
         - file
         - idElection
         - idMember
@@ -5674,7 +5668,6 @@ components:
           format: int64
           example: 7227
       required:
-        - createdComment
         - idElection
         - idMember
     CommissarResponseDto:
@@ -5768,7 +5761,6 @@ components:
           format: int32
           example: 1500
       required:
-        - createdComment
         - mappedTo
         - merchantId
         - orderId
@@ -5942,7 +5934,6 @@ components:
             - MOBILE_ANDROID
           example: NOTEBOOK
       required:
-        - createdComment
         - description
         - idMember
         - macAddress
@@ -6071,7 +6062,6 @@ components:
       required:
         - candidateStart
         - candidateStop
-        - createdComment
         - description
         - electionStart
         - electionStop
@@ -6180,7 +6170,6 @@ components:
           format: int64
           example: 7227
       required:
-        - createdComment
         - email
         - idMember
     EmailSinisAliasResponseDto:
@@ -6262,7 +6251,6 @@ components:
           example: 7227
       required:
         - cardPrint
-        - createdComment
         - idMember
     FitnessCardResponseDto:
       type: object
@@ -6317,7 +6305,6 @@ components:
           example: GYM
       required:
         - cardPrint
-        - createdComment
         - entryAt
         - reader
     GymAccessLogResponseDto:
@@ -6442,7 +6429,6 @@ components:
             - ENG
           example: CZ
       required:
-        - createdComment
         - idMember
     LanguageResponseDto:
       type: object
@@ -6596,7 +6582,6 @@ components:
         - firstName
         - identityCheck
         - lastName
-        - middleName
         - note
         - password
     MemberResponseDto:
@@ -6752,7 +6737,6 @@ components:
           format: int32
           example: 1
       required:
-        - createdComment
         - idCandidate
         - priorityForResultOrder
         - voteCounter
@@ -6823,7 +6807,6 @@ components:
               - SPORTS_MEMBERSHIP
               - BASIC_MEMBERSHIP
       required:
-        - createdComment
         - idMember
         - idPayment
         - idSemester
@@ -6883,7 +6866,6 @@ components:
             - BASIC_MEMBERSHIP
           example: SPORTS_MEMBERSHIP
       required:
-        - createdComment
         - idMember
         - idSemester
         - membershipType
@@ -6961,7 +6943,6 @@ components:
           maxLength: 256
           minLength: 0
       required:
-        - createdComment
         - idSocket
         - idSwitch
         - name
@@ -7105,7 +7086,6 @@ components:
             - YELLOW
           example: CYAN
       required:
-        - createdComment
         - priceBegin
         - priceEnd
         - type
@@ -7189,7 +7169,6 @@ components:
             - ROLE_REGISTRAR
           example: ROLE_NET_ADMIN
       required:
-        - createdComment
         - idMember
         - role
     RoleAssignmentResponseDto:
@@ -7257,7 +7236,6 @@ components:
           format: int64
           example: 5
       required:
-        - createdComment
         - idMember
         - idRoom
     RoomAccommodationResponseDto:
@@ -7494,7 +7472,6 @@ components:
           maxLength: 256
           minLength: 0
       required:
-        - createdComment
         - sessionId
         - sessionStart
         - sessionStop
@@ -7554,7 +7531,6 @@ components:
           maxLength: 256
           minLength: 0
       required:
-        - createdComment
         - idRoom
         - name
     SocketResponseDto:
@@ -7603,7 +7579,6 @@ components:
             - CUP
           example: CUP
       required:
-        - createdComment
         - idMember
         - stuff
     StuffAssignmentResponseDto:
@@ -7658,7 +7633,6 @@ components:
           maxLength: 256
           minLength: 0
       required:
-        - createdComment
         - name
     SwitchResponseDto:
       type: object
@@ -7708,7 +7682,6 @@ components:
           example: 7227
       required:
         - bonusCredit
-        - createdComment
         - credit
         - idMember
     TransactionResponseDto:
@@ -7801,7 +7774,6 @@ components:
           format: int64
           example: 41
       required:
-        - createdComment
         - idMember
     VoteResponseDto:
       type: object

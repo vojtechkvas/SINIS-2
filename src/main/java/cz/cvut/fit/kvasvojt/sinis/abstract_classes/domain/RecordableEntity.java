@@ -20,7 +20,7 @@ public abstract class RecordableEntity implements Identifiable {
     @JoinColumn(name = "created_by", referencedColumnName = "id_member")
     protected Member createdBy;
 
-    @Column(name = "created_comment", nullable = false, length = 256, updatable = false)
+    @Column(name = "created_comment", length = 256, updatable = false)
     protected String createdComment;
 
 
