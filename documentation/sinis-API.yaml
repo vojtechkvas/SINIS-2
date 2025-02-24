@@ -31,6 +31,33 @@ tags:
   - description: Groups all endpoints that are related to election.
     name: Election
 paths:
+  /:
+    get:
+      description: Get all items by paging.
+      operationId: getAll_26_1
+      parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageSessionResponseDto'
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+      security:
+        - bearerAuth: [ ]
+        - bearerAuth: [ ]
+      summary: Get all items by paging
+      tags:
+        - Session
   /addresses:
     post:
       description: Create address and add it to member.
@@ -239,7 +266,7 @@ paths:
     get:
       description: This endpoint return bank transfers. Endpoint can filter out deleted
         bank transfers.
-      operationId: getAll_24
+      operationId: getAll_25
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -473,7 +500,7 @@ paths:
     get:
       description: This endpoint return block devices. Endpoint can filter out deleted
         block devices.
-      operationId: getAll_23
+      operationId: getAll_24
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -908,7 +935,7 @@ paths:
   /countries:
     get:
       description: Get all countries for address creation and birth country.
-      operationId: getAll_22
+      operationId: getAll_23
       responses:
         "200":
           content:
@@ -966,7 +993,7 @@ paths:
     get:
       description: This endpoint return credit card payments. Endpoint can filter
         out deleted credit card payments.
-      operationId: getAll_21
+      operationId: getAll_22
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -1344,7 +1371,7 @@ paths:
   /election-types:
     get:
       description: This endpoint return result related to election.
-      operationId: getAll_20
+      operationId: getAll_21
       responses:
         "200":
           content:
@@ -1364,7 +1391,7 @@ paths:
   /elections:
     get:
       description: This endpoint return all elections.
-      operationId: getAll_19
+      operationId: getAll_20
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -1813,7 +1840,7 @@ paths:
   /faculties:
     get:
       description: Get all faculties.
-      operationId: getAll_18
+      operationId: getAll_19
       responses:
         "200":
           content:
@@ -2036,15 +2063,19 @@ paths:
   /gym-access-logs:
     get:
       description: This endpoint will return all gym access logs.
-      operationId: getAll_17
+      operationId: getAll_18
+      parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
       responses:
         "200":
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/GymAccessLogResponseDto'
+                $ref: '#/components/schemas/PageGymAccessLogResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -2091,7 +2122,7 @@ paths:
   /ip-addresses:
     get:
       description: "Get all ip address, possibly link to device"
-      operationId: getAll_16
+      operationId: getAll_17
       responses:
         "200":
           content:
@@ -2289,7 +2320,7 @@ paths:
     get:
       description: This endpoint return all members. Endpoint can filter out deleted
         members and members without identity check.
-      operationId: getAll_14
+      operationId: getAll_15
       parameters:
         - description: Flag for filtering members by identity check
           example: false
@@ -2805,14 +2836,17 @@ paths:
           schema:
             type: integer
             format: int64
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
       responses:
         "200":
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/GymAccessLogResponseDto'
+                $ref: '#/components/schemas/PageGymAccessLogResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -2969,7 +3003,7 @@ paths:
     get:
       description: This endpoint return payment membership forgivenesses related to
         member. Endpoint can filter out deleted payment membership forgivenesses.
-      operationId: getAll_15
+      operationId: getAll_16
       parameters:
         - description: The id of the Member
           example: "{{idMember}}"
@@ -3232,7 +3266,7 @@ paths:
   /membership-types:
     get:
       description: This endpoint return all membership types.
-      operationId: getAll_13
+      operationId: getAll_14
       responses:
         "200":
           content:
@@ -3282,7 +3316,7 @@ paths:
     get:
       description: This endpoint return memberships. Endpoint can filter out deleted
         memberships.
-      operationId: getAll_12
+      operationId: getAll_13
       responses:
         "200":
           content:
@@ -3466,7 +3500,7 @@ paths:
     get:
       description: This endpoint return all payment mappings. Endpoint can filter
         out deleted payment mappings.
-      operationId: getAll_11
+      operationId: getAll_12
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -3588,7 +3622,7 @@ paths:
               schema:
                 type: string
                 example:
-                  message: Entity with id = 1 not found.
+                  message: Entity with id = 520 not found.
           description: Not Found
         "409":
           content:
@@ -3709,7 +3743,7 @@ paths:
     get:
       description: This endpoint return payments. Endpoint can filter out deleted
         payments.
-      operationId: getAll_10
+      operationId: getAll_11
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -3799,7 +3833,7 @@ paths:
   /ports:
     get:
       description: This endpoint return all ports.
-      operationId: getAll_9
+      operationId: getAll_10
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -3940,7 +3974,7 @@ paths:
     get:
       description: This endpoint return printer resources related to member. Endpoint
         can filter out deleted printer resources.
-      operationId: getAll_8
+      operationId: getAll_9
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -4224,7 +4258,7 @@ paths:
     get:
       description: "This endpoint return all roles, which can be possibly link to\
         \ member."
-      operationId: getAll_7
+      operationId: getAll_8
       responses:
         "200":
           content:
@@ -4355,7 +4389,7 @@ paths:
     get:
       description: "This endpoint return all rooms, which can be possibly link to\
         \ member."
-      operationId: getAll_6
+      operationId: getAll_7
       responses:
         "200":
           content:
@@ -4371,7 +4405,7 @@ paths:
   /semesters:
     get:
       description: This endpoint return all semesters.
-      operationId: getAll_5
+      operationId: getAll_6
       responses:
         "200":
           content:
@@ -4495,8 +4529,13 @@ paths:
   /sessions:
     get:
       description: This endpoint return all sessions.
-      operationId: getAll_4
+      operationId: getAll_5
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member to filter
           example: "{{idMember}}"
           in: query
@@ -4600,7 +4639,7 @@ paths:
   /sockets:
     get:
       description: This endpoint return all sockets.
-      operationId: getAll_3
+      operationId: getAll_4
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -4740,7 +4779,7 @@ paths:
   /stuff:
     get:
       description: This endpoint returns all stuff.
-      operationId: getAll_2
+      operationId: getAll_3
       responses:
         "200":
           content:
@@ -4870,7 +4909,7 @@ paths:
   /switches:
     get:
       description: This endpoint return all switches.
-      operationId: getAll_1
+      operationId: getAll_2
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -5111,7 +5150,7 @@ paths:
   /universities:
     get:
       description: Get all universities.
-      operationId: getAll
+      operationId: getAll_1
       responses:
         "200":
           content:
@@ -5166,6 +5205,31 @@ paths:
       tags:
         - Member
   /votes:
+    get:
+      description: This endpoint will return all votes.
+      operationId: getAll
+      parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageVoteResponseDto'
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+      security:
+        - bearerAuth: [ ]
+      summary: Get all votes
+      tags:
+        - Election
     post:
       description: "Create vote and link it to member. For offline vote leave candidate\
         \ empty, for online leave election empty."
@@ -6138,8 +6202,8 @@ components:
           type: string
           example: Election of sinkuleho representative
         maxVotesPerUser:
-          type: number
-          format: double
+          type: integer
+          format: int32
           example: 1
         minPercentage:
           type: number
@@ -6773,6 +6837,143 @@ components:
           type: integer
           format: int32
           example: 1
+    PageGymAccessLogResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/GymAccessLogResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageSessionResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/SessionResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageVoteResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/VoteResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    Pageable:
+      type: object
+      properties:
+        page:
+          type: integer
+          format: int32
+          minimum: 0
+        size:
+          type: integer
+          format: int32
+          minimum: 1
+        sort:
+          type: array
+          items:
+            type: string
+    PageableObject:
+      type: object
+      properties:
+        offset:
+          type: integer
+          format: int64
+        pageNumber:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        paged:
+          type: boolean
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        unpaged:
+          type: boolean
     PaymentMappingCreateDto:
       type: object
       properties:
@@ -7561,6 +7762,19 @@ components:
           example: johnpaul.name
         room:
           $ref: '#/components/schemas/RoomResponseDto'
+    SortObject:
+      type: object
+      properties:
+        ascending:
+          type: boolean
+        direction:
+          type: string
+        ignoreCase:
+          type: boolean
+        nullHandling:
+          type: string
+        property:
+          type: string
     StuffAssignmentCreateDto:
       type: object
       properties:
