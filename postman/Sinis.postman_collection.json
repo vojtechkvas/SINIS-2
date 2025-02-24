@@ -1,10 +1,10 @@
 {
 	"info": {
-		"_postman_id": "2ccc7780-e63f-41aa-95d5-539c831a6018",
+		"_postman_id": "6fa57b15-bfcb-4197-86ef-5290d6bf7ca8",
 		"name": "Sinis",
 		"description": "Dokumentation for API endpoints for sinis\n\nContact Support:\n Name: Vojtech Kvas\n Email: kvasvojt@cvut.cz",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "34796492"
+		"_exporter_id": "25077741"
 	},
 	"item": [
 		{
@@ -30643,17 +30643,20 @@
 									"    {",
 									"        \"type\": \"DEJVICKA_REPRESENTATIVE\",",
 									"        \"description\": \"Election of dejvicka representative\",",
-									"        \"minPercentage\": 5.0",
+									"        \"minPercentage\": 5.0,",
+									"        \"maxVotesPerUser\": 1",
 									"    },",
 									"    {",
 									"        \"type\": \"SINKULEHO_REPRESENTATIVE\",",
 									"        \"description\": \"Election of sinkuleho representative\",",
-									"        \"minPercentage\": 5.0",
+									"        \"minPercentage\": 5.0,",
+									"        \"maxVotesPerUser\": 1",
 									"    },",
 									"    {",
 									"        \"type\": \"SINCOOLKA_COUNCIL\",",
 									"        \"description\": \"Election of sincoolka council\",",
-									"        \"minPercentage\": 5.0",
+									"        \"minPercentage\": 5.0,",
+									"        \"maxVotesPerUser\": 5",
 									"    }",
 									"]",
 									"",
