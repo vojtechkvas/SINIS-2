@@ -19,6 +19,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -29,7 +30,6 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -74,8 +74,13 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #idMember)")
-    public Collection<FitnessCardResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return super.getAllByMemberId(idMember, isNotDeleted);
+    public ResponseEntity<Page<FitnessCardResponseDto>> getAllByMemberId(
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            Pageable pageable,
+            @PathVariable Long idMember,
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+
+        return super.getAllByMemberId(pageable, idMember, isNotDeleted);
     }
 
     @Operation(summary = "Create fitness card", description = "Create fitness card and add it to member.")

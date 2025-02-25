@@ -140,8 +140,8 @@ public class MemberService extends AbstractService<Member> {
 
     private boolean hasMemberAllRequiredFieldsFilledOut(Member member) {
 
-        Iterable<Address> addressList = addressService.getByMemberId(member.getIdMember(), false);
-        Iterable<RoomAccommodation> roomAccommodationList = roomAccommodationService.getByMemberId(member.getIdMember(), false);
+        Iterable<Address> addressList = addressService.getByMemberId(member.getIdMember());
+        Iterable<RoomAccommodation> roomAccommodationList = roomAccommodationService.getByMemberId(member.getIdMember());
 
         return addressList != null && addressList.iterator().hasNext() &&
                 roomAccommodationList != null && roomAccommodationList.iterator().hasNext();

@@ -18,6 +18,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -68,9 +69,15 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember)")
-    public Collection<DeviceResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return super.getAllByMemberId(idMember, isNotDeleted);
+    public ResponseEntity<Page<DeviceResponseDto>> getAllByMemberId(
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            Pageable pageable,
+            @PathVariable Long idMember,
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
+
+        return super.getAllByMemberId(pageable, idMember, isNotDeleted);
     }
+
 
     @Operation(
             summary = "Create devices",
