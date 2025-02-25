@@ -1,6 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -29,14 +31,14 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
             "AND e.deletionRequestAt IS NOT NULL  " +
             "AND e.willBeDeleteAt IS NOT NULL "
     )
-    Iterable<Member> findAllMembersIdentityCheckAndDeleted(boolean isIdentityCheck);
+    Page<Member> findAllMembersIdentityCheckAndDeleted(Pageable pageable, boolean isIdentityCheck);
 
     @Query("SELECT e FROM Member e WHERE  " +
             " e.identityCheck = :isIdentityCheck " +
             "AND e.deletionRequestAt IS  NULL  " +
             "AND e.willBeDeleteAt IS NULL "
     )
-    Iterable<Member> findAllMembersIdentityCheckAndNotDeleted(boolean isIdentityCheck);
+    Page<Member> findAllMembersIdentityCheckAndNotDeleted(Pageable pageable, boolean isIdentityCheck);
 
     Optional<Member> findByIdAndDeletionRequestAtIsNull(Long idMember);
 

@@ -15,6 +15,10 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -25,7 +29,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
-import java.util.Collection;
 
 @Tag(name = "Member")
 @RestController
@@ -50,7 +53,9 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members")
     @PreAuthorize("@memberAuthorization.canSeeAllMembersAndTheirMemberships(authentication)")
-    public Collection<MemberResponseDto> getAll(
+    public ResponseEntity<Page<MemberResponseDto>> getAll(
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            Pageable pageable,
 
             @Parameter(description = "Flag for filtering members by identity check", example = "false")
             @RequestParam(required = false, defaultValue = "true", name = "isIdentityCheck") boolean isIdentityCheck,
@@ -58,7 +63,10 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
             @Parameter(description = "Flag for filtering members by deletion request", example = "false")
             @RequestParam(required = false, defaultValue = "false", name = "isDeletionRequested") boolean isDeletionRequested
     ) {
-        return convertManyToDTO(memberService.getAllMembersIdentityCheckAndDeletionCheck(isIdentityCheck, isDeletionRequested));
+        Page<Member> itemPage = memberService.getAllMembersIdentityCheckAndDeletionCheck(pageable, isIdentityCheck, isDeletionRequested);
+        Page<MemberResponseDto> itemDTOPage = itemPage.map(this::convertToDto);
+        return ResponseEntity.ok(itemDTOPage);
+
     }
 
     @Operation(

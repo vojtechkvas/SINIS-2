@@ -10,6 +10,8 @@ import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Address;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.RoomAccommodation;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.MemberRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -54,11 +56,11 @@ public class MemberService extends AbstractService<Member> {
     }
 
 
-    public Iterable<Member> getAllMembersIdentityCheckAndDeletionCheck(boolean isIdentityCheck, boolean isDeletionRequested) {
+    public Page<Member> getAllMembersIdentityCheckAndDeletionCheck(Pageable pageable, boolean isIdentityCheck, boolean isDeletionRequested) {
         if (isDeletionRequested) {
-            return memberRepository.findAllMembersIdentityCheckAndDeleted(isIdentityCheck);
+            return memberRepository.findAllMembersIdentityCheckAndDeleted(    pageable,isIdentityCheck);
         } else {
-            return memberRepository.findAllMembersIdentityCheckAndNotDeleted(isIdentityCheck);
+            return memberRepository.findAllMembersIdentityCheckAndNotDeleted(    pageable,isIdentityCheck);
 
         }
     }
