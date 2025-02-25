@@ -58,7 +58,7 @@ public class VoteController extends AbstractRecordableEntityController<Vote, Vot
             @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
             Pageable pageable
     ) {
-        return ResponseEntity.ok((voteService.getAll(pageable).map(this::convertToDto)));
+        return super.getAll(pageable);
     }
 
     @Operation(summary = "Get all votes related to election", description = "This endpoint return votes related to election. Endpoint can filter out deleted votes.")

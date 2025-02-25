@@ -50,7 +50,7 @@ public class GymAccessLogController extends AbstractRecordableEntityController<G
             Pageable pageable
 
     ) {
-        return ResponseEntity.ok((gymAccessLogService.getAll(pageable).map(this::convertToDto)));
+        return super.getAll(pageable);
     }
 
     @Operation(summary = "Get all gym access logs related to member", description = "This endpoint will return all gym access logs related to member.")
