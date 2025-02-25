@@ -268,6 +268,11 @@ paths:
         bank transfers.
       operationId: getAll_25
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
@@ -280,9 +285,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/BankTransferResponseDto'
+                $ref: '#/components/schemas/PageBankTransferResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -502,6 +505,11 @@ paths:
         block devices.
       operationId: getAll_24
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
@@ -514,9 +522,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/BlockDeviceResponseDto'
+                $ref: '#/components/schemas/PageBlockDeviceResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -995,22 +1001,24 @@ paths:
         out deleted credit card payments.
       operationId: getAll_22
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: false
+          required: true
           schema:
             type: boolean
-            default: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/CreditCardResponseDto'
+                $ref: '#/components/schemas/PageCreditCardResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -1185,6 +1193,11 @@ paths:
       description: This endpoint return devices. Endpoint can filter out invalid devices.
       operationId: getValid
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if invalid devices should be filtered out
           example: false
           in: query
@@ -1326,6 +1339,11 @@ paths:
         can filter out deleted block devices.
       operationId: getAllByMemberId_15
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Device
           example: "{{idDevice}}"
           in: path
@@ -1347,9 +1365,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/BlockDeviceResponseDto'
+                $ref: '#/components/schemas/PageBlockDeviceResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -1393,22 +1409,24 @@ paths:
       description: This endpoint return all elections.
       operationId: getAll_20
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: false
+          required: true
           schema:
             type: boolean
-            default: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/ElectionResponseDto'
+                $ref: '#/components/schemas/PageElectionResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -1909,6 +1927,11 @@ paths:
         invalid card and display all valid cards.
       operationId: getAllFormatted
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if invalid cards should be filtered out
           example: false
           in: query
@@ -2322,6 +2345,11 @@ paths:
         members and members without identity check.
       operationId: getAll_15
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag for filtering members by identity check
           example: false
           in: query
@@ -2343,9 +2371,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/MemberResponseDto'
+                $ref: '#/components/schemas/PageMemberResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -2541,6 +2567,11 @@ paths:
         filter out deleted addresses.
       operationId: getAllByMemberId_14
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member
           example: "{{idMember}}"
           in: path
@@ -2549,9 +2580,7 @@ paths:
           schema:
             type: integer
             format: int64
-        - description: Flag to indicate if deleted items should be excluded
-          example: false
-          in: query
+        - in: query
           name: isNotDeleted
           required: false
           schema:
@@ -2562,9 +2591,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/AddressResponseDto'
+                $ref: '#/components/schemas/PageAddressResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -2589,6 +2616,11 @@ paths:
         can filter out deleted associate faculties.
       operationId: getAllByMemberId_13
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member
           example: "{{idMember}}"
           in: path
@@ -2597,9 +2629,7 @@ paths:
           schema:
             type: integer
             format: int64
-        - description: Flag to indicate if deleted items should be excluded
-          example: false
-          in: query
+        - in: query
           name: isNotDeleted
           required: false
           schema:
@@ -2610,9 +2640,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/AssociateFacultyResponseDto'
+                $ref: '#/components/schemas/PageAssociateFacultyResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -2637,6 +2665,11 @@ paths:
         can filter out deleted block accesses.
       operationId: getAllByMemberId_12
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member
           example: "{{idMember}}"
           in: path
@@ -2645,9 +2678,7 @@ paths:
           schema:
             type: integer
             format: int64
-        - description: Flag to indicate if deleted items should be excluded
-          example: false
-          in: query
+        - in: query
           name: isNotDeleted
           required: false
           schema:
@@ -2658,9 +2689,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/BlockAccessResponseDto'
+                $ref: '#/components/schemas/PageBlockAccessResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -2685,6 +2714,11 @@ paths:
         out deleted devices.
       operationId: getAllByMemberId_11
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member
           example: "{{idMember}}"
           in: path
@@ -2693,9 +2727,7 @@ paths:
           schema:
             type: integer
             format: int64
-        - description: Flag to indicate if deleted items should be excluded
-          example: false
-          in: query
+        - in: query
           name: isNotDeleted
           required: false
           schema:
@@ -2706,9 +2738,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/DeviceResponseDto'
+                $ref: '#/components/schemas/PageDeviceResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -2733,6 +2763,11 @@ paths:
         can filter out deleted email aliases.
       operationId: getAllByMemberId_10
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member
           example: "{{idMember}}"
           in: path
@@ -2741,9 +2776,7 @@ paths:
           schema:
             type: integer
             format: int64
-        - description: Flag to indicate if deleted items should be excluded
-          example: false
-          in: query
+        - in: query
           name: isNotDeleted
           required: false
           schema:
@@ -2754,9 +2787,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/EmailSinisAliasResponseDto'
+                $ref: '#/components/schemas/PageEmailSinisAliasResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -2781,6 +2812,11 @@ paths:
         filter out deleted cards.
       operationId: getAllByMemberId_9
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member
           example: "{{idMember}}"
           in: path
@@ -2789,9 +2825,7 @@ paths:
           schema:
             type: integer
             format: int64
-        - description: Flag to indicate if deleted items should be excluded
-          example: false
-          in: query
+        - in: query
           name: isNotDeleted
           required: false
           schema:
@@ -2802,9 +2836,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/FitnessCardResponseDto'
+                $ref: '#/components/schemas/PageFitnessCardResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -2871,6 +2903,11 @@ paths:
         filter out deleted languages.
       operationId: getAllByMemberId_7
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member
           example: "{{idMember}}"
           in: path
@@ -2879,9 +2916,7 @@ paths:
           schema:
             type: integer
             format: int64
-        - description: Flag to indicate if deleted items should be excluded
-          example: false
-          in: query
+        - in: query
           name: isNotDeleted
           required: false
           schema:
@@ -2892,9 +2927,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/LanguageResponseDto'
+                $ref: '#/components/schemas/PageLanguageResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -3077,6 +3110,11 @@ paths:
         can filter out deleted role assignments.
       operationId: getAllByMemberId_3
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member
           example: "{{idMember}}"
           in: path
@@ -3085,9 +3123,7 @@ paths:
           schema:
             type: integer
             format: int64
-        - description: Flag to indicate if deleted items should be excluded
-          example: false
-          in: query
+        - in: query
           name: isNotDeleted
           required: false
           schema:
@@ -3098,9 +3134,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/RoleAssignmentResponseDto'
+                $ref: '#/components/schemas/PageRoleAssignmentResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -3125,6 +3159,11 @@ paths:
         can filter out deleted room accommodations.
       operationId: getAllByMemberId_2
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member
           example: "{{idMember}}"
           in: path
@@ -3133,9 +3172,7 @@ paths:
           schema:
             type: integer
             format: int64
-        - description: Flag to indicate if deleted items should be excluded
-          example: false
-          in: query
+        - in: query
           name: isNotDeleted
           required: false
           schema:
@@ -3146,9 +3183,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/RoomAccommodationResponseDto'
+                $ref: '#/components/schemas/PageRoomAccommodationResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -3173,6 +3208,11 @@ paths:
         can filter out deleted stuff assignments.
       operationId: getAllByMemberId_1
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member
           example: "{{idMember}}"
           in: path
@@ -3181,9 +3221,7 @@ paths:
           schema:
             type: integer
             format: int64
-        - description: Flag to indicate if deleted items should be excluded
-          example: false
-          in: query
+        - in: query
           name: isNotDeleted
           required: false
           schema:
@@ -3194,9 +3232,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/StuffAssignmentResponseDto'
+                $ref: '#/components/schemas/PageStuffAssignmentResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -3221,6 +3257,11 @@ paths:
         filter out deleted transactions.
       operationId: getAllByMemberId
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: The id of the Member
           example: "{{idMember}}"
           in: path
@@ -3229,9 +3270,7 @@ paths:
           schema:
             type: integer
             format: int64
-        - description: Flag to indicate if deleted items should be excluded
-          example: false
-          in: query
+        - in: query
           name: isNotDeleted
           required: false
           schema:
@@ -3242,9 +3281,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/TransactionResponseDto'
+                $ref: '#/components/schemas/PageTransactionResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -3502,22 +3539,24 @@ paths:
         out deleted payment mappings.
       operationId: getAll_12
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: false
+          required: true
           schema:
             type: boolean
-            default: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/PaymentMappingResponseDto'
+                $ref: '#/components/schemas/PagePaymentMappingResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -3745,6 +3784,11 @@ paths:
         payments.
       operationId: getAll_11
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
@@ -3757,9 +3801,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/PaymentResponseDto'
+                $ref: '#/components/schemas/PagePaymentResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -3835,22 +3877,24 @@ paths:
       description: This endpoint return all ports.
       operationId: getAll_10
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: false
+          required: true
           schema:
             type: boolean
-            default: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/PortResponseDto'
+                $ref: '#/components/schemas/PagePortResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -3976,6 +4020,11 @@ paths:
         can filter out deleted printer resources.
       operationId: getAll_9
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
@@ -3988,9 +4037,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/ResourceResponseDto'
+                $ref: '#/components/schemas/PageResourceResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -4590,9 +4637,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/SessionResponseDto'
+                $ref: '#/components/schemas/PageSessionResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -4641,22 +4686,24 @@ paths:
       description: This endpoint return all sockets.
       operationId: getAll_4
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: false
+          required: true
           schema:
             type: boolean
-            default: true
       responses:
         "200":
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/SocketResponseDto'
+                $ref: '#/components/schemas/PageSocketResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -4911,6 +4958,11 @@ paths:
       description: This endpoint return all switches.
       operationId: getAll_2
       parameters:
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
@@ -4923,9 +4975,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/SwitchResponseDto'
+                $ref: '#/components/schemas/PageSwitchResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -6837,6 +6887,346 @@ components:
           type: integer
           format: int32
           example: 1
+    PageAddressResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/AddressResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageAssociateFacultyResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssociateFacultyResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageBankTransferResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/BankTransferResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageBlockAccessResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/BlockAccessResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageBlockDeviceResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/BlockDeviceResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageCreditCardResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/CreditCardResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageDeviceResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeviceResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageElectionResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/ElectionResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageEmailSinisAliasResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmailSinisAliasResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageFitnessCardResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/FitnessCardResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
     PageGymAccessLogResponseDto:
       type: object
       properties:
@@ -6871,6 +7261,278 @@ components:
         totalPages:
           type: integer
           format: int32
+    PageLanguageResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageMemberResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/MemberResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PagePaymentMappingResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentMappingResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PagePaymentResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PagePortResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageResourceResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResourceResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageRoleAssignmentResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleAssignmentResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageRoomAccommodationResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoomAccommodationResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
     PageSessionResponseDto:
       type: object
       properties:
@@ -6878,6 +7540,142 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/SessionResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageSocketResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/SocketResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageStuffAssignmentResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/StuffAssignmentResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageSwitchResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/SwitchResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PageTransactionResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransactionResponseDto'
         empty:
           type: boolean
         first:
