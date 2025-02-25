@@ -58,9 +58,9 @@ public class MemberService extends AbstractService<Member> {
 
     public Page<Member> getAllMembersIdentityCheckAndDeletionCheck(Pageable pageable, boolean isIdentityCheck, boolean isDeletionRequested) {
         if (isDeletionRequested) {
-            return memberRepository.findAllMembersIdentityCheckAndDeleted(    pageable,isIdentityCheck);
+            return memberRepository.findAllMembersIdentityCheckAndDeleted(pageable, isIdentityCheck);
         } else {
-            return memberRepository.findAllMembersIdentityCheckAndNotDeleted(    pageable,isIdentityCheck);
+            return memberRepository.findAllMembersIdentityCheckAndNotDeleted(pageable, isIdentityCheck);
 
         }
     }

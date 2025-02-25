@@ -26,7 +26,7 @@ public class BlockDeviceService extends AbstractDeleteService<BlockDevice> {
         return blockMembershipRepository.findByMemberId(idMember);
     }
 
-    public Page<BlockDevice> getByDeviceId(Pageable pageable , Long idMember, boolean isNotDeleted) {
+    public Page<BlockDevice> getByDeviceId(Pageable pageable, Long idMember, boolean isNotDeleted) {
         if (isNotDeleted) {
             return blockMembershipRepository.findByDeviceIdAndDeletedAtIsNull(pageable, idMember);
         } else {

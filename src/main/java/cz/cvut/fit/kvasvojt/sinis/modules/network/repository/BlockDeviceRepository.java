@@ -17,7 +17,7 @@ public interface BlockDeviceRepository extends RecordableDeleteEntityJpaReposito
     Iterable<BlockDevice> findByMemberId(Long idMember);
 
 
-    Page<BlockDevice> findByDeviceIdAndDeletedAtIsNull(Pageable pageable , Long deviceId);
+    Page<BlockDevice> findByDeviceIdAndDeletedAtIsNull(Pageable pageable, Long deviceId);
 
-    Page<BlockDevice> findByDeviceId(Pageable pageable ,Long idMember);
+    Page<BlockDevice> findByDeviceId(Pageable pageable, Long idMember);
 }

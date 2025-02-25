@@ -4,7 +4,6 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteServic
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.BlockDeviceService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.BlockDevice;
@@ -28,8 +27,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Collection;
 
 @Tag(name = "Network")
 @RestController
@@ -73,7 +70,7 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
     @Parameter(name = "idDevice", description = "The id of the Device", example = "{{idDevice}}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#idDevice).getMember().getIdMember() )")
-    public  ResponseEntity<Page<BlockDeviceResponseDto>>   getAllByMemberId(
+    public ResponseEntity<Page<BlockDeviceResponseDto>> getAllByMemberId(
             @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
             Pageable pageable,
             @PathVariable Long idDevice,
