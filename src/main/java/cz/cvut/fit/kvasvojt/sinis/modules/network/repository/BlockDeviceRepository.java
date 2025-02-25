@@ -2,6 +2,8 @@ package cz.cvut.fit.kvasvojt.sinis.modules.network.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.BlockDevice;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -15,7 +17,7 @@ public interface BlockDeviceRepository extends RecordableDeleteEntityJpaReposito
     Iterable<BlockDevice> findByMemberId(Long idMember);
 
 
-    Iterable<BlockDevice> findByDeviceIdAndDeletedAtIsNull(Long deviceId);
+    Page<BlockDevice> findByDeviceIdAndDeletedAtIsNull(Pageable pageable , Long deviceId);
 
-    Iterable<BlockDevice> findByDeviceId(Long idMember);
+    Page<BlockDevice> findByDeviceId(Pageable pageable ,Long idMember);
 }

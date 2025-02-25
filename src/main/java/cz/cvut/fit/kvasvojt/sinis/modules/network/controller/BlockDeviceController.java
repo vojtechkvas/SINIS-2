@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteServic
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.BlockDeviceService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.BlockDevice;
@@ -54,7 +55,9 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     @GetMapping("/block-devices")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<Page<BlockDeviceResponseDto>> getAll(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC) Pageable pageable,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            Pageable pageable,
+
             boolean isNotDeleted) {
         return super.getAll(pageable, isNotDeleted);
     }
@@ -70,10 +73,16 @@ public class BlockDeviceController extends AbstractDeleteController<BlockDevice,
     @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
     @Parameter(name = "idDevice", description = "The id of the Device", example = "{{idDevice}}")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#idDevice).getMember().getIdMember() )")
-    public Collection<BlockDeviceResponseDto> getAllByMemberId(@PathVariable Long idDevice,
+    public  ResponseEntity<Page<BlockDeviceResponseDto>>   getAllByMemberId(
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            Pageable pageable,
+            @PathVariable Long idDevice,
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
 
-                                                               @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(blockDeviceService.getByDeviceId(idDevice, isNotDeleted));
+        Page<BlockDevice> itemPage = blockDeviceService.getByDeviceId(pageable, idDevice, isNotDeleted);
+        Page<BlockDeviceResponseDto> itemDTOPage = itemPage.map(this::convertToDto);
+        return ResponseEntity.ok(itemDTOPage);
+
     }
 
     @Operation(
