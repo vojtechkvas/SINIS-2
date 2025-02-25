@@ -12,14 +12,16 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Collection;
 
 @Tag(name = "Printer")
 
@@ -41,9 +43,13 @@ public class ResourceController extends AbstractDeleteController<Resource, Resou
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/printer-resources")
     @PreAuthorize("@myAuthorization.isNetAdminOrAccountant(authentication)")
-    public Collection<ResourceResponseDto> getAll(boolean isNotDeleted) {
-        return super.getAll(isNotDeleted);
+    public ResponseEntity<Page<ResourceResponseDto>> getAll(
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            Pageable pageable,
+            boolean isNotDeleted) {
+        return super.getAll(pageable, isNotDeleted);
     }
+
 
     @Operation(
             summary = "Create printer resource",

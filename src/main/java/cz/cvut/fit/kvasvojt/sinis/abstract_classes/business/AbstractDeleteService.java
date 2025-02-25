@@ -5,8 +5,10 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableDeleteEntity
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import jakarta.persistence.EntityNotFoundException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-public abstract class AbstractDeleteService<T extends RecordableDeleteEntity> extends AbstractService<T> {
+public abstract class AbstractDeleteService<T extends RecordableDeleteEntity> extends AbstractRecordableEntityService<T> {
 
 
     public T delete(Member login, String comment, T entity) {
@@ -27,15 +29,15 @@ public abstract class AbstractDeleteService<T extends RecordableDeleteEntity> ex
     }
 
 
-    public Iterable<T> getByDeletedAtIsNotNull() {
-        return getRepository().findByDeletedAtIsNotNull();
+    public Page<T> getByDeletedAtIsNotNull(Pageable pageable) {
+        return getRepository().findByDeletedAtIsNotNull(pageable);
     }
 
-    public Iterable<T> getAll(boolean isNotDeleted) {
+    public Page<T> getAll(Pageable pageable, boolean isNotDeleted) {
         if (isNotDeleted) {
-            return getRepository().findByDeletedAtIsNull();
+            return getRepository().findByDeletedAtIsNull(pageable);
         } else {
-            return getRepository().findAll();
+            return getRepository().findAll(pageable);
         }
     }
 

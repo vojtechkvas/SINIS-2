@@ -9,6 +9,8 @@ import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.repository.DeviceRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.net.InetAddress;
@@ -35,11 +37,11 @@ public class DeviceService extends AbstractMemberService<Device> {
     }
 
 
-    public Iterable<Device> getValid(boolean isValid) {
+    public Page<Device> getValid(Pageable pageable, boolean isValid) {
         if (isValid) {
-            return deviceRepository.findValid(MembershipTypeEnum.BASIC_MEMBERSHIP, BlockAccessTypeEnum.NETWORK_ACCESS, freeAccessAfterPreRegistration, freeAccessAfterIdentityCheck);
+            return deviceRepository.findValid(pageable, MembershipTypeEnum.BASIC_MEMBERSHIP, BlockAccessTypeEnum.NETWORK_ACCESS, freeAccessAfterPreRegistration, freeAccessAfterIdentityCheck);
         } else {
-            return getAll();
+            return getAll(pageable);
         }
     }
 

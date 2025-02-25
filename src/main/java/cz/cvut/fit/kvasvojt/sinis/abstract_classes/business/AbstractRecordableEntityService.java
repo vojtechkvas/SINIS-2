@@ -15,4 +15,6 @@ public abstract class AbstractRecordableEntityService<T extends RecordableEntity
     public Page<T> getAll(Pageable pageable) {
         return getRepository().findAll(pageable);
     }
+
+
 }

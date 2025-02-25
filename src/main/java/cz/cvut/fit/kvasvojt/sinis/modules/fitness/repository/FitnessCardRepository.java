@@ -5,6 +5,8 @@ import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -55,7 +57,7 @@ public interface FitnessCardRepository extends MemberRecordJpaRepository<Fitness
             "AND card.deletedAt IS NULL  " +
             "AND mt.membershipTypeEnum = :membershipType "
     )
-    Iterable<FitnessCard> findValidCard(@Param("membershipType") MembershipTypeEnum membershipTypeEnum, @Param("blockAccessTypeEnum") BlockAccessTypeEnum blockAccessTypeEnum);
+    Page<FitnessCard> findValidCard(Pageable pageable, @Param("membershipType") MembershipTypeEnum membershipTypeEnum, @Param("blockAccessTypeEnum") BlockAccessTypeEnum blockAccessTypeEnum);
 
 
     @Query("SELECT COUNT(e) > 0 FROM FitnessCard e WHERE  " +

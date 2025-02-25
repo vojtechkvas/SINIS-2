@@ -19,6 +19,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -51,13 +54,14 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     @GetMapping("/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdmin(authentication)")
     Object getAllFormatted(
-
+            @PageableDefault(page = 10, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            Pageable pageable,
             @Parameter(description = "Flag to indicate if invalid cards should be filtered out", example = "false")
             @RequestParam(required = false, defaultValue = "true", name = "isValid") boolean isValid,
             @Parameter(description = "Flag to indicate if data is for card reader", example = "false")
             @RequestParam(required = false, defaultValue = "true", name = "isForCardReader") boolean isForCardReader) {
 
-        Iterable<FitnessCard> fitnessCardList = fitnessCardService.getAll(isValid);
+        Iterable<FitnessCard> fitnessCardList = fitnessCardService.getAll(pageable, isValid);
         if (isForCardReader) {
             return generateCardReaderResponse(fitnessCardList);
         }

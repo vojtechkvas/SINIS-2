@@ -17,14 +17,16 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Collection;
 
 @Tag(name = "Election")
 @RestController
@@ -43,8 +45,11 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
     @Override
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/elections")
-    public Collection<ElectionResponseDto> getAll(@RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return super.getAll(isNotDeleted);
+    public ResponseEntity<Page<ElectionResponseDto>> getAll(
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            Pageable pageable,
+            boolean isNotDeleted) {
+        return super.getAll(pageable, isNotDeleted);
     }
 
     @Operation(summary = "Get election", description = "This endpoint return election by id.")

@@ -11,13 +11,15 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Collection;
 
 public abstract class AbstractDeleteController<E extends RecordableDeleteEntity, R, P> extends AbstractModelMapperController<E, R, P> {
 
@@ -45,14 +47,16 @@ public abstract class AbstractDeleteController<E extends RecordableDeleteEntity,
 
     @ResponseStatus(HttpStatus.OK)
     @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
-    protected Collection<R> getAll(
+    protected ResponseEntity<Page<R>> getAll(
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            Pageable pageable,
             @RequestParam(required = false, defaultValue = "true", name = "isNotDeleted") boolean isNotDeleted
     ) {
-        if (isNotDeleted) {
-            return convertManyToDTO(getService().getByDeletedAtIsNotNull());
-        } else {
-            return convertManyToDTO(getService().getAll());
-        }
+
+        Page<E> itemPage = getService().getAll(pageable, isNotDeleted);
+        Page<R> itemDTOPage = itemPage.map(this::convertToDto);
+        return ResponseEntity.ok(itemDTOPage);
+
     }
 
 

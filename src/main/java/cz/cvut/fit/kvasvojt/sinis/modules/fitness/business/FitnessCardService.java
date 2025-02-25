@@ -10,6 +10,8 @@ import cz.cvut.fit.kvasvojt.sinis.modules.fitness.repository.FitnessCardReposito
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -29,12 +31,12 @@ public class FitnessCardService extends AbstractMemberService<FitnessCard> {
         return this.fitnessCardRepository;
     }
 
-    @Override
-    public Iterable<FitnessCard> getAll(boolean isValid) {
+
+    public Page<FitnessCard> getAll(Pageable pageable, boolean isValid) {
         if (isValid) {
-            return fitnessCardRepository.findValidCard(MembershipTypeEnum.SPORTS_MEMBERSHIP, BlockAccessTypeEnum.GYM_ACCESS);
+            return fitnessCardRepository.findValidCard(pageable, MembershipTypeEnum.SPORTS_MEMBERSHIP, BlockAccessTypeEnum.GYM_ACCESS);
         } else {
-            return this.getAll();
+            return this.getAll(pageable);
         }
     }
 

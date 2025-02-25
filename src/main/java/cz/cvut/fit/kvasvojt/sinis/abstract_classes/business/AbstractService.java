@@ -45,6 +45,14 @@ public abstract class AbstractService<T extends Identifiable> {
         return getRepository().findAll();
     }
 
+/*
+
+    public Page<T> getAll(Pageable pageable) {
+        return getRepository().findAll(pageable);
+    }
+
+    */
+
     public T update(T e) {
         return getRepository().save(e);
     }

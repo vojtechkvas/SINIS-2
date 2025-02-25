@@ -5,6 +5,8 @@ import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -56,7 +58,8 @@ public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long
             "AND  NOT ( CURRENT_TIMESTAMP < bd.blockedEnd AND bd.deletedAt IS NULL ) " +
             "AND d.deletedAt IS NULL "
     )
-    Iterable<Device> findValid(
+    Page<Device> findValid(
+            Pageable pageable,
             @Param("membershipType") MembershipTypeEnum membershipType,
             @Param("blockAccessTypeEnum") BlockAccessTypeEnum blockAccessTypeEnum,
             @Param("freePreRegistration") Integer freeInternetAccessAfterPreRegistration,
