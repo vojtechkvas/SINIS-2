@@ -9,9 +9,9 @@ public abstract class AbstractMemberService<T extends RecordableMember> extends 
 
     public Page<T> getByMemberId(Pageable pageable, Long idMember, boolean isNotDeleted) {
         if (isNotDeleted) {
-            return getRepository().findByMemberIdAndDeletedAtIsNullOrderByCreatedAt(pageable, idMember);
+            return getRepository().findByMemberIdAndDeletedAtIsNull(pageable, idMember);
         } else {
-            return getRepository().findByMemberIdOrderByCreatedAt(pageable, idMember);
+            return getRepository().findByMemberId(pageable, idMember);
         }
     }
 

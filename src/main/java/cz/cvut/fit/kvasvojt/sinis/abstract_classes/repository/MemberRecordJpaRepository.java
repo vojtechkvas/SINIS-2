@@ -10,9 +10,9 @@ import java.io.Serializable;
 @NoRepositoryBean
 public interface MemberRecordJpaRepository<T extends RecordableMember, I extends Serializable> extends RecordableDeleteEntityJpaRepository<T, I> {
 
-    Page<T> findByMemberIdAndDeletedAtIsNullOrderByCreatedAt(Pageable pageable, Long idMember);
+    Page<T> findByMemberIdAndDeletedAtIsNull(Pageable pageable, Long idMember);
 
-    Page<T> findByMemberIdOrderByCreatedAt(Pageable pageable, Long idMember);
+    Page<T> findByMemberId(Pageable pageable, Long idMember);
 
     Iterable<T> findByMemberIdOrderByCreatedAt(Long idMember);
 }

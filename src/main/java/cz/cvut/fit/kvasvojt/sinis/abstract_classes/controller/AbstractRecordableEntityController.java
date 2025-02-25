@@ -27,7 +27,7 @@ public abstract class AbstractRecordableEntityController<E extends RecordableEnt
     @ResponseStatus(HttpStatus.OK)
     @GetMapping
     protected ResponseEntity<Page<R>> getAll(
-            @PageableDefault(page = 10, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
             Pageable pageable
     ) {
         Page<E> itemPage = getService().getAll(pageable);
