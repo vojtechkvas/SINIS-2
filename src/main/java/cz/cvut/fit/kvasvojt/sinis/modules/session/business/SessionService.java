@@ -9,6 +9,8 @@ import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Port;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.Session;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.SessionAddress;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.repository.SessionRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -51,7 +53,8 @@ public class SessionService extends AbstractRecordableEntityService<Session> {
         return super.create(session);
     }
 
-    public Iterable<Session> findFiltered(
+    public Page<Session> findFiltered(
+            Pageable pageable,
             Long idMember,
             Long deviceId,
             LocalDateTime sessionStart,
@@ -61,6 +64,7 @@ public class SessionService extends AbstractRecordableEntityService<Session> {
 
     ) {
         return sessionRepository.findFiltered(
+                pageable,
                 idMember,
                 deviceId,
                 sessionStart,

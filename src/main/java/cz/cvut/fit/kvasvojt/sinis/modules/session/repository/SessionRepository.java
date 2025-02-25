@@ -2,6 +2,8 @@ package cz.cvut.fit.kvasvojt.sinis.modules.session.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.Session;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -31,7 +33,8 @@ public interface SessionRepository extends RecordableEntityJpaRepository<Session
             "AND (:macAddress IS NULL OR s.macAddress = :macAddress) " +
             "AND (:sessionId = -1 OR s.idSession = :sessionId)"
     )
-    Iterable<Session> findFiltered(
+    Page<Session> findFiltered(
+            Pageable pageable,
             @Param("idMember") Long idMember,
             @Param("deviceId") Long deviceId,
             @Param("sessionStart") LocalDateTime sessionStart,

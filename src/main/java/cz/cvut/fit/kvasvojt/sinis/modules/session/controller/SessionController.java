@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Min;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -27,7 +28,6 @@ import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.time.LocalDateTime;
-import java.util.Collection;
 
 @Tag(name = "Session")
 @RestController
@@ -74,7 +74,7 @@ public class SessionController extends AbstractRecordableEntityController<Sessio
     @Parameter(name = "sessionId", description = "session ID to filter", example = "1")
 
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
-    protected Collection<SessionResponseDto> getAll(
+    protected ResponseEntity<Page<SessionResponseDto>> getAll(
             @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
             Pageable pageable,
             @RequestParam(required = false) Long idMember,
@@ -86,7 +86,8 @@ public class SessionController extends AbstractRecordableEntityController<Sessio
 
     ) {
 
-        Iterable<Session> sessionList = sessionService.findFiltered(
+        Page<Session> sessionPage = sessionService.findFiltered(
+                pageable,
                 idMember,
                 idDevice,
                 sessionStart,
@@ -94,8 +95,8 @@ public class SessionController extends AbstractRecordableEntityController<Sessio
                 macAddress,
                 sessionId
         );
-
-        return convertManyToDTO(sessionList);
+        Page<SessionResponseDto> itemDTOPage = sessionPage.map(this::convertToDto);
+        return ResponseEntity.ok(itemDTOPage);
     }
 
     @Operation(
