@@ -4,6 +4,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
+import java.util.Date;
+
 @Data
 public class MemberCreateDto {
     @Schema(example = "Naftenko")
@@ -52,4 +54,9 @@ public class MemberCreateDto {
     @NotBlank(message = "Birth city cannot be blank.")
     @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String birthCity;
+
+    @Schema(example = "2023-12-14")
+    @NotNull(message = "Birth date cannot be blank.")
+    @Past(message = "Birth date must be in the past.")
+    private Date birthDate;
 }

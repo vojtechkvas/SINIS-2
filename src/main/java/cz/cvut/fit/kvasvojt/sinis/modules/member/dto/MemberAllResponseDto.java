@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 
 @Data
 public class MemberAllResponseDto {
@@ -46,6 +47,9 @@ public class MemberAllResponseDto {
     @Schema(example = "Praha")
     private String birthCity;
 
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    @Schema(example = "2023-12-14T12:00:00Z")
+    private Date birthDate;
 
     @Schema(example = "2024-04-19T20:44:27")
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")

@@ -117,6 +117,9 @@ public class Member implements Identifiable, UserDetails {
     @Column(name = "birth_city", nullable = false, length = 256)
     private String birthCity;
 
+    @Column(name = "birth_data", nullable = false)
+    private Date birthDate = new Date();
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
