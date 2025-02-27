@@ -37,6 +37,7 @@ import java.net.UnknownHostException;
 import java.time.LocalDateTime;
 import java.time.Month;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -122,6 +123,7 @@ public class DataLoader implements CommandLineRunner {
 
         sysMember.setCountry(birthCountry);
         sysMember.setBirthCity("Praha");
+        sysMember.setBirthDate(new Date(2000, 1, 1));
         sysMember.setPassword(passwordEncoder.encode("Aa123456"));
 
         try {
@@ -199,6 +201,7 @@ public class DataLoader implements CommandLineRunner {
         );
 
         member.setBirthCity("Praha");
+        member.setBirthDate(new Date(2000, 1, 1));
         member.setCountry(birthCountry);
         member.setIdentityCheck(true);
         member.setIdentityCheckBy(createdBy);
