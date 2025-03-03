@@ -23,7 +23,7 @@ public interface RoleAssignmentRepository extends MemberRecordJpaRepository<Role
             "LEFT JOIN Semester sem ON ms.semester.idSemester = sem.idSemester " +
             "LEFT JOIN MembershipType mt ON ms.membershipType.idMembershipType = mt.idMembershipType  " +
             "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership.idMembership = ms.idMembership " +
-            "LEFT JOIN PaymentMapping pm ON ms.paymentMapping.idPaymentMapping = pm.idPaymentMapping" +
+            "LEFT JOIN PaymentMapping pm ON ms.paymentMapping.idPaymentMapping = pm.idPaymentMapping " +
             "LEFT JOIN BlockAccess ba ON ba.member.idMember = m.idMember " +
 
 
@@ -61,7 +61,8 @@ public interface RoleAssignmentRepository extends MemberRecordJpaRepository<Role
             ")  " +
 
             "AND m.activeEmail = :username " +
-            "AND ra.deletedAt IS NULL "
+            "AND ra.deletedAt IS NULL "+
+            "AND m.deletionRequestAt IS NULL AND m.willBeDeleteAt IS NULL  "
 
     )
     List<Role> findValidRolesForMemberByActiveEmail(@Param("username") String username,

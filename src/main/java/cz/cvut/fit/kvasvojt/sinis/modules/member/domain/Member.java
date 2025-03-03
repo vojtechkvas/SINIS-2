@@ -53,7 +53,7 @@ public class Member implements Identifiable, UserDetails {
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
     private transient Collection<Device> devices;
 
-    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.EAGER)
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
     private Collection<RoleAssignment> roleAssignments;
 
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.EAGER)
@@ -327,18 +327,20 @@ public class Member implements Identifiable, UserDetails {
         return this.deletionRequestAt != null || this.willBeDeleteAt != null;
     }
 
+/*
     public boolean hasRole(RoleTypeEnum roleTypeEnum) {
 
         return getAuthorities().parallelStream()
                 .map(GrantedAuthority::getAuthority)
                 .anyMatch(authority -> authority.equals(roleTypeEnum.getValue()));
     }
+*/
 
     @Override
     public Long getId() {
         return this.idMember;
     }
-
+/*
     public Set<Role> getRoles() {
 
         if (getRoleAssignments() == null) {
@@ -350,7 +352,7 @@ public class Member implements Identifiable, UserDetails {
                 .map(RoleAssignment::getRole)
                 .collect(Collectors.toSet());
     }
-
+*/
     public PreferredLangEnum getPreferredLanguage() {
 
         if (getLanguages() == null) {
@@ -369,6 +371,10 @@ public class Member implements Identifiable, UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
         Set<SimpleGrantedAuthority> setSimpleGrantedAuthority = new HashSet<>();
+
+        return setSimpleGrantedAuthority;
+
+/*
 
         if (this.isDeleted()) {
             return setSimpleGrantedAuthority;
@@ -397,6 +403,8 @@ public class Member implements Identifiable, UserDetails {
         }
 
         return setSimpleGrantedAuthority;
+        */
+
     }
 
     @Override

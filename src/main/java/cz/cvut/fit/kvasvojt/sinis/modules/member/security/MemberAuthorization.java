@@ -1,6 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.security;
 
+import cz.cvut.fit.kvasvojt.sinis.modules.member.business.RoleAssignmentService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
@@ -10,13 +12,22 @@ import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberUpdateDto;
 import cz.cvut.fit.kvasvojt.sinis.security.MyAuthorization;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Objects;
 
 @Component
 public class MemberAuthorization extends MyAuthorization {
 
+
+    private final RoleAssignmentService roleAssignmentService;
+
+    public MemberAuthorization(RoleAssignmentService roleAssignmentService) {
+        super();
+        this.roleAssignmentService = roleAssignmentService;
+    }
 
     public boolean createMember(Authentication authentication, MemberCreateDto memberCreateDto) {
 
@@ -67,27 +78,38 @@ public class MemberAuthorization extends MyAuthorization {
                 );
     }
 
+    public boolean hasRole( List<Role> roles, RoleTypeEnum roleTypeEnum ) {
+
+        return roles.parallelStream()
+                .anyMatch(role -> role.equals(roleTypeEnum));
+    }
 
     public boolean isRegistrarOfRole(Authentication authentication, RoleTypeEnum role) {
 
         Member loginMember = ((Member) authentication.getPrincipal());
 
-        if (loginMember.hasRole(RoleTypeEnum.ROLE_GOD_ADMIN)) {
+        List<Role> roles =  roleAssignmentService.getValidRolesForMemberByActiveEmail(
+                loginMember.getActiveEmail(),
+                BlockAccessTypeEnum.NETWORK_ACCESS,
+                BlockAccessTypeEnum.GYM_ACCESS
+        );
+
+        if (hasRole(roles, RoleTypeEnum.ROLE_GOD_ADMIN)) {
             return true;
         }
 
 
-        if (loginMember.hasRole(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS) && role == RoleTypeEnum.ROLE_GYM_ADMIN) {
+        if (hasRole(roles, RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS) && role == RoleTypeEnum.ROLE_GYM_ADMIN) {
             return true;
         }
 
-        if (loginMember.hasRole(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS) && (role == RoleTypeEnum.ROLE_NET_ADMIN
+        if (hasRole(roles, RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS) && (role == RoleTypeEnum.ROLE_NET_ADMIN
                 || role == RoleTypeEnum.ROLE_REGISTRAR)) {
             return true;
         }
 
         return
-                (loginMember.hasRole(RoleTypeEnum.ROLE_CHAIR_MAN)
+                (hasRole(roles, RoleTypeEnum.ROLE_CHAIR_MAN)
                         &&
                         (
 
@@ -114,10 +136,16 @@ public class MemberAuthorization extends MyAuthorization {
 
     public boolean canBlockAccess(Member loginMember, BlockAccessCreateDto blockAccessCreateDto) {
 
-        if (loginMember.hasRole(RoleTypeEnum.ROLE_NET_ADMIN) && blockAccessCreateDto.getBlockAccessType() == BlockAccessTypeEnum.NETWORK_ACCESS) {
+        List<Role> roles =  roleAssignmentService.getValidRolesForMemberByActiveEmail(
+                loginMember.getActiveEmail(),
+                BlockAccessTypeEnum.NETWORK_ACCESS,
+                BlockAccessTypeEnum.GYM_ACCESS
+        );
+
+        if (hasRole(roles, RoleTypeEnum.ROLE_NET_ADMIN) && blockAccessCreateDto.getBlockAccessType() == BlockAccessTypeEnum.NETWORK_ACCESS) {
             return true;
         }
 
-        return (loginMember.hasRole(RoleTypeEnum.ROLE_GYM_ADMIN) && blockAccessCreateDto.getBlockAccessType() == BlockAccessTypeEnum.GYM_ACCESS);
+        return (hasRole(roles, RoleTypeEnum.ROLE_GYM_ADMIN) && blockAccessCreateDto.getBlockAccessType() == BlockAccessTypeEnum.GYM_ACCESS);
     }
 }

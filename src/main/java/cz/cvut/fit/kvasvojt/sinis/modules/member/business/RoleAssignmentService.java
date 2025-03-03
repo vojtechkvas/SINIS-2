@@ -3,9 +3,14 @@ package cz.cvut.fit.kvasvojt.sinis.modules.member.business;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyAssignedException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.RoleAssignment;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.RoleAssignmentRepository;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class RoleAssignmentService extends AbstractMemberService<RoleAssignment> {
@@ -30,4 +35,17 @@ public class RoleAssignmentService extends AbstractMemberService<RoleAssignment>
 
         return super.create(e);
     }
+
+
+    public List<Role> getValidRolesForMemberByActiveEmail( String username,
+                                                 BlockAccessTypeEnum blockAccessTypeEnumNetwork,
+                                                    BlockAccessTypeEnum blockAccessTypeEnumGym){
+
+        return roleAssignmentRepository. findValidRolesForMemberByActiveEmail(   username,
+                blockAccessTypeEnumNetwork,
+                 blockAccessTypeEnumGym);
+
+    }
+
+
 }

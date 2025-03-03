@@ -57,7 +57,11 @@ public class CustomUserDetailsService implements UserDetailsService {
         Optional<Member> memberOptional = userRepository.findValidMemberByActiveEmail(username);
 
         if (memberOptional.isEmpty()) {
-            logger.info("Member by active email not found.");
+            logger.info("Member " +username + " by active email not found.");
+            return setSimpleGrantedAuthority;
+        }
+        if (memberOptional.get().isDeleted()) {
+            logger.info("Member " +username + " is deleted.");
             return setSimpleGrantedAuthority;
         }
 
@@ -105,13 +109,6 @@ public class CustomUserDetailsService implements UserDetailsService {
             setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_REGISTRAR.getValue()));
         }
 
-        System.out.println("roles");
-        System.out.println(roles);
-
         return setSimpleGrantedAuthority;
-
-
-
-
     }
 }
