@@ -17,27 +17,30 @@ import java.net.InetAddress;
 public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long> {
 
     @Query("SELECT d FROM Device d " +
-            "JOIN BlockDevice bd ON bd.device = d " +
-            "LEFT JOIN Membership ms ON d.member = ms.member " +
-            "JOIN BlockAccess ba ON ba.member = d.member " +
-            "JOIN Member member ON d.member = member " +
-            "JOIN MembershipType mt ON ms.membershipType = mt " +
-            "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership = ms " +
-            "LEFT JOIN PaymentMapping pm ON pm = ms.paymentMapping " +
+            "JOIN Member m ON d.member.idMember = m.idMember " +
+            "LEFT JOIN Membership ms ON ms.member.idMember = m.idMember " +
+            "LEFT JOIN Semester sem ON ms.semester.idSemester = sem.idSemester " +
+            "LEFT JOIN MembershipType mt ON ms.membershipType.idMembershipType = mt.idMembershipType " +
+            "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership.idMembership = ms.idMembership " +
+            "LEFT JOIN PaymentMapping pm ON  ms.paymentMapping.idPaymentMapping = pm.idPaymentMapping " +
+            "LEFT JOIN BlockAccess ba ON ba.member.idMember = m.idMember  " +
+            "LEFT JOIN BlockDevice bd ON bd.device.idDevice = d.idDevice " +
 
             // free internet
             "WHERE " +
-            "((( member.identityCheck = true AND " +
-            " (DATEDIFF(day, member.identityCheckAt, CURRENT_TIMESTAMP)" +
+            "((( m.identityCheck = true AND " +
+            " (DATEDIFF(day, m.identityCheckAt, CURRENT_TIMESTAMP)" +
             "   < :freeIdentityCheck)) " +
-            " OR (DATEDIFF(day, member.createdAt, CURRENT_TIMESTAMP)" +
-            "   < :freePreRegistration)) " +
+            " OR (DATEDIFF(day, m.createdAt, CURRENT_TIMESTAMP)" +
+            "   < :freePreRegistration)) "
+
+            +
 
             // has valid membership and payment is not deleted
-            " OR ( " +
-            "  ms.semester.startOfSemester < CURRENT_TIMESTAMP " +
-            "  AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
-            "  AND ms.membershipType.membershipTypeEnum = :membershipType " +
+            " OR ( ms IS NOT NULL AND mt IS NOT NULL AND m.identityCheck = true AND  " +
+            "  sem.startOfSemester < CURRENT_TIMESTAMP " +
+            "  AND CURRENT_TIMESTAMP < sem.endOfSemester " +
+            "  AND mt.membershipTypeEnum = :membershipType " +
             "  AND " +
             "   (( " +
             "    pm IS  NULL " +
@@ -48,15 +51,25 @@ public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long
             "    pf IS  NULL " +
             "    AND pm  IS NOT NULL " +
             "    AND pm.deletedAt IS NULL " +
-            "))))" +
+            "))))"
 
-            // is access not blocked
-            " AND NOT( ba.blockAccessType = :blockAccessTypeEnum " +
-            " AND CURRENT_TIMESTAMP < ba.blockedEnd AND ba.deletedAt IS NULL ) " +
+            +
 
-            // is device not blocked
-            "AND  NOT ( CURRENT_TIMESTAMP < bd.blockedEnd AND bd.deletedAt IS NULL ) " +
-            "AND d.deletedAt IS NULL "
+
+            // access is NOT blocked
+            " AND ( ba IS NULL OR " +
+            "   NOT( ba.blockAccessType = :blockAccessTypeEnum " +
+            "       AND CURRENT_TIMESTAMP < ba.blockedEnd AND ba.deletedAt IS NULL )" +
+            ")  " +
+
+
+            // device is NOT blocked
+            " AND ( bd IS NULL OR " +
+            "   NOT ( CURRENT_TIMESTAMP < bd.blockedEnd AND bd.deletedAt IS NULL )  " +
+            ")  " +
+
+            "AND d.deletedAt IS NULL  "
+
     )
     Page<Device> findValid(
             Pageable pageable,

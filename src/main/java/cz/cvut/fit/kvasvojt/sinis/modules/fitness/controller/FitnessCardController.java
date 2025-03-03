@@ -54,7 +54,7 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     @GetMapping("/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdmin(authentication)")
     Object getAllFormatted(
-            @PageableDefault(page = 10, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
             Pageable pageable,
             @Parameter(description = "Flag to indicate if invalid cards should be filtered out", example = "false")
             @RequestParam(required = false, defaultValue = "true", name = "isValid") boolean isValid,

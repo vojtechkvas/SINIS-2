@@ -19,20 +19,23 @@ public interface RoleAssignmentRepository extends MemberRecordJpaRepository<Role
     @Query("SELECT r   FROM Role r " +
             "JOIN RoleAssignment ra ON ra.role = r " +
             "JOIN Member m ON ra.member.idMember = m.idMember " +
-            "JOIN Membership ms ON ms.member.idMember = m.idMember " +
-            "JOIN Semester sem ON ms.semester.idSemester = sem.idSemester " +
-            "JOIN MembershipType mt ON ms.membershipType = mt " +
-            "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership = ms " +
-            "LEFT JOIN PaymentMapping pm ON pm = ms.paymentMapping " +
+            "LEFT JOIN Membership ms ON ms.member.idMember = m.idMember " +
+            "LEFT JOIN Semester sem ON ms.semester.idSemester = sem.idSemester " +
+            "LEFT JOIN MembershipType mt ON ms.membershipType.idMembershipType = mt.idMembershipType  " +
+            "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership.idMembership = ms.idMembership " +
+            "LEFT JOIN PaymentMapping pm ON ms.paymentMapping.idPaymentMapping = pm.idPaymentMapping" +
             "LEFT JOIN BlockAccess ba ON ba.member.idMember = m.idMember " +
 
 
-            "WHERE m.activeEmail = :username " +
-            "AND ra.deletedAt IS NULL " +
 
-            " AND ( " +
-            "  ms.semester.startOfSemester < CURRENT_TIMESTAMP " +
-            "  AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
+
+            "WHERE " +
+
+
+            "   ( ms IS NOT NULL AND mt IS NOT NULL AND m.identityCheck = true AND  " +
+
+            "  sem.startOfSemester < CURRENT_TIMESTAMP " +
+            "  AND CURRENT_TIMESTAMP < sem.endOfSemester " +
 
             "  AND " +
             "   (( " +
@@ -55,8 +58,10 @@ public interface RoleAssignmentRepository extends MemberRecordJpaRepository<Role
             "   NOT( ba.blockAccessType = :blockAccessTypeEnumGym  " +
             "       AND CURRENT_TIMESTAMP < ba.blockedEnd AND ba.deletedAt IS NULL )" +
             "  )" +
-            ")  "
+            ")  " +
 
+            "AND m.activeEmail = :username " +
+            "AND ra.deletedAt IS NULL "
 
     )
     List<Role> findValidRolesForMemberByActiveEmail(@Param("username") String username,

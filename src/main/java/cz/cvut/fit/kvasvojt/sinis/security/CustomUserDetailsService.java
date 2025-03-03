@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.security;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.MemberRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.RoleAssignmentRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.MembershipType;
@@ -82,12 +83,34 @@ public class CustomUserDetailsService implements UserDetailsService {
         List<Role> roles = roleAssignmentRepository.findValidRolesForMemberByActiveEmail(username, BlockAccessTypeEnum.NETWORK_ACCESS, BlockAccessTypeEnum.GYM_ACCESS);
 
 
+        setSimpleGrantedAuthority = roles.stream()
+                .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
+                .collect(Collectors.toSet());
+
+        if (roles.stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_GOD_ADMIN))) {
+            setSimpleGrantedAuthority.addAll(Arrays.stream(RoleTypeEnum.values())
+                    .map(role -> new SimpleGrantedAuthority(role.getValue()))
+                    .collect(Collectors.toSet()));
+        }
+
+        if (roles.stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS))) {
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_NET_ADMIN.getValue()));
+        }
+
+        if (roles.stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS))) {
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_GYM_ADMIN.getValue()));
+        }
+
+        if (roles.stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_NET_ADMIN))) {
+            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_REGISTRAR.getValue()));
+        }
+
         System.out.println("roles");
         System.out.println(roles);
 
-        return roles.stream()
-                .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
-                .collect(Collectors.toList());
+        return setSimpleGrantedAuthority;
+
+
 
 
     }

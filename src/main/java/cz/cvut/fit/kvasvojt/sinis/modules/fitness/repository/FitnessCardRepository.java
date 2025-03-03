@@ -16,46 +16,47 @@ import java.util.Optional;
 @Repository
 public interface FitnessCardRepository extends MemberRecordJpaRepository<FitnessCard, Long> {
 
-    @Query("SELECT card FROM FitnessCard card " +
-            "JOIN  Member m ON card.member = m " +
-            "JOIN  Membership ms ON ms.member = m " +
-            "JOIN  MembershipType mt ON ms.membershipType = mt " +
-            "JOIN BlockAccess ba ON ba.member = m " +
-
-            "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership = ms " +
-            "LEFT JOIN PaymentMapping pm  ON pm = ms.paymentMapping " +
-
-            " WHERE ms.semester.startOfSemester < CURRENT_TIMESTAMP " +
-            "AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
-            "AND ms.membershipType.membershipTypeEnum = :membershipType " +
-
-            "AND  " +
-            "m.identityCheck = true " +
-            "AND  " +
-
-            "NOT( " +
-            " ba.blockAccessType  = :blockAccessTypeEnum " +
-            " AND CURRENT_TIMESTAMP < ba.blockedEnd " +
-            " AND ba.deletedAt IS NULL  " +
-            "  " +
-            ")" +
-
-            "AND  " +
-
-            "((" +
-            "pm IS  NULL " +
-            "AND pf IS NOT NULL " +
-            "AND pf.deletedAt IS NULL " +
-
-            ") OR (" +
-            "pf IS  NULL " +
-            "AND pm  IS NOT NULL " +
-            "AND pm.deletedAt IS NULL " +
-            "))" +
+    @Query("SELECT c FROM FitnessCard c " +
 
 
-            "AND card.deletedAt IS NULL  " +
-            "AND mt.membershipTypeEnum = :membershipType "
+            "JOIN Member m ON c.member.idMember = m.idMember " +
+            "LEFT JOIN Membership ms ON c.member.idMember = ms.member.idMember " +
+            "LEFT JOIN Semester sem ON ms.semester.idSemester = sem.idSemester " +
+            "LEFT JOIN MembershipType mt ON ms.membershipType.idMembershipType = mt.idMembershipType " +
+            "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership.idMembership = ms.idMembership " +
+            "LEFT JOIN PaymentMapping pm ON pm.idPaymentMapping = ms.paymentMapping.idPaymentMapping " +
+            "LEFT JOIN BlockAccess ba ON ba.member.idMember = c.member.idMember  " +
+
+
+
+            // has valid membership and payment is not deleted
+            " WHERE ( ms IS NOT NULL AND mt IS NOT NULL AND m.identityCheck = true AND  " +
+            "  sem.startOfSemester < CURRENT_TIMESTAMP " +
+            "  AND CURRENT_TIMESTAMP < sem.endOfSemester " +
+            "  AND mt.membershipTypeEnum = :membershipType " +
+            "  AND " +
+            "   (( " +
+            "    pm IS  NULL " +
+            "    AND pf IS NOT NULL " +
+            "    AND pf.deletedAt IS NULL " +
+
+            "    ) OR (" +
+            "    pf IS  NULL " +
+            "    AND pm  IS NOT NULL " +
+            "    AND pm.deletedAt IS NULL " +
+            ")))"+
+
+
+
+            // access is NOT blocked
+            " AND ( ba IS NULL OR " +
+            "   NOT( ba.blockAccessType = :blockAccessTypeEnum " +
+            "       AND CURRENT_TIMESTAMP < ba.blockedEnd AND ba.deletedAt IS NULL )" +
+            ")  " +
+
+
+            "AND m.identityCheck = true " +
+            "AND c.deletedAt IS NULL  "
     )
     Page<FitnessCard> findValidCard(Pageable pageable, @Param("membershipType") MembershipTypeEnum membershipTypeEnum, @Param("blockAccessTypeEnum") BlockAccessTypeEnum blockAccessTypeEnum);
 

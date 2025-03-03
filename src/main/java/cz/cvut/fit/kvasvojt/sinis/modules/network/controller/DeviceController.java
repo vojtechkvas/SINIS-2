@@ -9,6 +9,7 @@ import cz.cvut.fit.kvasvojt.sinis.modules.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.IpAddressService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.IpAddress;
+import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.BlockDeviceResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.DeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.DeviceResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
@@ -52,13 +53,15 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication )")
-    public Collection<DeviceResponseDto> getValid(
-            @PageableDefault(page = 10, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+    public ResponseEntity<Page<DeviceResponseDto>>  getValid(
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
             Pageable pageable,
             @Parameter(description = "Flag to indicate if invalid devices should be filtered out", example = "false")
             @RequestParam(required = false, defaultValue = "true") boolean isValid
     ) {
-        return convertManyToDTO(deviceService.getValid(pageable, isValid));
+        Page<Device> itemPage = deviceService.getValid(pageable, isValid);
+        Page<DeviceResponseDto> itemDTOPage = itemPage.map(this::convertToDto);
+        return ResponseEntity.ok(itemDTOPage);
     }
 
     @Operation(
