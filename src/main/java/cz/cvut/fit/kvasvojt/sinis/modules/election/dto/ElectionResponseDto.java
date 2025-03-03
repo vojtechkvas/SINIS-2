@@ -44,6 +44,9 @@ public class ElectionResponseDto extends RecordableDeleteEntityResponseDto {
     @NotNull(message = "resultPublish cannot be blank")
     private LocalDateTime resultPublish;
 
+    @Schema(example = "1")
+    private int maxVotesPerUser;
+
     @Schema(example = "41")
     private Integer votersCount;
 

@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.modules.election.domain;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableDeleteEntity;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Positive;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -40,6 +41,10 @@ public class Election extends RecordableDeleteEntity {
 
     @Column(name = "voters_count", nullable = false)
     private Integer votersCount;
+
+    @Positive
+    @Column(name = "max_votes_per_user", nullable = false)
+    private int maxVotesPerUser = 1;
 
     @ManyToOne
     @JoinColumn(name = "id_election_type", referencedColumnName = "id_election_type", nullable = false)

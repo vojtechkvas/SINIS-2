@@ -98,8 +98,8 @@ public class VoteService extends AbstractRecordableEntityService<Vote> {
         Election election = candidateService.getNotDeletedEntityById(candidates.getFirst()).getElection();
         Long electionId = election.getIdElection();
 
-        if (candidates.size() > election.getElectionType().getMaxVotesPerUser()) {
-            throw new MaximumVotesPerUserExceeded("Maximum vote count per user exceeded. Allowed " + election.getElectionType().getMaxVotesPerUser() + ", given " + candidates.size());
+        if (candidates.size() > election.getMaxVotesPerUser()) {
+            throw new MaximumVotesPerUserExceeded("Maximum vote count per user exceeded. Allowed " + election.getMaxVotesPerUser() + ", given " + candidates.size());
         }
 
 

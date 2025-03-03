@@ -3,7 +3,6 @@ package cz.cvut.fit.kvasvojt.sinis.modules.election.domain;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.Identifiable;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.enums.ElectionTypeEnum;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Positive;
 import lombok.Data;
 
 @Data
@@ -25,15 +24,11 @@ public class ElectionType implements Identifiable {
     @Column(name = "min_percentage", nullable = false)
     private Double minPercentage;
 
-    @Positive
-    @Column(name = "max_votes_per_user", nullable = false)
-    private int maxVotesPerUser = 1;
 
-    public ElectionType(ElectionTypeEnum type, String description, Double minPercentage, int maxVotesPerUser) {
+    public ElectionType(ElectionTypeEnum type, String description, Double minPercentage) {
         this.type = type;
         this.description = description;
         this.minPercentage = minPercentage;
-        this.maxVotesPerUser = maxVotesPerUser;
     }
 
     public ElectionType() {

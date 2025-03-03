@@ -54,6 +54,11 @@ public class ElectionCreateDto extends RecordableEntityCreateDto {
     @NotNull(message = "electionType cannot be blank")
     private ElectionTypeEnum electionType;
 
+    @Schema(example = "1")
+    @NotNull(message = "maxVotesPerUser cannot be blank")
+    @Positive(message = "maxVotesPerUser cannot be negative")
+    private Integer maxVotesPerUser;
+
     @Schema(hidden = true)
     @AssertTrue(message = "Start of candidate must be before end of candidate.")
     public boolean isCandidateStartBeforeCandidateStop() {
