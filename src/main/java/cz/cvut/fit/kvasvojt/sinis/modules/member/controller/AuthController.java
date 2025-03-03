@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.modules.member.controller;
 
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.AuthResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.LoginDto;
+import cz.cvut.fit.kvasvojt.sinis.security.CustomUserDetailsService;
 import cz.cvut.fit.kvasvojt.sinis.security.JWTGenerator;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -25,11 +26,13 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
 
     private final JWTGenerator jwtGenerator;
+    private final CustomUserDetailsService customUserDetailsService;
 
     @Autowired
-    public AuthController(AuthenticationManager authenticationManager, JWTGenerator jwtGenerator) {
+    public AuthController(AuthenticationManager authenticationManager, JWTGenerator jwtGenerator, CustomUserDetailsService customUserDetailsService) {
         this.authenticationManager = authenticationManager;
         this.jwtGenerator = jwtGenerator;
+        this.customUserDetailsService = customUserDetailsService;
     }
 
     @Operation(
@@ -45,7 +48,9 @@ public class AuthController {
                         loginDto.getUsername(),
                         loginDto.getPassword()));
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        String token = jwtGenerator.generateToken(authentication);
+
+
+        String token = jwtGenerator.generateToken(authentication, customUserDetailsService);
         return new ResponseEntity<>(new AuthResponseDto(token), HttpStatus.OK);
     }
 

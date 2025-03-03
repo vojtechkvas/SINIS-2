@@ -30,7 +30,7 @@ If you want you can check logs:
 Check log file
 
 1. login to docker: 
-`sudo docker exec -it sinis-spring-app-1 /bin/bash`
+`sudo docker exec -it sinis-20-spring-app-1 /bin/bash`
 2. display to docker: 
 `cat logs/sinis.log`
  

@@ -25,7 +25,7 @@ public interface FitnessCardRepository extends MemberRecordJpaRepository<Fitness
             "LEFT JOIN PaymentMembershipForgiveness pf ON pf.membership = ms " +
             "LEFT JOIN PaymentMapping pm  ON pm = ms.paymentMapping " +
 
-            " WHERE ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
+            " WHERE ms.semester.startOfSemester < CURRENT_TIMESTAMP " +
             "AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
             "AND ms.membershipType.membershipTypeEnum = :membershipType " +
 

@@ -15,9 +15,12 @@ import cz.cvut.fit.kvasvojt.sinis.modules.network.repository.IpAddressRepository
 import cz.cvut.fit.kvasvojt.sinis.modules.network.repository.PortRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.repository.SocketRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.repository.SwitchRepository;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.PaymentMembershipForgivenessService;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.dto.PaymentMembershipForgivenessCreateDto;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.repository.MembershipRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.repository.MembershipTypeRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.repository.SemesterRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.Resource;
@@ -63,8 +66,10 @@ public class DataLoader implements CommandLineRunner {
     private final PortRepository portRepository;
     private final ElectionTypeRepository electionTypeRepository;
     private final PasswordEncoder passwordEncoder;
+    private final MembershipRepository membershipRepository;
+    private final PaymentMembershipForgivenessService paymentMembershipForgivenessService;
 
-    public DataLoader(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository, StuffRepository stuffRepository, IpAddressRepository ipAddressRepository, SwitchRepository switchRepository, SocketRepository socketRepository, PortRepository portRepository, ElectionTypeRepository electionTypeRepository, PasswordEncoder passwordEncoder) {
+    public DataLoader(SemesterRepository semesterRepository, CountryRepository countryRepository, RoomRepository roomRepository, RoleAssignmentRepository roleAssignmentRepository, RoleRepository roleRepository, MemberRepository memberRepository, UniversityRepository universityRepository, FacultyRepository facultyRepository, MembershipTypeRepository membershipTypeRepository, ResourceRepository resourceRepository, StuffRepository stuffRepository, IpAddressRepository ipAddressRepository, SwitchRepository switchRepository, SocketRepository socketRepository, PortRepository portRepository, ElectionTypeRepository electionTypeRepository, PasswordEncoder passwordEncoder, MembershipRepository membershipRepository, PaymentMembershipForgivenessService paymentMembershipForgivenessService) {
         this.semesterRepository = semesterRepository;
         this.countryRepository = countryRepository;
         this.roomRepository = roomRepository;
@@ -82,6 +87,8 @@ public class DataLoader implements CommandLineRunner {
         this.portRepository = portRepository;
         this.electionTypeRepository = electionTypeRepository;
         this.passwordEncoder = passwordEncoder;
+        this.membershipRepository = membershipRepository;
+        this.paymentMembershipForgivenessService = paymentMembershipForgivenessService;
     }
 
     @Override
@@ -96,6 +103,7 @@ public class DataLoader implements CommandLineRunner {
         room(sysMember);
         membershipType();
         semester(sysMember);
+        memberShip(sysMember);
 
         stuff();
 
@@ -608,6 +616,29 @@ public class DataLoader implements CommandLineRunner {
         } catch (Exception e) {
             logger.error("Failed to save facultyList", e);
         }
+    }
+
+    public void memberShip(Member sysMember) {
+        Optional<Semester> optionalsemester = semesterRepository.findCurrentSemesterForMapping();
+        if (optionalsemester.isPresent()) {
+
+
+            PaymentMembershipForgivenessCreateDto paymentMembershipForgivenessCreateDto = new PaymentMembershipForgivenessCreateDto();
+            paymentMembershipForgivenessCreateDto.setIdMember(sysMember.getId());
+            paymentMembershipForgivenessCreateDto.setMembershipType(MembershipTypeEnum.BASIC_MEMBERSHIP);
+            paymentMembershipForgivenessCreateDto.setIdSemester(optionalsemester.get().getId());
+
+
+            try {
+                paymentMembershipForgivenessService.create(paymentMembershipForgivenessCreateDto, sysMember);
+            } catch (Exception e) {
+                logger.error("Failed to save paymentMembershipForgivenessService", e);
+            }
+        } else {
+            logger.error("No valid semestr for paymentMembershipForgiveness");
+
+        }
+
     }
 
     public void room(Member sysMember) {

@@ -75,4 +75,6 @@ public interface MembershipTypeRepository extends JpaRepository<MembershipType, 
             "AND m.deletionRequestAt IS NULL "
     )
     List<MembershipTypeEnum> findCurrentValidMemberships(Member member);
+
+    Optional<MembershipType> getMembershipTypeByMembershipTypeEnum(MembershipTypeEnum membershipTypeEnum);
 }

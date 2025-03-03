@@ -67,4 +67,5 @@ public interface MembershipRepository extends JpaRepository<Membership, Long> {
                              @Param("membershipType") MembershipType membershipType,
                              @Param("member") Member member);
 
+    MembershipType membershipType(MembershipType membershipType);
 }

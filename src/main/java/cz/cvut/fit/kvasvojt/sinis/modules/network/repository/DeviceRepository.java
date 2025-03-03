@@ -35,7 +35,7 @@ public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long
 
             // has valid membership and payment is not deleted
             " OR ( " +
-            "  ms.semester.startOfMappingPayment < CURRENT_TIMESTAMP " +
+            "  ms.semester.startOfSemester < CURRENT_TIMESTAMP " +
             "  AND CURRENT_TIMESTAMP < ms.semester.endOfSemester " +
             "  AND ms.membershipType.membershipTypeEnum = :membershipType " +
             "  AND " +

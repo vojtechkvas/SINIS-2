@@ -23,6 +23,7 @@ public class BlockAccess extends RecordableMember {
     @Column(name = "blocked_end", nullable = false)
     private LocalDateTime blockedEnd;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "block_access_type", nullable = false)
     private BlockAccessTypeEnum blockAccessType;
 
