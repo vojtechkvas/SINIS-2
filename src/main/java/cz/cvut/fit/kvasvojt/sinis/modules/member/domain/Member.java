@@ -6,7 +6,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.email_sinis_alias.domain.EmailSinisAli
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.FitnessCard;
 import cz.cvut.fit.kvasvojt.sinis.modules.fitness.domain.GymAccessLog;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.PreferredLangEnum;
-import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.MemberEntityListener;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.*;
@@ -22,7 +21,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDateTime;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Data
 @Entity
@@ -340,19 +338,20 @@ public class Member implements Identifiable, UserDetails {
     public Long getId() {
         return this.idMember;
     }
-/*
-    public Set<Role> getRoles() {
 
-        if (getRoleAssignments() == null) {
-            return new HashSet<>();
+    /*
+        public Set<Role> getRoles() {
+
+            if (getRoleAssignments() == null) {
+                return new HashSet<>();
+            }
+
+            return getRoleAssignments().stream()
+                    .filter(roleAssignment -> roleAssignment.getDeletedAt() == null)
+                    .map(RoleAssignment::getRole)
+                    .collect(Collectors.toSet());
         }
-
-        return getRoleAssignments().stream()
-                .filter(roleAssignment -> roleAssignment.getDeletedAt() == null)
-                .map(RoleAssignment::getRole)
-                .collect(Collectors.toSet());
-    }
-*/
+    */
     public PreferredLangEnum getPreferredLanguage() {
 
         if (getLanguages() == null) {

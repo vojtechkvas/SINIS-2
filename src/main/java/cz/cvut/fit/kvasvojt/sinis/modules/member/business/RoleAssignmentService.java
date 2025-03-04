@@ -7,7 +7,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.RoleAssignmentRepository;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -37,13 +36,13 @@ public class RoleAssignmentService extends AbstractMemberService<RoleAssignment>
     }
 
 
-    public List<Role> getValidRolesForMemberByActiveEmail( String username,
-                                                 BlockAccessTypeEnum blockAccessTypeEnumNetwork,
-                                                    BlockAccessTypeEnum blockAccessTypeEnumGym){
+    public List<Role> getValidRolesForMemberByActiveEmail(String username,
+                                                          BlockAccessTypeEnum blockAccessTypeEnumNetwork,
+                                                          BlockAccessTypeEnum blockAccessTypeEnumGym) {
 
-        return roleAssignmentRepository. findValidRolesForMemberByActiveEmail(   username,
+        return roleAssignmentRepository.findValidRolesForMemberByActiveEmail(username,
                 blockAccessTypeEnumNetwork,
-                 blockAccessTypeEnumGym);
+                blockAccessTypeEnumGym);
 
     }
 

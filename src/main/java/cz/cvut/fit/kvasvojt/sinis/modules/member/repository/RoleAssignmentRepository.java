@@ -27,8 +27,6 @@ public interface RoleAssignmentRepository extends MemberRecordJpaRepository<Role
             "LEFT JOIN BlockAccess ba ON ba.member.idMember = m.idMember " +
 
 
-
-
             "WHERE " +
 
 
@@ -61,7 +59,7 @@ public interface RoleAssignmentRepository extends MemberRecordJpaRepository<Role
             ")  " +
 
             "AND m.activeEmail = :username " +
-            "AND ra.deletedAt IS NULL "+
+            "AND ra.deletedAt IS NULL " +
             "AND m.deletionRequestAt IS NULL AND m.willBeDeleteAt IS NULL  "
 
     )

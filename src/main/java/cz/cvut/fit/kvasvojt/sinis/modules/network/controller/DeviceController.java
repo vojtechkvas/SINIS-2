@@ -9,7 +9,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.network.business.DeviceService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.IpAddressService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.IpAddress;
-import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.BlockDeviceResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.DeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.DeviceResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
@@ -29,8 +28,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Collection;
 
 @Tag(name = "Network")
 @RestController
@@ -53,7 +50,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication )")
-    public ResponseEntity<Page<DeviceResponseDto>>  getValid(
+    public ResponseEntity<Page<DeviceResponseDto>> getValid(
             @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
             Pageable pageable,
             @Parameter(description = "Flag to indicate if invalid devices should be filtered out", example = "false")

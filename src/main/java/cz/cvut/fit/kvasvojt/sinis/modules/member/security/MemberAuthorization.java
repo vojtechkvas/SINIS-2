@@ -12,7 +12,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberUpdateDto;
 import cz.cvut.fit.kvasvojt.sinis.security.MyAuthorization;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -78,7 +77,7 @@ public class MemberAuthorization extends MyAuthorization {
                 );
     }
 
-    public boolean hasRole( List<Role> roles, RoleTypeEnum roleTypeEnum ) {
+    public boolean hasRole(List<Role> roles, RoleTypeEnum roleTypeEnum) {
 
         return roles.parallelStream()
                 .anyMatch(role -> role.equals(roleTypeEnum));
@@ -88,7 +87,7 @@ public class MemberAuthorization extends MyAuthorization {
 
         Member loginMember = ((Member) authentication.getPrincipal());
 
-        List<Role> roles =  roleAssignmentService.getValidRolesForMemberByActiveEmail(
+        List<Role> roles = roleAssignmentService.getValidRolesForMemberByActiveEmail(
                 loginMember.getActiveEmail(),
                 BlockAccessTypeEnum.NETWORK_ACCESS,
                 BlockAccessTypeEnum.GYM_ACCESS
@@ -136,7 +135,7 @@ public class MemberAuthorization extends MyAuthorization {
 
     public boolean canBlockAccess(Member loginMember, BlockAccessCreateDto blockAccessCreateDto) {
 
-        List<Role> roles =  roleAssignmentService.getValidRolesForMemberByActiveEmail(
+        List<Role> roles = roleAssignmentService.getValidRolesForMemberByActiveEmail(
                 loginMember.getActiveEmail(),
                 BlockAccessTypeEnum.NETWORK_ACCESS,
                 BlockAccessTypeEnum.GYM_ACCESS

@@ -28,7 +28,6 @@ public interface FitnessCardRepository extends MemberRecordJpaRepository<Fitness
             "LEFT JOIN BlockAccess ba ON ba.member.idMember = c.member.idMember  " +
 
 
-
             // has valid membership and payment is not deleted
             " WHERE ( ms IS NOT NULL AND mt IS NOT NULL AND m.identityCheck = true AND  " +
             "  sem.startOfSemester < CURRENT_TIMESTAMP " +
@@ -44,8 +43,7 @@ public interface FitnessCardRepository extends MemberRecordJpaRepository<Fitness
             "    pf IS  NULL " +
             "    AND pm  IS NOT NULL " +
             "    AND pm.deletedAt IS NULL " +
-            ")))"+
-
+            ")))" +
 
 
             // access is NOT blocked

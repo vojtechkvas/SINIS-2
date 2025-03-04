@@ -33,7 +33,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
@@ -132,8 +131,6 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     public Map<String, Object> generateCardReaderResponse(Iterable<FitnessCard> cards) {
 
 
-
-
         Map<String, Object> dictionary = StreamSupport.stream(cards.spliterator(), true)
                 .collect(Collectors.toMap(
                         FitnessCard::getCardPrint,
@@ -144,10 +141,10 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
                                 "last_name", i.getMember().getLastName(),
                                 "mail", i.getMember().getActiveEmail(),
                                 "admin_gym", roleAssignmentService.getValidRolesForMemberByActiveEmail(
-                                        i.getMember().getActiveEmail(),
-                                        BlockAccessTypeEnum.NETWORK_ACCESS,
-                                        BlockAccessTypeEnum.GYM_ACCESS
-                                ).stream()
+                                                i.getMember().getActiveEmail(),
+                                                BlockAccessTypeEnum.NETWORK_ACCESS,
+                                                BlockAccessTypeEnum.GYM_ACCESS
+                                        ).stream()
                                         .map(Role::getType)
                                         .anyMatch(roleType -> roleType == RoleTypeEnum.ROLE_GYM_ADMIN)
                         )

@@ -57,11 +57,11 @@ public class CustomUserDetailsService implements UserDetailsService {
         Optional<Member> memberOptional = userRepository.findValidMemberByActiveEmail(username);
 
         if (memberOptional.isEmpty()) {
-            logger.info("Member " +username + " by active email not found.");
+            logger.info("Member " + username + " by active email not found.");
             return setSimpleGrantedAuthority;
         }
         if (memberOptional.get().isDeleted()) {
-            logger.info("Member " +username + " is deleted.");
+            logger.info("Member " + username + " is deleted.");
             return setSimpleGrantedAuthority;
         }
 
