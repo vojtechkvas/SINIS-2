@@ -8,6 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.modules.network.business.StaticIpAddressServic
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.StaticIpAddress;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.StaticIpAddressCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.StaticIpAddressResponseDto;
+import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.StaticIpAddressUpdateDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -83,6 +84,24 @@ public class StaticIpAddressController extends AbstractDeleteController<StaticIp
                                                                @Parameter(description = "The id of the block device to delete", example = "{{idStaticIpAddress}}", required = true) @PathVariable Long idStaticIpAddress,
                                                                @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idStaticIpAddress, loginMember);
+    }
+
+    @Operation(
+            summary = "Make (not) assignable static-ip-addresses",
+            description = "This endpoint will Make (not) assignable static-ip-addresses."
+    )
+
+    @ResponseStatus(HttpStatus.OK)
+    @PutMapping("/static-ip-addresses/{idStaticIpAddress}")
+    @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
+    public ResponseEntity<StaticIpAddressResponseDto> makeAssignable(@Validated @RequestBody StaticIpAddressUpdateDto staticIpAddressUpdateDto,
+                                                               @Parameter(description = "The id of the block device to delete", example = "{{idStaticIpAddress}}", required = true) @PathVariable Long idStaticIpAddress,
+                                                               @AuthenticationPrincipal Member loginMember) {
+
+        StaticIpAddress staticIpAddress = this.getService().getNotDeletedEntityById(idStaticIpAddress);
+        staticIpAddress.setAssignable(staticIpAddressUpdateDto.isAssignable());
+
+        return  ResponseEntity.ok(convertToDto(staticIpAddress));
     }
 
     @Override

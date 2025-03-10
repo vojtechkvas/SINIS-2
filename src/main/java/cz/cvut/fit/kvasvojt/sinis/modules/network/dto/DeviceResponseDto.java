@@ -34,7 +34,7 @@ public class DeviceResponseDto extends RecordableDeleteEntityResponseDto {
     @Schema(example = "false")
     private boolean isEnableIpv6;
 
-    // private List<StaticIpAddressAssociatedResponseDto> staticIpAddressAssociateds;
+    private List<StaticIpAddressAssociatedWithoutDeviceResponseDto> staticIpAddressAssociateds;
 
     private MemberResponseDto member;
 
