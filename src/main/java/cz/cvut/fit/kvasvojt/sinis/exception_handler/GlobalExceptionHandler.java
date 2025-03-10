@@ -91,6 +91,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public Map<String, Object> handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
+        /*
         Map<String, Object> response = new HashMap<>();
 
         String errorMessage = ex.getMessage();
@@ -99,6 +100,9 @@ public class GlobalExceptionHandler {
 
         response.put(MESSAGE_KEY, error.trim());
         response.put("detail", detail.trim());
+        */
+        Map<String, Object> response = new HashMap<>();
+        response.put(MESSAGE_KEY, "Data integrity violation.");
         return response;
     }
 

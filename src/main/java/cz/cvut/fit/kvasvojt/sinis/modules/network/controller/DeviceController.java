@@ -6,9 +6,8 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCre
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.DeviceService;
-import cz.cvut.fit.kvasvojt.sinis.modules.network.business.IpAddressService;
+import cz.cvut.fit.kvasvojt.sinis.modules.network.business.StaticIpAddressService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
-import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.IpAddress;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.DeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.DeviceResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
@@ -34,13 +33,13 @@ import org.springframework.web.bind.annotation.*;
 public class DeviceController extends AbstractMemberController<Device, DeviceResponseDto, DeviceCreateDto> {
 
 
-    private final IpAddressService ipAddressService;
+    private final StaticIpAddressService staticIpAddressService;
     private final DeviceService deviceService;
 
-    public DeviceController(DeviceService deviceService, ModelMapper modelMapper, MemberService memberService, IpAddressService ipAddressService) {
+    public DeviceController(DeviceService deviceService, ModelMapper modelMapper, MemberService memberService, StaticIpAddressService staticIpAddressService) {
         super(modelMapper, memberService);
         this.deviceService = deviceService;
-        this.ipAddressService = ipAddressService;
+        this.staticIpAddressService = staticIpAddressService;
     }
 
     @Operation(
@@ -119,15 +118,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @Override
     protected Device convertToEntity(DeviceCreateDto deviceCreateDto, Member createdBy) {
 
-        IpAddress ipAddress;
-        if (deviceCreateDto.getIpAddress() == null) {
-            ipAddress = this.ipAddressService.getAvailable();
-        } else {
-            ipAddress = this.ipAddressService.getByIpv4(deviceCreateDto.getIpAddress());
-        }
-
         Device newDevice = super.convertToEntity(deviceCreateDto, createdBy);
-        newDevice.setIpAddress(ipAddress);
 
         return newDevice;
     }

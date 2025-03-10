@@ -10,27 +10,27 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class BlockDeviceService extends AbstractDeleteService<BlockDevice> {
-    private final BlockDeviceRepository blockMembershipRepository;
+    private final BlockDeviceRepository blockDeviceRepository;
 
-    public BlockDeviceService(BlockDeviceRepository blockMembershipRepository) {
-        this.blockMembershipRepository = blockMembershipRepository;
+    public BlockDeviceService(BlockDeviceRepository blockDeviceRepository) {
+        this.blockDeviceRepository = blockDeviceRepository;
     }
 
     @Override
     protected RecordableDeleteEntityJpaRepository<BlockDevice, Long> getRepository() {
-        return this.blockMembershipRepository;
+        return this.blockDeviceRepository;
     }
 
 
     public Iterable<BlockDevice> getByMemberId(Long idMember) {
-        return blockMembershipRepository.findByMemberId(idMember);
+        return blockDeviceRepository.findByMemberId(idMember);
     }
 
     public Page<BlockDevice> getByDeviceId(Pageable pageable, Long idMember, boolean isNotDeleted) {
         if (isNotDeleted) {
-            return blockMembershipRepository.findByDeviceIdAndDeletedAtIsNull(pageable, idMember);
+            return blockDeviceRepository.findByDeviceIdAndDeletedAtIsNull(pageable, idMember);
         } else {
-            return blockMembershipRepository.findByDeviceId(pageable, idMember);
+            return blockDeviceRepository.findByDeviceId(pageable, idMember);
         }
     }
 }

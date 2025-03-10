@@ -3,11 +3,13 @@ package cz.cvut.fit.kvasvojt.sinis.modules.network.dto;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.enums.DeviceTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.dto.MembershipResponseDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.net.InetAddress;
+import java.util.Collection;
+import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -32,10 +34,7 @@ public class DeviceResponseDto extends RecordableDeleteEntityResponseDto {
     @Schema(example = "false")
     private boolean isEnableIpv6;
 
-    @Schema(example = "c000:4fdb:4124:9fc8:27fb:b3ae:e04a:f901")
-    private InetAddress ipv6Address;
-
-    private IPAddressResponseDto ipAddress;
+    // private List<StaticIpAddressAssociatedResponseDto> staticIpAddressAssociateds;
 
     private MemberResponseDto member;
 

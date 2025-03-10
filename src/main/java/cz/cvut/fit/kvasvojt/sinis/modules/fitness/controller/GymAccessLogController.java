@@ -40,7 +40,7 @@ public class GymAccessLogController extends AbstractRecordableEntityController<G
         this.fitnessCardService = fitnessCardService;
     }
 
-    /**/
+
     @Operation(summary = "Get all gym access logs", description = "This endpoint will return all gym access logs.")
     @ResponseStatus(HttpStatus.OK)
     @GetMapping(value = "/gym-access-logs")

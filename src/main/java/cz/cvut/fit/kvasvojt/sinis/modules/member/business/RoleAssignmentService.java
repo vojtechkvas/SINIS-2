@@ -28,7 +28,7 @@ public class RoleAssignmentService extends AbstractMemberService<RoleAssignment>
     @Override
     public RoleAssignment create(RoleAssignment e) {
 
-        if (this.roleAssignmentRepository.existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNull(e.getMember().getId(), e.getRole().getId())) {
+        if (this.roleAssignmentRepository.existsByMemberIdAndRoleIdAndDeletedAtIsNull(e.getMember().getId(), e.getRole().getId())) {
             throw new EntityAlreadyAssignedException("Member already owns this role.");
         }
 

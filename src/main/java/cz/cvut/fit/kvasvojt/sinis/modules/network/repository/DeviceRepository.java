@@ -90,29 +90,24 @@ public interface DeviceRepository extends MemberRecordJpaRepository<Device, Long
 
     @Query("SELECT d.idDevice " +
             "FROM Device d " +
-            " JOIN IpAddress ip ON d.ipAddress.idIpAddress = ip.idIpAddress " +
+            " JOIN StaticIpAddressAssociated sipa ON d.idDevice = sipa.device.idDevice " +
+            " JOIN StaticIpAddress sip ON sipa.staticIpAddress.idStaticIpAddress = sip.idStaticIpAddress " +
             "WHERE d.macAddress = :macAddress " +
-            "AND ip.ipv4 = :ipv4  " +
-            "AND d.ipv6Address = :ipv6  " +
+            "AND (sip.ipAddress = :ipAddress OR sip.ipAddress = :ipv6)  " +
             "AND d.deletedAt IS NULL ")
-    Long findDeviceByMacAndIpv4AndIpv6(@Param("macAddress") String macAddress, @Param("ipv4") InetAddress ipv4, @Param("ipv6") InetAddress ipv6);
+    Long findDeviceByMacAndIpv4AndIpv6(@Param("macAddress") String macAddress, @Param("ipAddress") InetAddress ipAddress, @Param("ipv6") InetAddress ipv6);
 
     Iterable<Device> findByMemberIdAndDeletedAtIsNull(Long idMember);
 
-    @Query(value = "SELECT COUNT(d.idDevice) > 0 " +
-            "FROM Device d " +
-            "WHERE d.ipv6Address = :ipv6 " +
-            "AND d.deletedAt IS  NULL "
-    )
-    boolean existsByIpv6(InetAddress ipv6);
 
     @Query(value = "SELECT COUNT(d.idDevice) > 0 " +
             "FROM Device d " +
-            "JOIN IpAddress ip ON d.ipAddress = ip " +
-            "WHERE ip.ipv4 = :ipv4 " +
-            "AND d.deletedAt IS  NULL"
-    )
-    boolean existsByIpv4(InetAddress ipv4);
+            " JOIN StaticIpAddressAssociated sipa ON d.idDevice = sipa.device.idDevice " +
+            " JOIN StaticIpAddress sip ON sipa.staticIpAddress.idStaticIpAddress = sip.idStaticIpAddress " +
+            "WHERE d.macAddress = :macAddress " +
+            "AND  sip.ipAddress = :ipAddress   " +
+            "AND d.deletedAt IS NULL ")
+    boolean existsByIpAddress(InetAddress ipAddress);
 
     @Query(value = "SELECT COUNT(d.idDevice)  " +
             "FROM Device d " +

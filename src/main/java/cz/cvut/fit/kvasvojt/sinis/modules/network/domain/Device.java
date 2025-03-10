@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.modules.network.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableMember;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.enums.DeviceTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.Session;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Pattern;
@@ -9,9 +10,9 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
-import java.net.InetAddress;
 import java.time.LocalDateTime;
 import java.util.Collection;
+import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
@@ -31,8 +32,8 @@ public class Device extends RecordableMember {
     @Column(name = "type", nullable = false, length = 256)
     private DeviceTypeEnum type;
 
-    @Column(name = "ipv6", columnDefinition = "inet", length = 256)
-    private InetAddress ipv6Address;
+    //  @Column(name = "ipv6", columnDefinition = "inet", length = 256)
+    //  private InetAddress ipv6Address;
 
     @Column(name = "dns", length = 256)
     private String dns;
@@ -46,15 +47,16 @@ public class Device extends RecordableMember {
     @Column(name = "is_enable_ipv6", nullable = false)
     private boolean isEnableIpv6;
 
-    @ManyToOne
-    @JoinColumn(name = "id_ip_address")
-    private IpAddress ipAddress;
+    @ToString.Exclude
+    @OneToMany(mappedBy = "device", fetch = FetchType.EAGER, orphanRemoval = true, cascade = CascadeType.REMOVE)
+    private List<StaticIpAddressAssociated> staticIpAddressAssociateds;
 
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "device")
     private Collection<BlockDevice> blockDevices;
 
+    @ToString.Exclude
     @OneToMany(mappedBy = "device", cascade = CascadeType.ALL)
     private Collection<Session> sessions;
 

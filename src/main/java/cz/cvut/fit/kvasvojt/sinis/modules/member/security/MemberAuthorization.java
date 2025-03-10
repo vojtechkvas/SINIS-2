@@ -80,7 +80,7 @@ public class MemberAuthorization extends MyAuthorization {
     public boolean hasRole(List<Role> roles, RoleTypeEnum roleTypeEnum) {
 
         return roles.parallelStream()
-                .anyMatch(role -> role.equals(roleTypeEnum));
+                .anyMatch(role -> role.getType().equals(roleTypeEnum));
     }
 
     public boolean isRegistrarOfRole(Authentication authentication, RoleTypeEnum role) {
@@ -92,7 +92,8 @@ public class MemberAuthorization extends MyAuthorization {
                 BlockAccessTypeEnum.NETWORK_ACCESS,
                 BlockAccessTypeEnum.GYM_ACCESS
         );
-
+        System.out.print("roles SS ");
+        System.out.print(roles);
         if (hasRole(roles, RoleTypeEnum.ROLE_GOD_ADMIN)) {
             return true;
         }

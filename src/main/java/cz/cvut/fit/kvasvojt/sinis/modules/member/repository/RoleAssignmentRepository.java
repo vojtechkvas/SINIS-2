@@ -14,7 +14,7 @@ import java.util.List;
 @Repository
 public interface RoleAssignmentRepository extends MemberRecordJpaRepository<RoleAssignment, Long> {
 
-    boolean existsByMemberIdAndRoleIdAndDeletedAtIsNullAndDeletedByIsNull(Long idMember, Long roleId);
+    boolean existsByMemberIdAndRoleIdAndDeletedAtIsNull(Long idMember, Long roleId);
 
     @Query("SELECT r   FROM Role r " +
             "JOIN RoleAssignment ra ON ra.role = r " +

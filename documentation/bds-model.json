@@ -1023,25 +1023,6 @@
       }
     },
     {
-      "name": "Ip_adress",
-      "parent": null,
-      "attr": [
-        {
-          "name": "ipv4",
-          "primary": false,
-          "unique": false,
-          "nullable": false,
-          "type": "varchar(20)"
-        }
-      ],
-      "transform": {
-        "x": -730.161985202624,
-        "y": 675.9172120019601,
-        "width": 169.14999389648438,
-        "height": 51.96452487451188
-      }
-    },
-    {
       "name": "Language",
       "parent": null,
       "attr": [
@@ -2073,6 +2054,121 @@
       }
     },
     {
+      "name": "Static_ip_address",
+      "parent": null,
+      "attr": [
+        {
+          "name": "ip_address",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -485.0217724399015,
+        "y": 1268.5343897791263,
+        "width": 206.66666666666674,
+        "height": 156.66666666666674
+      }
+    },
+    {
+      "name": "Static_ip_address_associated",
+      "parent": null,
+      "attr": [
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "delete_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "delete_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "delete_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -502.7995502176791,
+        "y": 1081.5838786686268,
+        "width": 245.89867002265055,
+        "height": 139.17273333272192
+      }
+    },
+    {
       "name": "Stuff",
       "parent": null,
       "attr": [
@@ -2214,8 +2310,8 @@
         }
       ],
       "transform": {
-        "x": -1423.5138359319667,
-        "y": 591.5946242647491,
+        "x": -1403.5138359319665,
+        "y": 588.7374814076062,
         "width": 207.04404937679965,
         "height": 130.13330078125
       }
@@ -2820,42 +2916,42 @@
       {
         "entity": "Device",
         "identifying": false,
-        "optional": true,
-        "cardinality": 0,
+        "optional": false,
+        "cardinality": 1,
         "xor": null,
         "name": "belongs to",
         "transform": {
           "anchor": {
-            "x": -505.8328185146653,
-            "y": 798.324663795955,
-            "edge": 3
+            "x": -392.68332162768127,
+            "y": 992.3656959466833,
+            "edge": 2
           },
           "points": [
             {
-              "x": -533.4224049104025,
-              "y": 754.6209378989575
+              "x": -387.18588036712464,
+              "y": 1036.974787307655
             }
           ],
           "manual": false
         }
       },
       {
-        "entity": "Ip_adress",
+        "entity": "Static_ip_address_associated",
         "identifying": false,
-        "optional": false,
-        "cardinality": 1,
+        "optional": true,
+        "cardinality": 0,
         "xor": null,
         "name": "has",
         "transform": {
           "anchor": {
-            "x": -561.0119913061396,
-            "y": 710.9172120019601,
-            "edge": 1
+            "x": -381.688439106568,
+            "y": 1081.5838786686268,
+            "edge": 0
           },
           "points": [
             {
-              "x": -533.4224049104025,
-              "y": 754.6209378989575
+              "x": -387.18588036712464,
+              "y": 1036.974787307655
             }
           ],
           "manual": false
@@ -3936,8 +4032,8 @@
           },
           "points": [
             {
-              "x": -1115.4058069700623,
-              "y": 656.1246348106558
+              "x": -1105.4058069700623,
+              "y": 654.6960633820843
             }
           ],
           "manual": false
@@ -3952,14 +4048,14 @@
         "name": null,
         "transform": {
           "anchor": {
-            "x": -1216.469786555167,
-            "y": 656.5500387727667,
+            "x": -1196.4697865551668,
+            "y": 653.6928959156238,
             "edge": 1
           },
           "points": [
             {
-              "x": -1115.4058069700623,
-              "y": 656.1246348106558
+              "x": -1105.4058069700623,
+              "y": 654.6960633820843
             }
           ],
           "manual": false
@@ -4374,6 +4470,52 @@
             {
               "x": -1118.2905898377905,
               "y": 838.0691350058318
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Static_ip_address",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -381.6884391065681,
+            "y": 1268.5343897791263,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": -380.769327156461,
+              "y": 1244.6455008902376
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Static_ip_address_associated",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -379.8502152063538,
+            "y": 1220.7566120013487,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": -380.769327156461,
+              "y": 1244.6455008902376
             }
           ],
           "manual": false
