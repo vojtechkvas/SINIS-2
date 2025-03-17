@@ -2553,25 +2553,62 @@ paths:
         filter out deleted addresses.
       operationId: getAllByMemberId_14
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: The id of the Member
-          example: "{{idMember}}"
+        - description: ID of the member whose items are being retrieved
           in: path
           name: idMember
           required: true
           schema:
             type: integer
             format: int64
-        - in: query
+        - description: Filter to exclude deleted items when true
+          in: query
           name: isNotDeleted
           required: false
           schema:
-            type: boolean
-            default: true
+            type: string
+            default: "true"
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: false
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -2602,25 +2639,62 @@ paths:
         can filter out deleted associate faculties.
       operationId: getAllByMemberId_13
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: The id of the Member
-          example: "{{idMember}}"
+        - description: ID of the member whose items are being retrieved
           in: path
           name: idMember
           required: true
           schema:
             type: integer
             format: int64
-        - in: query
+        - description: Filter to exclude deleted items when true
+          in: query
           name: isNotDeleted
           required: false
           schema:
-            type: boolean
-            default: true
+            type: string
+            default: "true"
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: false
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -2651,25 +2725,62 @@ paths:
         can filter out deleted block accesses.
       operationId: getAllByMemberId_12
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: The id of the Member
-          example: "{{idMember}}"
+        - description: ID of the member whose items are being retrieved
           in: path
           name: idMember
           required: true
           schema:
             type: integer
             format: int64
-        - in: query
+        - description: Filter to exclude deleted items when true
+          in: query
           name: isNotDeleted
           required: false
           schema:
-            type: boolean
-            default: true
+            type: string
+            default: "true"
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: false
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -2700,25 +2811,62 @@ paths:
         out deleted devices.
       operationId: getAllByMemberId_11
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: The id of the Member
-          example: "{{idMember}}"
+        - description: ID of the member whose items are being retrieved
           in: path
           name: idMember
           required: true
           schema:
             type: integer
             format: int64
-        - in: query
+        - description: Filter to exclude deleted items when true
+          in: query
           name: isNotDeleted
           required: false
           schema:
-            type: boolean
-            default: true
+            type: string
+            default: "true"
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: false
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -2749,25 +2897,62 @@ paths:
         can filter out deleted email aliases.
       operationId: getAllByMemberId_10
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: The id of the Member
-          example: "{{idMember}}"
+        - description: ID of the member whose items are being retrieved
           in: path
           name: idMember
           required: true
           schema:
             type: integer
             format: int64
-        - in: query
+        - description: Filter to exclude deleted items when true
+          in: query
           name: isNotDeleted
           required: false
           schema:
-            type: boolean
-            default: true
+            type: string
+            default: "true"
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: false
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -2798,25 +2983,62 @@ paths:
         filter out deleted cards.
       operationId: getAllByMemberId_9
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: The id of the Member
-          example: "{{idMember}}"
+        - description: ID of the member whose items are being retrieved
           in: path
           name: idMember
           required: true
           schema:
             type: integer
             format: int64
-        - in: query
+        - description: Filter to exclude deleted items when true
+          in: query
           name: isNotDeleted
           required: false
           schema:
-            type: boolean
-            default: true
+            type: string
+            default: "true"
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: false
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -2889,25 +3111,62 @@ paths:
         filter out deleted languages.
       operationId: getAllByMemberId_7
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: The id of the Member
-          example: "{{idMember}}"
+        - description: ID of the member whose items are being retrieved
           in: path
           name: idMember
           required: true
           schema:
             type: integer
             format: int64
-        - in: query
+        - description: Filter to exclude deleted items when true
+          in: query
           name: isNotDeleted
           required: false
           schema:
-            type: boolean
-            default: true
+            type: string
+            default: "true"
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: false
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -3096,25 +3355,63 @@ paths:
         can filter out deleted role assignments.
       operationId: getAllByMemberId_3
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: The id of the Member
-          example: "{{idMember}}"
+        - description: ID of the member whose items are being retrieved
           in: path
           name: idMember
           required: true
           schema:
             type: integer
             format: int64
-        - in: query
+        - description: Filter to exclude deleted items when true
+          in: query
           name: isNotDeleted
           required: false
           schema:
-            type: boolean
-            default: true
+            type: string
+            default: "true"
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          required: true
+          schema:
+            type: object
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: false
+          schema:
+            $ref: '#/components/schemas/Pageable'
       responses:
         "200":
           content:
@@ -3145,25 +3442,62 @@ paths:
         can filter out deleted room accommodations.
       operationId: getAllByMemberId_2
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: The id of the Member
-          example: "{{idMember}}"
+        - description: ID of the member whose items are being retrieved
           in: path
           name: idMember
           required: true
           schema:
             type: integer
             format: int64
-        - in: query
+        - description: Filter to exclude deleted items when true
+          in: query
           name: isNotDeleted
           required: false
           schema:
-            type: boolean
-            default: true
+            type: string
+            default: "true"
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: false
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -3194,25 +3528,62 @@ paths:
         can filter out deleted stuff assignments.
       operationId: getAllByMemberId_1
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: The id of the Member
-          example: "{{idMember}}"
+        - description: ID of the member whose items are being retrieved
           in: path
           name: idMember
           required: true
           schema:
             type: integer
             format: int64
-        - in: query
+        - description: Filter to exclude deleted items when true
+          in: query
           name: isNotDeleted
           required: false
           schema:
-            type: boolean
-            default: true
+            type: string
+            default: "true"
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: false
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -3243,25 +3614,62 @@ paths:
         filter out deleted transactions.
       operationId: getAllByMemberId
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: The id of the Member
-          example: "{{idMember}}"
+        - description: ID of the member whose items are being retrieved
           in: path
           name: idMember
           required: true
           schema:
             type: integer
             format: int64
-        - in: query
+        - description: Filter to exclude deleted items when true
+          in: query
           name: isNotDeleted
           required: false
           schema:
-            type: boolean
-            default: true
+            type: string
+            default: "true"
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: false
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -3647,7 +4055,7 @@ paths:
               schema:
                 type: string
                 example:
-                  message: Entity with id = 520 not found.
+                  message: Entity with id = 1 not found.
           description: Not Found
         "409":
           content:
@@ -5079,6 +5487,48 @@ paths:
       summary: Delete static-ip-addresses
       tags:
         - Network
+    put:
+      description: This endpoint will Make (not) assignable static-ip-addresses.
+      operationId: makeAssignable
+      parameters:
+        - description: The id of the block device to delete
+          example: "{{idStaticIpAddress}}"
+          in: path
+          name: idStaticIpAddress
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StaticIpAddressUpdateDto'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaticIpAddressResponseDto'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  key: Reason why request body is invalid.
+          description: Bad Request
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+      security:
+        - bearerAuth: [ ]
+      summary: Make (not) assignable static-ip-addresses
+      tags:
+        - Network
   /stuff:
     get:
       description: This endpoint returns all stuff.
@@ -6274,6 +6724,10 @@ components:
           example: 9B-31-47-FB-7E-9F
         member:
           $ref: '#/components/schemas/MemberResponseDto'
+        staticIpAddressAssociateds:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaticIpAddressAssociatedWithoutDeviceResponseDto'
         type:
           type: string
           enum:
@@ -8817,6 +9271,31 @@ components:
           example: 55
         staticIpAddress:
           $ref: '#/components/schemas/StaticIpAddressResponseDto'
+    StaticIpAddressAssociatedWithoutDeviceResponseDto:
+      type: object
+      properties:
+        createdAt:
+          type: string
+          example: 2027-02-19T18:36:06
+        createdBy:
+          $ref: '#/components/schemas/MemberResponseDto'
+        createdComment:
+          type: string
+          example: Reason for creation.
+        deletedAt:
+          type: string
+          example: 2027-02-19T18:36:06
+        deletedBy:
+          $ref: '#/components/schemas/MemberResponseDto'
+        deletedComment:
+          type: string
+          example: Reason for deletion.
+        idStaticIpAddressAssociated:
+          type: integer
+          format: int64
+          example: 55
+        staticIpAddress:
+          $ref: '#/components/schemas/StaticIpAddressResponseDto'
     StaticIpAddressCreateDto:
       type: object
       properties:
@@ -8924,6 +9403,16 @@ components:
               type: boolean
             siteLocalAddress:
               type: boolean
+    StaticIpAddressUpdateDto:
+      type: object
+      properties:
+        assignable:
+          type: boolean
+        createdComment:
+          type: string
+          example: Reason for creation.
+          maxLength: 256
+          minLength: 0
     StuffAssignmentCreateDto:
       type: object
       properties:

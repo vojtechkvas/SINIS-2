@@ -28,6 +28,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @Tag(name = "Network")
 @RestController
 public class DeviceController extends AbstractMemberController<Device, DeviceResponseDto, DeviceCreateDto> {
@@ -69,14 +71,15 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @GetMapping("/members/{idMember}/devices")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember)")
     public ResponseEntity<Page<DeviceResponseDto>> getAllByMemberId(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
-            Pageable pageable,
             @PathVariable Long idMember,
-            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-
-        return super.getAllByMemberId(pageable, idMember, isNotDeleted);
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            Map<String, String> filterParams,
+            @RequestParam(required = false, defaultValue = "sort=createdAt,DESC")
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        return super.getAllByMemberId(idMember, isNotDeleted, filterParams, pageable);
     }
-
 
     @Operation(
             summary = "Create devices",

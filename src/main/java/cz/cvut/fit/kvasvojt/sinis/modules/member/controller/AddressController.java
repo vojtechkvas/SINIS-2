@@ -29,6 +29,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @Tag(name = "Member")
 @RestController
 public class AddressController extends AbstractMemberController<Address, AddressResponseDto, AddressCreateDto> {
@@ -43,7 +45,6 @@ public class AddressController extends AbstractMemberController<Address, Address
         this.countryService = countryService;
     }
 
-
     @Operation(
             summary = "Get all addresses related to member",
             description = "This endpoint return addresses related to member. Endpoint can filter out deleted addresses."
@@ -53,12 +54,14 @@ public class AddressController extends AbstractMemberController<Address, Address
     @GetMapping("/members/{idMember}/addresses")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     public ResponseEntity<Page<AddressResponseDto>> getAllByMemberId(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
-            Pageable pageable,
             @PathVariable Long idMember,
-            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-
-        return super.getAllByMemberId(pageable, idMember, isNotDeleted);
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            Map<String, String> filterParams,
+            @RequestParam(required = false, defaultValue = "sort=createdAt,DESC")
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        return super.getAllByMemberId(idMember, isNotDeleted, filterParams, pageable);
     }
 
     @Operation(

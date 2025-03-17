@@ -79,12 +79,14 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
     @GetMapping("/members/{idMember}/fitness-cards")
     @PreAuthorize("@myAuthorization.isGymAdminOrOwner(authentication, #idMember)")
     public ResponseEntity<Page<FitnessCardResponseDto>> getAllByMemberId(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
-            Pageable pageable,
             @PathVariable Long idMember,
-            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-
-        return super.getAllByMemberId(pageable, idMember, isNotDeleted);
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            Map<String, String> filterParams,
+            @RequestParam(required = false, defaultValue = "sort=createdAt,DESC")
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        return super.getAllByMemberId(idMember, isNotDeleted, filterParams, pageable);
     }
 
     @Operation(summary = "Create fitness card", description = "Create fitness card and add it to member.")

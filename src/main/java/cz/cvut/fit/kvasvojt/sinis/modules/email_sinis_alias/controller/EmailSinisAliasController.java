@@ -27,6 +27,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @Tag(name = "Email")
 @RestController
 public class EmailSinisAliasController extends AbstractMemberController<EmailSinisAlias, EmailSinisAliasResponseDto, EmailSinisAliasCreateDto> {
@@ -44,12 +46,14 @@ public class EmailSinisAliasController extends AbstractMemberController<EmailSin
     @GetMapping("/members/{idMember}/email-aliases")
     @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember)")
     public ResponseEntity<Page<EmailSinisAliasResponseDto>> getAllByMemberId(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
-            Pageable pageable,
             @PathVariable Long idMember,
-            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-
-        return super.getAllByMemberId(pageable, idMember, isNotDeleted);
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            Map<String, String> filterParams,
+            @RequestParam(required = false, defaultValue = "sort=createdAt,DESC")
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        return super.getAllByMemberId(idMember, isNotDeleted, filterParams, pageable);
     }
 
     @Operation(summary = "Create email alias", description = "Create email alias and add it to member.")

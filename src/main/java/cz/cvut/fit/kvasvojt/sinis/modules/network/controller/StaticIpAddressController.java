@@ -95,13 +95,13 @@ public class StaticIpAddressController extends AbstractDeleteController<StaticIp
     @PutMapping("/static-ip-addresses/{idStaticIpAddress}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<StaticIpAddressResponseDto> makeAssignable(@Validated @RequestBody StaticIpAddressUpdateDto staticIpAddressUpdateDto,
-                                                               @Parameter(description = "The id of the block device to delete", example = "{{idStaticIpAddress}}", required = true) @PathVariable Long idStaticIpAddress,
-                                                               @AuthenticationPrincipal Member loginMember) {
+                                                                     @Parameter(description = "The id of the block device to delete", example = "{{idStaticIpAddress}}", required = true) @PathVariable Long idStaticIpAddress,
+                                                                     @AuthenticationPrincipal Member loginMember) {
 
         StaticIpAddress staticIpAddress = this.getService().getNotDeletedEntityById(idStaticIpAddress);
         staticIpAddress.setAssignable(staticIpAddressUpdateDto.isAssignable());
 
-        return  ResponseEntity.ok(convertToDto(staticIpAddress));
+        return ResponseEntity.ok(convertToDto(staticIpAddress));
     }
 
     @Override

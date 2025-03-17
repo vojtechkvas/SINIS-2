@@ -2,7 +2,6 @@ package cz.cvut.fit.kvasvojt.sinis.modules.network.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableMember;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.enums.DeviceTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.modules.session.domain.Session;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Pattern;

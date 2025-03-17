@@ -22,7 +22,7 @@ public class StaticIpAddressAssociated extends RecordableDeleteEntity implements
     private Device device;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "id_static_ip_address", nullable = false )
+    @JoinColumn(name = "id_static_ip_address", nullable = false)
     private StaticIpAddress staticIpAddress;
 
     public StaticIpAddressAssociated() {

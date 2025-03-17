@@ -3,12 +3,10 @@ package cz.cvut.fit.kvasvojt.sinis.modules.network.dto;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.MemberResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.enums.DeviceTypeEnum;
-import cz.cvut.fit.kvasvojt.sinis.modules.payment.dto.MembershipResponseDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.util.Collection;
 import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
