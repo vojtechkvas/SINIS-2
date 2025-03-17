@@ -56,7 +56,7 @@ public class RoleAssignmentController extends AbstractMemberController<RoleAssig
             @PathVariable Long idMember,
             @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
             @RequestParam Map<String, String> filterParams,
-            @RequestParam(required = false, defaultValue = "sort=createdAt,DESC")
+
             @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
             Pageable pageable
     ) {

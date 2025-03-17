@@ -53,8 +53,8 @@ public class BlockAccessController extends AbstractMemberController<BlockAccess,
     public ResponseEntity<Page<BlockAccessResponseDto>> getAllByMemberId(
             @PathVariable Long idMember,
             @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
-            Map<String, String> filterParams,
-            @RequestParam(required = false, defaultValue = "sort=createdAt,DESC")
+            @RequestParam(required = false) Map<String, String> filterParams,
+
             @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
             Pageable pageable
     ) {
