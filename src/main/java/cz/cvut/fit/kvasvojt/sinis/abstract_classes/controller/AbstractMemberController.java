@@ -89,11 +89,11 @@ public abstract class AbstractMemberController<E extends RecordableMember, R, P 
     protected ResponseEntity<Page<R>> getAllByMemberId(
             @PathVariable Long idMember,
             @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
-            Map<String, String> filterParams,
+            @RequestParam(required = false) Map<String, String> filterParams,
             @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
             Pageable pageable
     ) {
-        Page<E> itemPage = getService().getByMemberId(idMember, isNotDeleted, filterParams, pageable);
+        Page<E> itemPage = getService().getByMemberIdDeletable(idMember, isNotDeleted, filterParams, pageable);
         Page<R> itemDTOPage = itemPage.map(this::convertToDto);
         return ResponseEntity.ok(itemDTOPage);
     }

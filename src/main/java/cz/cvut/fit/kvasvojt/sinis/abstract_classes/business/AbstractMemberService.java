@@ -31,7 +31,17 @@ public abstract class AbstractMemberService<T extends RecordableMember> extends 
     }
 
 
-    public Page<T> getByMemberId(Long idMember, boolean isNotDeleted, Map<String, String> filterParams, Pageable pageable) {
+
+    public Page<T> getByMemberIdDeletable(Long idMember, boolean isNotDeleted, Map<String, String> filterParams, Pageable pageable) {
+        Specification<T> spec = Specification.where((root, query, cb) ->
+                cb.equal(root.get("member").get("id"), idMember)
+        );
+
+        return  this.getALLDeletableFiltered(isNotDeleted, filterParams, pageable, spec);
+
+    }
+/*
+    public Page<T> getByMemberIdDeletable(Long idMember, boolean isNotDeleted, Map<String, String> filterParams, Pageable pageable) {
         Specification<T> spec = Specification.where((root, query, cb) ->
                 cb.equal(root.get("member").get("id"), idMember) // Filter by member ID
         );
@@ -66,9 +76,9 @@ public abstract class AbstractMemberService<T extends RecordableMember> extends 
     }
 
 
-    private String normalizeText(String input) {
+    protected String normalizeText(String input) {
         return Normalizer.normalize(input, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", ""); // Removes diacritics
     }
-
+*/
 }

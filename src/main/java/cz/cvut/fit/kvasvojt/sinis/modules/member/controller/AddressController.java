@@ -56,11 +56,13 @@ public class AddressController extends AbstractMemberController<Address, Address
     public ResponseEntity<Page<AddressResponseDto>> getAllByMemberId(
             @PathVariable Long idMember,
             @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
-            Map<String, String> filterParams,
-            @RequestParam(required = false, defaultValue = "sort=createdAt,DESC")
+            @RequestParam(required = false) Map<String, String> filterParams,
             @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
             Pageable pageable
     ) {
+
+        System.out.println("filterParams");
+        System.out.println(filterParams);
         return super.getAllByMemberId(idMember, isNotDeleted, filterParams, pageable);
     }
 
