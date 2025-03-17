@@ -2,13 +2,10 @@ package cz.cvut.fit.kvasvojt.sinis.abstract_classes.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableMember;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
-import jakarta.persistence.criteria.Expression;
-import jakarta.persistence.metamodel.EntityType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 
-import java.text.Normalizer;
 import java.util.Map;
 
 public abstract class AbstractMemberService<T extends RecordableMember> extends AbstractDeleteService<T> {
@@ -31,13 +28,12 @@ public abstract class AbstractMemberService<T extends RecordableMember> extends 
     }
 
 
-
     public Page<T> getByMemberIdDeletable(Long idMember, boolean isNotDeleted, Map<String, String> filterParams, Pageable pageable) {
         Specification<T> spec = Specification.where((root, query, cb) ->
                 cb.equal(root.get("member").get("id"), idMember)
         );
 
-        return  this.getALLDeletableFiltered(isNotDeleted, filterParams, pageable, spec);
+        return this.getALLDeletableFiltered(isNotDeleted, filterParams, pageable, spec);
 
     }
 /*

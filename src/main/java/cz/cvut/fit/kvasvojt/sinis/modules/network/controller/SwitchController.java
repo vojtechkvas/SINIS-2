@@ -26,6 +26,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @Tag(name = "Network")
 @RestController
 public class SwitchController extends AbstractDeleteController<Switch, SwitchResponseDto, SwitchCreateDto> {
@@ -46,9 +48,12 @@ public class SwitchController extends AbstractDeleteController<Switch, SwitchRes
     @GetMapping("/switches")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<Page<SwitchResponseDto>> getAll(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC) Pageable pageable,
-            boolean isNotDeleted) {
-        return super.getAll(pageable, isNotDeleted);
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        return super.getAll(isNotDeleted, filterParams, pageable);
     }
 
     @Operation(

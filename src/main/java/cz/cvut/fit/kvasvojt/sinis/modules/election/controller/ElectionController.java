@@ -28,6 +28,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @Tag(name = "Election")
 @RestController
 public class ElectionController extends AbstractDeleteController<Election, ElectionResponseDto, ElectionCreateDto> {
@@ -46,10 +48,12 @@ public class ElectionController extends AbstractDeleteController<Election, Elect
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/elections")
     public ResponseEntity<Page<ElectionResponseDto>> getAll(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
-            Pageable pageable,
-            boolean isNotDeleted) {
-        return super.getAll(pageable, isNotDeleted);
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        return super.getAll(isNotDeleted, filterParams, pageable);
     }
 
     @Operation(summary = "Get election", description = "This endpoint return election by id.")

@@ -21,6 +21,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 public abstract class AbstractDeleteController<E extends RecordableDeleteEntity, R, P> extends AbstractModelMapperController<E, R, P> {
 
     protected AbstractDeleteController(ModelMapper modelMapper) {
@@ -48,15 +50,14 @@ public abstract class AbstractDeleteController<E extends RecordableDeleteEntity,
     @ResponseStatus(HttpStatus.OK)
     @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
     protected ResponseEntity<Page<R>> getAll(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
-            Pageable pageable,
-            @RequestParam(required = false, defaultValue = "true", name = "isNotDeleted") boolean isNotDeleted
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
     ) {
-
-        Page<E> itemPage = getService().getAll(pageable, isNotDeleted);
+        Page<E> itemPage = getService().getALLDeletableFiltered(isNotDeleted, filterParams, pageable);
         Page<R> itemDTOPage = itemPage.map(this::convertToDto);
         return ResponseEntity.ok(itemDTOPage);
-
     }
 
 

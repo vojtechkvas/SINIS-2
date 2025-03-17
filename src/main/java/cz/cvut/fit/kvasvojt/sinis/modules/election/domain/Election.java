@@ -40,7 +40,7 @@ public class Election extends RecordableDeleteEntity {
     private LocalDateTime resultPublish;
 
     @Column(name = "voters_count", nullable = false)
-    private Integer votersCount;
+    private int votersCount;
 
     @Positive
     @Column(name = "max_votes_per_user", nullable = false)

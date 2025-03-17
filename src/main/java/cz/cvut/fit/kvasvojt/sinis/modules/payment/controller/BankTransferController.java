@@ -27,6 +27,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @Tag(name = "Payment")
 @RestController
 public class BankTransferController extends AbstractDeleteController<BankTransfer, BankTransferResponseDto, BankTransferCreateDto> {
@@ -47,10 +49,12 @@ public class BankTransferController extends AbstractDeleteController<BankTransfe
     @GetMapping("/bank-transfers")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<Page<BankTransferResponseDto>> getAll(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
-            Pageable pageable,
-            boolean isNotDeleted) {
-        return super.getAll(pageable, isNotDeleted);
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        return super.getAll(isNotDeleted, filterParams, pageable);
     }
 
 

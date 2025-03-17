@@ -27,6 +27,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @Tag(name = "Network")
 @RestController
 public class StaticIpAddressController extends AbstractDeleteController<StaticIpAddress, StaticIpAddressResponseDto, StaticIpAddressCreateDto> {
@@ -47,11 +49,12 @@ public class StaticIpAddressController extends AbstractDeleteController<StaticIp
     @GetMapping("/static-ip-addresses")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     protected ResponseEntity<Page<StaticIpAddressResponseDto>> getAll(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
-            Pageable pageable,
-            @RequestParam(required = false, defaultValue = "true", name = "isNotDeleted") boolean isNotDeleted
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
     ) {
-        return super.getAll(pageable, isNotDeleted);
+        return super.getAll(isNotDeleted, filterParams, pageable);
     }
 
     @Operation(

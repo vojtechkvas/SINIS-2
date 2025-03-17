@@ -22,6 +22,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @Tag(name = "Payment")
 @RestController
 public class PaymentAbstractController extends AbstractDeleteController<PaymentAbstract, PaymentResponseDto, PaymentResponseDto> {
@@ -42,10 +44,12 @@ public class PaymentAbstractController extends AbstractDeleteController<PaymentA
     @GetMapping("/payments")
     @PreAuthorize("@myAuthorization.isAccountant(authentication)")
     public ResponseEntity<Page<PaymentResponseDto>> getAll(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
-            Pageable pageable,
-            boolean isNotDeleted) {
-        return super.getAll(pageable, isNotDeleted);
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        return super.getAll(isNotDeleted, filterParams, pageable);
     }
 
 

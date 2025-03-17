@@ -3,12 +3,17 @@ package cz.cvut.fit.kvasvojt.sinis.abstract_classes.business;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableEntityJpaRepository;
 import jakarta.persistence.criteria.Expression;
+import jakarta.persistence.metamodel.Attribute;
 import jakarta.persistence.metamodel.EntityType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 
+import java.sql.Timestamp;
 import java.text.Normalizer;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.Map;
 
 public abstract class AbstractRecordableEntityService<T extends RecordableEntity> extends AbstractService<T> {
@@ -39,14 +44,63 @@ public abstract class AbstractRecordableEntityService<T extends RecordableEntity
             String value = entry.getValue();
 
             try {
+                Attribute<?, ?> attr = entityType.getAttribute(attribute);
+                //  String normalizedValue = normalizeText(value.toLowerCase());
+
+
                 entityType.getSingularAttribute(attribute);
                 String normalizedValue = normalizeText(value.toLowerCase());
 
                 spec = spec.and((root, query, cb) -> {
-                    Expression<String> column = cb.lower(root.get(attribute));
-                    Expression<String> normalizedColumn = cb.function("unaccent", String.class, column);
 
+                    Class<?> attrType = attr.getJavaType();
+                    Expression<String> column = root.get(attribute);
+
+                    Expression<String> normalizedColumn = column;
+                    if (attr.getJavaType() == String.class) {
+                        column = cb.lower(root.get(attribute));
+
+                        normalizedColumn = cb.function("unaccent", String.class, column);
+
+
+                    } else if (attrType == Date.class ||
+                            attrType == LocalDate.class ||
+                            attrType == LocalDateTime.class ||
+                            attrType == Timestamp.class) {
+                        // For date/time fields, convert to string first
+                        normalizedColumn = cb.function(
+                                "to_char",
+                                String.class,
+                                root.get(attribute),
+                                cb.literal("YYYY-MM-DD HH24:MI:SS")
+                        );
+
+                    } else if (attrType == Double.class ||
+                            attrType == Float.class ||
+                            attrType == Integer.class ||
+                            attrType == int.class ||
+                            attrType == double.class ||
+                            attrType == Long.class ||
+                            attrType == Short.class) {
+                        // Normalize numeric fields
+                        normalizedColumn = cb.function(
+                                "to_char",  // Convert number to string
+                                String.class,
+                                root.get(attribute),
+                                cb.literal("999999999D99") // PostgreSQL numeric format
+                        );
+
+                    } else {
+                        Expression<String> columnAsString = cb.function(
+                                "cast",
+                                String.class,
+                                root.get(attribute),
+                                cb.literal("text")
+                        );
+
+                    }
                     return cb.like(normalizedColumn, "%" + normalizedValue + "%");
+
                 });
 
             } catch (IllegalArgumentException e) {
