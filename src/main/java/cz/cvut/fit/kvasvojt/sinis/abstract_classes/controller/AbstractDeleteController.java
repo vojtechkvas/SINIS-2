@@ -6,7 +6,9 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableDeleteEntity
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
 import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -47,6 +49,55 @@ public abstract class AbstractDeleteController<E extends RecordableDeleteEntity,
         return new ResponseEntity<>(convertToDto(updateEntity), HttpStatus.OK);
     }
 
+    @Parameters({
+            @Parameter(name = "isNotDeleted", required = false, description = "Filter to exclude deleted items when true", schema = @Schema(defaultValue = "true")),
+            @Parameter(name = "filterParams"
+                    ,
+                    schema = @Schema(implementation = Object.class),
+                    examples = {
+                            @ExampleObject(
+                                    name = "Filter by city and postal code",
+                                    summary = "Find addresses in New York with postal code 10001",
+                                    value = "city=New York&postalCode=10001"
+                            ),
+                            @ExampleObject(
+                                    name = "Filter by address type",
+                                    summary = "Find only shipping addresses",
+                                    value = "addressType=SHIPPING"
+                            ),
+                            @ExampleObject(
+                                    name = "Filter by creation date range",
+                                    summary = "Find addresses created between specific dates",
+                                    value = "createdAtFrom=2023-01-01&createdAtTo=2023-12-31"
+                            )
+                    }
+
+                    , required = false, description = "Additional filter parameters as key-value pairs"),
+            @Parameter(name = "pageable", required = false,
+                    examples = {
+                            @ExampleObject(
+                                    name = "Default pagination",
+                                    summary = "First page of 20 items sorted by creation date descending",
+                                    value = "page=0&size=20&sort=createdAt,desc"
+                            ),
+                            @ExampleObject(
+                                    name = "Custom page size",
+                                    summary = "Second page with 50 items per page",
+                                    value = "page=1&size=50&sort=createdAt,desc"
+                            ),
+                            @ExampleObject(
+                                    name = "Sort by multiple fields",
+                                    summary = "Sort by postal code ascending and then by city descending",
+                                    value = "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+                            ),
+                            @ExampleObject(
+                                    name = "Sort by address type",
+                                    summary = "Sort by address type and then by creation date",
+                                    value = "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+                            )
+                    },
+                    description = "Pagination and sorting parameters with default sort by createdAt DESC", schema = @Schema(implementation = Pageable.class))
+    })
     @ResponseStatus(HttpStatus.OK)
     @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
     protected ResponseEntity<Page<R>> getAll(

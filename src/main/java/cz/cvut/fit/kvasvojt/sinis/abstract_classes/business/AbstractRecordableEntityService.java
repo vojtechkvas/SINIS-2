@@ -5,6 +5,8 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableEntityJp
 import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.metamodel.Attribute;
 import jakarta.persistence.metamodel.EntityType;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -17,6 +19,8 @@ import java.util.Date;
 import java.util.Map;
 
 public abstract class AbstractRecordableEntityService<T extends RecordableEntity> extends AbstractService<T> {
+
+    private static final Logger logger = LoggerFactory.getLogger(AbstractRecordableEntityService.class);
 
 
     @Override
@@ -45,10 +49,9 @@ public abstract class AbstractRecordableEntityService<T extends RecordableEntity
 
             try {
                 Attribute<?, ?> attr = entityType.getAttribute(attribute);
-                //  String normalizedValue = normalizeText(value.toLowerCase());
-
 
                 entityType.getSingularAttribute(attribute);
+
                 String normalizedValue = normalizeText(value.toLowerCase());
 
                 spec = spec.and((root, query, cb) -> {
@@ -57,6 +60,7 @@ public abstract class AbstractRecordableEntityService<T extends RecordableEntity
                     Expression<String> column = root.get(attribute);
 
                     Expression<String> normalizedColumn = column;
+
                     if (attr.getJavaType() == String.class) {
                         column = cb.lower(root.get(attribute));
 
@@ -90,6 +94,10 @@ public abstract class AbstractRecordableEntityService<T extends RecordableEntity
                                 cb.literal("999999999D99") // PostgreSQL numeric format
                         );
 
+                    } else if (attrType == Boolean.class || attrType == boolean.class) {
+
+                        normalizedColumn = cb.concat(root.get(attribute), cb.literal(""));
+
                     } else {
                         Expression<String> columnAsString = cb.function(
                                 "cast",
@@ -105,6 +113,7 @@ public abstract class AbstractRecordableEntityService<T extends RecordableEntity
 
             } catch (IllegalArgumentException e) {
                 // Attribute doesn't exist, skip it
+                logger.info(e.getMessage());
             }
         }
 

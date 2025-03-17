@@ -27,6 +27,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @Tag(name = "Fitness")
 public class GymAccessLogController extends AbstractRecordableEntityController<GymAccessLog, GymAccessLogResponseDto, GymAccessLogCreateDto> {
@@ -46,11 +48,11 @@ public class GymAccessLogController extends AbstractRecordableEntityController<G
     @GetMapping(value = "/gym-access-logs")
     @PreAuthorize("@myAuthorization.isGymAdmin(authentication)")
     protected ResponseEntity<Page<GymAccessLogResponseDto>> getAll(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
             Pageable pageable
-
     ) {
-        return super.getAll(pageable);
+        return super.getAll(filterParams, pageable);
     }
 
     @Operation(summary = "Get all gym access logs related to member", description = "This endpoint will return all gym access logs related to member.")

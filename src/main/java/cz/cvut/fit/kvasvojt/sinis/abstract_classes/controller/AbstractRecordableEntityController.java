@@ -4,6 +4,10 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractRecordableEn
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -12,7 +16,10 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
+
+import java.util.Map;
 
 public abstract class AbstractRecordableEntityController<E extends RecordableEntity, R, P> extends AbstractModelMapperController<E, R, P> {
 
@@ -24,13 +31,62 @@ public abstract class AbstractRecordableEntityController<E extends RecordableEnt
             summary = "Get all items by paging",
             description = "Get all items by paging."
     )
+    @Parameters({
+            @Parameter(name = "filterParams"
+                    ,
+                    schema = @Schema(implementation = Object.class),
+                    examples = {
+                            @ExampleObject(
+                                    name = "Filter by city and postal code",
+                                    summary = "Find addresses in New York with postal code 10001",
+                                    value = "city=New York&postalCode=10001"
+                            ),
+                            @ExampleObject(
+                                    name = "Filter by address type",
+                                    summary = "Find only shipping addresses",
+                                    value = "addressType=SHIPPING"
+                            ),
+                            @ExampleObject(
+                                    name = "Filter by creation date range",
+                                    summary = "Find addresses created between specific dates",
+                                    value = "createdAtFrom=2023-01-01&createdAtTo=2023-12-31"
+                            )
+                    }
+
+                    , required = false, description = "Additional filter parameters as key-value pairs"),
+            @Parameter(name = "pageable", required = false,
+                    examples = {
+                            @ExampleObject(
+                                    name = "Default pagination",
+                                    summary = "First page of 20 items sorted by creation date descending",
+                                    value = "page=0&size=20&sort=createdAt,desc"
+                            ),
+                            @ExampleObject(
+                                    name = "Custom page size",
+                                    summary = "Second page with 50 items per page",
+                                    value = "page=1&size=50&sort=createdAt,desc"
+                            ),
+                            @ExampleObject(
+                                    name = "Sort by multiple fields",
+                                    summary = "Sort by postal code ascending and then by city descending",
+                                    value = "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+                            ),
+                            @ExampleObject(
+                                    name = "Sort by address type",
+                                    summary = "Sort by address type and then by creation date",
+                                    value = "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+                            )
+                    },
+                    description = "Pagination and sorting parameters with default sort by createdAt DESC", schema = @Schema(implementation = Pageable.class))
+    })
     @ResponseStatus(HttpStatus.OK)
     @GetMapping
     protected ResponseEntity<Page<R>> getAll(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
             Pageable pageable
     ) {
-        Page<E> itemPage = getService().getAll(pageable);
+        Page<E> itemPage = getService().getALLFiltered(filterParams, pageable);
         Page<R> itemDTOPage = itemPage.map(this::convertToDto);
         return ResponseEntity.ok(itemDTOPage);
     }
