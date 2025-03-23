@@ -1,12 +1,12 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.printer.repository;
 
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.Print;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface PrintRepository extends JpaRepository<Print, Long> {
+public interface PrintRepository extends IdJpaRepository<Print, Long> {
 
 
     @Query("SELECT e FROM Print e WHERE  " +

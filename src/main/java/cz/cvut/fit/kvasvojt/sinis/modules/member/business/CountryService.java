@@ -3,9 +3,9 @@ package cz.cvut.fit.kvasvojt.sinis.modules.member.business;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MyEntityNotFoundException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Country;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.CountryRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,7 +17,7 @@ public class CountryService extends AbstractService<Country> {
     }
 
     @Override
-    protected JpaRepository<Country, Long> getRepository() {
+    protected IdJpaRepository<Country, Long> getRepository() {
         return this.countryRepository;
     }
 

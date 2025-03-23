@@ -2,10 +2,10 @@ package cz.cvut.fit.kvasvojt.sinis.modules.member.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MyEntityNotFoundException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.RoleRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,7 +17,7 @@ public class RoleService extends AbstractService<Role> {
     }
 
     @Override
-    protected JpaRepository<Role, Long> getRepository() {
+    protected IdJpaRepository<Role, Long> getRepository() {
         return this.roleRepository;
     }
 

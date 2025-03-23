@@ -2,9 +2,9 @@ package cz.cvut.fit.kvasvojt.sinis.modules.member.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.AttributeOfEntityTakenException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.University;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.UniversityRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,7 +16,7 @@ public class UniversityService extends AbstractService<University> {
     }
 
     @Override
-    protected JpaRepository<University, Long> getRepository() {
+    protected IdJpaRepository<University, Long> getRepository() {
         return this.universityRepository;
     }
 

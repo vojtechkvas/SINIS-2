@@ -52,12 +52,15 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @GetMapping("/devices")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication )")
     public ResponseEntity<Page<DeviceResponseDto>> getValid(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
-            Pageable pageable,
+
             @Parameter(description = "Flag to indicate if invalid devices should be filtered out", example = "false")
-            @RequestParam(required = false, defaultValue = "true") boolean isValid
+            @RequestParam(required = false, defaultValue = "true") boolean isValid,
+
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
     ) {
-        Page<Device> itemPage = deviceService.getValid(pageable, isValid);
+        Page<Device> itemPage = deviceService.getValid(filterParams, pageable, isValid);
         Page<DeviceResponseDto> itemDTOPage = itemPage.map(this::convertToDto);
         return ResponseEntity.ok(itemDTOPage);
     }

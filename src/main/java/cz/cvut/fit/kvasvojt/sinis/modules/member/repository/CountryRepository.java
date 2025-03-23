@@ -1,14 +1,14 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.repository;
 
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Country;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
 @Repository
-public interface CountryRepository extends JpaRepository<Country, Long> {
+public interface CountryRepository extends IdJpaRepository<Country, Long> {
 
     Optional<Country> findByCountryShort(String shortName);
 

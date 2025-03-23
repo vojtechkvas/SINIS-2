@@ -2,18 +2,22 @@ package cz.cvut.fit.kvasvojt.sinis.modules.network.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.AttributeOfEntityTakenException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableMember;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.exception.NumberOfActiveDevicesExceededException;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.repository.DeviceRepository;
+import cz.cvut.fit.kvasvojt.sinis.modules.network.repository.Specification.DeviceSpecification;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.net.InetAddress;
+import java.util.Map;
 
 @Service
 public class DeviceService extends AbstractMemberService<Device> {
@@ -37,12 +41,30 @@ public class DeviceService extends AbstractMemberService<Device> {
     }
 
 
-    public Page<Device> getValid(Pageable pageable, boolean isValid) {
+    public Page<Device> getValid(Map<String, String> filterParams, Pageable pageable, boolean isValid) {
+
+
+        if (isValid) {
+            Specification<RecordableMember> spec = Specification.where(DeviceSpecification.isFreeInternetAccessAllowed(freeAccessAfterPreRegistration, freeAccessAfterIdentityCheck))
+                    .or(DeviceSpecification.hasValidMembership(MembershipTypeEnum.BASIC_MEMBERSHIP))
+                    .and(DeviceSpecification.isNotBlocked(BlockAccessTypeEnum.NETWORK_ACCESS))
+                    .and(DeviceSpecification.isNotDeleted());
+
+            return getALLFiltered(filterParams, pageable, spec);
+        } else {
+
+            return getALLFiltered(filterParams, pageable);
+        }
+
+
+
+/*
         if (isValid) {
             return deviceRepository.findValid(pageable, MembershipTypeEnum.BASIC_MEMBERSHIP, BlockAccessTypeEnum.NETWORK_ACCESS, freeAccessAfterPreRegistration, freeAccessAfterIdentityCheck);
         } else {
             return getAll(pageable);
         }
+        */
     }
 
     @Override

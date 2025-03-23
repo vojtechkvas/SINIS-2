@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.RoomRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 
@@ -16,7 +16,7 @@ public class RoomService extends AbstractService<Room> {
     }
 
     @Override
-    protected JpaRepository<Room, Long> getRepository() {
+    protected IdJpaRepository<Room, Long> getRepository() {
         return this.roomRepository;
     }
 

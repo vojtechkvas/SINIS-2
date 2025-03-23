@@ -2,10 +2,10 @@ package cz.cvut.fit.kvasvojt.sinis.modules.election.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MyEntityNotFoundException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.ElectionType;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.domain.enums.ElectionTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.election.repository.ElectionTypeRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,7 +17,7 @@ public class ElectionTypeService extends AbstractService<ElectionType> {
     }
 
     @Override
-    protected JpaRepository<ElectionType, Long> getRepository() {
+    protected IdJpaRepository<ElectionType, Long> getRepository() {
         return this.electionTypeRepository;
     }
 

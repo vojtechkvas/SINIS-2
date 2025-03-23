@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.modules.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MemberDoesNotHaveValidMembershipException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.MembershipTypeService;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
@@ -13,7 +14,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.enums.PrinterResourceEn
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.dto.PrintCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.repository.PrintRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.repository.TransactionSums;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,7 +40,7 @@ public class PrintService extends AbstractService<Print> {
     }
 
     @Override
-    protected JpaRepository<Print, Long> getRepository() {
+    protected IdJpaRepository<Print, Long> getRepository() {
         return this.printRepository;
     }
 

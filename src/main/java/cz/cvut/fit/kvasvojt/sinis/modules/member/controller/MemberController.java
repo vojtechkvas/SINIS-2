@@ -29,6 +29,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 
 @Tag(name = "Member")
 @RestController
@@ -54,16 +55,12 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @GetMapping("/members")
     @PreAuthorize("@memberAuthorization.canSeeAllMembersAndTheirMemberships(authentication)")
     public ResponseEntity<Page<MemberResponseDto>> getAll(
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.ASC)
-            Pageable pageable,
+            @RequestParam Map<String, String> filterParams,
 
-            @Parameter(description = "Flag for filtering members by identity check", example = "false")
-            @RequestParam(required = false, defaultValue = "true", name = "isIdentityCheck") boolean isIdentityCheck,
-
-            @Parameter(description = "Flag for filtering members by deletion request", example = "false")
-            @RequestParam(required = false, defaultValue = "false", name = "isDeletionRequested") boolean isDeletionRequested
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
     ) {
-        Page<Member> itemPage = memberService.getAllMembersIdentityCheckAndDeletionCheck(pageable, isIdentityCheck, isDeletionRequested);
+        Page<Member> itemPage = memberService.getALLFiltered(filterParams, pageable);
         Page<MemberResponseDto> itemDTOPage = itemPage.map(this::convertToDto);
         return ResponseEntity.ok(itemDTOPage);
 

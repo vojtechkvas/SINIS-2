@@ -1,13 +1,13 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.printer.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.Print;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.Resource;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.ResourceUse;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.domain.enums.PrinterResourceEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.dto.PrintCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.printer.repository.ResourceUseRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -45,7 +45,7 @@ public class ResourceUseService extends AbstractService<ResourceUse> {
 
 
     @Override
-    protected JpaRepository<ResourceUse, Long> getRepository() {
+    protected IdJpaRepository<ResourceUse, Long> getRepository() {
         return this.resourceUseRepository;
     }
 

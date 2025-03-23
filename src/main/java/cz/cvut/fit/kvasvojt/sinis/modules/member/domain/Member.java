@@ -33,50 +33,50 @@ public class Member implements Identifiable, UserDetails {
     @Column(name = "id_member")
     private Long idMember;
 
-    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private transient Collection<Address> addresses;
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<Address> addresses;
 
-    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private transient Collection<BlockAccess> blockAccesses;
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<BlockAccess> blockAccesses;
 
-    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private transient Collection<RoomAccommodation> roomAccommodations;
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<RoomAccommodation> roomAccommodations;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "member")
-    private transient Collection<EmailSinisAlias> emailSinisAliases;
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<EmailSinisAlias> emailSinisAliases;
 
-    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private transient Collection<AssociateFaculty> associateFaculties;
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<AssociateFaculty> associateFaculties;
 
-    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
-    private transient Collection<Device> devices;
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<Device> devices;
 
-    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member")
+    @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.LAZY)
     private Collection<RoleAssignment> roleAssignments;
 
     @OneToMany(cascade = CascadeType.REMOVE, orphanRemoval = true, mappedBy = "member", fetch = FetchType.EAGER)
     private Collection<Language> languages;
 
-    @OneToMany(mappedBy = "member")
-    private transient Collection<Transaction> transactions;
+    @OneToMany(mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<Transaction> transactions;
 
-    @OneToMany(mappedBy = "member")
-    private transient Collection<FitnessCard> fitnessCards;
+    @OneToMany(mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<FitnessCard> fitnessCards;
 
-    @OneToMany(mappedBy = "member")
-    private transient Collection<Vote> votes;
+    @OneToMany(mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<Vote> votes;
 
-    @OneToMany(mappedBy = "member")
-    private transient Collection<Candidate> candidates;
+    @OneToMany(mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<Candidate> candidates;
 
-    @OneToMany(mappedBy = "member")
-    private transient Collection<Commissar> commissars;
+    @OneToMany(mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<Commissar> commissars;
 
-    @OneToMany(mappedBy = "member")
-    private transient Collection<StuffAssignment> stuffAssignments;
+    @OneToMany(mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<StuffAssignment> stuffAssignments;
 
-    @OneToMany(mappedBy = "member")
-    private transient Collection<Membership> memberships;
+    @OneToMany(mappedBy = "member", fetch = FetchType.LAZY)
+    private Collection<Membership> memberships;
 
 
     @ManyToOne

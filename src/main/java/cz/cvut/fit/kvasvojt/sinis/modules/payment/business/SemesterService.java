@@ -2,9 +2,9 @@ package cz.cvut.fit.kvasvojt.sinis.modules.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.TimeConflictException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.repository.SemesterRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -19,7 +19,7 @@ public class SemesterService extends AbstractService<Semester> {
     }
 
     @Override
-    protected JpaRepository<Semester, Long> getRepository() {
+    protected IdJpaRepository<Semester, Long> getRepository() {
         return this.semesterRepository;
     }
 

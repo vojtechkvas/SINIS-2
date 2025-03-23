@@ -1,10 +1,10 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.repository;
 
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -14,7 +14,7 @@ import java.util.Optional;
 
 
 @Repository
-public interface MembershipTypeRepository extends JpaRepository<MembershipType, Long> {
+public interface MembershipTypeRepository extends IdJpaRepository<MembershipType, Long> {
     Optional<MembershipType> findByMembershipTypeEnum(MembershipTypeEnum type);
 
     @Query("SELECT mt.membershipTypeEnum FROM MembershipType mt " +

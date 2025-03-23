@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.repository;
 
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -11,7 +11,7 @@ import java.util.Optional;
 
 
 @Repository
-public interface MemberRepository extends JpaRepository<Member, Long> {
+public interface MemberRepository extends IdJpaRepository<Member, Long> {
     @Query("SELECT e FROM Member e WHERE e.activeEmail = :email " +
             "AND e.deletionRequestAt IS NULL " +
             "AND e.deletionRequestComment IS NULL AND e.willBeDeleteAt IS NULL ")

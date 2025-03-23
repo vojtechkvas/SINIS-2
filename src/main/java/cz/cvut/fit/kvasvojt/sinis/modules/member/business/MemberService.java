@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MyEntityNotFoundException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.email_sinis_alias.business.EmailSinisAliasService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.exception.MemberCannotCheckIdentityException;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Address;
@@ -12,7 +13,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.RoomAccommodation;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.MemberRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,7 +51,7 @@ public class MemberService extends AbstractService<Member> {
     }
 
     @Override
-    protected JpaRepository<Member, Long> getRepository() {
+    protected IdJpaRepository<Member, Long> getRepository() {
         return this.memberRepository;
     }
 

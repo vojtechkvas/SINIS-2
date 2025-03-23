@@ -2,6 +2,7 @@ package cz.cvut.fit.kvasvojt.sinis.modules.payment.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyAssignedException;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.BlockAccessService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Membership;
@@ -9,7 +10,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.MembershipType;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.PaymentMapping;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Semester;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.repository.MembershipRepository;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -28,7 +28,7 @@ public class MembershipService extends AbstractService<Membership> {
     }
 
     @Override
-    protected JpaRepository<Membership, Long> getRepository() {
+    protected IdJpaRepository<Membership, Long> getRepository() {
         return this.membershipRepository;
     }
 

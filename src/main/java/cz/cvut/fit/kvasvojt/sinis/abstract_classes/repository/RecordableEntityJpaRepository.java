@@ -8,7 +8,7 @@ import org.springframework.data.repository.NoRepositoryBean;
 import java.io.Serializable;
 
 @NoRepositoryBean
-public interface RecordableEntityJpaRepository<T extends RecordableEntity, I extends Serializable> extends JpaRepository<T, I>, JpaSpecificationExecutor<T> {
+public interface RecordableEntityJpaRepository<T extends RecordableEntity, I extends Serializable> extends IdJpaRepository<T, I>, JpaSpecificationExecutor<T> {
 
 
 }
