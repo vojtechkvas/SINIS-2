@@ -3,7 +3,6 @@ package cz.cvut.fit.kvasvojt.sinis.abstract_classes.business;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyCreatedException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.Identifiable;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
-import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableEntityJpaRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.PersistenceContext;
@@ -16,7 +15,6 @@ import org.springframework.core.ResolvableType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,7 +35,7 @@ public abstract class AbstractService<T extends Identifiable> {
     @PersistenceContext
     protected EntityManager entityManager;
 
-  //  protected abstract JpaRepository<T, Long> getRepository();
+    //  protected abstract JpaRepository<T, Long> getRepository();
 
     protected abstract IdJpaRepository<T, Long> getRepository();
 
@@ -100,9 +98,6 @@ public abstract class AbstractService<T extends Identifiable> {
     public void delete(T e) {
         getRepository().delete(e);
     }
-
-
-
 
 
     public Page<T> getAll(Pageable pageable) {
