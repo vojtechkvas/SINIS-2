@@ -513,7 +513,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"activeEmail\": \"{{$randomEmail}}\",\n  \"birthCity\": \"Praha\",\n  \"birthDate\": \"2000-01-01\",\n  \"countryShort\": \"CZE\",\n  \"firstName\": \"Naftenko\",\n  \"identityCheck\": false,\n  \"lastName\": \"Benzinov\",\n  \"middleName\": \"Petrolijevic\",\n  \"note\": \"Did not find country\",\n  \"password\": \"Aa123456\"\n}",
+              "raw": "{\n  \"activeEmail\": \"{{$randomEmail}}\",\n  \"birthCity\": \"Praha\",\n  \"birthDate\": \"2000-01-01\",\n  \"countryShort\": \"CZE\",\n  \"firstName\": \"Naftěnko\",\n  \"identityCheck\": false,\n  \"lastName\": \"Benzinov\",\n  \"middleName\": \"middleName\",\n  \"note\": \"Did not find country\",\n  \"password\": \"Aa123456\"\n}",
               "options": {
                 "raw": {
                   "headerFamily": "json",
@@ -759,6 +759,16 @@
                   "key": "isDeletionRequested",
                   "value": "false",
                   "description": "Flag to indicate if members with deletion request should be excluded"
+                },
+                {
+                  "key": "firstName",
+                  "value": "te",
+                  "disabled": true
+                },
+                {
+                  "key": "middleName",
+                  "value": "middleName",
+                  "disabled": true
                 }
               ]
             },
@@ -1582,7 +1592,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/members/:idMember/addresses?isNotDeleted=false&sort=streetNumber&page=0&size=20",
+              "raw": "{{baseUrl}}/members/:idMember/addresses",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -1593,13 +1603,30 @@
               ],
               "query": [
                 {
+                  "key": "city",
+                  "value": "ín",
+                  "disabled": true
+                },
+                {
+                  "key": "street",
+                  "value": "ee",
+                  "disabled": true
+                },
+                {
+                  "key": "middleName",
+                  "value": "FOR",
+                  "disabled": true
+                },
+                {
                   "key": "isNotDeleted",
                   "value": "false",
-                  "description": "Flag to indicate if deleted items should be excluded"
+                  "description": "Flag to indicate if deleted items should be excluded",
+                  "disabled": true
                 },
                 {
                   "key": "sort",
-                  "value": "streetNumber"
+                  "value": "streetNumber",
+                  "disabled": true
                 },
                 {
                   "key": "direction",
@@ -1608,18 +1635,24 @@
                 },
                 {
                   "key": "page",
-                  "value": "0"
+                  "value": "0",
+                  "disabled": true
                 },
                 {
                   "key": "size",
-                  "value": "20"
+                  "value": "20",
+                  "disabled": true
+                },
+                {
+                  "key": "member_firstName",
+                  "value": "af",
+                  "disabled": true
                 }
               ],
               "variable": [
                 {
                   "key": "idMember",
-                  "value": "{{idMember}}",
-                  "description": "(Required) ID of the Member"
+                  "value": "{{idMember}}"
                 }
               ]
             },
@@ -8984,8 +9017,7 @@
               "variable": [
                 {
                   "key": "idMember",
-                  "value": "{{idMember}}",
-                  "description": "(Required) ID of the Member"
+                  "value": "{{idMember}}"
                 }
               ]
             },
@@ -11957,7 +11989,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/block-devices?isNotDeleted=true",
+              "raw": "{{baseUrl}}/block-devices?isNotDeleted=true&member_firstName=firstNam",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -11969,6 +12001,10 @@
                   "key": "isNotDeleted",
                   "value": "true",
                   "description": "(Required) Flag to indicate if deleted items should be excluded"
+                },
+                {
+                  "key": "member_firstName",
+                  "value": "firstNam"
                 }
               ]
             },
@@ -13008,7 +13044,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/devices?isValid=true&sort=createdAt,DESC",
+              "raw": "{{baseUrl}}/devices?sort=createdAt,DESC&member_firstName=firstNam",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -13018,12 +13054,22 @@
               "query": [
                 {
                   "key": "isValid",
-                  "value": "true",
-                  "description": "Flag to indicate if invalid devices should be filtered out"
+                  "value": "false",
+                  "description": "Flag to indicate if invalid devices should be filtered out",
+                  "disabled": true
                 },
                 {
                   "key": "sort",
                   "value": "createdAt,DESC"
+                },
+                {
+                  "key": "dns",
+                  "value": "alan",
+                  "disabled": true
+                },
+                {
+                  "key": "member_firstName",
+                  "value": "firstNam"
                 }
               ]
             },
@@ -14187,8 +14233,7 @@
               "variable": [
                 {
                   "key": "idMember",
-                  "value": "{{idMember}}",
-                  "description": "(Required) ID of the Member"
+                  "value": "{{idMember}}"
                 }
               ]
             },
@@ -19434,7 +19479,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"createdComment\": \"Reason for creation.\",\n  \"entryAt\": \"2025-02-18T18:36:06\",\n  \"reader\": \"GYM\",\n  \"cardPrint\": \"{{cardPrint}}\",\n  \"entry\": false\n}",
+              "raw": "{\n  \"createdComment\": \"Reaeeeeeeeeeeeation.\",\n  \"entryAt\": \"2025-02-18T18:36:06\",\n  \"reader\": \"GYM\",\n  \"cardPrint\": \"{{cardPrint}}\",\n  \"entry\": true\n}",
               "options": {
                 "raw": {
                   "headerFamily": "json",
@@ -19663,12 +19708,23 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/gym-access-logs",
+              "raw": "{{baseUrl}}/gym-access-logs?isEntry=true",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "gym-access-logs"
+              ],
+              "query": [
+                {
+                  "key": "isEntry",
+                  "value": "true"
+                },
+                {
+                  "key": "createdComment",
+                  "value": "eeee",
+                  "disabled": true
+                }
               ]
             },
             "description": "This endpoint will return all gym access logs."
@@ -30314,7 +30370,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"candidateStart\": \"2340-02-19T18:36:06\",\n  \"candidateStop\": \"2341-02-19T18:36:06\",\n  \"createdComment\": \"Reason for creation.\",\n  \"description\": \"New election, because of resignation\",\n  \"electionStart\": \"2345-02-19T18:36:06\",\n  \"electionStop\": \"2346-02-19T18:36:06\",\n  \"electionType\": \"SINCOOLKA_COUNCIL\",\n  \"resultPublish\": \"2347-02-19T18:36:06\",\n  \"maxVotesPerUser\": 41,\n  \"votersCount\": 41\n}",
+              "raw": "{\n  \"candidateStart\": \"2020-02-19T18:36:06\",\n  \"candidateStop\": \"2341-02-19T18:36:06\",\n  \"createdComment\": \"Reason for creation.\",\n  \"description\": \"New election, because of resignation\",\n  \"electionStart\": \"2020-02-19T18:36:06\",\n  \"electionStop\": \"2346-02-19T18:36:06\",\n  \"electionType\": \"SINCOOLKA_COUNCIL\",\n  \"resultPublish\": \"2020-02-19T18:36:06\",\n  \"maxVotesPerUser\": 41,\n  \"votersCount\": 41\n}",
               "options": {
                 "raw": {
                   "headerFamily": "json",
@@ -30606,6 +30662,21 @@
                   "key": "isNotDeleted",
                   "value": "true",
                   "description": "Flag to indicate if deleted items should be excluded",
+                  "disabled": true
+                },
+                {
+                  "key": "createdComment",
+                  "value": "createdComment",
+                  "disabled": true
+                },
+                {
+                  "key": "resultPublish",
+                  "value": "50",
+                  "disabled": true
+                },
+                {
+                  "key": "maxVotesPerUser",
+                  "value": "1",
                   "disabled": true
                 }
               ]
@@ -31645,7 +31716,7 @@
                 {
                   "key": "file",
                   "type": "file",
-                  "src": "postman-cloud:///1ef0d43b-0dfc-4680-9e2e-92c2fef4fc7e"
+                  "src": "postman-cloud:///1eee1210-74be-49d0-b47b-a4ef849fe88f"
                 },
                 {
                   "key": "idElection",
@@ -32163,20 +32234,17 @@
                   "    {",
                   "        \"type\": \"DEJVICKA_REPRESENTATIVE\",",
                   "        \"description\": \"Election of dejvicka representative\",",
-                  "        \"minPercentage\": 5.0,",
-                  "        \"maxVotesPerUser\": 1",
+                  "        \"minPercentage\": 5.0",
                   "    },",
                   "    {",
                   "        \"type\": \"SINKULEHO_REPRESENTATIVE\",",
                   "        \"description\": \"Election of sinkuleho representative\",",
-                  "        \"minPercentage\": 5.0,",
-                  "        \"maxVotesPerUser\": 1",
+                  "        \"minPercentage\": 5.0",
                   "    },",
                   "    {",
                   "        \"type\": \"SINCOOLKA_COUNCIL\",",
                   "        \"description\": \"Election of sincoolka council\",",
-                  "        \"minPercentage\": 5.0,",
-                  "        \"maxVotesPerUser\": 5",
+                  "        \"minPercentage\": 5.0",
                   "    }",
                   "]",
                   "",
@@ -37742,6 +37810,34 @@
     },
     {
       "key": "candidates",
+      "value": ""
+    },
+    {
+      "key": "idCommissar",
+      "value": ""
+    },
+    {
+      "key": "idBlockAccess",
+      "value": ""
+    },
+    {
+      "key": "idCandidate",
+      "value": ""
+    },
+    {
+      "key": "shortCandidate",
+      "value": ""
+    },
+    {
+      "key": "offline-votes",
+      "value": ""
+    },
+    {
+      "key": "idOfflineVotes",
+      "value": ""
+    },
+    {
+      "key": "votes",
       "value": ""
     }
   ]

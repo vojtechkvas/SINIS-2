@@ -36,11 +36,48 @@ paths:
       description: Get all items by paging.
       operationId: getAll_27_1
       parameters:
-        - in: query
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
           name: pageable
           required: true
           schema:
             $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -268,18 +305,56 @@ paths:
         bank transfers.
       operationId: getAll_26
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: true
+          required: false
           schema:
             type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -505,18 +580,56 @@ paths:
         block devices.
       operationId: getAll_25
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: true
+          required: false
           schema:
             type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -1001,18 +1114,56 @@ paths:
         out deleted credit card payments.
       operationId: getAll_23
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: true
+          required: false
           schema:
             type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -1193,11 +1344,6 @@ paths:
       description: This endpoint return devices. Endpoint can filter out invalid devices.
       operationId: getValid
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if invalid devices should be filtered out
           example: false
           in: query
@@ -1206,6 +1352,11 @@ paths:
           schema:
             type: boolean
             default: true
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
       responses:
         "200":
           content:
@@ -1458,18 +1609,56 @@ paths:
       description: This endpoint return all elections.
       operationId: getAll_21
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: true
+          required: false
           schema:
             type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -2137,11 +2326,48 @@ paths:
       description: This endpoint will return all gym access logs.
       operationId: getAll_19
       parameters:
-        - in: query
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
           name: pageable
           required: true
           schema:
             $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -2332,26 +2558,17 @@ paths:
       operationId: getAll_17
       parameters:
         - in: query
+          name: filterParams
+          required: true
+          schema:
+            type: object
+            additionalProperties:
+              type: string
+        - in: query
           name: pageable
           required: true
           schema:
             $ref: '#/components/schemas/Pageable'
-        - description: Flag for filtering members by identity check
-          example: false
-          in: query
-          name: isIdentityCheck
-          required: false
-          schema:
-            type: boolean
-            default: true
-        - description: Flag for filtering members by deletion request
-          example: false
-          in: query
-          name: isDeletionRequested
-          required: false
-          schema:
-            type: boolean
-            default: false
       responses:
         "200":
           content:
@@ -2588,7 +2805,7 @@ paths:
               value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
           in: query
           name: pageable
-          required: false
+          required: true
           schema:
             $ref: '#/components/schemas/Pageable'
         - description: Additional filter parameters as key-value pairs
@@ -2674,7 +2891,7 @@ paths:
               value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
           in: query
           name: pageable
-          required: false
+          required: true
           schema:
             $ref: '#/components/schemas/Pageable'
         - description: Additional filter parameters as key-value pairs
@@ -2760,7 +2977,7 @@ paths:
               value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
           in: query
           name: pageable
-          required: false
+          required: true
           schema:
             $ref: '#/components/schemas/Pageable'
         - description: Additional filter parameters as key-value pairs
@@ -2846,7 +3063,7 @@ paths:
               value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
           in: query
           name: pageable
-          required: false
+          required: true
           schema:
             $ref: '#/components/schemas/Pageable'
         - description: Additional filter parameters as key-value pairs
@@ -2932,7 +3149,7 @@ paths:
               value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
           in: query
           name: pageable
-          required: false
+          required: true
           schema:
             $ref: '#/components/schemas/Pageable'
         - description: Additional filter parameters as key-value pairs
@@ -3018,7 +3235,7 @@ paths:
               value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
           in: query
           name: pageable
-          required: false
+          required: true
           schema:
             $ref: '#/components/schemas/Pageable'
         - description: Additional filter parameters as key-value pairs
@@ -3146,7 +3363,7 @@ paths:
               value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
           in: query
           name: pageable
-          required: false
+          required: true
           schema:
             $ref: '#/components/schemas/Pageable'
         - description: Additional filter parameters as key-value pairs
@@ -3409,7 +3626,7 @@ paths:
               value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
           in: query
           name: pageable
-          required: false
+          required: true
           schema:
             $ref: '#/components/schemas/Pageable'
       responses:
@@ -3477,7 +3694,7 @@ paths:
               value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
           in: query
           name: pageable
-          required: false
+          required: true
           schema:
             $ref: '#/components/schemas/Pageable'
         - description: Additional filter parameters as key-value pairs
@@ -3563,7 +3780,7 @@ paths:
               value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
           in: query
           name: pageable
-          required: false
+          required: true
           schema:
             $ref: '#/components/schemas/Pageable'
         - description: Additional filter parameters as key-value pairs
@@ -3649,7 +3866,7 @@ paths:
               value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
           in: query
           name: pageable
-          required: false
+          required: true
           schema:
             $ref: '#/components/schemas/Pageable'
         - description: Additional filter parameters as key-value pairs
@@ -3933,18 +4150,56 @@ paths:
         out deleted payment mappings.
       operationId: getAll_14
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: true
+          required: false
           schema:
             type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -4055,7 +4310,7 @@ paths:
               schema:
                 type: string
                 example:
-                  message: Entity with id = 1 not found.
+                  message: Entity with id = 520 not found.
           description: Not Found
         "409":
           content:
@@ -4178,18 +4433,56 @@ paths:
         payments.
       operationId: getAll_13
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: true
+          required: false
           schema:
             type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -4271,18 +4564,56 @@ paths:
       description: This endpoint return all ports.
       operationId: getAll_12
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: true
+          required: false
           schema:
             type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -4414,18 +4745,56 @@ paths:
         can filter out deleted printer resources.
       operationId: getAll_11
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: true
+          required: false
           schema:
             type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -5080,18 +5449,56 @@ paths:
       description: This endpoint return all sockets.
       operationId: getAll_6
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: true
+          required: false
           schema:
             type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -5222,11 +5629,6 @@ paths:
       description: Get all ip address
       operationId: getAll_4
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
@@ -5235,6 +5637,48 @@ paths:
           schema:
             type: boolean
             default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -5298,18 +5742,56 @@ paths:
         block devices.
       operationId: getAll_5
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: true
+          required: false
           schema:
             type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -5664,18 +6146,56 @@ paths:
       description: This endpoint return all switches.
       operationId: getAll_2
       parameters:
-        - in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
         - description: Flag to indicate if deleted items should be excluded
           example: false
           in: query
           name: isNotDeleted
-          required: true
+          required: false
           schema:
             type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
@@ -5965,11 +6485,48 @@ paths:
       description: This endpoint will return all votes.
       operationId: getAll
       parameters:
-        - in: query
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
           name: pageable
           required: true
           schema:
             $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
       responses:
         "200":
           content:
