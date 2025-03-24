@@ -1,9 +1,9 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.member.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
-import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -16,7 +16,7 @@ public interface RoleAssignmentRepository extends MemberRecordJpaRepository<Role
 
     boolean existsByMemberIdAndRoleIdAndDeletedAtIsNull(Long idMember, Long roleId);
 
-    @Query("SELECT r   FROM Role r " +
+    @Query("SELECT r.type   FROM Role r " +
             "JOIN RoleAssignment ra ON ra.role = r " +
             "JOIN Member m ON ra.member.idMember = m.idMember " +
             "LEFT JOIN Membership ms ON ms.member.idMember = m.idMember " +
@@ -63,9 +63,9 @@ public interface RoleAssignmentRepository extends MemberRecordJpaRepository<Role
             "AND m.deletionRequestAt IS NULL AND m.willBeDeleteAt IS NULL  "
 
     )
-    List<Role> findValidRolesForMemberByActiveEmail(@Param("username") String username,
-                                                    @Param("blockAccessTypeEnumNetwork") BlockAccessTypeEnum blockAccessTypeEnumNetwork,
-                                                    @Param("blockAccessTypeEnumGym") BlockAccessTypeEnum blockAccessTypeEnumGym);
+    List<RoleTypeEnum> findValidRolesForMemberByActiveEmail(@Param("username") String username,
+                                                            @Param("blockAccessTypeEnumNetwork") BlockAccessTypeEnum blockAccessTypeEnumNetwork,
+                                                            @Param("blockAccessTypeEnumGym") BlockAccessTypeEnum blockAccessTypeEnumGym);
 
 
 }

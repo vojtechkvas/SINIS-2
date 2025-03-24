@@ -2,7 +2,6 @@ package cz.cvut.fit.kvasvojt.sinis.modules.member.security;
 
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.RoleAssignmentService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Role;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.RoleAssignment;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
@@ -77,20 +76,18 @@ public class MemberAuthorization extends MyAuthorization {
                 );
     }
 
-    public boolean hasRole(List<Role> roles, RoleTypeEnum roleTypeEnum) {
+    public boolean hasRole(List<RoleTypeEnum> roles, RoleTypeEnum roleTypeEnum) {
 
         return roles.parallelStream()
-                .anyMatch(role -> role.getType().equals(roleTypeEnum));
+                .anyMatch(role -> role.equals(roleTypeEnum));
     }
 
     public boolean isRegistrarOfRole(Authentication authentication, RoleTypeEnum role) {
 
         Member loginMember = ((Member) authentication.getPrincipal());
 
-        List<Role> roles = roleAssignmentService.getValidRolesForMemberByActiveEmail(
-                loginMember.getActiveEmail(),
-                BlockAccessTypeEnum.NETWORK_ACCESS,
-                BlockAccessTypeEnum.GYM_ACCESS
+        List<RoleTypeEnum> roles = roleAssignmentService.getValidRolesForMemberByActiveEmail(
+                loginMember.getActiveEmail()
         );
         System.out.print("roles");
         System.out.print(roles);
@@ -136,12 +133,11 @@ public class MemberAuthorization extends MyAuthorization {
 
     public boolean canBlockAccess(Member loginMember, BlockAccessCreateDto blockAccessCreateDto) {
 
-        List<Role> roles = roleAssignmentService.getValidRolesForMemberByActiveEmail(
-                loginMember.getActiveEmail(),
-                BlockAccessTypeEnum.NETWORK_ACCESS,
-                BlockAccessTypeEnum.GYM_ACCESS
+        List<RoleTypeEnum> roles = roleAssignmentService.getValidRolesForMemberByActiveEmail(
+                loginMember.getActiveEmail()
         );
-
+        System.out.println("roles");
+        System.out.print(roles);
         if (hasRole(roles, RoleTypeEnum.ROLE_NET_ADMIN) && blockAccessCreateDto.getBlockAccessType() == BlockAccessTypeEnum.NETWORK_ACCESS) {
             return true;
         }

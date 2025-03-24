@@ -10,8 +10,6 @@ import cz.cvut.fit.kvasvojt.sinis.modules.fitness.dto.FitnessCardResponseDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.RoleAssignmentService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Role;
-import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -143,11 +141,10 @@ public class FitnessCardController extends AbstractMemberController<FitnessCard,
                                 "last_name", i.getMember().getLastName(),
                                 "mail", i.getMember().getActiveEmail(),
                                 "admin_gym", roleAssignmentService.getValidRolesForMemberByActiveEmail(
-                                                i.getMember().getActiveEmail(),
-                                                BlockAccessTypeEnum.NETWORK_ACCESS,
-                                                BlockAccessTypeEnum.GYM_ACCESS
+                                                i.getMember().getActiveEmail()
+
                                         ).stream()
-                                        .map(Role::getType)
+                                        //   .map(Role::getType)
                                         .anyMatch(roleType -> roleType == RoleTypeEnum.ROLE_GYM_ADMIN)
                         )
                 ));

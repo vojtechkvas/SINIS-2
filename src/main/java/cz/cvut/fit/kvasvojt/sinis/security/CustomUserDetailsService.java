@@ -1,8 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.security;
 
+import cz.cvut.fit.kvasvojt.sinis.modules.member.business.RoleAssignmentService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
-import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Role;
-import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.MemberRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.repository.RoleAssignmentRepository;
@@ -33,14 +32,16 @@ public class CustomUserDetailsService implements UserDetailsService {
     private final SemesterRepository semesterRepository;
     private final MembershipRepository membershipRepository;
     private final MembershipTypeRepository membershipTypeRepository;
+    private final RoleAssignmentService roleAssignmentService;
 
 
-    public CustomUserDetailsService(MemberRepository userRepository, RoleAssignmentRepository roleAssignmentRepository, SemesterRepository semesterRepository, MembershipRepository membershipRepository, MembershipTypeRepository membershipTypeRepository) {
+    public CustomUserDetailsService(MemberRepository userRepository, RoleAssignmentRepository roleAssignmentRepository, SemesterRepository semesterRepository, MembershipRepository membershipRepository, MembershipTypeRepository membershipTypeRepository, RoleAssignmentService roleAssignmentService) {
         this.userRepository = userRepository;
         this.roleAssignmentRepository = roleAssignmentRepository;
         this.semesterRepository = semesterRepository;
         this.membershipRepository = membershipRepository;
         this.membershipTypeRepository = membershipTypeRepository;
+        this.roleAssignmentService = roleAssignmentService;
     }
 
     @Override
@@ -84,30 +85,14 @@ public class CustomUserDetailsService implements UserDetailsService {
             return setSimpleGrantedAuthority;
         }
 
-        List<Role> roles = roleAssignmentRepository.findValidRolesForMemberByActiveEmail(username, BlockAccessTypeEnum.NETWORK_ACCESS, BlockAccessTypeEnum.GYM_ACCESS);
+        //  List<Role> roles = roleAssignmentRepository.findValidRolesForMemberByActiveEmail(username, BlockAccessTypeEnum.NETWORK_ACCESS, BlockAccessTypeEnum.GYM_ACCESS);
+
+        List<RoleTypeEnum> roles = roleAssignmentService.getValidRolesForMemberByActiveEmail(username);
 
 
         setSimpleGrantedAuthority = roles.stream()
-                .map(role -> new SimpleGrantedAuthority(role.getType().getValue()))
+                .map(role -> new SimpleGrantedAuthority(role.getValue()))
                 .collect(Collectors.toSet());
-
-        if (roles.stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_GOD_ADMIN))) {
-            setSimpleGrantedAuthority.addAll(Arrays.stream(RoleTypeEnum.values())
-                    .map(role -> new SimpleGrantedAuthority(role.getValue()))
-                    .collect(Collectors.toSet()));
-        }
-
-        if (roles.stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_HEAD_OF_NET_ADMINS))) {
-            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_NET_ADMIN.getValue()));
-        }
-
-        if (roles.stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_HEAD_OF_GYM_ADMINS))) {
-            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_GYM_ADMIN.getValue()));
-        }
-
-        if (roles.stream().anyMatch(role -> role.getType().equals(RoleTypeEnum.ROLE_NET_ADMIN))) {
-            setSimpleGrantedAuthority.add(new SimpleGrantedAuthority(RoleTypeEnum.ROLE_REGISTRAR.getValue()));
-        }
 
         return setSimpleGrantedAuthority;
     }
