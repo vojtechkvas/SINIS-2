@@ -3,6 +3,8 @@ package cz.cvut.fit.kvasvojt.sinis.abstract_classes.business;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyDeletedException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableDeleteEntity;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.Specification.IdSpecification;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.Specification.RecordableDeleteEntitySpecification;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
@@ -46,16 +48,14 @@ public abstract class AbstractDeleteService<T extends RecordableDeleteEntity> ex
 
     public Page<T> getALLDeletableFiltered(boolean isNotDeleted, Map<String, String> filterParams, Pageable pageable
     ) {
-        Specification<T> spec = Specification.where((root, query, cb) -> cb.conjunction());
-
-        return this.getALLDeletableFiltered(isNotDeleted, filterParams, pageable, spec);
+        return this.getALLDeletableFiltered(isNotDeleted, filterParams, pageable, IdSpecification.conjunction());
     }
 
 
-    public Page<T> getALLDeletableFiltered(boolean isNotDeleted, Map<String, String> filterParams, Pageable pageable, Specification<T> spec
-    ) {
+    public Page<T> getALLDeletableFiltered(boolean isNotDeleted, Map<String, String> filterParams, Pageable pageable, Specification<T> spec) {
+
         if (isNotDeleted) {
-            spec = spec.and((root, query, cb) -> cb.isNull(root.get("deletedAt")));
+            spec = spec.and(RecordableDeleteEntitySpecification.isNotDeleted(spec));
         }
         return getALLFiltered(filterParams, pageable, spec);
     }

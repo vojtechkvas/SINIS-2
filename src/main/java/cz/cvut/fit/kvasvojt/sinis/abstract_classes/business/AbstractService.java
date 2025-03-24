@@ -3,6 +3,7 @@ package cz.cvut.fit.kvasvojt.sinis.abstract_classes.business;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyCreatedException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.Identifiable;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.Specification.IdSpecification;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.PersistenceContext;
@@ -106,9 +107,8 @@ public abstract class AbstractService<T extends Identifiable> {
 
 
     public Page<T> getALLFiltered(Map<String, String> filterParams, Pageable pageable) {
-        Specification<T> spec = Specification.where((root, query, cb) -> cb.conjunction());
 
-        return this.getALLFiltered(filterParams, pageable, spec);
+        return this.getALLFiltered(filterParams, pageable, IdSpecification.conjunction());
     }
 
     public Page<T> getALLFiltered(Map<String, String> filterParams, Pageable pageable, Specification spec) {

@@ -79,11 +79,33 @@ public class GlobalExceptionHandler {
     }
 
 
-    @ExceptionHandler({MaximumVotesPerUserExceeded.class, MemberDoesNotHaveValidMembershipException.class, MemberCannotCheckIdentityException.class, CannotUpdateCreditCardPaymentException.class, MemberNeedsActiveEmailAliasException.class, NumberOfActiveDevicesExceededException.class, CandidateDoesNotHaveOfflineVotesException.class, FileStorageException.class, MemberCannotVoteException.class, EntityAlreadyAssignedException.class, EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class, PriceForPrinterResourceHasGapException.class, PrinterTransactionBalanceException.class, NumberOfStuffAssigmentExceededMaximumException.class, EntityAlreadyCreatedException.class, IllegalArgumentException.class, PaymentMappingException.class})
+    @ExceptionHandler({MaximumVotesPerUserExceeded.class, MemberDoesNotHaveValidMembershipException.class,
+            MemberCannotCheckIdentityException.class,
+            CannotUpdateCreditCardPaymentException.class, MemberNeedsActiveEmailAliasException.class,
+            NumberOfActiveDevicesExceededException.class, CandidateDoesNotHaveOfflineVotesException.class,
+            //  FileStorageException.class,
+            MemberCannotVoteException.class,
+            EntityAlreadyAssignedException.class,
+            EntityAlreadyDeletedException.class, AttributeOfEntityTakenException.class, TimeConflictException.class,
+            PriceForPrinterResourceHasGapException.class, PrinterTransactionBalanceException.class,
+            NumberOfStuffAssigmentExceededMaximumException.class, EntityAlreadyCreatedException.class,
+            //  IllegalArgumentException.class,
+            PaymentMappingException.class})
     @ResponseStatus(HttpStatus.CONFLICT)
     public Map<String, Object> handleEntityAlreadyDeletedException(Exception ex) {
         Map<String, Object> response = new HashMap<>();
         response.put(MESSAGE_KEY, ex.getMessage());
+        return response;
+    }
+
+
+    @ExceptionHandler({FileStorageException.class,
+            IllegalArgumentException.class,
+    })
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, Object> conflict(Exception ex) {
+        Map<String, Object> response = new HashMap<>();
+        response.put(MESSAGE_KEY, "Check you API, something went wrong.");
         return response;
     }
 
