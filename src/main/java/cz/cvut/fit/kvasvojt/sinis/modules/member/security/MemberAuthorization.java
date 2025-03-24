@@ -92,7 +92,7 @@ public class MemberAuthorization extends MyAuthorization {
                 BlockAccessTypeEnum.NETWORK_ACCESS,
                 BlockAccessTypeEnum.GYM_ACCESS
         );
-        System.out.print("roles SS ");
+        System.out.print("roles");
         System.out.print(roles);
         if (hasRole(roles, RoleTypeEnum.ROLE_GOD_ADMIN)) {
             return true;

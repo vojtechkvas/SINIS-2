@@ -11,6 +11,7 @@ public class DeviceSpecification extends MemberRecordSpecification {
 
     public static Specification<RecordableMember> isFreeInternetAccessAllowed(int freePreRegistration, int freeIdentityCheck) {
         return (Root<RecordableMember> root, CriteriaQuery<?> query, CriteriaBuilder cb) -> {
+
             Join<RecordableMember, Member> memberJoin = root.join("member");
 
 

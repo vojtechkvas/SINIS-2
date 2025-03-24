@@ -7,10 +7,122 @@ import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnu
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.*;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.enums.MembershipTypeEnum;
 import jakarta.persistence.criteria.*;
+import jakarta.persistence.metamodel.Attribute;
+import jakarta.persistence.metamodel.EntityType;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.jpa.domain.Specification;
+
+import java.sql.Timestamp;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Date;
+import java.util.Map;
 
 
 public class MemberRecordSpecification extends RecordableDeleteEntitySpecification {
+
+    private static final Logger logger = LoggerFactory.getLogger(MemberRecordSpecification.class);
+
+
+    public static Specification getALLFilteredByMemberParams(Map<String, String> filterParams, EntityType<Member> entityType, Specification spec) {
+
+
+        for (Map.Entry<String, String> entry : filterParams.entrySet()) {
+            String key = entry.getKey();
+            String value = entry.getValue();
+
+
+            String[] split = key.split("_");
+
+            if (split.length != 2) {
+                continue;
+            }
+
+            if (!split[0].equals("member")) {
+                continue;
+            }
+            String attribute = split[1];
+
+
+            try {
+                Attribute<?, ?> attr = entityType.getAttribute(attribute);
+
+
+                entityType.getSingularAttribute(attribute);
+
+                String normalizedValue = normalizeText(value.toLowerCase());
+
+                spec = spec.and((root, query, cb) -> {
+
+                    Join<RecordableMember, Member> memberJoin = root.join("member");
+
+                    Class<?> attrType = attr.getJavaType();
+
+
+                    Expression<String> column = memberJoin.get(attribute);
+
+                    Expression<String> normalizedColumn = column;
+
+
+                    if (attr.getJavaType() == String.class) {
+                        column = cb.lower(memberJoin.get(attribute));
+
+                        normalizedColumn = cb.function("unaccent", String.class, column);
+
+
+                    } else if (attrType == Date.class ||
+                            attrType == LocalDate.class ||
+                            attrType == LocalDateTime.class ||
+                            attrType == Timestamp.class) {
+                        // For date/time fields, convert to string first
+                        normalizedColumn = cb.function(
+                                "to_char",
+                                String.class,
+                                memberJoin.get(attribute),
+                                cb.literal("YYYY-MM-DD HH24:MI:SS")
+                        );
+
+                    } else if (attrType == Double.class ||
+                            attrType == Float.class ||
+                            attrType == Integer.class ||
+                            attrType == int.class ||
+                            attrType == double.class ||
+                            attrType == Long.class ||
+                            attrType == Short.class) {
+                        // Normalize numeric fields
+                        normalizedColumn = cb.function(
+                                "to_char",  // Convert number to string
+                                String.class,
+                                memberJoin.get(attribute),
+                                cb.literal("999999999D99") // PostgreSQL numeric format
+                        );
+
+                    } else if (attrType == Boolean.class || attrType == boolean.class) {
+
+                        normalizedColumn = cb.concat(memberJoin.get(attribute), cb.literal(""));
+
+                    } else {
+                        Expression<String> columnAsString = cb.function(
+                                "cast",
+                                String.class,
+                                memberJoin.get(attribute),
+                                cb.literal("text")
+                        );
+
+                    }
+                    return cb.like(normalizedColumn, "%" + normalizedValue + "%");
+
+                });
+
+            } catch (IllegalArgumentException e) {
+                // Attribute doesn't exist, skip it
+                logger.info(e.getMessage());
+            }
+        }
+
+        return spec;
+    }
 
 
     public static Specification getByIdMember(Long idMember) {

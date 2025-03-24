@@ -4,6 +4,7 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractMemberServic
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableMember;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.MemberRecordJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.Specification.IdSpecification;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.BlockAccessTypeEnum;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.exception.NumberOfActiveDevicesExceededException;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
@@ -50,10 +51,10 @@ public class DeviceService extends AbstractMemberService<Device> {
                     .and(DeviceSpecification.isNotBlocked(BlockAccessTypeEnum.NETWORK_ACCESS))
                     .and(DeviceSpecification.isNotDeleted());
 
-            return getALLFiltered(filterParams, pageable, spec);
+            return getAllFilteredByMember(filterParams, pageable, spec);
         } else {
-
-            return getALLFiltered(filterParams, pageable);
+            Specification<RecordableMember> spec = IdSpecification.conjunction();
+            return getAllFilteredByMember(filterParams, pageable, spec);
         }
 
 

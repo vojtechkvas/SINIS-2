@@ -117,6 +117,73 @@ public abstract class AbstractMemberController<E extends RecordableMember, R, P 
   */
 
 
+    @Parameters({
+            @Parameter(name = "isNotDeleted", required = false, description = "Filter to exclude deleted items when true", schema = @Schema(defaultValue = "true")),
+            @Parameter(name = "filterParams"
+                    ,
+                    schema = @Schema(implementation = Object.class),
+                    examples = {
+                            @ExampleObject(
+                                    name = "Filter by city and postal code",
+                                    summary = "Find addresses in New York with postal code 10001",
+                                    value = "city=New York&postalCode=10001"
+                            ),
+                            @ExampleObject(
+                                    name = "Filter by address type",
+                                    summary = "Find only shipping addresses",
+                                    value = "addressType=SHIPPING"
+                            ),
+                            @ExampleObject(
+                                    name = "Filter by first name of member",
+                                    summary = "Find only item related to specific member",
+                                    value = "member_firstName=Adam"
+                            ),
+                            @ExampleObject(
+                                    name = "Filter by creation date range",
+                                    summary = "Find addresses created between specific dates",
+                                    value = "createdAtFrom=2023-01-01&createdAtTo=2023-12-31"
+                            )
+                    }
+
+                    , required = false, description = "Additional filter parameters as key-value pairs"),
+            @Parameter(name = "pageable", required = false,
+                    examples = {
+                            @ExampleObject(
+                                    name = "Default pagination",
+                                    summary = "First page of 20 items sorted by creation date descending",
+                                    value = "page=0&size=20&sort=createdAt,desc"
+                            ),
+                            @ExampleObject(
+                                    name = "Custom page size",
+                                    summary = "Second page with 50 items per page",
+                                    value = "page=1&size=50&sort=createdAt,desc"
+                            ),
+                            @ExampleObject(
+                                    name = "Sort by multiple fields",
+                                    summary = "Sort by postal code ascending and then by city descending",
+                                    value = "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+                            ),
+                            @ExampleObject(
+                                    name = "Sort by address type",
+                                    summary = "Sort by address type and then by creation date",
+                                    value = "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+                            )
+                    },
+                    description = "Pagination and sorting parameters with default sort by createdAt DESC", schema = @Schema(implementation = Pageable.class))
+    })
+    @ResponseStatus(HttpStatus.OK)
+    @Parameter(description = "Flag to indicate if deleted items should be excluded", example = "false", name = "isNotDeleted")
+    protected ResponseEntity<Page<R>> getAll(
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        Page<E> itemPage = getService().getAllFilteredByMember(isNotDeleted, filterParams, pageable);
+        Page<R> itemDTOPage = itemPage.map(this::convertToDto);
+        return ResponseEntity.ok(itemDTOPage);
+    }
+
     protected abstract AbstractMemberService<E> getService();
 
     @Override
