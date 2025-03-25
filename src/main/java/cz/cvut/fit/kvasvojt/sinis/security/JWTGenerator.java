@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.security;
 
+import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -17,6 +18,7 @@ import java.util.stream.Collectors;
 public class JWTGenerator {
     private static final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS512);
 
+
     public String generateToken(Authentication authentication, CustomUserDetailsService customUserDetailsService) {
         String username = authentication.getName();
         Date currentDate = new Date();
@@ -26,9 +28,12 @@ public class JWTGenerator {
                 .map(GrantedAuthority::getAuthority)
                 .collect(Collectors.toList());
 
+        Member member = customUserDetailsService.getValidEntityByActiveEmail(username);
+
         return Jwts.builder()
                 .setSubject(username)
                 .claim("roles", roles)
+                .claim("id_member", member.getIdMember())
                 .setIssuedAt(currentDate)
                 .setExpiration(expireDate)
                 .signWith(key, SignatureAlgorithm.HS512)

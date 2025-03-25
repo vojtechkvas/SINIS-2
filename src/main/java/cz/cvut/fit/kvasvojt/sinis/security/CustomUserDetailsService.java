@@ -1,5 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.security;
 
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.RoleAssignmentService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.enums.RoleTypeEnum;
@@ -27,7 +28,7 @@ import java.util.stream.Collectors;
 public class CustomUserDetailsService implements UserDetailsService {
 
     private static final Logger logger = LoggerFactory.getLogger(CustomUserDetailsService.class);
-    private final MemberRepository userRepository;
+    private final MemberRepository memberRepository;
     private final RoleAssignmentRepository roleAssignmentRepository;
     private final SemesterRepository semesterRepository;
     private final MembershipRepository membershipRepository;
@@ -35,8 +36,8 @@ public class CustomUserDetailsService implements UserDetailsService {
     private final RoleAssignmentService roleAssignmentService;
 
 
-    public CustomUserDetailsService(MemberRepository userRepository, RoleAssignmentRepository roleAssignmentRepository, SemesterRepository semesterRepository, MembershipRepository membershipRepository, MembershipTypeRepository membershipTypeRepository, RoleAssignmentService roleAssignmentService) {
-        this.userRepository = userRepository;
+    public CustomUserDetailsService(MemberRepository memberRepository, RoleAssignmentRepository roleAssignmentRepository, SemesterRepository semesterRepository, MembershipRepository membershipRepository, MembershipTypeRepository membershipTypeRepository, RoleAssignmentService roleAssignmentService) {
+        this.memberRepository = memberRepository;
         this.roleAssignmentRepository = roleAssignmentRepository;
         this.semesterRepository = semesterRepository;
         this.membershipRepository = membershipRepository;
@@ -46,7 +47,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return userRepository.findValidMemberByActiveEmail(username)
+        return memberRepository.findValidMemberByActiveEmail(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with username: " + username));
     }
 
@@ -55,7 +56,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         Set<SimpleGrantedAuthority> setSimpleGrantedAuthority = new HashSet<>();
 
-        Optional<Member> memberOptional = userRepository.findValidMemberByActiveEmail(username);
+        Optional<Member> memberOptional = memberRepository.findValidMemberByActiveEmail(username);
 
         if (memberOptional.isEmpty()) {
             logger.info("Member " + username + " by active email not found.");
@@ -96,4 +97,12 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         return setSimpleGrantedAuthority;
     }
+
+    public Member getValidEntityByActiveEmail(String email) {
+        return memberRepository.findByActiveEmailAndDeletionRequestAtIsNull(email)
+                .orElseThrow(() -> new MyEntityNotFoundException("Member with email = " + email + " not found, because does not exist or was deleted."));
+
+
+    }
+
 }

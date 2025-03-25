@@ -51,4 +51,7 @@ public interface MemberRepository extends IdJpaRepository<Member, Long> {
             "AND e.willBeDeleteAt IS NULL "
     )
     Optional<Member> findValidAndCheckMemberById(Long idMember);
+
+
+    Optional<Member> findByActiveEmailAndDeletionRequestAtIsNull(String email);
 }

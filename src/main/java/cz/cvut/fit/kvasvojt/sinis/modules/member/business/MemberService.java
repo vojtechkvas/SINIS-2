@@ -150,5 +150,6 @@ public class MemberService extends AbstractService<Member> {
 
     }
 
+
 }
 
