@@ -40,8 +40,7 @@ public class MemberCreateDto {
     private String activeEmail;
 
     @Schema(example = "Did not find country")
-    @NotBlank(message = "Note cannot be blank")
-    @Size(max = 256, message = "'${validatedValue}' cannot exceed {max} characters.")
+    @Size(max = 512, message = "'${validatedValue}' cannot exceed {max} characters.")
     private String note;
 
     @Schema(example = "CZE")
