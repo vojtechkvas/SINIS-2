@@ -34,7 +34,6 @@ public class MemberUpdateDto {
     private String activeEmail;
 
     @Schema(example = "Did not find country")
-    @NotBlank(message = "Note cannot be blank")
     private String note;
 
     @Schema(example = "CZE")
