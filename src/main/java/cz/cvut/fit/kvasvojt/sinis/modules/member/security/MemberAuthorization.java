@@ -29,7 +29,7 @@ public class MemberAuthorization extends MyAuthorization {
 
     public boolean createMember(Authentication authentication, MemberCreateDto memberCreateDto) {
 
-        if (memberCreateDto.isIdentityCheck()) {
+        if (!memberCreateDto.isIdentityCheck()) {
             return true;
         }
 
