@@ -75,7 +75,7 @@ public class MemberController extends AbstractModelMapperController<Member, Memb
     @GetMapping("/members/{idMember}")
     @PreAuthorize("@memberAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     ResponseEntity<MemberAllResponseDto> getById(
-            @Parameter(description = "The id of the member to delete", example = "{{idMember}}", required = true) @PathVariable Long idMember
+            @Parameter(description = "The id of the member", example = "{{idMember}}", required = true) @PathVariable Long idMember
     ) {
         Member member = this.memberService.getEntityById(idMember);
 

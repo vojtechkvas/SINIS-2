@@ -6,6 +6,7 @@ import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.University;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.UniversityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.UniversityResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -28,6 +29,21 @@ public class UniversityController extends AbstractModelMapperController<Universi
     UniversityController(UniversityService universityService, ModelMapper modelMapper) {
         super(modelMapper);
         this.universityService = universityService;
+    }
+
+
+    @Operation(
+            summary = "Get university by id",
+            description = "This endpoint return university selected by ID."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
+    @GetMapping("/universities/{idUniversities}")
+    ResponseEntity<UniversityResponseDto> getById(
+            @Parameter(description = "The id of the university", example = "{{idUniversities}}", required = true) @PathVariable Long idUniversities
+    ) {
+        University university = this.universityService.getEntityById(idUniversities);
+        return new ResponseEntity<>(convertToDto(university), HttpStatus.OK);
     }
 
     @Operation(

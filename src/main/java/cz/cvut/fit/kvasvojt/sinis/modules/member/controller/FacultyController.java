@@ -8,6 +8,7 @@ import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.University;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.FacultyCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.dto.FacultyResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -33,6 +34,21 @@ public class FacultyController extends AbstractModelMapperController<Faculty, Fa
         this.facultyService = facultyService;
         this.universityService = universityService;
     }
+
+    @Operation(
+            summary = "Get faculty by id",
+            description = "This endpoint return faculty selected by ID."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
+    @GetMapping("/faculties/{idFaculties}")
+    ResponseEntity<FacultyResponseDto> getById(
+            @Parameter(description = "The id of the university", example = "{{idFaculties}}", required = true) @PathVariable Long idFaculties
+    ) {
+        Faculty faculty = this.facultyService.getEntityById(idFaculties);
+        return new ResponseEntity<>(convertToDto(faculty), HttpStatus.OK);
+    }
+
 
     @Operation(
             summary = "Get all faculties",
