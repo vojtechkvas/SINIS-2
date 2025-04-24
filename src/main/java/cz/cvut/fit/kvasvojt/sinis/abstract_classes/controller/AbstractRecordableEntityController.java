@@ -6,8 +6,10 @@ import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -15,7 +17,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
@@ -80,7 +82,6 @@ public abstract class AbstractRecordableEntityController<E extends RecordableEnt
                     description = "Pagination and sorting parameters with default sort by createdAt DESC", schema = @Schema(implementation = Pageable.class))
     })
     @ResponseStatus(HttpStatus.OK)
-    @GetMapping
     protected ResponseEntity<Page<R>> getAll(
             @RequestParam(required = false) Map<String, String> filterParams,
             @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
@@ -89,6 +90,20 @@ public abstract class AbstractRecordableEntityController<E extends RecordableEnt
         Page<E> itemPage = getService().getALLFiltered(filterParams, pageable);
         Page<R> itemDTOPage = itemPage.map(this::convertToDto);
         return ResponseEntity.ok(itemDTOPage);
+    }
+
+
+    @Operation(
+            summary = "Get item by id",
+            description = "This endpoint return item selected by ID."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
+    protected ResponseEntity<R> getById(
+            @Parameter(description = "The id of the item", example = "{{idItem}}", required = true) @PathVariable Long idUniversities
+    ) {
+        E itemPage = getService().getEntityById(idUniversities);
+        return new ResponseEntity<>(convertToDto(itemPage), HttpStatus.OK);
     }
 
 

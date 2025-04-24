@@ -6,7 +6,6 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCre
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.MemberService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.DeviceService;
-import cz.cvut.fit.kvasvojt.sinis.modules.network.business.StaticIpAddressService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Device;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.DeviceCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.DeviceResponseDto;
@@ -35,14 +34,26 @@ import java.util.Map;
 public class DeviceController extends AbstractMemberController<Device, DeviceResponseDto, DeviceCreateDto> {
 
 
-    private final StaticIpAddressService staticIpAddressService;
     private final DeviceService deviceService;
 
-    public DeviceController(DeviceService deviceService, ModelMapper modelMapper, MemberService memberService, StaticIpAddressService staticIpAddressService) {
+    public DeviceController(DeviceService deviceService, ModelMapper modelMapper, MemberService memberService) {
         super(modelMapper, memberService);
         this.deviceService = deviceService;
-        this.staticIpAddressService = staticIpAddressService;
     }
+
+    @Operation(
+            summary = "Get device",
+            description = "This endpoint return device. Endpoint can filter out invalid device."
+    )
+    @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
+    @ResponseStatus(HttpStatus.OK)
+    @GetMapping("/devices/{idDevice}")
+    public ResponseEntity<DeviceResponseDto> getById(
+            @Parameter(description = "The id of the device", example = "{{idDevice}}", required = true) @PathVariable Long idDevice
+    ) {
+        return super.getById(idDevice);
+    }
+
 
     @Operation(
             summary = "Get all devices",

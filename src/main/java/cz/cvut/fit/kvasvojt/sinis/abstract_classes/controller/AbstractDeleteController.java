@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
-public abstract class AbstractDeleteController<E extends RecordableDeleteEntity, R, P> extends AbstractModelMapperController<E, R, P> {
+public abstract class AbstractDeleteController<E extends RecordableDeleteEntity, R, P> extends AbstractRecordableEntityController<E, R, P> {
 
     protected AbstractDeleteController(ModelMapper modelMapper) {
         super(modelMapper);
