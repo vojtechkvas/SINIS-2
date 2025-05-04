@@ -31,7 +31,7 @@ public interface SessionRepository extends RecordableEntityJpaRepository<Session
             "AND ( s.sessionStart >= :sessionStart) " +
             "AND ( s.sessionStop <= :sessionStop) " +
             "AND (:macAddress IS NULL OR s.macAddress = :macAddress) " +
-            "AND (:sessionId = -1 OR s.idSession = :sessionId)"
+            "AND (:sessionId = -1 OR s.sessionId = :sessionId)"
     )
     Page<Session> findFiltered(
             Pageable pageable,
