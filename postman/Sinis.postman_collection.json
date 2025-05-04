@@ -513,7 +513,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"activeEmail\": \"{{$randomEmail}}\",\n  \"birthCity\": \"Praha\",\n  \"birthDate\": \"2000-01-01\",\n  \"countryShort\": \"CZE\",\n  \"firstName\": \"Naftěnko\",\n  \"identityCheck\": false,\n  \"lastName\": \"Benzinov\",\n  \"middleName\": \"middleName\",\n  \"note\": \"Did not find country\",\n  \"password\": \"Aa123456\"\n}",
+              "raw": "{\n  \"activeEmail\": \"{{$randomEmail}}\",\n  \"birthCity\": \"Praha\",\n  \"birthDate\": \"2000-01-01\",\n  \"countryShort\": \"CZE\",\n  \"firstName\": \"Naftěnko\",\n  \"identityCheck\": false,\n  \"lastName\": \"Benzinov\",\n  \"note\": \"Did not find country\",\n  \"password\": \"Aa123456\"\n}",
               "options": {
                 "raw": {
                   "headerFamily": "json",
@@ -742,7 +742,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/members?isIdentityCheck=false&isDeletionRequested=false",
+              "raw": "{{baseUrl}}/members?isIdentityCheck=false&isDeletionRequested=true&size=100",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -757,7 +757,7 @@
                 },
                 {
                   "key": "isDeletionRequested",
-                  "value": "false",
+                  "value": "true",
                   "description": "Flag to indicate if members with deletion request should be excluded"
                 },
                 {
@@ -769,6 +769,10 @@
                   "key": "middleName",
                   "value": "middleName",
                   "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "100"
                 }
               ]
             },
@@ -6276,6 +6280,527 @@
           ]
         },
         {
+          "name": "Get faculty by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let expectedResponseBody =",
+                  "    [",
+                  "        {",
+                  "            \"idFaculty\": 1,",
+                  "            \"name\": \"Fakulta architektury\",",
+                  "            \"nameEn\": \"Faculty of Architecture\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 1,",
+                  "                \"name\": \"ČVUT\",",
+                  "                \"nameEn\": \"CTU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 2,",
+                  "            \"name\": \"Fakulta biomedicínského inženýrství\",",
+                  "            \"nameEn\": \"Faculty of Biomedical Engineering\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 1,",
+                  "                \"name\": \"ČVUT\",",
+                  "                \"nameEn\": \"CTU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 3,",
+                  "            \"name\": \"Fakulta dopravní\",",
+                  "            \"nameEn\": \"Faculty of Transportation Sciences\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 1,",
+                  "                \"name\": \"ČVUT\",",
+                  "                \"nameEn\": \"CTU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 4,",
+                  "            \"name\": \"Fakulta elektrotechnická\",",
+                  "            \"nameEn\": \"Faculty of Electrical Engineering\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 1,",
+                  "                \"name\": \"ČVUT\",",
+                  "                \"nameEn\": \"CTU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 5,",
+                  "            \"name\": \"Fakulta informačních technologií\",",
+                  "            \"nameEn\": \"Faculty of Information Technology\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 1,",
+                  "                \"name\": \"ČVUT\",",
+                  "                \"nameEn\": \"CTU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 6,",
+                  "            \"name\": \"Fakulta jaderná a fyzikálně inženýrská\",",
+                  "            \"nameEn\": \"Faculty of Nuclear Sciences and Physical Engineering\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 1,",
+                  "                \"name\": \"ČVUT\",",
+                  "                \"nameEn\": \"CTU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 7,",
+                  "            \"name\": \"Fakulta stavební\",",
+                  "            \"nameEn\": \"Faculty of Civil Engineering\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 1,",
+                  "                \"name\": \"ČVUT\",",
+                  "                \"nameEn\": \"CTU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 8,",
+                  "            \"name\": \"Fakulta strojní\",",
+                  "            \"nameEn\": \"Faculty of Mechanical Engineering\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 1,",
+                  "                \"name\": \"ČVUT\",",
+                  "                \"nameEn\": \"CTU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 9,",
+                  "            \"name\": \"Masarykův ústav vyšších studií\",",
+                  "            \"nameEn\": \"Masaryk Institute of Advanced Studies\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 1,",
+                  "                \"name\": \"ČVUT\",",
+                  "                \"nameEn\": \"CTU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 10,",
+                  "            \"name\": \"Fakulta chemicko-inženýrská\",",
+                  "            \"nameEn\": \"Faculty of Chemical Engineering\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 2,",
+                  "                \"name\": \"VŠCHT\",",
+                  "                \"nameEn\": \"ICT\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 11,",
+                  "            \"name\": \"Fakulta chemické technologie\",",
+                  "            \"nameEn\": \"Faculty of Chemical Technology\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 2,",
+                  "                \"name\": \"VŠCHT\",",
+                  "                \"nameEn\": \"ICT\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 12,",
+                  "            \"name\": \"Fakulta potravinářské a biochemické technologie\",",
+                  "            \"nameEn\": \"Faculty of Food and Biochemical Technology\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 2,",
+                  "                \"name\": \"VŠCHT\",",
+                  "                \"nameEn\": \"ICT\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 13,",
+                  "            \"name\": \"Fakulta technologie ochrany prostředí\",",
+                  "            \"nameEn\": \"Faculty of Environmental Technology\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 2,",
+                  "                \"name\": \"VŠCHT\",",
+                  "                \"nameEn\": \"ICT\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 14,",
+                  "            \"name\": \"1. lékařská fakulta\",",
+                  "            \"nameEn\": \"1st Faculty of Medicine\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 15,",
+                  "            \"name\": \"2. lékařská fakulta\",",
+                  "            \"nameEn\": \"2nd Medical School\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 16,",
+                  "            \"name\": \"3. lékařská fakulta\",",
+                  "            \"nameEn\": \"3rd Faculty of Medicine\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 17,",
+                  "            \"name\": \"Evangelická teologická fakulta\",",
+                  "            \"nameEn\": \"Protestant Theological Faculty\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 18,",
+                  "            \"name\": \"Fakulta humanitních studií\",",
+                  "            \"nameEn\": \"Faculty of Humanities\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 19,",
+                  "            \"name\": \"Fakulta sociálních věd\",",
+                  "            \"nameEn\": \"Faculty of Social Sciences\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 20,",
+                  "            \"name\": \"Fakulta tělesné výchovy a sportu\",",
+                  "            \"nameEn\": \"Faculty of Physical Education and Sport\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 21,",
+                  "            \"name\": \"Farmaceutická fakulta v Hradci Králové\",",
+                  "            \"nameEn\": \"Faculty of Pharmacy in Hradec Králové\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 22,",
+                  "            \"name\": \"Filozofická fakulta\",",
+                  "            \"nameEn\": \"Faculty of Arts\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 23,",
+                  "            \"name\": \"Husitská teologická fakulta\",",
+                  "            \"nameEn\": \"Hussite Theological Faculty\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 24,",
+                  "            \"name\": \"Katolická teologická fakulta\",",
+                  "            \"nameEn\": \"Catholic Theological Faculty\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 25,",
+                  "            \"name\": \"Lékařská fakulta v Hradci Králové\",",
+                  "            \"nameEn\": \"Faculty of Medicine in Hradec Králové\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 26,",
+                  "            \"name\": \"Lékařská fakulta v Plzni\",",
+                  "            \"nameEn\": \"Faculty of Medicine in Pilsen\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 27,",
+                  "            \"name\": \"Matematicko-fyzikální fakulta\",",
+                  "            \"nameEn\": \"Faculty of Mathematics and Physics\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 28,",
+                  "            \"name\": \"Pedagogická fakulta\",",
+                  "            \"nameEn\": \"Faculty of Education\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 29,",
+                  "            \"name\": \"Právnická fakulta\",",
+                  "            \"nameEn\": \"Faculty of Law\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 30,",
+                  "            \"name\": \"Přírodovědecká fakulta\",",
+                  "            \"nameEn\": \"Faculty of Science\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 3,",
+                  "                \"name\": \"UK\",",
+                  "                \"nameEn\": \"CU\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 31,",
+                  "            \"name\": \"Fakulta financí a účetnictví\",",
+                  "            \"nameEn\": \"Faculty of Finance and Accounting\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 4,",
+                  "                \"name\": \"VŠE\",",
+                  "                \"nameEn\": \"UE\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 32,",
+                  "            \"name\": \"Fakulta informatiky a statistiky\",",
+                  "            \"nameEn\": \"Faculty of Informatics and Statistics\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 4,",
+                  "                \"name\": \"VŠE\",",
+                  "                \"nameEn\": \"UE\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 33,",
+                  "            \"name\": \"Fakulta managementu\",",
+                  "            \"nameEn\": \"Faculty of Management\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 4,",
+                  "                \"name\": \"VŠE\",",
+                  "                \"nameEn\": \"UE\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 34,",
+                  "            \"name\": \"Fakulta mezinárodních vztahů\",",
+                  "            \"nameEn\": \"Faculty of International Relations\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 4,",
+                  "                \"name\": \"VŠE\",",
+                  "                \"nameEn\": \"UE\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 35,",
+                  "            \"name\": \"Fakulta podnikohospodářská\",",
+                  "            \"nameEn\": \"Faculty of Business Administration\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 4,",
+                  "                \"name\": \"VŠE\",",
+                  "                \"nameEn\": \"UE\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 36,",
+                  "            \"name\": \"Fárodohospodářská fakulta\",",
+                  "            \"nameEn\": \"Faculty of Economics\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 4,",
+                  "                \"name\": \"VŠE\",",
+                  "                \"nameEn\": \"UE\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 37,",
+                  "            \"name\": \"Fakulta agrobiologie, potravinových a přírodních zdrojů\",",
+                  "            \"nameEn\": \"Faculty of Agrobiology, Food and Natural Resources\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 5,",
+                  "                \"name\": \"ČZU\",",
+                  "                \"nameEn\": \"CULS\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 38,",
+                  "            \"name\": \"Fakulta lesnická a dřevařská\",",
+                  "            \"nameEn\": \"Faculty of Forestry, Wildlife and Wood Sciences\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 5,",
+                  "                \"name\": \"ČZU\",",
+                  "                \"nameEn\": \"CULS\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 39,",
+                  "            \"name\": \"Fakulta životního prostředí\",",
+                  "            \"nameEn\": \"Faculty of Environmental Science\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 5,",
+                  "                \"name\": \"ČZU\",",
+                  "                \"nameEn\": \"CULS\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 40,",
+                  "            \"name\": \"Provozně ekonomická fakulta\",",
+                  "            \"nameEn\": \"Faculty of Economics and Management\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 5,",
+                  "                \"name\": \"ČZU\",",
+                  "                \"nameEn\": \"CULS\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 41,",
+                  "            \"name\": \"Technická fakulta\",",
+                  "            \"nameEn\": \"Faculty of Engineeri\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 5,",
+                  "                \"name\": \"ČZU\",",
+                  "                \"nameEn\": \"CULS\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 42,",
+                  "            \"name\": \"Jiná univerzita\",",
+                  "            \"nameEn\": \"Other University\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 7,",
+                  "                \"name\": \"Jiná\",",
+                  "                \"nameEn\": \"Other\"",
+                  "            }",
+                  "        },",
+                  "        {",
+                  "            \"idFaculty\": 43,",
+                  "            \"name\": \"Správa účelových zařízení\",",
+                  "            \"nameEn\": \"Správa účelových zařízení\",",
+                  "            \"university\": {",
+                  "                \"idUniversity\": 6,",
+                  "                \"name\": \"SUZ\",",
+                  "                \"nameEn\": \"SUZ\"",
+                  "            }",
+                  "        },",
+                  "    ]",
+                  "",
+                  "",
+                  "var responseBody = pm.response.json();",
+                  "",
+                  "expectedResponseBody.forEach(expectedItem => {",
+                  "    pm.test(`Response body contains ${expectedItem.faculty}`, function () {",
+                  "        var countryExists = responseBody.some(actualItem => {",
+                  "            return actualItem.faculty === expectedItem.faculty &&",
+                  "                actualItem.facultyEn === expectedItem.facultyEn &&",
+                  "                actualItem.university.university === expectedItem.university.university;",
+                  "        });",
+                  "        pm.expect(countryExists).to.be.true;",
+                  "    });",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/faculties/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "faculties",
+                "1"
+              ]
+            },
+            "description": "Get all faculties."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>",
+                    "description": "Added as a part of security scheme: bearer"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/faculties",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "faculties"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"faculty\": \"CVUT {{$randomCity}}\",\n    \"facultyEn\": \"CVUT {{$randomCity}}\",\n    \"idFaculty\": 51,\n    \"university\": {\n      \"university\": \"CVUT {{$randomCity}}\",\n      \"universityEn\": \"CVUT {{$randomCity}}\",\n      \"idUniversity\": 66\n    }\n  },\n  {\n    \"faculty\": \"CVUT {{$randomCity}}\",\n    \"facultyEn\": \"CVUT {{$randomCity}}\",\n    \"idFaculty\": 51,\n    \"university\": {\n      \"university\": \"CVUT {{$randomCity}}\",\n      \"universityEn\": \"CVUT {{$randomCity}}\",\n      \"idUniversity\": 66\n    }\n  }\n]"
+            }
+          ]
+        },
+        {
           "name": "Create faculty",
           "request": {
             "auth": {
@@ -10962,6 +11487,131 @@
           ]
         },
         {
+          "name": "Get university by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let expectedResponseBody =",
+                  "    [",
+                  "        {",
+                  "            \"idUniversity\": 1,",
+                  "            \"name\": \"ČVUT\",",
+                  "            \"nameEn\": \"CTU\"",
+                  "        },",
+                  "        {",
+                  "            \"idUniversity\": 2,",
+                  "            \"name\": \"VŠCHT\",",
+                  "            \"nameEn\": \"ICT\"",
+                  "        },",
+                  "        {",
+                  "            \"idUniversity\": 3,",
+                  "            \"name\": \"UK\",",
+                  "            \"nameEn\": \"CU\"",
+                  "        },",
+                  "        {",
+                  "            \"idUniversity\": 4,",
+                  "            \"name\": \"VŠE\",",
+                  "            \"nameEn\": \"UE\"",
+                  "        },",
+                  "        {",
+                  "            \"idUniversity\": 5,",
+                  "            \"name\": \"ČZU\",",
+                  "            \"nameEn\": \"CULS\"",
+                  "        },",
+                  "        {",
+                  "            \"idUniversity\": 6,",
+                  "            \"name\": \"SUZ\",",
+                  "            \"nameEn\": \"SUZ\"",
+                  "        },",
+                  "        {",
+                  "            \"idUniversity\": 7,",
+                  "            \"name\": \"Jiná\",",
+                  "            \"nameEn\": \"Other\"",
+                  "        },",
+                  "    ]",
+                  "",
+                  "",
+                  "var responseBody = pm.response.json();",
+                  "",
+                  "expectedResponseBody.forEach(expectedUniversity => {",
+                  "    pm.test(`Response body contains ${expectedUniversity.name}`, function () {",
+                  "        var countryExists = responseBody.some(actualUniversity => {",
+                  "            return actualUniversity.name === expectedUniversity.name &&",
+                  "                actualUniversity.nameEn === expectedUniversity.nameEn;",
+                  "        });",
+                  "        pm.expect(countryExists).to.be.true;",
+                  "    });",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/universities/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "universities",
+                "1"
+              ]
+            },
+            "description": "Get all universities."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>",
+                    "description": "Added as a part of security scheme: bearer"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/universities",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "universities"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"university\": \"CVUT {{$randomCity}}\",\n    \"universityEn\": \"CVUT {{$randomCity}}\",\n    \"idUniversity\": 66\n  },\n  {\n    \"university\": \"CVUT {{$randomCity}}\",\n    \"universityEn\": \"CVUT {{$randomCity}}\",\n    \"idUniversity\": 66\n  }\n]"
+            }
+          ]
+        },
+        {
           "name": "Update member",
           "request": {
             "auth": {
@@ -10987,7 +11637,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"activeEmail\": \"{{$randomEmail}}\",\n  \"birthCity\": \"Praha\",\n  \"countryShort\": \"CZE\",\n  \"firstName\": \"Naftenko\",\n  \"identityCheck\": false,\n  \"lastName\": \"Benzinov\",\n  \"middleName\": \"Petrolijevic\",\n  \"note\": \"Did not find country\",\n  \"password\": \"Aa123456\"\n}",
+              "raw": "{\n  \"activeEmail\": \"{{$randomEmail}}\",\n  \"birthCity\": \"Praha\",\n  \"countryShort\": \"CZE\",\n  \"firstName\": \"Naftenko\",\n  \"identityCheck\": true,\n  \"lastName\": \"Benzinov\",\n  \"middleName\": \"Petrolijevic\"\n}",
               "options": {
                 "raw": {
                   "headerFamily": "json",
@@ -13070,6 +13720,182 @@
                 {
                   "key": "member_firstName",
                   "value": "firstNam"
+                }
+              ]
+            },
+            "description": "This endpoint return devices. Endpoint can filter out invalid devices."
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>",
+                    "description": "Added as a part of security scheme: bearer"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/devices?isValid=false",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "devices"
+                  ],
+                  "query": [
+                    {
+                      "key": "isValid",
+                      "value": "false",
+                      "description": "Flag to indicate if invalid devices should be filtered out"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"createdAt\": \"2027-02-19T18:36:06\",\n    \"createdBy\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"createdComment\": \"Reason for creation.\",\n    \"deletedAt\": \"2027-02-19T18:36:06\",\n    \"deletedBy\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"deletedComment\": \"Reason for deletion.\",\n    \"description\": \"My HP\",\n    \"dns\": \"kacey.biz\",\n    \"idDevice\": 52,\n    \"ipAddress\": {\n      \"ipv4\": {\n        \"address\": [\n          \"esse incididunt magna velit\",\n          \"dolor\"\n        ],\n        \"anyLocalAddress\": false,\n        \"canonicalHostName\": \"voluptate non sint\",\n        \"hostAddress\": \"laborum nulla sint\",\n        \"hostName\": \"pariatur ullamco sint quis\",\n        \"linkLocalAddress\": false,\n        \"loopbackAddress\": false,\n        \"mcglobal\": false,\n        \"mclinkLocal\": false,\n        \"mcnodeLocal\": false,\n        \"mcorgLocal\": false,\n        \"mcsiteLocal\": true,\n        \"multicastAddress\": true,\n        \"siteLocalAddress\": true\n      }\n    },\n    \"ipv6Address\": {\n      \"address\": [\n        \"commodo nisi voluptate\",\n        \"velit sint ea irure\"\n      ],\n      \"anyLocalAddress\": true,\n      \"canonicalHostName\": \"laborum irure eiusmod ullamco\",\n      \"hostAddress\": \"incididunt id esse labore\",\n      \"hostName\": \"et\",\n      \"linkLocalAddress\": false,\n      \"loopbackAddress\": false,\n      \"mcglobal\": true,\n      \"mclinkLocal\": false,\n      \"mcnodeLocal\": false,\n      \"mcorgLocal\": true,\n      \"mcsiteLocal\": true,\n      \"multicastAddress\": true,\n      \"siteLocalAddress\": false\n    },\n    \"isEnableIpv6\": false,\n    \"macAddress\": \"9B-31-47-FB-7E-9F\",\n    \"member\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"type\": \"NOTEBOOK\"\n  },\n  {\n    \"createdAt\": \"2027-02-19T18:36:06\",\n    \"createdBy\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"createdComment\": \"Reason for creation.\",\n    \"deletedAt\": \"2027-02-19T18:36:06\",\n    \"deletedBy\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"deletedComment\": \"Reason for deletion.\",\n    \"description\": \"My HP\",\n    \"dns\": \"kacey.biz\",\n    \"idDevice\": 52,\n    \"ipAddress\": {\n      \"ipv4\": {\n        \"address\": [\n          \"laborum do commodo minim deserunt\",\n          \"cupi\"\n        ],\n        \"anyLocalAddress\": false,\n        \"canonicalHostName\": \"ullamco non ea labore\",\n        \"hostAddress\": \"id est officia\",\n        \"hostName\": \"velit\",\n        \"linkLocalAddress\": true,\n        \"loopbackAddress\": true,\n        \"mcglobal\": true,\n        \"mclinkLocal\": false,\n        \"mcnodeLocal\": true,\n        \"mcorgLocal\": false,\n        \"mcsiteLocal\": false,\n        \"multicastAddress\": true,\n        \"siteLocalAddress\": false\n      }\n    },\n    \"ipv6Address\": {\n      \"address\": [\n        \"quis nulla\",\n        \"reprehenderit adipisicing labore\"\n      ],\n      \"anyLocalAddress\": true,\n      \"canonicalHostName\": \"quis in in mollit\",\n      \"hostAddress\": \"veniam eu\",\n      \"hostName\": \"ex in officia eiusmod\",\n      \"linkLocalAddress\": false,\n      \"loopbackAddress\": true,\n      \"mcglobal\": false,\n      \"mclinkLocal\": true,\n      \"mcnodeLocal\": false,\n      \"mcorgLocal\": false,\n      \"mcsiteLocal\": false,\n      \"multicastAddress\": true,\n      \"siteLocalAddress\": false\n    },\n    \"isEnableIpv6\": false,\n    \"macAddress\": \"9B-31-47-FB-7E-9F\",\n    \"member\": {\n      \"activeEmail\": \"{{$randomEmail}}\",\n      \"firstName\": \"Naftenko\",\n      \"idMember\": 111,\n      \"identityCheck\": true,\n      \"lastName\": \"Benzinov\",\n      \"middleName\": \"Petrolijevic\",\n      \"preferredLang\": \"ENG\",\n      \"willBeDeleteAt\": \"2027-02-19T18:36:06\"\n    },\n    \"type\": \"NOTEBOOK\"\n  }\n]"
+            },
+            {
+              "name": "Unauthorized",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>",
+                    "description": "Added as a part of security scheme: bearer"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/devices?isValid=false",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "devices"
+                  ],
+                  "query": [
+                    {
+                      "key": "isValid",
+                      "value": "false",
+                      "description": "Flag to indicate if invalid devices should be filtered out"
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>",
+                    "description": "Added as a part of security scheme: bearer"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/devices?isValid=false",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "devices"
+                  ],
+                  "query": [
+                    {
+                      "key": "isValid",
+                      "value": "false",
+                      "description": "Flag to indicate if invalid devices should be filtered out"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Get devices by id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bearerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/devices/:idDevice?sort=createdAt,DESC&member_firstName=firstNam",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "devices",
+                ":idDevice"
+              ],
+              "query": [
+                {
+                  "key": "isValid",
+                  "value": "false",
+                  "description": "Flag to indicate if invalid devices should be filtered out",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "createdAt,DESC"
+                },
+                {
+                  "key": "dns",
+                  "value": "alan",
+                  "disabled": true
+                },
+                {
+                  "key": "member_firstName",
+                  "value": "firstNam"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "idDevice",
+                  "value": "{{idDevice}}"
                 }
               ]
             },
@@ -19001,7 +19827,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/fitness-cards?isValid=false&isForCardReader=false",
+              "raw": "{{baseUrl}}/fitness-cards?isValid=false",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -19017,7 +19843,8 @@
                 {
                   "key": "isForCardReader",
                   "value": "false",
-                  "description": "Flag to indicate if data is for card reader"
+                  "description": "Flag to indicate if data is for card reader",
+                  "disabled": true
                 }
               ]
             },
@@ -33649,7 +34476,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"createdComment\": \"Reason for creation.\",\n  \"idMember\": 41,\n  \"candidates\": [1]\n}",
+              "raw": "{\n  \"createdComment\": \"Reason for creation.\",\n  \"candidates\": [1]\n}",
               "options": {
                 "raw": {
                   "headerFamily": "json",
