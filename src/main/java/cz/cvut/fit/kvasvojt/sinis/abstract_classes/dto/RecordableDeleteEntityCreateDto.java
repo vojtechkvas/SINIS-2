@@ -9,7 +9,6 @@ import lombok.Data;
 public class RecordableDeleteEntityCreateDto {
 
     @Schema(example = "Reason for deletion.")
-    @NotBlank(message = "Delete comment cannot be blank.")
     @Size(max = 256, message = "Delete comment cannot exceed {max} characters.")
     private String deletedComment;
 }
