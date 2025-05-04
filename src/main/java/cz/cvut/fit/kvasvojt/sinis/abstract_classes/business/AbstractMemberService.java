@@ -31,17 +31,6 @@ public abstract class AbstractMemberService<T extends RecordableMember> extends 
     }
 
 
-    public Page<T> getByMemberIdDeletable(Long idMember, boolean isNotDeleted, Map<String, String> filterParams, Pageable pageable) {
-
-        Specification spec = MemberRecordSpecification.getByIdMember(idMember);
-
-        EntityType<Member> memberEntityType = entityManager.getMetamodel().entity(Member.class);
-        Specification newSpec = MemberRecordSpecification.getALLFilteredByMemberParams(filterParams, memberEntityType, spec);
-
-        return this.getALLDeletableFiltered(isNotDeleted, filterParams, pageable, newSpec);
-
-    }
-
     public Page<T> getAllFilteredByMember(boolean isNotDeleted, Map<String, String> filterParams, Pageable pageable) {
 
         Specification spec = MemberRecordSpecification.conjunction();

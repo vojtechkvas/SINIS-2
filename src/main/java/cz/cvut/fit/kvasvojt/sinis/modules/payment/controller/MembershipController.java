@@ -9,12 +9,17 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collection;
+import java.util.Map;
 
 @Tag(name = "Payment")
 @RestController
@@ -35,10 +40,16 @@ public class MembershipController extends AbstractRecordableEntityController<Mem
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/memberships")
     @PreAuthorize("@myAuthorization.canSeeAllMembersAndTheirMemberships(authentication)")
-    public Collection<MembershipResponseDto> getAll() {
+    public ResponseEntity<Page<MembershipResponseDto>> getAll(
 
-        //  return super.getAll();
-        return convertManyToDTO(membershipService.getAll());
+            @Parameter(description = "Flag to indicate if invalid devices should be filtered out", example = "false")
+            @RequestParam(required = false, defaultValue = "true") boolean isValid,
+
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        return super.getAll(filterParams, pageable);
     }
 
     @Operation(
@@ -49,8 +60,18 @@ public class MembershipController extends AbstractRecordableEntityController<Mem
     @Parameter(name = "idMember", description = "The id of the Member", example = "{{idMember}}")
     @GetMapping("/members/{idMember}/memberships")
     @PreAuthorize("@myAuthorization.canSeeAllMembersAndTheirMembershipsOrIsOwner(authentication, #idMember)")
-    public Collection<MembershipResponseDto> getAllByMemberId(@PathVariable Long idMember, @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted) {
-        return convertManyToDTO(membershipService.getByMemberId(idMember, isNotDeleted));
+    public ResponseEntity<Page<MembershipResponseDto>> getAllByMemberId(
+
+            @PathVariable Long idMember,
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            @RequestParam(required = false) Map<String, String> filterParams,
+
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        Page<Membership> itemPage = getService().getByMemberIdDeletable(idMember, isNotDeleted, filterParams, pageable);
+        Page<MembershipResponseDto> itemDTOPage = itemPage.map(this::convertToDto);
+        return ResponseEntity.ok(itemDTOPage);
     }
 
 
