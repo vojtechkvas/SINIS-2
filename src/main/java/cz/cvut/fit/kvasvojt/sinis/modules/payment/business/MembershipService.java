@@ -1,8 +1,8 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.business;
 
-import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractRecordableEntityService;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.EntityAlreadyAssignedException;
-import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.business.BlockAccessService;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Membership;
@@ -16,7 +16,7 @@ import java.util.Collections;
 import java.util.List;
 
 @Service
-public class MembershipService extends AbstractService<Membership> {
+public class MembershipService extends AbstractRecordableEntityService<Membership> {
     private final MembershipRepository membershipRepository;
     private final MembershipTypeService membershipTypeService;
     private final BlockAccessService blockAccessService;
@@ -28,7 +28,7 @@ public class MembershipService extends AbstractService<Membership> {
     }
 
     @Override
-    protected IdJpaRepository<Membership, Long> getRepository() {
+    protected RecordableEntityJpaRepository<Membership, Long> getRepository() {
         return this.membershipRepository;
     }
 

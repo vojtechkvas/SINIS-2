@@ -1,6 +1,6 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.repository;
 
-import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.IdJpaRepository;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.MembershipType;
@@ -10,7 +10,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface MembershipRepository extends IdJpaRepository<Membership, Long> {
+public interface MembershipRepository extends RecordableEntityJpaRepository<Membership, Long> {
     Iterable<Membership> findByMemberId(Long idMember);
 
 

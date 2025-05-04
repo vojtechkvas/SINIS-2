@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.controller;
 
-import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractModelMapperController;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractRecordableEntityService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractRecordableEntityController;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.business.MembershipService;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.domain.Membership;
 import cz.cvut.fit.kvasvojt.sinis.modules.payment.dto.MembershipResponseDto;
@@ -18,7 +19,7 @@ import java.util.Collection;
 @Tag(name = "Payment")
 @RestController
 @Validated
-public class MembershipController extends AbstractModelMapperController<Membership, MembershipResponseDto, MembershipResponseDto> {
+public class MembershipController extends AbstractRecordableEntityController<Membership, MembershipResponseDto, MembershipResponseDto> {
 
     private final MembershipService membershipService;
 
@@ -35,6 +36,8 @@ public class MembershipController extends AbstractModelMapperController<Membersh
     @GetMapping("/memberships")
     @PreAuthorize("@myAuthorization.canSeeAllMembersAndTheirMemberships(authentication)")
     public Collection<MembershipResponseDto> getAll() {
+
+        //  return super.getAll();
         return convertManyToDTO(membershipService.getAll());
     }
 
@@ -59,5 +62,10 @@ public class MembershipController extends AbstractModelMapperController<Membersh
     @Override
     protected Class<MembershipResponseDto> getDtoClass() {
         return MembershipResponseDto.class;
+    }
+
+    @Override
+    protected AbstractRecordableEntityService<Membership> getService() {
+        return membershipService;
     }
 }

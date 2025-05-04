@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.payment.domain;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.Identifiable;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.domain.RecordableEntity;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -8,7 +9,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "membership")
-public class Membership implements Identifiable {
+public class Membership extends RecordableEntity implements Identifiable {
 
     @Id
     @Column(name = "id_membership")
