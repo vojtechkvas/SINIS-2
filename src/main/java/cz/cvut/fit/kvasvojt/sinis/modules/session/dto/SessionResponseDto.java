@@ -15,6 +15,9 @@ import java.util.Collection;
 @Data
 public class SessionResponseDto extends RecordableEntityResponseDto {
 
+    @Schema(example = "1")
+    private Long idSession;
+
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     @Schema(type = "string", example = "2025-02-18T18:36:06")
     private LocalDateTime sessionStart;
