@@ -118,8 +118,9 @@ public class Member implements Identifiable, UserDetails {
     @Column(name = "birth_data", nullable = false)
     private Date birthDate;
 
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    protected LocalDateTime createdAt;
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "deletion_request_at")

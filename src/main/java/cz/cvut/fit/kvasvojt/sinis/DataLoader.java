@@ -636,7 +636,7 @@ public class DataLoader implements CommandLineRunner {
                 logger.error("Failed to save paymentMembershipForgivenessService", e);
             }
         } else {
-            logger.error("No valid semestr for paymentMembershipForgiveness");
+            logger.error("No valid semester for paymentMembershipForgiveness");
 
         }
 

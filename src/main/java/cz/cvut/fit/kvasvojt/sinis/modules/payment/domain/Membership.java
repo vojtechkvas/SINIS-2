@@ -6,6 +6,8 @@ import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDateTime;
+
 @Data
 @Entity
 @Table(name = "membership")
@@ -35,6 +37,10 @@ public class Membership extends RecordableEntity implements Identifiable {
     @JoinColumn(name = "id_semester", nullable = false)
     private Semester semester;
 
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "created_at", nullable = false, updatable = false)
+    protected LocalDateTime createdAt;
+
     public Membership(
             Member member,
             MembershipType membershipType,
@@ -43,10 +49,12 @@ public class Membership extends RecordableEntity implements Identifiable {
         this.member = member;
         this.membershipType = membershipType;
         this.semester = semester;
+        this.createdAt = LocalDateTime.now();
 
     }
 
     public Membership() {
+        this.createdAt = LocalDateTime.now();
     }
 
     @Override

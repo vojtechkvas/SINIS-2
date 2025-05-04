@@ -24,6 +24,7 @@ public abstract class AbstractRecordableEntityService<T extends RecordableEntity
         Specification spec = MemberRecordSpecification.getByIdMember(idMember);
 
         EntityType<Member> memberEntityType = entityManager.getMetamodel().entity(Member.class);
+
         Specification newSpec = MemberRecordSpecification.getALLFilteredByMemberParams(filterParams, memberEntityType, spec);
 
         return this.getALLDeletableFiltered(isNotDeleted, filterParams, pageable, newSpec);

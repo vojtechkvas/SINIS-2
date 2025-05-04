@@ -46,9 +46,10 @@ public class MembershipController extends AbstractRecordableEntityController<Mem
             @RequestParam(required = false, defaultValue = "true") boolean isValid,
 
             @RequestParam(required = false) Map<String, String> filterParams,
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            @PageableDefault(page = 0, size = 20, sort = "idMembership", direction = Sort.Direction.DESC)
             Pageable pageable
     ) {
+
         return super.getAll(filterParams, pageable);
     }
 
@@ -63,14 +64,16 @@ public class MembershipController extends AbstractRecordableEntityController<Mem
     public ResponseEntity<Page<MembershipResponseDto>> getAllByMemberId(
 
             @PathVariable Long idMember,
-            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
             @RequestParam(required = false) Map<String, String> filterParams,
 
-            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            @PageableDefault(page = 0, size = 20, sort = "idMembership", direction = Sort.Direction.DESC)
             Pageable pageable
     ) {
-        Page<Membership> itemPage = getService().getByMemberIdDeletable(idMember, isNotDeleted, filterParams, pageable);
+
+        Page<Membership> itemPage = getService().getByMemberIdDeletable(idMember, false, filterParams, pageable);
+
         Page<MembershipResponseDto> itemDTOPage = itemPage.map(this::convertToDto);
+
         return ResponseEntity.ok(itemDTOPage);
     }
 
