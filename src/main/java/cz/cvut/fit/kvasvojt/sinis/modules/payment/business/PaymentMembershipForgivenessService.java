@@ -56,4 +56,20 @@ public class PaymentMembershipForgivenessService extends AbstractDeleteService<P
 
     }
 
+
+
+/*
+    public Page<PaymentMembershipForgiveness> getByMemberIdDeletableUsingMembership(Long idMember, boolean isNotDeleted, Map<String, String> filterParams, Pageable pageable) {
+
+        Specification spec = MemberRecordSpecification.getByIdMemberUsingMembership(idMember);
+
+        EntityType<Member> memberEntityType = entityManager.getMetamodel().entity(Member.class);
+
+        Specification newSpec = MemberRecordSpecification.getALLFilteredByMemberParams(filterParams, memberEntityType, spec);
+
+        return this.getALLDeletableFiltered(isNotDeleted, filterParams, pageable, newSpec);
+
+    }
+
+ */
 }

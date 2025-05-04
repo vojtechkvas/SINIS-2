@@ -69,11 +69,8 @@ public class MembershipController extends AbstractRecordableEntityController<Mem
             @PageableDefault(page = 0, size = 20, sort = "idMembership", direction = Sort.Direction.DESC)
             Pageable pageable
     ) {
-
         Page<Membership> itemPage = getService().getByMemberIdDeletable(idMember, false, filterParams, pageable);
-
         Page<MembershipResponseDto> itemDTOPage = itemPage.map(this::convertToDto);
-
         return ResponseEntity.ok(itemDTOPage);
     }
 

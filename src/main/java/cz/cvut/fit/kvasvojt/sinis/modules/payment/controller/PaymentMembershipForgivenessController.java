@@ -15,6 +15,10 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -24,6 +28,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
+import java.util.Map;
 
 @Tag(name = "Payment")
 @RestController
@@ -38,6 +43,47 @@ public class PaymentMembershipForgivenessController extends AbstractDeleteContro
         super(modelMapper);
         this.paymentMembershipForgivenessService = paymentMembershipForgivenessService;
     }
+
+
+    @Operation(
+            summary = "Get all payment membership forgivenesses",
+            description = "This endpoint return all payment membership forgivenesses. Endpoint can filter out deleted payment mappings."
+    )
+    @Override
+    @ResponseStatus(HttpStatus.OK)
+    @GetMapping("/payment-membership-forgivenesses")
+    @PreAuthorize("@myAuthorization.isAccountant(authentication)")
+    public ResponseEntity<Page<PaymentMembershipForgivenessResponseDto>> getAll(
+            @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
+            @RequestParam(required = false) Map<String, String> filterParams,
+            @PageableDefault(page = 0, size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        return super.getAll(isNotDeleted, filterParams, pageable);
+    }
+/*
+
+    @Operation(
+            summary = "Get all payment membership forgivenesses related to member",
+            description = "This endpoint return payment membership forgivenesses related to member. Endpoint can filter out deleted payment membership forgivenesses."
+    )
+    @Parameter(name = "idMember", description = "The id of the Member", example = "{{idMember}}")
+    @ResponseStatus(HttpStatus.OK)
+    @GetMapping("/members/{idMember}/payment-membership-forgivenesses")
+    @PreAuthorize("@myAuthorization.isAccountantOrOwner(authentication, #idMember)")
+    public ResponseEntity<Page<PaymentMembershipForgivenessResponseDto>> getAllByMemberId(
+
+            @PathVariable Long idMember,
+            @RequestParam(required = false) Map<String, String> filterParams,
+
+            @PageableDefault(page = 0, size = 20, sort = "idMembership", direction = Sort.Direction.DESC)
+            Pageable pageable
+    ) {
+        Page<PaymentMembershipForgiveness> itemPage = paymentMembershipForgivenessService.getByMemberIdDeletableUsingMembership(idMember, false, filterParams, pageable);
+        Page<PaymentMembershipForgivenessResponseDto> itemDTOPage = itemPage.map(this::convertToDto);
+        return ResponseEntity.ok(itemDTOPage);
+    }
+    */
 
     @Operation(
             summary = "Get all payment membership forgivenesses related to member",
