@@ -48,6 +48,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/devices/{idDevice}")
+    @PreAuthorize("@myAuthorization.isRegistrar(authentication)")
     public ResponseEntity<DeviceResponseDto> getById(
             @Parameter(description = "The id of the device", example = "{{idDevice}}", required = true) @PathVariable Long idDevice
     ) {
@@ -83,7 +84,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @Override
     @ResponseStatus(HttpStatus.OK)
     @GetMapping("/members/{idMember}/devices")
-    @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #idMember)")
+    @PreAuthorize("@myAuthorization.isRegistrarOrOwner(authentication, #idMember)")
     public ResponseEntity<Page<DeviceResponseDto>> getAllByMemberId(
             @PathVariable Long idMember,
             @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
@@ -103,7 +104,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"IPv4 147.32.110.20 is already taken.\"}")))
     @PostMapping("/devices")
-    @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, #deviceCreateDto.getIdMember() )")
+    @PreAuthorize("@myAuthorization.isRegistrarOrOwner(authentication, #deviceCreateDto.getIdMember())")
     public ResponseEntity<DeviceResponseDto> create(@Validated @RequestBody DeviceCreateDto deviceCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         Device newDevice = convertToEntity(deviceCreateDto, loginMember);
@@ -120,7 +121,7 @@ public class DeviceController extends AbstractMemberController<Device, DeviceRes
     @Override
     @ResponseStatus(HttpStatus.OK)
     @PatchMapping("/devices/{idDevice}")
-    @PreAuthorize("@myAuthorization.isNetAdminOrOwner(authentication, @deviceService.getEntityById(#idDevice).getMember().getIdMember())")
+    @PreAuthorize("@myAuthorization.isRegistrarOrOwner(authentication, @deviceService.getEntityById(#idDevice).getMember().getIdMember())")
     public ResponseEntity<DeviceResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
                                                       @Parameter(description = "The id of the device to delete", example = "{{idDevice}}", required = true) @PathVariable Long idDevice,
                                                       @AuthenticationPrincipal Member loginMember) {
