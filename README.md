@@ -12,25 +12,25 @@ This project is a web application for managing club Sincoolka.
 
 Start the database and build aplication using the file `docker-compose.yaml` with the following command:
 
-`sudo docker-compose up -d --build`
+`docker-compose up -d --build`
 
 Stop the Spring application:
 
-`sudo docker-compose down`
+`docker-compose down`
 
 Run without build the Spring application:
 
-`sudo docker-compose up -d`
+`docker-compose up -d`
 
 
 If you want you can check logs:
 
-`sudo docker-compose logs -f`
+`docker-compose logs -f`
 
 Check log file
 
 1. login to docker: 
-`sudo docker exec -it sinis-20-spring-app-1 /bin/bash`
+`docker exec -it sinis-20-spring-app-1 /bin/bash`
 2. display to docker: 
 `cat logs/sinis.log`
  
