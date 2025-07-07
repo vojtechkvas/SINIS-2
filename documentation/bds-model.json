@@ -1023,6 +1023,67 @@
       }
     },
     {
+      "name": "Ip_pool",
+      "parent": null,
+      "attr": [
+        {
+          "name": "name",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_at",
+          "primary": false,
+          "unique": false,
+          "nullable": false,
+          "type": null
+        },
+        {
+          "name": "created_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "created_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": "varchar(256)"
+        },
+        {
+          "name": "deleted_at",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "deleted_by",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        },
+        {
+          "name": "deleted_comment",
+          "primary": false,
+          "unique": false,
+          "nullable": true,
+          "type": null
+        }
+      ],
+      "transform": {
+        "x": -763.2952754418438,
+        "y": 1304.4511124535406,
+        "width": 199.86690281366361,
+        "height": 138.80903643512693
+      }
+    },
+    {
       "name": "Language",
       "parent": null,
       "attr": [
@@ -2108,8 +2169,8 @@
         }
       ],
       "transform": {
-        "x": -485.0217724399015,
-        "y": 1268.5343897791263,
+        "x": -487.8789152970444,
+        "y": 1299.9629612076978,
         "width": 206.66666666666674,
         "height": 156.66666666666674
       }
@@ -2162,8 +2223,8 @@
         }
       ],
       "transform": {
-        "x": -502.7995502176791,
-        "y": 1081.5838786686268,
+        "x": -506.7995502176791,
+        "y": 1079.5838786686268,
         "width": 245.89867002265055,
         "height": 139.17273333272192
       }
@@ -2454,51 +2515,27 @@
   "relations": [
     [
       {
-        "entity": "Address",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "live or accept mails",
-        "transform": {
-          "anchor": {
-            "x": 351.9603913646632,
-            "y": 120.1122870710345,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 506.36254862350813,
-              "y": 170.00355838142372
-            }
-          ],
-          "manual": true
-        }
-      },
-      {
-        "entity": "Member",
+        "entity": "Country",
         "identifying": false,
         "optional": false,
         "cardinality": 1,
         "xor": null,
-        "name": null,
+        "name": "is in",
         "transform": {
           "anchor": {
-            "x": 660.764705882353,
-            "y": 219.89482969181296,
+            "x": 435.8105421598618,
+            "y": 73.90852682632362,
             "edge": 3
           },
           "points": [
             {
-              "x": 506.36254862350813,
-              "y": 170.00355838142372
+              "x": 393.8854667622625,
+              "y": 74.42357323305157
             }
           ],
           "manual": false
         }
-      }
-    ],
-    [
+      },
       {
         "entity": "Address",
         "identifying": false,
@@ -2520,99 +2557,9 @@
           ],
           "manual": false
         }
-      },
-      {
-        "entity": "Country",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "is in",
-        "transform": {
-          "anchor": {
-            "x": 435.8105421598618,
-            "y": 73.90852682632362,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 393.8854667622625,
-              "y": 74.42357323305157
-            }
-          ],
-          "manual": false
-        }
       }
     ],
     [
-      {
-        "entity": "Block_access",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "has block",
-        "transform": {
-          "anchor": {
-            "x": -408.230774366791,
-            "y": 339.8665861765195,
-            "edge": 2
-          },
-          "points": [
-            {
-              "x": 120.76696575778101,
-              "y": 352.7566782450301
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": 660.764705882353,
-            "y": 354.64677031354074,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 120.76696575778101,
-              "y": 352.7566782450301
-            }
-          ],
-          "manual": true
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Block_device",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "is block",
-        "transform": {
-          "anchor": {
-            "x": -129.9385004641798,
-            "y": 950.5649203447532,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": -204.73616260243853,
-              "y": 950.5648898271751
-            }
-          ],
-          "manual": false
-        }
-      },
       {
         "entity": "Device",
         "identifying": false,
@@ -2634,186 +2581,24 @@
           ],
           "manual": true
         }
-      }
-    ],
-    [
-      {
-        "entity": "Candidate",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": 829.559314426462,
-            "y": 892.1051627082475,
-            "edge": 2
-          },
-          "points": [
-            {
-              "x": 829.4815245748332,
-              "y": 925.7054238985393
-            }
-          ],
-          "manual": false
-        }
       },
       {
-        "entity": "Offline_votes",
+        "entity": "Block_device",
         "identifying": false,
         "optional": true,
         "cardinality": 0,
         "xor": null,
-        "name": "has",
+        "name": "is block",
         "transform": {
           "anchor": {
-            "x": 829.4037347232045,
-            "y": 959.305685088831,
-            "edge": 0
-          },
-          "points": [
-            {
-              "x": 829.4815245748332,
-              "y": 925.7054238985393
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Candidate",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "has",
-        "transform": {
-          "anchor": {
-            "x": 942.184314426462,
-            "y": 817.8642025685751,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 1154.8695433229268,
-              "y": 816.9673141404865
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Election",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "belongs to",
-        "transform": {
-          "anchor": {
-            "x": 1367.5547722193915,
-            "y": 816.0704257123979,
+            "x": -129.9385004641798,
+            "y": 950.5649203447532,
             "edge": 3
           },
           "points": [
             {
-              "x": 1154.8695433229268,
-              "y": 816.9673141404865
-            }
-          ],
-          "manual": true
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Candidate",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "member is",
-        "transform": {
-          "anchor": {
-            "x": 828.0725889365592,
-            "y": 747.9551993293412,
-            "edge": 0
-          },
-          "points": [
-            {
-              "x": 765.5858680215847,
-              "y": 610.7531231257692
-            }
-          ],
-          "manual": true
-        }
-      },
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "candidate",
-        "transform": {
-          "anchor": {
-            "x": 703.0991471066101,
-            "y": 473.55104692219714,
-            "edge": 2
-          },
-          "points": [
-            {
-              "x": 765.5858680215847,
-              "y": 610.7531231257692
-            }
-          ],
-          "manual": true
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Commisar",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "has",
-        "transform": {
-          "anchor": {
-            "x": 1731.2274375004515,
-            "y": 836.7806320288723,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 1650.600450924947,
-              "y": 836.8856433953712
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Election",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "takes care of",
-        "transform": {
-          "anchor": {
-            "x": 1569.9734643494423,
-            "y": 836.99065476187,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 1650.600450924947,
-              "y": 836.8856433953712
+              "x": -204.73616260243853,
+              "y": 950.5648898271751
             }
           ],
           "manual": false
@@ -2821,304 +2606,6 @@
       }
     ],
     [
-      {
-        "entity": "Commisar",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "member is",
-        "transform": {
-          "anchor": {
-            "x": 1846.7918002807705,
-            "y": 747.3030376780331,
-            "edge": 0
-          },
-          "points": [
-            {
-              "x": 1357.3783741265906,
-              "y": 610.4270423001151
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "commisar",
-        "transform": {
-          "anchor": {
-            "x": 867.9649479724105,
-            "y": 473.55104692219714,
-            "edge": 2
-          },
-          "points": [
-            {
-              "x": 1357.3783741265906,
-              "y": 610.4270423001151
-            }
-          ],
-          "manual": true
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Country",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 1,
-        "xor": null,
-        "name": "born in",
-        "transform": {
-          "anchor": {
-            "x": 609.4702607092462,
-            "y": 73.90852682632365,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 659.0561206697411,
-              "y": 135.853281495126
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 0,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": 697.6419806302359,
-            "y": 208.79803616392837,
-            "edge": 0
-          },
-          "points": [
-            {
-              "x": 659.0561206697411,
-              "y": 135.853281495126
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Device",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "belongs to",
-        "transform": {
-          "anchor": {
-            "x": -392.68332162768127,
-            "y": 992.3656959466833,
-            "edge": 2
-          },
-          "points": [
-            {
-              "x": -387.18588036712464,
-              "y": 1036.974787307655
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Static_ip_address_associated",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "has",
-        "transform": {
-          "anchor": {
-            "x": -381.688439106568,
-            "y": 1081.5838786686268,
-            "edge": 0
-          },
-          "points": [
-            {
-              "x": -387.18588036712464,
-              "y": 1036.974787307655
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Device",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "member owns",
-        "transform": {
-          "anchor": {
-            "x": -279.53382474069724,
-            "y": 901.8709298730191,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 190.6154405708279,
-              "y": 678.2238505354718
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "device belongs to",
-        "transform": {
-          "anchor": {
-            "x": 660.764705882353,
-            "y": 454.5767711979244,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 190.6154405708279,
-              "y": 678.2238505354718
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Device",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 1,
-        "xor": null,
-        "name": "relates",
-        "transform": {
-          "anchor": {
-            "x": -505.8328185146653,
-            "y": 881.1436416383766,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": -648.4255640742101,
-              "y": 879.5370723179402
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Session",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "has",
-        "transform": {
-          "anchor": {
-            "x": -791.018309633755,
-            "y": 877.9305029975038,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": -648.4255640742101,
-              "y": 879.5370723179402
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Election",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "belongs to",
-        "transform": {
-          "anchor": {
-            "x": 1367.5547722193915,
-            "y": 756.1352521520253,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 1326.8805462089294,
-              "y": 756.708168818692
-            }
-          ],
-          "manual": true
-        }
-      },
-      {
-        "entity": "Vote",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": 1286.2063201984672,
-            "y": 757.2810854853586,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 1326.8805462089294,
-              "y": 756.708168818692
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Election",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": 1367.5547722193915,
-            "y": 889.6265140060823,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 1318.1631053267815,
-              "y": 889.3844032864436
-            }
-          ],
-          "manual": false
-        }
-      },
       {
         "entity": "Election_type",
         "identifying": false,
@@ -3140,33 +2627,33 @@
           ],
           "manual": false
         }
-      }
-    ],
-    [
+      },
       {
-        "entity": "Email_sinis_alias",
+        "entity": "Election",
         "identifying": false,
-        "optional": false,
+        "optional": true,
         "cardinality": 0,
         "xor": null,
-        "name": "owns",
+        "name": null,
         "transform": {
           "anchor": {
-            "x": 1794.7258852258801,
-            "y": 259.89576821798823,
+            "x": 1367.5547722193915,
+            "y": 889.6265140060823,
             "edge": 3
           },
           "points": [
             {
-              "x": 1336.5802579300134,
-              "y": 261.8976767415886
+              "x": 1318.1631053267815,
+              "y": 889.3844032864436
             }
           ],
           "manual": false
         }
-      },
+      }
+    ],
+    [
       {
-        "entity": "Member",
+        "entity": "Election",
         "identifying": false,
         "optional": false,
         "cardinality": 1,
@@ -3174,106 +2661,36 @@
         "name": "belongs to",
         "transform": {
           "anchor": {
-            "x": 878.4346306341469,
-            "y": 263.899585265189,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 1336.5802579300134,
-              "y": 261.8976767415886
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Faculty_associate",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "studies or works",
-        "transform": {
-          "anchor": {
-            "x": 549.0875020830933,
-            "y": 294.7958264630638,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 604.9261039827231,
-              "y": 295.28051129245483
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": 660.764705882353,
-            "y": 295.76519612184586,
+            "x": 1367.5547722193915,
+            "y": 816.0704257123979,
             "edge": 3
           },
           "points": [
             {
-              "x": 604.9261039827231,
-              "y": 295.28051129245483
+              "x": 1154.8695433229268,
+              "y": 816.9673141404865
             }
           ],
-          "manual": false
+          "manual": true
         }
-      }
-    ],
-    [
+      },
       {
-        "entity": "Faculty",
+        "entity": "Candidate",
         "identifying": false,
         "optional": true,
         "cardinality": 0,
         "xor": null,
-        "name": null,
+        "name": "has",
         "transform": {
           "anchor": {
-            "x": 56.660309910165324,
-            "y": 289.79138095104526,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": -7.766539572567154,
-              "y": 289.4794647451232
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "University",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": -72.19338905529963,
-            "y": 289.16754853920116,
+            "x": 942.184314426462,
+            "y": 817.8642025685751,
             "edge": 1
           },
           "points": [
             {
-              "x": -7.766539572567154,
-              "y": 289.4794647451232
+              "x": 1154.8695433229268,
+              "y": 816.9673141404865
             }
           ],
           "manual": false
@@ -3282,27 +2699,51 @@
     ],
     [
       {
-        "entity": "Faculty",
+        "entity": "Election",
         "identifying": false,
-        "optional": true,
+        "optional": false,
         "cardinality": 1,
         "xor": null,
-        "name": null,
+        "name": "takes care of",
         "transform": {
           "anchor": {
-            "x": 233.97288145451114,
-            "y": 291.0213773449249,
+            "x": 1569.9734643494423,
+            "y": 836.99065476187,
             "edge": 1
           },
           "points": [
             {
-              "x": 269.7878255695752,
-              "y": 290.67589065153715
+              "x": 1650.600450924947,
+              "y": 836.8856433953712
             }
           ],
           "manual": false
         }
       },
+      {
+        "entity": "Commisar",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": 1731.2274375004515,
+            "y": 836.7806320288723,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1650.600450924947,
+              "y": 836.8856433953712
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
       {
         "entity": "Faculty_associate",
         "identifying": false,
@@ -3324,31 +2765,31 @@
           ],
           "manual": false
         }
-      }
-    ],
-    [
+      },
       {
-        "entity": "Fitness_access_log",
+        "entity": "Faculty",
         "identifying": false,
         "optional": true,
-        "cardinality": 0,
+        "cardinality": 1,
         "xor": null,
-        "name": "has",
+        "name": null,
         "transform": {
           "anchor": {
-            "x": 1465.1259636664586,
-            "y": 407.41001090457996,
-            "edge": 3
+            "x": 233.97288145451114,
+            "y": 291.0213773449249,
+            "edge": 1
           },
           "points": [
             {
-              "x": 1392.5437352928582,
-              "y": 407.40838655416303
+              "x": 269.7878255695752,
+              "y": 290.67589065153715
             }
           ],
           "manual": false
         }
-      },
+      }
+    ],
+    [
       {
         "entity": "Fitness_card",
         "identifying": false,
@@ -3370,31 +2811,123 @@
           ],
           "manual": false
         }
-      }
-    ],
-    [
+      },
       {
-        "entity": "Fitness_card",
+        "entity": "Fitness_access_log",
         "identifying": false,
         "optional": true,
         "cardinality": 0,
         "xor": null,
-        "name": "owns",
+        "name": "has",
         "transform": {
           "anchor": {
-            "x": 1094.978169516914,
-            "y": 418.10053686732243,
+            "x": 1465.1259636664586,
+            "y": 407.41001090457996,
             "edge": 3
           },
           "points": [
             {
-              "x": 986.7064000755304,
-              "y": 417.4487883485044
+              "x": 1392.5437352928582,
+              "y": 407.40838655416303
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 697.6419806302359,
+            "y": 208.79803616392837,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 659.0561206697411,
+              "y": 135.853281495126
             }
           ],
           "manual": false
         }
       },
+      {
+        "entity": "Country",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "born in",
+        "transform": {
+          "anchor": {
+            "x": 609.4702607092462,
+            "y": 73.90852682632365,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 659.0561206697411,
+              "y": 135.853281495126
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "belongs to",
+        "transform": {
+          "anchor": {
+            "x": 878.4346306341469,
+            "y": 263.899585265189,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1336.5802579300134,
+              "y": 261.8976767415886
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Email_sinis_alias",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": "owns",
+        "transform": {
+          "anchor": {
+            "x": 1794.7258852258801,
+            "y": 259.89576821798823,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1336.5802579300134,
+              "y": 261.8976767415886
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
       {
         "entity": "Member",
         "identifying": false,
@@ -3416,31 +2949,307 @@
           ],
           "manual": true
         }
-      }
-    ],
-    [
+      },
       {
-        "entity": "Language",
+        "entity": "Fitness_card",
         "identifying": false,
         "optional": true,
         "cardinality": 0,
         "xor": null,
-        "name": null,
+        "name": "owns",
         "transform": {
           "anchor": {
-            "x": 645.2441005759692,
-            "y": -73.21200271726615,
-            "edge": 1
+            "x": 1094.978169516914,
+            "y": 418.10053686732243,
+            "edge": 3
           },
           "points": [
             {
-              "x": 687.8274339093024,
-              "y": 62.293016723331114
+              "x": 986.7064000755304,
+              "y": 417.4487883485044
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "candidate",
+        "transform": {
+          "anchor": {
+            "x": 703.0991471066101,
+            "y": 473.55104692219714,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 765.5858680215847,
+              "y": 610.7531231257692
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Candidate",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member is",
+        "transform": {
+          "anchor": {
+            "x": 828.0725889365592,
+            "y": 747.9551993293412,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 765.5858680215847,
+              "y": 610.7531231257692
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "commisar",
+        "transform": {
+          "anchor": {
+            "x": 867.9649479724105,
+            "y": 473.55104692219714,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 1357.3783741265906,
+              "y": 610.4270423001151
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Commisar",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member is",
+        "transform": {
+          "anchor": {
+            "x": 1846.7918002807705,
+            "y": 747.3030376780331,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 1357.3783741265906,
+              "y": 610.4270423001151
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "device belongs to",
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 454.5767711979244,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 190.6154405708279,
+              "y": 678.2238505354718
             }
           ],
           "manual": false
         }
       },
+      {
+        "entity": "Device",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member owns",
+        "transform": {
+          "anchor": {
+            "x": -279.53382474069724,
+            "y": 901.8709298730191,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 190.6154405708279,
+              "y": 678.2238505354718
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 219.89482969181296,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 506.36254862350813,
+              "y": 170.00355838142372
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Address",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "live or accept mails",
+        "transform": {
+          "anchor": {
+            "x": 351.9603913646632,
+            "y": 120.1122870710345,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 506.36254862350813,
+              "y": 170.00355838142372
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 295.76519612184586,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 604.9261039827231,
+              "y": 295.28051129245483
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Faculty_associate",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "studies or works",
+        "transform": {
+          "anchor": {
+            "x": 549.0875020830933,
+            "y": 294.7958264630638,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 604.9261039827231,
+              "y": 295.28051129245483
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 354.64677031354074,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 120.76696575778101,
+              "y": 352.7566782450301
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Block_access",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has block",
+        "transform": {
+          "anchor": {
+            "x": -408.230774366791,
+            "y": 339.8665861765195,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 120.76696575778101,
+              "y": 352.7566782450301
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
       {
         "entity": "Member",
         "identifying": false,
@@ -3462,94 +3271,24 @@
           ],
           "manual": false
         }
-      }
-    ],
-    [
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "vote belongs to",
-        "transform": {
-          "anchor": {
-            "x": 785.5320475395104,
-            "y": 473.5510469221971,
-            "edge": 2
-          },
-          "points": [
-            {
-              "x": 918.3691838689887,
-              "y": 620.1691533930415
-            }
-          ],
-          "manual": false
-        }
       },
       {
-        "entity": "Vote",
+        "entity": "Language",
         "identifying": false,
         "optional": true,
         "cardinality": 0,
-        "xor": null,
-        "name": "member makes",
-        "transform": {
-          "anchor": {
-            "x": 1062.206320198467,
-            "y": 755.7872598638859,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 918.3691838689887,
-              "y": 620.1691533930415
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
         "xor": null,
         "name": null,
         "transform": {
           "anchor": {
-            "x": 660.764705882353,
-            "y": 229.3549345379473,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 375.21313896033996,
-              "y": 228.66373174564154
-            }
-          ],
-          "manual": true
-        }
-      },
-      {
-        "entity": "Role_assignment",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "has",
-        "transform": {
-          "anchor": {
-            "x": 89.66157203832688,
-            "y": 227.97252895333583,
+            "x": 645.2441005759692,
+            "y": -73.21200271726615,
             "edge": 1
           },
           "points": [
             {
-              "x": 375.21313896033996,
-              "y": 228.66373174564154
+              "x": 687.8274339093024,
+              "y": 62.293016723331114
             }
           ],
           "manual": false
@@ -3557,350 +3296,6 @@
       }
     ],
     [
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": 660.764705882353,
-            "y": 417.67901097047184,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 596.2155878778461,
-              "y": 417.2271518321193
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Room_accommodation",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": 531.6664698733392,
-            "y": 416.7752926937668,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 596.2155878778461,
-              "y": 417.2271518321193
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": 878.4346306341469,
-            "y": 238.4779608438467,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 991.3248546155464,
-              "y": 183.13583772559716
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Stuff_assignment",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "owns",
-        "transform": {
-          "anchor": {
-            "x": 1104.2150785969461,
-            "y": 127.79371460734762,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 991.3248546155464,
-              "y": 183.13583772559716
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 1,
-        "xor": null,
-        "name": "membership belongs to",
-        "transform": {
-          "anchor": {
-            "x": 738.4927257501893,
-            "y": 208.79803616392837,
-            "edge": 0
-          },
-          "points": [
-            {
-              "x": 738.5737955448567,
-              "y": -91.51784357650695
-            }
-          ],
-          "manual": true
-        }
-      },
-      {
-        "entity": "Membership",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 0,
-        "xor": null,
-        "name": "member owns",
-        "transform": {
-          "anchor": {
-            "x": 738.6548653395241,
-            "y": -391.83372331694227,
-            "edge": 2
-          },
-          "points": [
-            {
-              "x": 738.5737955448567,
-              "y": -91.51784357650695
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Member",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 1,
-        "xor": null,
-        "name": "transaction belongs to",
-        "transform": {
-          "anchor": {
-            "x": 866.349868607332,
-            "y": 208.79803616392837,
-            "edge": 0
-          },
-          "points": [
-            {
-              "x": 1236.0186562301349,
-              "y": -202.26796159905302
-            }
-          ],
-          "manual": true
-        }
-      },
-      {
-        "entity": "Transaction",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "member owns",
-        "transform": {
-          "anchor": {
-            "x": 1605.6874438529378,
-            "y": -613.3339593620344,
-            "edge": 2
-          },
-          "points": [
-            {
-              "x": 1236.0186562301349,
-              "y": -202.26796159905302
-            }
-          ],
-          "manual": true
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Membership",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "create",
-        "transform": {
-          "anchor": {
-            "x": 588.9766483516485,
-            "y": -421.8632612307481,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 531.1172545745643,
-              "y": -482.1393472522027
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Payment_forgiveness",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 1,
-        "xor": null,
-        "name": "could be related",
-        "transform": {
-          "anchor": {
-            "x": 484.25786079748013,
-            "y": -553.4154332736573,
-            "edge": 2
-          },
-          "points": [
-            {
-              "x": 531.1172545745643,
-              "y": -482.1393472522027
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Membership",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "could be mapped to",
-        "transform": {
-          "anchor": {
-            "x": 735.3811440880098,
-            "y": -451.8927991445539,
-            "edge": 0
-          },
-          "points": [
-            {
-              "x": 733.9001380043748,
-              "y": -543.684181433307
-            }
-          ],
-          "manual": true
-        }
-      },
-      {
-        "entity": "Payment_mapping",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 1,
-        "xor": null,
-        "name": "could be related",
-        "transform": {
-          "anchor": {
-            "x": 732.4191319207397,
-            "y": -635.4755637220601,
-            "edge": 2
-          },
-          "points": [
-            {
-              "x": 733.9001380043748,
-              "y": -543.684181433307
-            }
-          ],
-          "manual": true
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Membership",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "has",
-        "transform": {
-          "anchor": {
-            "x": 845.0881534374728,
-            "y": -451.8927991445539,
-            "edge": 0
-          },
-          "points": [
-            {
-              "x": 891.5105269351867,
-              "y": -556.2500413763563
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Semestr",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "relates to",
-        "transform": {
-          "anchor": {
-            "x": 948.9329004329006,
-            "y": -649.6072836081587,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": 891.5105269351867,
-              "y": -556.2500413763563
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Membership",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": 886.759973546961,
-            "y": -431.878030187651,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 928.540521092096,
-              "y": -456.11625894561143
-            }
-          ],
-          "manual": false
-        }
-      },
       {
         "entity": "Membership_type",
         "identifying": false,
@@ -3922,48 +3317,70 @@
           ],
           "manual": false
         }
-      }
-    ],
-    [
+      },
       {
-        "entity": "Payment_mapping",
+        "entity": "Membership",
         "identifying": false,
         "optional": true,
-        "cardinality": 1,
+        "cardinality": 0,
         "xor": null,
-        "name": "transaction could be related",
+        "name": null,
         "transform": {
           "anchor": {
-            "x": 857.4774662713256,
-            "y": -754.5400725232968,
+            "x": 886.759973546961,
+            "y": -431.878030187651,
             "edge": 1
           },
           "points": [
             {
-              "x": 1218.6824560793848,
-              "y": -752.6783780112117
+              "x": 928.540521092096,
+              "y": -456.11625894561143
             }
           ],
-          "manual": true
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Membership",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member owns",
+        "transform": {
+          "anchor": {
+            "x": 738.6548653395241,
+            "y": -391.83372331694227,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 738.5737955448567,
+              "y": -91.51784357650695
+            }
+          ],
+          "manual": false
         }
       },
       {
-        "entity": "Transaction",
+        "entity": "Member",
         "identifying": false,
         "optional": true,
         "cardinality": 1,
         "xor": null,
-        "name": "payment mapping could be mapped to",
+        "name": "membership belongs to",
         "transform": {
           "anchor": {
-            "x": 1579.887445887444,
-            "y": -750.8166834991267,
-            "edge": 3
+            "x": 738.4927257501893,
+            "y": 208.79803616392837,
+            "edge": 0
           },
           "points": [
             {
-              "x": 1218.6824560793848,
-              "y": -752.6783780112117
+              "x": 738.5737955448567,
+              "y": -91.51784357650695
             }
           ],
           "manual": true
@@ -3972,7 +3389,29 @@
     ],
     [
       {
-        "entity": "Payment",
+        "entity": "Offline_votes",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": 829.4037347232045,
+            "y": 959.305685088831,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 829.4815245748332,
+              "y": 925.7054238985393
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Candidate",
         "identifying": false,
         "optional": false,
         "cardinality": 1,
@@ -3980,19 +3419,67 @@
         "name": null,
         "transform": {
           "anchor": {
-            "x": 358.1711735030405,
-            "y": -749.959544461306,
-            "edge": 1
+            "x": 829.559314426462,
+            "y": 892.1051627082475,
+            "edge": 2
           },
           "points": [
             {
-              "x": 482.7659855365971,
-              "y": -751.0079126648254
+              "x": 829.4815245748332,
+              "y": 925.7054238985393
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Payment_forgiveness",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "could be related",
+        "transform": {
+          "anchor": {
+            "x": 484.25786079748013,
+            "y": -553.4154332736573,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 531.1172545745643,
+              "y": -482.1393472522027
             }
           ],
           "manual": false
         }
       },
+      {
+        "entity": "Membership",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "create",
+        "transform": {
+          "anchor": {
+            "x": 588.9766483516485,
+            "y": -421.8632612307481,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 531.1172545745643,
+              "y": -482.1393472522027
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
       {
         "entity": "Payment_mapping",
         "identifying": false,
@@ -4014,33 +3501,9 @@
           ],
           "manual": true
         }
-      }
-    ],
-    [
-      {
-        "entity": "Port",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 0,
-        "xor": null,
-        "name": "has",
-        "transform": {
-          "anchor": {
-            "x": -1014.3418273849575,
-            "y": 655.6992308485449,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": -1105.4058069700623,
-              "y": 654.6960633820843
-            }
-          ],
-          "manual": false
-        }
       },
       {
-        "entity": "Switch",
+        "entity": "Payment",
         "identifying": false,
         "optional": false,
         "cardinality": 1,
@@ -4048,14 +3511,14 @@
         "name": null,
         "transform": {
           "anchor": {
-            "x": -1196.4697865551668,
-            "y": 653.6928959156238,
+            "x": 358.1711735030405,
+            "y": -749.959544461306,
             "edge": 1
           },
           "points": [
             {
-              "x": -1105.4058069700623,
-              "y": 654.6960633820843
+              "x": 482.7659855365971,
+              "y": -751.0079126648254
             }
           ],
           "manual": false
@@ -4064,119 +3527,51 @@
     ],
     [
       {
-        "entity": "Port",
+        "entity": "Payment_mapping",
         "identifying": false,
         "optional": true,
         "cardinality": 1,
         "xor": null,
-        "name": "relates",
+        "name": "could be related",
         "transform": {
           "anchor": {
-            "x": -914.2448383481251,
-            "y": 722.5504323455568,
+            "x": 732.4191319207397,
+            "y": -635.4755637220601,
             "edge": 2
           },
           "points": [
             {
-              "x": -913.3149045268294,
-              "y": 763.0919573185913
+              "x": 733.9001380043748,
+              "y": -543.684181433307
             }
           ],
-          "manual": false
+          "manual": true
         }
       },
       {
-        "entity": "Session",
+        "entity": "Membership",
         "identifying": false,
         "optional": true,
         "cardinality": 0,
         "xor": null,
-        "name": null,
+        "name": "could be mapped to",
         "transform": {
           "anchor": {
-            "x": -912.3849707055336,
-            "y": 803.6334822916257,
+            "x": 735.3811440880098,
+            "y": -451.8927991445539,
             "edge": 0
           },
           "points": [
             {
-              "x": -913.3149045268294,
-              "y": 763.0919573185913
+              "x": 733.9001380043748,
+              "y": -543.684181433307
             }
           ],
-          "manual": false
+          "manual": true
         }
       }
     ],
     [
-      {
-        "entity": "Port",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 1,
-        "xor": null,
-        "name": null,
-        "transform": {
-          "anchor": {
-            "x": -817.2171641775445,
-            "y": 655.6992308485449,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": -644.8267569522671,
-              "y": 657.6936138106444
-            }
-          ],
-          "manual": false
-        }
-      },
-      {
-        "entity": "Socket",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 0,
-        "xor": null,
-        "name": "in connected to",
-        "transform": {
-          "anchor": {
-            "x": -472.43634972698976,
-            "y": 659.687996772744,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": -644.8267569522671,
-              "y": 657.6936138106444
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Print",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "which print used resource",
-        "transform": {
-          "anchor": {
-            "x": 1789.1092313602114,
-            "y": -393.195005143538,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": 1853.2132934840313,
-              "y": -436.2404730491221
-            }
-          ],
-          "manual": false
-        }
-      },
       {
         "entity": "Resource_use",
         "identifying": false,
@@ -4198,48 +3593,24 @@
           ],
           "manual": false
         }
-      }
-    ],
-    [
+      },
       {
         "entity": "Print",
         "identifying": false,
-        "optional": true,
-        "cardinality": 1,
-        "xor": null,
-        "name": "could be related",
-        "transform": {
-          "anchor": {
-            "x": 1686.304371043379,
-            "y": -418.5520263055343,
-            "edge": 0
-          },
-          "points": [
-            {
-              "x": 1684.9014584178126,
-              "y": -515.9429928337844
-            }
-          ],
-          "manual": true
-        }
-      },
-      {
-        "entity": "Transaction",
-        "identifying": false,
         "optional": false,
         "cardinality": 1,
         "xor": null,
-        "name": "create",
+        "name": "which print used resource",
         "transform": {
           "anchor": {
-            "x": 1683.498545792246,
-            "y": -613.3339593620344,
-            "edge": 2
+            "x": 1789.1092313602114,
+            "y": -393.195005143538,
+            "edge": 1
           },
           "points": [
             {
-              "x": 1684.9014584178126,
-              "y": -515.9429928337844
+              "x": 1853.2132934840313,
+              "y": -436.2404730491221
             }
           ],
           "manual": false
@@ -4247,28 +3618,6 @@
       }
     ],
     [
-      {
-        "entity": "Resource",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 1,
-        "xor": null,
-        "name": "which",
-        "transform": {
-          "anchor": {
-            "x": 2007.7965565539664,
-            "y": -597.2657279244478,
-            "edge": 2
-          },
-          "points": [
-            {
-              "x": 2008.3319576067877,
-              "y": -551.9216626866473
-            }
-          ],
-          "manual": false
-        }
-      },
       {
         "entity": "Resource_use",
         "identifying": false,
@@ -4290,6 +3639,28 @@
           ],
           "manual": false
         }
+      },
+      {
+        "entity": "Resource",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "which",
+        "transform": {
+          "anchor": {
+            "x": 2007.7965565539664,
+            "y": -597.2657279244478,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 2008.3319576067877,
+              "y": -551.9216626866473
+            }
+          ],
+          "manual": false
+        }
       }
     ],
     [
@@ -4299,22 +3670,46 @@
         "optional": true,
         "cardinality": 0,
         "xor": null,
-        "name": null,
+        "name": "has",
         "transform": {
           "anchor": {
-            "x": -162.88843101343093,
-            "y": 179.37088648969547,
-            "edge": 3
+            "x": 89.66157203832688,
+            "y": 227.97252895333583,
+            "edge": 1
           },
           "points": [
             {
-              "x": -195.72388028638056,
-              "y": 144.88487067051744
+              "x": 375.21313896033996,
+              "y": 228.66373174564154
             }
           ],
           "manual": false
         }
       },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 229.3549345379473,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 375.21313896033996,
+              "y": 228.66373174564154
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
       {
         "entity": "Roles",
         "identifying": false,
@@ -4336,31 +3731,31 @@
           ],
           "manual": false
         }
-      }
-    ],
-    [
+      },
       {
-        "entity": "Room",
+        "entity": "Role_assignment",
         "identifying": false,
-        "optional": false,
-        "cardinality": 1,
+        "optional": true,
+        "cardinality": 0,
         "xor": null,
         "name": null,
         "transform": {
           "anchor": {
-            "x": 206.80503622787597,
-            "y": 411.42646247232346,
-            "edge": 1
+            "x": -162.88843101343093,
+            "y": 179.37088648969547,
+            "edge": 3
           },
           "points": [
             {
-              "x": 264.1095042993586,
-              "y": 411.1760429489725
+              "x": -195.72388028638056,
+              "y": 144.88487067051744
             }
           ],
           "manual": false
         }
-      },
+      }
+    ],
+    [
       {
         "entity": "Room_accommodation",
         "identifying": false,
@@ -4382,57 +3777,9 @@
           ],
           "manual": false
         }
-      }
-    ],
-    [
-      {
-        "entity": "Room",
-        "identifying": false,
-        "optional": true,
-        "cardinality": 1,
-        "xor": null,
-        "name": "in",
-        "transform": {
-          "anchor": {
-            "x": 53.751553633762285,
-            "y": 411.42646247232346,
-            "edge": 3
-          },
-          "points": [
-            {
-              "x": -106.1815232206092,
-              "y": 510.7687923191126
-            }
-          ],
-          "manual": false
-        }
       },
       {
-        "entity": "Socket",
-        "identifying": false,
-        "optional": false,
-        "cardinality": 0,
-        "xor": null,
-        "name": "room has",
-        "transform": {
-          "anchor": {
-            "x": -266.1146000749807,
-            "y": 610.1111221659017,
-            "edge": 1
-          },
-          "points": [
-            {
-              "x": -106.1815232206092,
-              "y": 510.7687923191126
-            }
-          ],
-          "manual": false
-        }
-      }
-    ],
-    [
-      {
-        "entity": "Session",
+        "entity": "Room",
         "identifying": false,
         "optional": false,
         "cardinality": 1,
@@ -4440,19 +3787,113 @@
         "name": null,
         "transform": {
           "anchor": {
-            "x": -1033.7516317773097,
-            "y": 884.5547890106101,
-            "edge": 3
+            "x": 206.80503622787597,
+            "y": 411.42646247232346,
+            "edge": 1
           },
           "points": [
             {
-              "x": -1118.2905898377905,
-              "y": 838.0691350058318
+              "x": 264.1095042993586,
+              "y": 411.1760429489725
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Room_accommodation",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 531.6664698733392,
+            "y": 416.7752926937668,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 596.2155878778461,
+              "y": 417.2271518321193
             }
           ],
           "manual": false
         }
       },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 660.764705882353,
+            "y": 417.67901097047184,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 596.2155878778461,
+              "y": 417.2271518321193
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Semestr",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "relates to",
+        "transform": {
+          "anchor": {
+            "x": 948.9329004329006,
+            "y": -649.6072836081587,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 891.5105269351867,
+              "y": -556.2500413763563
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Membership",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": 845.0881534374728,
+            "y": -451.8927991445539,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 891.5105269351867,
+              "y": -556.2500413763563
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
       {
         "entity": "Session_address",
         "identifying": false,
@@ -4474,11 +3915,9 @@
           ],
           "manual": false
         }
-      }
-    ],
-    [
+      },
       {
-        "entity": "Static_ip_address",
+        "entity": "Session",
         "identifying": false,
         "optional": false,
         "cardinality": 1,
@@ -4486,19 +3925,251 @@
         "name": null,
         "transform": {
           "anchor": {
-            "x": -381.6884391065681,
-            "y": 1268.5343897791263,
-            "edge": 0
+            "x": -1033.7516317773097,
+            "y": 884.5547890106101,
+            "edge": 3
           },
           "points": [
             {
-              "x": -380.769327156461,
-              "y": 1244.6455008902376
+              "x": -1118.2905898377905,
+              "y": 838.0691350058318
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Session",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": -791.018309633755,
+            "y": 877.9305029975038,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -648.4255640742101,
+              "y": 879.5370723179402
             }
           ],
           "manual": false
         }
       },
+      {
+        "entity": "Device",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "relates",
+        "transform": {
+          "anchor": {
+            "x": -505.8328185146653,
+            "y": 881.1436416383766,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -648.4255640742101,
+              "y": 879.5370723179402
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Session",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -912.3849707055336,
+            "y": 803.6334822916257,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": -913.3149045268294,
+              "y": 763.0919573185913
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Port",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "relates",
+        "transform": {
+          "anchor": {
+            "x": -914.2448383481251,
+            "y": 722.5504323455568,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": -913.3149045268294,
+              "y": 763.0919573185913
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Socket",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": "in connected to",
+        "transform": {
+          "anchor": {
+            "x": -472.43634972698976,
+            "y": 659.687996772744,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -644.8267569522671,
+              "y": 657.6936138106444
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Port",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -817.2171641775445,
+            "y": 655.6992308485449,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -644.8267569522671,
+              "y": 657.6936138106444
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Socket",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 0,
+        "xor": null,
+        "name": "room has",
+        "transform": {
+          "anchor": {
+            "x": -266.1146000749807,
+            "y": 610.1111221659017,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -106.1815232206092,
+              "y": 510.7687923191126
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Room",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "in",
+        "transform": {
+          "anchor": {
+            "x": 53.751553633762285,
+            "y": 411.42646247232346,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -106.1815232206092,
+              "y": 510.7687923191126
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Static_ip_address_associated",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": -385.688439106568,
+            "y": 1079.5838786686268,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": -389.18588036712464,
+              "y": 1035.974787307655
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Device",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "belongs to",
+        "transform": {
+          "anchor": {
+            "x": -392.68332162768127,
+            "y": 992.3656959466833,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": -389.18588036712464,
+              "y": 1035.974787307655
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
       {
         "entity": "Static_ip_address_associated",
         "identifying": false,
@@ -4508,14 +4179,36 @@
         "name": null,
         "transform": {
           "anchor": {
-            "x": -379.8502152063538,
-            "y": 1220.7566120013487,
+            "x": -383.8502152063538,
+            "y": 1218.7566120013487,
             "edge": 2
           },
           "points": [
             {
-              "x": -380.769327156461,
-              "y": 1244.6455008902376
+              "x": -384.1978985850324,
+              "y": 1259.3597866045234
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Static_ip_address",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -384.545581963711,
+            "y": 1299.9629612076978,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": -384.1978985850324,
+              "y": 1259.3597866045234
             }
           ],
           "manual": false
@@ -4523,6 +4216,120 @@
       }
     ],
     [
+      {
+        "entity": "Static_ip_address",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -487.8789152970444,
+            "y": 1378.2962945410313,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -525.6536439626123,
+              "y": 1377.4218735125557
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Ip_pool",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -563.4283726281802,
+            "y": 1376.5474524840802,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -525.6536439626123,
+              "y": 1377.4218735125557
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Stuff_assignment",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "owns",
+        "transform": {
+          "anchor": {
+            "x": 1104.2150785969461,
+            "y": 127.79371460734762,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 991.3248546155464,
+              "y": 183.13583772559716
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 878.4346306341469,
+            "y": 238.4779608438467,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 991.3248546155464,
+              "y": 183.13583772559716
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Stuff_assignment",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 1306.4607313239894,
+            "y": 126.36514317877607,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1359.349379596942,
+              "y": 126.22661203192044
+            }
+          ],
+          "manual": false
+        }
+      },
       {
         "entity": "Stuff",
         "identifying": false,
@@ -4544,9 +4351,217 @@
           ],
           "manual": true
         }
+      }
+    ],
+    [
+      {
+        "entity": "Switch",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -1196.4697865551668,
+            "y": 653.6928959156238,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -1105.4058069700623,
+              "y": 654.6960633820843
+            }
+          ],
+          "manual": false
+        }
       },
       {
-        "entity": "Stuff_assignment",
+        "entity": "Port",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "has",
+        "transform": {
+          "anchor": {
+            "x": -1014.3418273849575,
+            "y": 655.6992308485449,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -1105.4058069700623,
+              "y": 654.6960633820843
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Transaction",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "create",
+        "transform": {
+          "anchor": {
+            "x": 1683.498545792246,
+            "y": -613.3339593620344,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 1684.9014584178126,
+              "y": -515.9429928337844
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Print",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "could be related",
+        "transform": {
+          "anchor": {
+            "x": 1686.304371043379,
+            "y": -418.5520263055343,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 1684.9014584178126,
+              "y": -515.9429928337844
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Transaction",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member owns",
+        "transform": {
+          "anchor": {
+            "x": 1605.6874438529378,
+            "y": -613.3339593620344,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 1236.0186562301349,
+              "y": -202.26796159905302
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "transaction belongs to",
+        "transform": {
+          "anchor": {
+            "x": 866.349868607332,
+            "y": 208.79803616392837,
+            "edge": 0
+          },
+          "points": [
+            {
+              "x": 1236.0186562301349,
+              "y": -202.26796159905302
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Transaction",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "payment mapping could be mapped to",
+        "transform": {
+          "anchor": {
+            "x": 1579.887445887444,
+            "y": -750.8166834991267,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1218.6824560793848,
+              "y": -752.6783780112117
+            }
+          ],
+          "manual": true
+        }
+      },
+      {
+        "entity": "Payment_mapping",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 1,
+        "xor": null,
+        "name": "transaction could be related",
+        "transform": {
+          "anchor": {
+            "x": 857.4774662713256,
+            "y": -754.5400725232968,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": 1218.6824560793848,
+              "y": -752.6783780112117
+            }
+          ],
+          "manual": true
+        }
+      }
+    ],
+    [
+      {
+        "entity": "University",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": -72.19338905529963,
+            "y": 289.16754853920116,
+            "edge": 1
+          },
+          "points": [
+            {
+              "x": -7.766539572567154,
+              "y": 289.4794647451232
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Faculty",
         "identifying": false,
         "optional": true,
         "cardinality": 0,
@@ -4554,17 +4569,109 @@
         "name": null,
         "transform": {
           "anchor": {
-            "x": 1306.4607313239894,
-            "y": 126.36514317877607,
+            "x": 56.660309910165324,
+            "y": 289.79138095104526,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": -7.766539572567154,
+              "y": 289.4794647451232
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Vote",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": "member makes",
+        "transform": {
+          "anchor": {
+            "x": 1062.206320198467,
+            "y": 755.7872598638859,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 918.3691838689887,
+              "y": 620.1691533930415
+            }
+          ],
+          "manual": false
+        }
+      },
+      {
+        "entity": "Member",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "vote belongs to",
+        "transform": {
+          "anchor": {
+            "x": 785.5320475395104,
+            "y": 473.5510469221971,
+            "edge": 2
+          },
+          "points": [
+            {
+              "x": 918.3691838689887,
+              "y": 620.1691533930415
+            }
+          ],
+          "manual": false
+        }
+      }
+    ],
+    [
+      {
+        "entity": "Vote",
+        "identifying": false,
+        "optional": true,
+        "cardinality": 0,
+        "xor": null,
+        "name": null,
+        "transform": {
+          "anchor": {
+            "x": 1286.2063201984672,
+            "y": 757.2810854853586,
             "edge": 1
           },
           "points": [
             {
-              "x": 1359.349379596942,
-              "y": 126.22661203192044
+              "x": 1326.8805462089294,
+              "y": 756.708168818692
             }
           ],
           "manual": false
+        }
+      },
+      {
+        "entity": "Election",
+        "identifying": false,
+        "optional": false,
+        "cardinality": 1,
+        "xor": null,
+        "name": "belongs to",
+        "transform": {
+          "anchor": {
+            "x": 1367.5547722193915,
+            "y": 756.1352521520253,
+            "edge": 3
+          },
+          "points": [
+            {
+              "x": 1326.8805462089294,
+              "y": 756.708168818692
+            }
+          ],
+          "manual": true
         }
       }
     ]
