@@ -21,6 +21,9 @@ public class StaticIpAddress extends RecordableDeleteEntity {
     @Column(name = "ip_address", columnDefinition = "inet", nullable = false)
     private InetAddress ipAddress;
 
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_ip_pool", nullable = false)
+    private IpPool IpPool;
 
     @Column(name = "is_assignable", nullable = false)
     private boolean isAssignable = false;

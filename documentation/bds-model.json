@@ -1029,7 +1029,7 @@
         {
           "name": "name",
           "primary": false,
-          "unique": false,
+          "unique": true,
           "nullable": false,
           "type": null
         },
