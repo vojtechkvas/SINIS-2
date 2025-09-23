@@ -4,7 +4,9 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteServic
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.controller.AbstractDeleteController;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.dto.RecordableDeleteEntityCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Member;
+import cz.cvut.fit.kvasvojt.sinis.modules.network.business.IpPoolService;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.StaticIpAddressService;
+import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.IpPool;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.StaticIpAddress;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.StaticIpAddressCreateDto;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.dto.StaticIpAddressResponseDto;
@@ -35,10 +37,12 @@ public class StaticIpAddressController extends AbstractDeleteController<StaticIp
 
 
     private final StaticIpAddressService staticIpAddressService;
+    private final IpPoolService ipPoolService;
 
-    public StaticIpAddressController(StaticIpAddressService staticIpAddressService, ModelMapper modelMapper) {
+    public StaticIpAddressController(StaticIpAddressService staticIpAddressService, ModelMapper modelMapper, IpPoolService ipPoolService) {
         super(modelMapper);
         this.staticIpAddressService = staticIpAddressService;
+        this.ipPoolService = ipPoolService;
     }
 
     @Operation(
@@ -68,6 +72,10 @@ public class StaticIpAddressController extends AbstractDeleteController<StaticIp
     public ResponseEntity<StaticIpAddressResponseDto> create(@Validated @RequestBody StaticIpAddressCreateDto iPAddressCreateDto, @AuthenticationPrincipal Member loginMember) {
 
         StaticIpAddress newIpAddress = convertToEntity(iPAddressCreateDto, loginMember);
+
+        IpPool ipPool = ipPoolService.getEntityById(iPAddressCreateDto.getIdIpPool());
+
+        newIpAddress.setIpPool(ipPool);
 
         newIpAddress = this.staticIpAddressService.create(newIpAddress);
 

@@ -11,7 +11,7 @@ import java.net.InetAddress;
 @Data
 @Entity
 @Table(name = "static_ip_address"
-       // uniqueConstraints = @UniqueConstraint(name = "unique_ipv4", columnNames = "ip_address")
+        // uniqueConstraints = @UniqueConstraint(name = "unique_ipv4", columnNames = "ip_address")
 )
 public class StaticIpAddress extends RecordableDeleteEntity {
 

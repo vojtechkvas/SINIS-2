@@ -121,7 +121,7 @@ public class MemberService extends AbstractService<Member> {
         emailSinisAliasService.createDefault(member);
 
         if (member.isIdentityCheck() && !hasMemberAllRequiredFieldsFilledOut(member)) {
-            throw new MemberCannotCheckIdentityException("Cannot check identity, some fields are not filled out.");
+            throw new MemberCannotCheckIdentityException("Cannot check identity, some fields are not filled out (room or address).");
         }
 
         languageService.createDefault(member);
@@ -134,7 +134,7 @@ public class MemberService extends AbstractService<Member> {
     public Member update(Member member) {
 
         if (member.isIdentityCheck() && !hasMemberAllRequiredFieldsFilledOut(member)) {
-            throw new MemberCannotCheckIdentityException("Cannot check identity, some fields are not filled out.");
+            throw new MemberCannotCheckIdentityException("Cannot check identity, some fields are not filled out (room or address).");
         }
 
         return super.update(member);

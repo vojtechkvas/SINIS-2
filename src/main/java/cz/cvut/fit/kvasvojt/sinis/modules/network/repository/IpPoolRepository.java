@@ -1,9 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.network.repository;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
-import cz.cvut.fit.kvasvojt.sinis.modules.member.domain.Room;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.IpPool;
-import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.Socket;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -14,5 +12,5 @@ public interface IpPoolRepository extends RecordableDeleteEntityJpaRepository<Ip
             " e.deletedAt IS  NULL  " +
             "AND e.name = :name "
     )
-     boolean existActiveIpPool(String name);
+    boolean existActiveIpPool(String name);
 }

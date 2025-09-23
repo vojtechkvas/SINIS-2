@@ -17,4 +17,6 @@ public class StaticIpAddressResponseDto extends RecordableDeleteEntityResponseDt
 
     @Schema(example = "True")
     private boolean isAssignable;
+
+    private IpPoolResponseDto ipPool;
 }

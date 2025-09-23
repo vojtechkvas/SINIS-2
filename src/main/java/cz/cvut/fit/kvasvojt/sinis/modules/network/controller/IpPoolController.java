@@ -39,7 +39,7 @@ public class IpPoolController extends AbstractDeleteController<IpPool, IpPoolRes
     public IpPoolController(ModelMapper modelMapper, IpPoolService ipPoolService, RoomService roomService) {
         super(modelMapper);
         this.ipPoolService = ipPoolService;
-      //  this.roomService = roomService;
+        //  this.roomService = roomService;
     }
 
     @Operation(
@@ -48,7 +48,7 @@ public class IpPoolController extends AbstractDeleteController<IpPool, IpPoolRes
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
-    @GetMapping("/ip_pools")
+    @GetMapping("/ip-pools")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<Page<IpPoolResponseDto>> getAll(
             @RequestParam(required = false, defaultValue = "true") boolean isNotDeleted,
@@ -66,7 +66,7 @@ public class IpPoolController extends AbstractDeleteController<IpPool, IpPoolRes
     @ApiResponse(responseCode = "404", content = @Content(schema = @Schema(example = "{\"message\": \"Entity with id = 1 not found.\"}")))
     @ApiResponse(responseCode = "409", content = @Content(schema = @Schema(example = "{\"message\":\"IpPool already exist with name: gretchen.name\"}")))
     @ResponseStatus(HttpStatus.CREATED)
-    @PostMapping("/ip_pools")
+    @PostMapping("/ip-pools")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<IpPoolResponseDto> create(@Validated @RequestBody IpPoolCreateDto ipPoolCreateDto, @AuthenticationPrincipal Member loginMember) {
 
@@ -83,14 +83,13 @@ public class IpPoolController extends AbstractDeleteController<IpPool, IpPoolRes
     )
     @Override
     @ResponseStatus(HttpStatus.OK)
-    @PatchMapping("/ip_pools/{idIpPool}")
+    @PatchMapping("/ip-pools/{idIpPool}")
     @PreAuthorize("@myAuthorization.isNetAdmin(authentication)")
     public ResponseEntity<IpPoolResponseDto> deletion(@Validated @RequestBody RecordableDeleteEntityCreateDto recordableDeleteEntityCreateDto,
                                                       @Parameter(description = "The id of the ipPool to delete", example = "{{idIpPool}}", required = true) @PathVariable Long idIpPool,
                                                       @AuthenticationPrincipal Member loginMember) {
         return super.deletion(recordableDeleteEntityCreateDto, idIpPool, loginMember);
     }
-
 
 
     @Override

@@ -5,8 +5,6 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.net.InetAddress;
-
 @EqualsAndHashCode(callSuper = true)
 @Data
 @Entity
@@ -18,7 +16,7 @@ public class IpPool extends RecordableDeleteEntity {
     @Column(name = "id_ip_pool")
     private Long idIpPool;
 
-    @Column(name = "name",  unique = true, nullable = false)
+    @Column(name = "name", unique = true, nullable = false)
     private String name;
 
 

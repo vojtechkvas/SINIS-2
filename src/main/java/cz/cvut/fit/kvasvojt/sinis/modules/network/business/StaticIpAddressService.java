@@ -4,7 +4,6 @@ import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteServic
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
-import cz.cvut.fit.kvasvojt.sinis.modules.network.business.exception.NumberOfActiveDevicesExceededException;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.domain.StaticIpAddress;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.repository.StaticIpAddressRepository;
 import org.springframework.stereotype.Service;

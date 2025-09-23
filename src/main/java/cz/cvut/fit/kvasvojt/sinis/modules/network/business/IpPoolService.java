@@ -25,7 +25,7 @@ public class IpPoolService extends AbstractDeleteService<IpPool> {
     @Override
     public IpPool create(IpPool e) {
 
-        if (this.ipPoolRepository.existActiveIpPool  (  e.getName())) {
+        if (this.ipPoolRepository.existActiveIpPool(e.getName())) {
             throw new AttributeOfEntityTakenException("IpPool already exist with name: " + e.getName());
         }
 
