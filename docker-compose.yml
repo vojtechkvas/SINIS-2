@@ -17,7 +17,7 @@ services:
       context: .
       dockerfile: Dockerfile
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/sinis_db?serverTimezone=Europe/Prague
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/sinis_db
       - SPRING_DATASOURCE_USERNAME=sinis
       - SPRING_DATASOURCE_PASSWORD=sinis
     ports:

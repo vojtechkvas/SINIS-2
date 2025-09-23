@@ -21,5 +21,10 @@ public interface StaticIpAddressRepository extends RecordableDeleteEntityJpaRepo
 
     boolean existsByIpAddress(InetAddress ipv4);
 
+    @Query("SELECT COUNT(e) > 0 FROM StaticIpAddress e " +
+            "WHERE e.deletedAt IS NULL  " +
+            "AND e.ipAddress = :ipAddress "
+    )
+    boolean existActiveStaticIpAddress(@Param("ipAddress") InetAddress ipAddress);
 
 }

@@ -1,6 +1,7 @@
 package cz.cvut.fit.kvasvojt.sinis.modules.network.business;
 
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.AbstractDeleteService;
+import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.AttributeOfEntityTakenException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.business.exception.MyEntityNotFoundException;
 import cz.cvut.fit.kvasvojt.sinis.abstract_classes.repository.RecordableDeleteEntityJpaRepository;
 import cz.cvut.fit.kvasvojt.sinis.modules.network.business.exception.NumberOfActiveDevicesExceededException;
@@ -29,8 +30,8 @@ public class StaticIpAddressService extends AbstractDeleteService<StaticIpAddres
     @Override
     public StaticIpAddress create(StaticIpAddress ipAddress) {
 
-        if (staticIpAddressRepository.existsByIpAddress(ipAddress.getIpAddress())) {
-            throw new NumberOfActiveDevicesExceededException("StaticIpAddress already exist.");
+        if (staticIpAddressRepository.existActiveStaticIpAddress(ipAddress.getIpAddress())) {
+            throw new AttributeOfEntityTakenException("StaticIpAddress already exist with name: " + ipAddress.getIpAddress());
         }
 
         return super.create(ipAddress);

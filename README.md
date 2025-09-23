@@ -47,3 +47,9 @@ Sinis is tested by Postman application.
 2. Run the collection: https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/
 
 3. Check the results.
+
+
+docker compose up -d postgres
+
+
+docker compose down -v

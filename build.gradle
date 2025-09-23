@@ -47,7 +47,7 @@ dependencies {
     }
     compileOnly 'org.projectlombok:lombok'
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
-    runtimeOnly 'org.postgresql:postgresql'
+    runtimeOnly 'org.postgresql:postgresql:42.7.3'
     annotationProcessor 'org.projectlombok:lombok'
 
     implementation 'org.modelmapper:modelmapper:3.1.1'
