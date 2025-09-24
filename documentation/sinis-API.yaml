@@ -31,74 +31,10 @@ tags:
   - description: Groups all endpoints that are related to election.
     name: Election
 paths:
-  /:
-    get:
-      description: Get all items by paging.
-      operationId: getAll_27_1
-      parameters:
-        - description: Pagination and sorting parameters with default sort by createdAt
-            DESC
-          examples:
-            Custom page size:
-              description: Custom page size
-              summary: Second page with 50 items per page
-              value: "page=1&size=50&sort=createdAt,desc"
-            Default pagination:
-              description: Default pagination
-              summary: First page of 20 items sorted by creation date descending
-              value: "page=0&size=20&sort=createdAt,desc"
-            Sort by address type:
-              description: Sort by address type
-              summary: Sort by address type and then by creation date
-              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
-            Sort by multiple fields:
-              description: Sort by multiple fields
-              summary: Sort by postal code ascending and then by city descending
-              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
-          in: query
-          name: pageable
-          required: true
-          schema:
-            $ref: '#/components/schemas/Pageable'
-        - description: Additional filter parameters as key-value pairs
-          examples:
-            Filter by address type:
-              description: Filter by address type
-              summary: Find only shipping addresses
-              value: addressType=SHIPPING
-            Filter by city and postal code:
-              description: Filter by city and postal code
-              summary: Find addresses in New York with postal code 10001
-              value: city=New York&postalCode=10001
-            Filter by creation date range:
-              description: Filter by creation date range
-              summary: Find addresses created between specific dates
-              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
-          in: query
-          name: filterParams
-          schema:
-            type: object
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PageSessionResponseDto'
-          description: OK
-        "401":
-          description: Unauthorized
-        "403":
-          description: Forbidden
-      security:
-        - bearerAuth: [ ]
-        - bearerAuth: [ ]
-      summary: Get all items by paging
-      tags:
-        - Session
   /addresses:
     post:
       description: Create address and add it to member.
-      operationId: create_35
+      operationId: create_36
       requestBody:
         content:
           application/json:
@@ -141,7 +77,7 @@ paths:
     patch:
       description: This endpoint will soft delete address. In another words it will
         fill attributes related to deletion.
-      operationId: deletion_27
+      operationId: deletion_28
       parameters:
         - description: The id of the address to delete
           example: "{{idAddress}}"
@@ -200,7 +136,7 @@ paths:
   /associate-faculties:
     post:
       description: Create associate faculty and link it to member.
-      operationId: create_34
+      operationId: create_35
       requestBody:
         content:
           application/json:
@@ -243,7 +179,7 @@ paths:
     patch:
       description: This endpoint will soft delete associate faculty. In another words
         it will fill attributes related to deletion.
-      operationId: deletion_26
+      operationId: deletion_27
       parameters:
         - description: The id of the associate faculty to delete
           example: "{{idAssociateFaculty}}"
@@ -303,7 +239,7 @@ paths:
     get:
       description: This endpoint return bank transfers. Endpoint can filter out deleted
         bank transfers.
-      operationId: getAll_26
+      operationId: getAll_28
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -373,7 +309,7 @@ paths:
         - Payment
     post:
       description: Create bank transfer and try to link it to membership or translate.
-      operationId: create_33
+      operationId: create_34
       requestBody:
         content:
           application/json:
@@ -416,7 +352,7 @@ paths:
     patch:
       description: This endpoint will soft delete bank transfer. In another words
         it will fill attributes related to deletion.
-      operationId: deletion_25
+      operationId: deletion_26
       parameters:
         - description: The id of the BankTransfer to delete
           example: "{{idBankTransfer}}"
@@ -475,7 +411,7 @@ paths:
   /block-accesses:
     post:
       description: Create block access and link it to member.
-      operationId: create_32
+      operationId: create_33
       requestBody:
         content:
           application/json:
@@ -518,7 +454,7 @@ paths:
     patch:
       description: This endpoint will soft delete block access. In another words it
         will fill attributes related to deletion.
-      operationId: deletion_24
+      operationId: deletion_25
       parameters:
         - description: The id of the block membership to delete
           example: "{{idBlockAccess}}"
@@ -578,7 +514,7 @@ paths:
     get:
       description: This endpoint return block devices. Endpoint can filter out deleted
         block devices.
-      operationId: getAll_25
+      operationId: getAll_27
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -648,7 +584,7 @@ paths:
         - Network
     post:
       description: Create block device and link it to device.
-      operationId: create_31
+      operationId: create_32
       requestBody:
         content:
           application/json:
@@ -691,7 +627,7 @@ paths:
     patch:
       description: This endpoint will soft delete block device. In another words it
         will fill attributes related to deletion.
-      operationId: deletion_23
+      operationId: deletion_24
       parameters:
         - description: The id of the block device to delete
           example: "{{idBlockDevice}}"
@@ -750,7 +686,7 @@ paths:
   /candidates:
     post:
       description: Create candidate and link it to member.
-      operationId: create_30
+      operationId: create_31
       parameters:
         - in: query
           name: candidateCreateDto
@@ -801,7 +737,7 @@ paths:
     patch:
       description: This endpoint will soft delete candidate. In another words it will
         fill attributes related to deletion.
-      operationId: deletion_22
+      operationId: deletion_23
       parameters:
         - description: The id of the Candidate to delete
           example: "{{idCandidate}}"
@@ -944,7 +880,7 @@ paths:
   /commissars:
     post:
       description: Create commissar and link it to member.
-      operationId: create_29
+      operationId: create_30
       requestBody:
         content:
           application/json:
@@ -995,7 +931,7 @@ paths:
     patch:
       description: This endpoint will soft delete commissar. In another words it will
         fill attributes related to deletion.
-      operationId: deletion_21
+      operationId: deletion_22
       parameters:
         - description: The id of the Commissar to delete
           example: "{{idCommissar}}"
@@ -1054,7 +990,7 @@ paths:
   /countries:
     get:
       description: Get all countries for address creation and birth country.
-      operationId: getAll_24
+      operationId: getAll_26
       responses:
         "200":
           content:
@@ -1069,7 +1005,7 @@ paths:
         - Member
     post:
       description: Create country for address creation and birth country.
-      operationId: create_28
+      operationId: create_29
       requestBody:
         content:
           application/json:
@@ -1112,7 +1048,7 @@ paths:
     get:
       description: This endpoint return credit card payments. Endpoint can filter
         out deleted credit card payments.
-      operationId: getAll_23
+      operationId: getAll_25
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -1182,7 +1118,7 @@ paths:
         - Payment
     post:
       description: Create credit card payments and link it to member.
-      operationId: create_27
+      operationId: create_28
       requestBody:
         content:
           application/json:
@@ -1225,7 +1161,7 @@ paths:
     patch:
       description: This endpoint will soft delete credit card payment. In another
         words it will fill attributes related to deletion.
-      operationId: deletion_20
+      operationId: deletion_21
       parameters:
         - description: The id of the CreditCardPayment to delete
           example: "{{idCreditCardPayment}}"
@@ -1375,7 +1311,7 @@ paths:
         - Network
     post:
       description: Create devices and link it to member.
-      operationId: create_26
+      operationId: create_27
       requestBody:
         content:
           application/json:
@@ -1423,10 +1359,46 @@ paths:
       tags:
         - Network
   /devices/{idDevice}:
+    get:
+      description: This endpoint return device. Endpoint can filter out invalid device.
+      operationId: getById_3
+      parameters:
+        - description: The id of the device
+          example: "{{idDevice}}"
+          in: path
+          name: idDevice
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceResponseDto'
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                type: string
+                example:
+                  message: Entity with id = 1 not found.
+          description: Not Found
+      security:
+        - bearerAuth: [ ]
+      summary: Get device
+      tags:
+        - Network
     patch:
       description: This endpoint will soft delete device. In another words it will
         fill attributes related to deletion.
-      operationId: deletion_19
+      operationId: deletion_20
       parameters:
         - description: The id of the device to delete
           example: "{{idDevice}}"
@@ -1587,7 +1559,7 @@ paths:
   /election-types:
     get:
       description: This endpoint return result related to election.
-      operationId: getAll_22
+      operationId: getAll_24
       responses:
         "200":
           content:
@@ -1607,7 +1579,7 @@ paths:
   /elections:
     get:
       description: This endpoint return all elections.
-      operationId: getAll_21
+      operationId: getAll_23
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -1677,7 +1649,7 @@ paths:
         - Election
     post:
       description: Create election and link it to member.
-      operationId: create_25
+      operationId: create_26
       requestBody:
         content:
           application/json:
@@ -1756,7 +1728,7 @@ paths:
     patch:
       description: This endpoint will soft delete election. In another words it will
         fill attributes related to deletion.
-      operationId: deletion_18
+      operationId: deletion_19
       parameters:
         - description: The id of the Election to delete
           example: "{{idElection}}"
@@ -1986,7 +1958,7 @@ paths:
   /email-aliases:
     post:
       description: Create email alias and add it to member.
-      operationId: create_24
+      operationId: create_25
       requestBody:
         content:
           application/json:
@@ -2037,7 +2009,7 @@ paths:
     patch:
       description: This endpoint will soft delete email alias. In another words it
         will fill attributes related to deletion.
-      operationId: deletion_17
+      operationId: deletion_18
       parameters:
         - description: The id of the EmailAlias to delete
           example: "{{idEmailSinisAlias}}"
@@ -2096,7 +2068,7 @@ paths:
   /faculties:
     get:
       description: Get all faculties.
-      operationId: getAll_20
+      operationId: getAll_22
       responses:
         "200":
           content:
@@ -2111,7 +2083,7 @@ paths:
         - Member
     post:
       description: Create faculty link to university
-      operationId: create_23
+      operationId: create_24
       requestBody:
         content:
           application/json:
@@ -2156,6 +2128,43 @@ paths:
       security:
         - bearerAuth: [ ]
       summary: Create faculty
+      tags:
+        - Member
+  /faculties/{idFaculties}:
+    get:
+      description: This endpoint return faculty selected by ID.
+      operationId: getById_2
+      parameters:
+        - description: The id of the university
+          example: "{{idFaculties}}"
+          in: path
+          name: idFaculties
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FacultyResponseDto'
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                type: string
+                example:
+                  message: Entity with id = 1 not found.
+          description: Not Found
+      security:
+        - bearerAuth: [ ]
+      summary: Get faculty by id
       tags:
         - Member
   /fitness-cards:
@@ -2214,7 +2223,7 @@ paths:
         - Fitness
     post:
       description: Create fitness card and add it to member.
-      operationId: create_22
+      operationId: create_23
       requestBody:
         content:
           application/json:
@@ -2265,7 +2274,7 @@ paths:
     patch:
       description: This endpoint will soft delete fitness card. In another words it
         will fill attributes related to deletion.
-      operationId: deletion_16
+      operationId: deletion_17
       parameters:
         - description: The id of the FitnessCard to delete
           example: "{{idFitnessCard}}"
@@ -2324,7 +2333,7 @@ paths:
   /gym-access-logs:
     get:
       description: This endpoint will return all gym access logs.
-      operationId: getAll_19
+      operationId: getAll_21
       parameters:
         - description: Pagination and sorting parameters with default sort by createdAt
             DESC
@@ -2386,7 +2395,7 @@ paths:
         - Fitness
     post:
       description: Create gym access log and link it to fitness card.
-      operationId: create_21
+      operationId: create_22
       requestBody:
         content:
           application/json:
@@ -2417,6 +2426,186 @@ paths:
       summary: Create gym access log
       tags:
         - Fitness
+  /ip-pools:
+    get:
+      description: This endpoint return all ipPools.
+      operationId: getAll_20
+      parameters:
+        - description: Flag to indicate if deleted items should be excluded
+          example: false
+          in: query
+          name: isNotDeleted
+          required: false
+          schema:
+            type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PageIpPoolResponseDto'
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+      security:
+        - bearerAuth: [ ]
+      summary: Get all ipPools
+      tags:
+        - Network
+    post:
+      description: Create ipPool
+      operationId: create_21
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IpPoolCreateDto'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IpPoolResponseDto'
+          description: Created
+        "400":
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  key: Reason why request body is invalid.
+          description: Bad Request
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                type: string
+                example:
+                  message: Entity with id = 1 not found.
+          description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                type: string
+                example:
+                  message: "IpPool already exist with name: gretchen.name"
+          description: Conflict
+      security:
+        - bearerAuth: [ ]
+      summary: Create ipPool
+      tags:
+        - Network
+  /ip-pools/{idIpPool}:
+    patch:
+      description: This endpoint will soft delete ipPool. In another words it will
+        fill attributes related to deletion.
+      operationId: deletion_16
+      parameters:
+        - description: The id of the ipPool to delete
+          example: "{{idIpPool}}"
+          in: path
+          name: idIpPool
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecordableDeleteEntityCreateDto'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IpPoolResponseDto'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  key: Reason why request body is invalid.
+          description: Bad Request
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                type: string
+                example:
+                  message: Entity with id = 520 not found.
+          description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                type: string
+                example:
+                  message: The entity has already been deleted.
+          description: Entity already deleted
+      security:
+        - bearerAuth: [ ]
+      summary: Delete ipPool
+      tags:
+        - Network
   /languages:
     post:
       description: Create language and link it to member.
@@ -2555,7 +2744,7 @@ paths:
     get:
       description: This endpoint return all members. Endpoint can filter out deleted
         members and members without identity check.
-      operationId: getAll_17
+      operationId: getAll_18
       parameters:
         - in: query
           name: filterParams
@@ -2621,9 +2810,9 @@ paths:
   /members/{idMember}:
     get:
       description: This endpoint return member selected by his ID.
-      operationId: getById
+      operationId: getById_1
       parameters:
-        - description: The id of the member to delete
+        - description: The id of the member
           example: "{{idMember}}"
           in: path
           name: idMember
@@ -3423,19 +3612,16 @@ paths:
             type: integer
             format: int64
         - in: query
-          name: isNotDeleted
-          required: false
+          name: pageable
+          required: true
           schema:
-            type: boolean
-            default: true
+            $ref: '#/components/schemas/Pageable'
       responses:
         "200":
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/MembershipResponseDto'
+                $ref: '#/components/schemas/PageMembershipResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -3498,7 +3684,7 @@ paths:
     get:
       description: This endpoint return payment membership forgivenesses related to
         member. Endpoint can filter out deleted payment membership forgivenesses.
-      operationId: getAll_18
+      operationId: getAll_19
       parameters:
         - description: The id of the Member
           example: "{{idMember}}"
@@ -3914,7 +4100,7 @@ paths:
   /membership-types:
     get:
       description: This endpoint return all membership types.
-      operationId: getAll_16
+      operationId: getAll_17
       responses:
         "200":
           content:
@@ -3964,15 +4150,27 @@ paths:
     get:
       description: This endpoint return memberships. Endpoint can filter out deleted
         memberships.
-      operationId: getAll_15
+      operationId: getAll_16
+      parameters:
+        - description: Flag to indicate if invalid devices should be filtered out
+          example: false
+          in: query
+          name: isValid
+          required: false
+          schema:
+            type: boolean
+            default: true
+        - in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
       responses:
         "200":
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/MembershipResponseDto'
+                $ref: '#/components/schemas/PageMembershipResponseDto'
           description: OK
         "401":
           description: Unauthorized
@@ -4148,7 +4346,7 @@ paths:
     get:
       description: This endpoint return all payment mappings. Endpoint can filter
         out deleted payment mappings.
-      operationId: getAll_14
+      operationId: getAll_15
       parameters:
         - description: Flag to indicate if deleted items should be excluded
           example: false
@@ -4326,6 +4524,77 @@ paths:
       tags:
         - Payment
   /payment-membership-forgivenesses:
+    get:
+      description: This endpoint return all payment membership forgivenesses. Endpoint
+        can filter out deleted payment mappings.
+      operationId: getAll_14
+      parameters:
+        - description: Flag to indicate if deleted items should be excluded
+          example: false
+          in: query
+          name: isNotDeleted
+          required: false
+          schema:
+            type: boolean
+            default: true
+        - description: Pagination and sorting parameters with default sort by createdAt
+            DESC
+          examples:
+            Custom page size:
+              description: Custom page size
+              summary: Second page with 50 items per page
+              value: "page=1&size=50&sort=createdAt,desc"
+            Default pagination:
+              description: Default pagination
+              summary: First page of 20 items sorted by creation date descending
+              value: "page=0&size=20&sort=createdAt,desc"
+            Sort by address type:
+              description: Sort by address type
+              summary: Sort by address type and then by creation date
+              value: "page=0&size=20&sort=addressType,asc&sort=createdAt,desc"
+            Sort by multiple fields:
+              description: Sort by multiple fields
+              summary: Sort by postal code ascending and then by city descending
+              value: "page=0&size=20&sort=postalCode,asc&sort=city,desc"
+          in: query
+          name: pageable
+          required: true
+          schema:
+            $ref: '#/components/schemas/Pageable'
+        - description: Additional filter parameters as key-value pairs
+          examples:
+            Filter by address type:
+              description: Filter by address type
+              summary: Find only shipping addresses
+              value: addressType=SHIPPING
+            Filter by city and postal code:
+              description: Filter by city and postal code
+              summary: Find addresses in New York with postal code 10001
+              value: city=New York&postalCode=10001
+            Filter by creation date range:
+              description: Filter by creation date range
+              summary: Find addresses created between specific dates
+              value: createdAtFrom=2023-01-01&createdAtTo=2023-12-31
+          in: query
+          name: filterParams
+          schema:
+            type: object
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagePaymentMembershipForgivenessResponseDto'
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+      security:
+        - bearerAuth: [ ]
+      summary: Get all payment membership forgivenesses
+      tags:
+        - Payment
     post:
       description: Create payment membership forgivenesses and link it to member.
       operationId: create_16
@@ -6480,6 +6749,43 @@ paths:
       summary: Create university
       tags:
         - Member
+  /universities/{idUniversities}:
+    get:
+      description: This endpoint return university selected by ID.
+      operationId: getById
+      parameters:
+        - description: The id of the university
+          example: "{{idUniversities}}"
+          in: path
+          name: idUniversities
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UniversityResponseDto'
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                type: string
+                example:
+                  message: Entity with id = 1 not found.
+          description: Not Found
+      security:
+        - bearerAuth: [ ]
+      summary: Get university by id
+      tags:
+        - Member
   /votes:
     get:
       description: This endpoint will return all votes.
@@ -7658,6 +7964,47 @@ components:
           enum:
             - GYM
           example: GYM
+    IpPoolCreateDto:
+      type: object
+      properties:
+        createdComment:
+          type: string
+          example: Reason for creation.
+          maxLength: 256
+          minLength: 0
+        name:
+          type: string
+          example: ethernet
+          maxLength: 256
+          minLength: 0
+      required:
+        - name
+    IpPoolResponseDto:
+      type: object
+      properties:
+        createdAt:
+          type: string
+          example: 2027-02-19T18:36:06
+        createdBy:
+          $ref: '#/components/schemas/MemberResponseDto'
+        createdComment:
+          type: string
+          example: Reason for creation.
+        deletedAt:
+          type: string
+          example: 2027-02-19T18:36:06
+        deletedBy:
+          $ref: '#/components/schemas/MemberResponseDto'
+        deletedComment:
+          type: string
+          example: Reason for deletion.
+        idIpPool:
+          type: integer
+          format: int64
+          example: 10
+        name:
+          type: string
+          example: ethernet
     LanguageCreateDto:
       type: object
       properties:
@@ -7822,7 +8169,7 @@ components:
         note:
           type: string
           example: Did not find country
-          maxLength: 256
+          maxLength: 512
           minLength: 0
         password:
           type: string
@@ -7838,7 +8185,6 @@ components:
         - firstName
         - identityCheck
         - lastName
-        - note
         - password
     MemberResponseDto:
       type: object
@@ -7912,7 +8258,6 @@ components:
         - identityCheck
         - lastName
         - middleName
-        - note
     MembershipResponseDto:
       type: object
       properties:
@@ -8403,6 +8748,40 @@ components:
         totalPages:
           type: integer
           format: int32
+    PageIpPoolResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/IpPoolResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
     PageLanguageResponseDto:
       type: object
       properties:
@@ -8471,6 +8850,40 @@ components:
         totalPages:
           type: integer
           format: int32
+    PageMembershipResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/MembershipResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
     PagePaymentMappingResponseDto:
       type: object
       properties:
@@ -8478,6 +8891,40 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PaymentMappingResponseDto'
+        empty:
+          type: boolean
+        first:
+          type: boolean
+        last:
+          type: boolean
+        number:
+          type: integer
+          format: int32
+        numberOfElements:
+          type: integer
+          format: int32
+        pageable:
+          $ref: '#/components/schemas/PageableObject'
+        size:
+          type: integer
+          format: int32
+        sort:
+          type: array
+          items:
+            $ref: '#/components/schemas/SortObject'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+    PagePaymentMembershipForgivenessResponseDto:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentMembershipForgivenessResponseDto'
         empty:
           type: boolean
         first:
@@ -9245,8 +9692,6 @@ components:
           example: Reason for deletion.
           maxLength: 256
           minLength: 0
-      required:
-        - deletedComment
     RecordableDeleteEntityResponseDto:
       type: object
       properties:
@@ -9701,6 +10146,10 @@ components:
           example: Reason for creation.
         device:
           $ref: '#/components/schemas/DeviceResponseDto'
+        idSession:
+          type: integer
+          format: int64
+          example: 1
         macAddress:
           type: string
           example: 9F-AC-91-10-99-F2
@@ -9863,6 +10312,10 @@ components:
           example: Reason for creation.
           maxLength: 256
           minLength: 0
+        idIpPool:
+          type: integer
+          format: int64
+          example: 10
         ipAddress:
           type: object
           example: "1.32.110.{{randomIPInteger}}"
@@ -9899,6 +10352,7 @@ components:
             siteLocalAddress:
               type: boolean
       required:
+        - idIpPool
         - ipAddress
     StaticIpAddressResponseDto:
       type: object
@@ -9960,6 +10414,8 @@ components:
               type: boolean
             siteLocalAddress:
               type: boolean
+        ipPool:
+          $ref: '#/components/schemas/IpPoolResponseDto'
     StaticIpAddressUpdateDto:
       type: object
       properties:
