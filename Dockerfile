@@ -1,4 +1,4 @@
-FROM openjdk:21-jdk-slim AS build
+FROM eclipse-temurin:21-jdk AS build
 
 RUN apt-get update
 
@@ -37,7 +37,7 @@ RUN ./gradlew build --no-daemon --parallel -x test
 
 # Runtime image
 
-FROM openjdk:21-jdk-slim AS runtime
+FROM eclipse-temurin:21-jdk AS runtime
 
 # Create and use a non-root user
 RUN useradd -m -u 1001 appuser
